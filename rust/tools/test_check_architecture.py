@@ -7,7 +7,7 @@ import unittest
 from check_architecture import WORKSPACE, check, dependency_violations
 
 
-PACKAGES = ("nsl-core", "nsl-ir", "nsl-compiler", "nsl-runtime", "nsl-source", "nsl-write", "bridge")
+PACKAGES = ("nsl-core", "nsl-ir", "nsl-compiler", "nsl-runtime", "nsl-source", "nsl-write", "bridge", "nsl-package")
 
 
 class ArchitectureGuardTests(unittest.TestCase):
@@ -109,6 +109,14 @@ class ArchitectureGuardTests(unittest.TestCase):
             "forbidden dependency: nsl-write -> bridge -> nsl-source",
             "forbidden dependency: nsl-write -> nsl-runtime",
         ])
+
+    def test_package_allows_ir_and_rejects_runtime_through_a_bridge(self):
+        self.workspace({
+            "nsl-package": '[dependencies]\nnsl-ir = {path = "../nsl-ir"}\nbridge = {path = "../bridge"}\n',
+            "bridge": '[dependencies]\nnsl-runtime = {path = "../nsl-runtime"}\n',
+        })
+        self.lock()
+        self.assertEqual(check(self.root), ["forbidden dependency: nsl-package -> bridge -> nsl-runtime"])
 
     def test_ir_rejects_compiler_layer_and_missing_lint_inheritance(self):
         self.workspace({"nsl-ir": '[build-dependencies]\nnsl-compiler = {path = "../nsl-compiler"}\n'})

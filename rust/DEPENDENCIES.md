@@ -291,3 +291,72 @@ SHA-256, Tokio `rt`/`time`/`test-util` and `std`. No production source, manifest
 crate direction, external package, feature, version or checksum changes. All
 17 external package records and Cargo.lock remain byte-identical to R9-S05:
 `294e934fa954969fc16f4b1d9d2d345dd0e671d5749de669b1db8d799ff0f1ce`.
+
+## R10-S01 NSP ZIP backend and CRC review
+
+`nsl-package` adds permitted Core/IR and shared SHA-256 edges, plus exact
+`zip =9.9.0` and `crc32fast =1.5.6`, both with default features disabled. The
+private ZIP iterable reader preserves duplicates and permits count admission
+before building an archive-wide index. This API is explicitly unstable upstream;
+the exact pin and private wrapper isolate that representation. No ZIP type is
+part of NSL's public content model. Compression, encryption and extraction APIs
+are unused; compressed/encrypted members are rejected before content admission.
+
+Review evidence: [ZIP API/source](https://docs.rs/zip/9.9.0/zip/),
+[upstream security policy](https://github.com/zip-rs/zip2/blob/master/SECURITY.md),
+[OSV query API](https://google.github.io/osv.dev/api/#osvquerybatch). On
+**2026-12-01**, querying the 29 newly resolved exact package versions returned
+no advisory IDs. `nsl-package/dependency-review.json` records the versions, registry
+checksums, sources, SPDX expressions, enabled features and query results.
+The prior 17 package records are unchanged; the resolved all-target inventory
+now contains 46 external package records. Wasm/BSD/Windows-only dependencies are
+recorded even when not built on Linux. No Git/alternate-registry source is added.
+
+The ZIP and platform/transitive libraries contain reviewed external unsafe code
+and build/proc-macro helpers; workspace code still forbids unsafe. The wrapper
+uses only in-memory central metadata and checked stored-byte slices. NSL wrapper code directly calls
+no filesystem extraction, decompression, cryptography, random-source or platform
+permission API. The backend includes platform/filesystem/random facilities
+transitively; default-feature disabling does not erase those library facilities.
+
+Choose MIT/Apache-compatible alternatives when offered; preserve applicable
+license/copyright notices and the mandatory Unicode-3.0 notice. `r-efi` offers
+MIT/Apache alternatives, so use does not require choosing LGPL.
+
+| New package | Exact version | SPDX | Upstream |
+| --- | --- | --- | --- |
+| `bitflags` | `2.13.2` | `MIT OR Apache-2.0` | [source](https://github.com/bitflags/bitflags) |
+| `bumpalo` | `3.20.4` | `MIT OR Apache-2.0` | [source](https://github.com/fitzgen/bumpalo) |
+| `cfg_aliases` | `0.2.2` | `MIT` | [source](https://github.com/katharostech/cfg_aliases) |
+| `constant_time_eq` | `0.6.2` | `CC0-1.0 OR MIT-0 OR Apache-2.0` | [source](https://codeberg.org/cesarb/constant_time_eq) |
+| `crc32fast` | `1.5.6` | `MIT OR Apache-2.0` | [source](https://github.com/srijs/rust-crc32fast) |
+| `equivalent` | `1.0.3` | `Apache-2.0 OR MIT` | [source](https://github.com/indexmap-rs/equivalent) |
+| `getrandom` | `0.4.3` | `MIT OR Apache-2.0` | [source](https://github.com/rust-random/getrandom) |
+| `hashbrown` | `0.17.2` | `MIT OR Apache-2.0` | [source](https://github.com/rust-lang/hashbrown) |
+| `indexmap` | `2.14.2` | `Apache-2.0 OR MIT` | [source](https://github.com/indexmap-rs/indexmap) |
+| `js-sys` | `0.3.107` | `MIT OR Apache-2.0` | [source](https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/js-sys) |
+| `memchr` | `2.8.3` | `Unlicense OR MIT` | [source](https://github.com/BurntSushi/memchr) |
+| `nix` | `0.32.0` | `MIT` | [source](https://github.com/nix-rust/nix) |
+| `proc-macro2` | `1.0.107` | `MIT OR Apache-2.0` | [source](https://github.com/dtolnay/proc-macro2) |
+| `quote` | `1.0.47` | `MIT OR Apache-2.0` | [source](https://github.com/dtolnay/quote) |
+| `r-efi` | `6.0.0` | `MIT OR Apache-2.0 OR LGPL-2.1-or-later` | [source](https://github.com/r-efi/r-efi) |
+| `rustversion` | `1.0.23` | `MIT OR Apache-2.0` | [source](https://github.com/dtolnay/rustversion) |
+| `syn` | `2.0.119` | `MIT OR Apache-2.0` | [source](https://github.com/dtolnay/syn) |
+| `syn` | `3.0.10` | `MIT OR Apache-2.0` | [source](https://github.com/dtolnay/syn) |
+| `typed-path` | `0.13.0` | `MIT OR Apache-2.0` | [source](https://github.com/chipsenkbeil/typed-path) |
+| `unicode-ident` | `1.0.27` | `(MIT OR Apache-2.0) AND Unicode-3.0` | [source](https://github.com/dtolnay/unicode-ident) |
+| `wasm-bindgen` | `0.2.130` | `MIT OR Apache-2.0` | [source](https://github.com/wasm-bindgen/wasm-bindgen) |
+| `wasm-bindgen-macro` | `0.2.130` | `MIT OR Apache-2.0` | [source](https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/macro) |
+| `wasm-bindgen-macro-support` | `0.2.130` | `MIT OR Apache-2.0` | [source](https://github.com/wasm-bindgen/wasm-bindgen/tree/main/crates/macro-support) |
+| `wasm-bindgen-shared` | `0.2.130` | `MIT OR Apache-2.0` | [source](https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/shared) |
+| `windows-link` | `0.2.1` | `MIT OR Apache-2.0` | [source](https://github.com/microsoft/windows-rs) |
+| `windows-sys` | `0.61.2` | `MIT OR Apache-2.0` | [source](https://github.com/microsoft/windows-rs) |
+| `zeroize` | `1.9.2` | `Apache-2.0 OR MIT` | [source](https://github.com/RustCrypto/utils) |
+| `zeroize_derive` | `1.5.0` | `Apache-2.0 OR MIT` | [source](https://github.com/RustCrypto/utils) |
+| `zip` | `9.9.0` | `MIT` | [source](https://github.com/zip-rs/zip2) |
+
+Cargo.lock SHA-256 after locked/frozen verification:
+
+```text
+82f765bdeaa6d22ee6f15c6c3d27dc1c91bb819f9b4a9112bd6c8626d7574186
+```

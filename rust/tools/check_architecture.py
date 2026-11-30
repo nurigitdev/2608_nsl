@@ -32,6 +32,7 @@ FORBIDDEN_WORKSPACE = {
     "nsl-compiler": {"nsl-runtime"},
     "nsl-runtime": {"nsl-compiler", "nsl-source"},
     "nsl-write": {"nsl-compiler", "nsl-runtime", "nsl-source"},
+    "nsl-package": {"nsl-compiler", "nsl-runtime", "nsl-source", "nsl-write"},
 }
 
 

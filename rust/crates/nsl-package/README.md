@@ -1,0 +1,119 @@
+# NSP package content codec — R10-S01
+
+`nsl-package` implements NSP 1.0 content admission, canonical manifest/hash,
+deterministic building and container re-encoding. It uses Core's strict bounded
+JSON/canonical writer and IR's existing IR 1.0/1.1 codec. It has no dependency on
+Compiler, Source, Runtime or WRITE; the architecture guard checks that direction.
+All APIs consume/produce bytes and injected limits; none extracts files.
+
+* `NspSkillManifest` retains canonical numbered path, Skill ID/version,
+  semantic/artifact SHA-256 and exact integer size. Manifest wire decoding checks
+  exact fields, types, constants, nonempty entries, duplicate identities, lowercase
+  hashes and canonical JSON. `NspManifest::create` remains a hash value-model
+  constructor, not wire admission (matching the Oracle's constructor distinction).
+* Package SHA-256 is `NSP-CONTENT-V1\0` plus canonical manifest content excluding
+  `package_sha256`. Per-artifact hash covers canonical NSO bytes. ZIP metadata and
+  signature metadata do not enter the content hash, as in the fixed Oracle.
+* `NspBuilder` admits/canonicalizes NSO, sorts `(skill_id, skill_version)`, rejects
+  duplicates/empty input and writes `manifest.json`, numbered skills, then optional
+  existing signature metadata. ZIP_STORED, 1980-01-01 timestamp, Unix create-system,
+  regular mode 0100644 and ZIP32 headers match Python's deterministic bytes.
+  Output field-width overflow returns a package-limit error rather than truncating.
+* `NspCodec::decode` admits central entries without deduplicating or filesystem
+  normalization, then validates all paths/metadata before reading contents. Paths
+  must be relative ASCII POSIX names without empty/dot/dot-dot components, colon,
+  backslash or NUL. Directories, nonregular Unix entries, encryption, compression,
+  duplicates, CRC errors, malformed/overlapping local data and mismatching local
+  names are rejected. ZIP64 local headers and data descriptors are supported.
+* Member sets, manifest/content hashes, actual sizes, canonical NSO and Skill
+  identities must match. The content-admitted `DecodedNspPackage` is privately
+  constructed and has read-only accessors. `NspCodec::encode` preserves manifest
+  order and rechecks caller output budgets while writing the deterministic archive.
+
+## Oracle header policy
+
+The baseline remains `28a949ec96581cbdc52c8133527b23bb5b72ee0a`. Central-directory
+metadata is authoritative, just as in CPython `zipfile`. A local header may differ
+in compression method, encryption flag, CRC or sizes without changing admission
+when the central metadata and actual stored content pass the Oracle's checks.
+The four originally probed discrepancies are accepted and retained in the normal
+corpus. There is **no new compatibility exception or header-hardening policy**.
+Local filename agreement and physical-data boundaries are still checked. The
+last-EOCD handling also matches Python's rejection of a truncated trailing EOCD
+candidate, rather than the ZIP backend's recovery to an earlier candidate.
+
+## Bounds and trust boundary
+
+Callers supply positive inclusive `NspLimits` for package bytes, member count,
+per-member bytes and total uncompressed bytes. `NspCodecLimits` also requires
+explicit manifest/signature `JsonLimits` and `NsoLimits`; root depth/node units
+are those of the existing Core/IR codecs. Archive failures retain Oracle
+`NSP_*` categories. Additional caller JSON/NSO budget exhaustion is a codeless
+typed resource error. Error paths are screened; payloads/backend error chains
+are not exposed by `NspError`.
+
+`zip =9.9.0` with default features disabled supplies the ZIP64-aware iterable
+central parser behind a private module. The exact pin is required by its
+`unstable::read::ZipIterable` API. It preserves duplicate entries and avoids an
+unbounded archive-wide index before count admission. Entry allocation is bounded
+by the physical archive and caller member count. CRC32 is pinned separately.
+The wrapper uses central metadata and checked slices over the input buffer,
+not library extraction/decryption/decompression. Output archive size is checked
+before buffer allocation; canonical NSO and manifest growth are bounded too.
+
+`NspSignatureMetadata` validates and carries canonical Ed25519 *wire metadata*,
+including key-id/base64url shape and package-hash binding. Carrying it never signs,
+authenticates or mints `VerifiedNspPackage`, `VerifiedSkillArtifact` or Runtime
+permission. Real Ed25519 backend/cross-language crypto and trust artifact creation
+remain R10-S02/S03/S04. The corpus's recording verifier is a synthetic test adapter.
+
+## Verification / Rust traceability
+
+| Requirement / verification | Evidence |
+| --- | --- |
+| `NSL-RUST-PKG-001/004`, `R10-S01-ORACLE` | 160 original fixed-archive cases: 31 accepted, 129 rejected. Exact deterministic builder bytes, manifests, package hashes, admitted artifacts and failure categories. IR 1.0/1.1, mixed/reversed input, noncanonical NSO normalization, signed metadata, paths/types/CRC/tamper/limits and permissive local-header cases are covered. |
+| `NSL-RUST-PKG-002`, `R10-S01-BYTES` | Native unsigned and metadata-carrying builder/re-encoder bytes equal the original Python artifacts; those same original bytes pass the Python development content verifier. This does not certify cryptographic verification, which remains later slices. |
+| `NSL-RUST-PKG-003`, `R10-S01-BOUNDS` | Four archive budgets at zero/one/threshold−1/threshold/threshold+1; explicit JSON/NSO byte/node/depth boundaries; malformed manifests/signatures, missing/unexpected members, identities, content, CRC and path/member-type rejection. |
+| `NSL-RUST-PKG-006`, `R10-S01-ROBUSTNESS` | 512 seeded bit-mutation/truncation inputs, bounded parser limits, no panic or extraction. This is a bounded robustness campaign, not exhaustive fuzz certification. |
+| `NSL-RUST-DIFF-010`, `R10-S01-INVENTORY` | Original observations remain intact. Two independent fixed-commit archives produce identical TSV bytes and SHA-256. Inventory binds corpus, generator and immutable Oracle-lock bytes; explicit LF checkout attributes protect Windows equality. |
+| `NSL-RUST-QUAL-013`, `R10-S01-SUPPLY-CHAIN` | Exact lock/checksums, provenance/license/features/OSV snapshot in `dependency-review.json`; lock and disabled ZIP features are tested. |
+
+Frozen Python statuses/fingerprints and Oracle/wheel identity are unchanged.
+Run the Slice checks from `rust/`:
+
+```bash
+cargo test --locked -p nsl-package
+```
+
+With Python 3.12 and an independent `git archive` of the pin, regenerate the
+original observations (this invokes no pytest command):
+
+```bash
+.venv/bin/python -I -B rust/crates/nsl-package/tests/fixtures/generate_package.py "$oracle_dir"
+```
+
+## Local quality evidence
+
+Pinned **Rust 1.99.1 / Edition 2024** passes locked metadata/check, fmt,
+all-target/all-feature Clippy with warnings denied, **319 Rust tests**, the
+architecture guard and **9 guard tests**, and frozen workspace build. The Python
+quality command ran **exactly once locally for R10-S01**: **2,391 passed**,
+statement **99.28%**, branch **98.11%**, with existing traceability/readiness,
+architecture, performance and certification checks. Existing v0.1 CONDITIONAL
+findings are unchanged.
+
+Pinned `nightly-2026-11-15` LLVM instrumentation retains the existing workspace
+`crates/**/src/` executable-line aggregation for the Rust statement figure:
+**98.90%** (16,484/16,668), branch **98.06%** (2,320/2,366). No source/branch
+exclusions or embedded-source-test aggregation changes were made. The values
+include all newly implemented package code and are independent of Python coverage.
+
+Fixture timestamps are fixed, including malformed-container inputs. Independent
+Oracle exports were generated across different ZIP/DOS clock ticks; exact TSV
+bytes and SHA-256 match. LF attributes bind the corpus and generator across OSes.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `package-oracle.tsv` | `eac18420d1a4a3227b6e7feb0af717a8d8c3176e544bb6312d60069ab27b19e4` |
+| `generate_package.py` | `db25b36c723e447b3a91dd2dbf2311029de533402792335190dfa8383d117fb5` |
+| Cargo.lock | `82f765bdeaa6d22ee6f15c6c3d27dc1c91bb819f9b4a9112bd6c8626d7574186` |

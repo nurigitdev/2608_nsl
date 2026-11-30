@@ -1,0 +1,17 @@
+{
+  "slice": "R10-S01",
+  "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+  "oracle_lock_sha256": "0fa65de90dd3fb1742e51754615cd14bfab371128e92338d985191648d1d37ce",
+  "cases": 160,
+  "outcomes": {
+    "ok": 31,
+    "error": 129
+  },
+  "independent_archive_generations": 2,
+  "identical_bytes_and_sha256": true,
+  "archive_policy": "Oracle central metadata is authoritative; no extra local-header consistency policy",
+  "files": {
+    "package-oracle.tsv": "eac18420d1a4a3227b6e7feb0af717a8d8c3176e544bb6312d60069ab27b19e4",
+    "generate_package.py": "db25b36c723e447b3a91dd2dbf2311029de533402792335190dfa8383d117fb5"
+  }
+}
