@@ -1471,3 +1471,115 @@ The original **256 KiB** test stack, **16** maximum foreach depth, resource
 budgets, immutable Oracle pin and all golden observations remain unchanged.
 The fix uses `std::Box` only; manifests, dependency graph, 17 external packages
 and Cargo.lock are unchanged from the initial R9-S05 implementation.
+
+## R9-S06 Controlled WRITE differential / fault exit gate
+
+`controlled_write_gate.rs` certifies the existing Runtime orchestration against
+**83 original frozen Oracle observations**. Every scenario genuinely runs the
+READ/CHECK prefix, checkpoint capture, approval publication, claim/proof/consume,
+current WRITE guard, reservation, requested evidence, provider observation,
+outcome evidence, verification and eligible suffix. Test adapters are deterministic
+in-memory host ports; neither a recorded ALLOW/proof nor these tests establish
+production issuer authentication, database durability or real business-system I/O.
+
+The matrix covers direct COMMITTED/NOT_COMMITTED/explicit UNKNOWN responses,
+timeout, connection loss, cancellation, exception and malformed acknowledgement;
+possible mutation before each termination; explicit cancel and deadline signals;
+cleanup schedules of 0/1/3 yields; suppression returning each explicit commit
+state; cleanup failure/propagation; verification VERIFIED/FAILED/UNKNOWN; and
+CREATED/REUSED/PENDING/conflicting reservations. Cleanup is awaited, uncertainty
+never implies rollback, and actual automatic business WRITE retries remain zero.
+Native timeouts use the host's paused Tokio clock; Oracle timeouts use its frozen
+`asyncio.wait_for` cancellation contract. Wall-clock elapsed time is not a parity
+axis. The existing R9-S02 component suite additionally gates delayed cleanup,
+timeout integer boundaries and invocation isolation.
+
+**77 scenarios match exactly** across final result, semantic view, ordered events,
+provider/possible-mutation/cleanup/verification counts, requested and outcome
+records plus both SHA-256 identities, Runtime journal and retry permission.
+The **six approved exception scenarios** preserve untouched Oracle observations:
+
+* Two REUSED/PENDING reservations: Oracle enters the provider; native returns the
+  original reservation/result reference with no provider, new evidence or mutation
+  (`R8-S04-RESERVATION-DISPOSITION`). These model host duplicate responses; actual
+  cross-worker storage atomicity remains the host port's obligation.
+* Four FAILED/UNKNOWN verification scenarios (with/without a possible mutation):
+  Oracle returns COMPLETED; native returns RECONCILIATION_REQUIRED and existing
+  PARTIAL completeness. COMMITTED, verification reasons/evidence and zero output
+  are preserved (`R9-S05-VERIFICATION-TERMINAL-STATUS`).
+
+No other field is normalized or ignored in the comparison. All **48 unknown
+commit** scenarios require RECONCILIATION_REQUIRED, no output, no verification of
+a non-committed outcome and zero automatic retry. A provider is entered at most
+once. Positive controls exercise real successful suffix/EMIT, so a disconnected
+or globally denied pipeline cannot pass the gate.
+
+### Inventory, reproducibility and ownership
+
+`controlled-write-gate-manifest.json` binds **17 evidence files** plus the exact
+Oracle-lock byte hash. It includes every R9-S01 invocation model/call corpus,
+R9-S02 faults, R9-S03 model/record/persistence corpus, R9-S04 model/hash/normal/
+exception corpus, R9-S05 base/results/manifest, the new full-flow corpus and its
+generator. The prior R7/R8 gate manifests link their existing evidence chains.
+The inventory checks bytes, row counts, the full Oracle SHA, all thirteen
+comparison axes, eight required cases and seven inherited approved-difference IDs.
+
+Two independent `git archive` exports of
+`28a949ec96581cbdc52c8133527b23bb5b72ee0a` generated identical full-flow TSV bytes
+and SHA-256. Original observations are never rewritten. Manifest/TSV and the
+fingerprinted generator use explicit LF checkout attributes for Windows/Linux.
+
+Shared test-only flow setup was extracted from `controlled_runtime.rs`; all
+**106 Runtime tests pass before and after that refactor**. The new fault adapters
+are test-only. Production sources/APIs, Oracle/wheel lock, dependencies and
+Cargo.lock remain unchanged. In particular the **256 KiB** stack regression,
+**16-level** foreach limit and heap-pinned execution boundaries are unchanged.
+
+### Verification and traceability
+
+| Requirement / gate | R9-S06 evidence and scope |
+| --- | --- |
+| `NSL-RUST-COMMIT-001/002/003/004/005/006` | VERIFIED full native Runtime commit classification, possible-mutation fault handling, zero retry, reconciliation and mandatory verification. `R9-S06-FLOW`, `R9-S06-FAULT`. |
+| `NSL-RUST-VER-001/002/003/004/005/006` | VERIFIED verification/result/EMIT composition with original contract/identity/freshness component corpora retained. `R9-S06-FLOW`, `R9-S06-INVENTORY`. |
+| `NSL-RUST-WRITE-009/010/011`, `NSL-RUST-IDEM-004/005` | VERIFIED durable-handoff ordering, record hashes/journal, duplicate-response suppression and conflict before provider. Host durability/atomicity remains injected. `R9-S06-FLOW`. |
+| `NSL-RUST-DIFF-008/010` | VERIFIED 77 exact and six explicitly approved original observations over thirteen axes; no new compatibility exception. `R9-S06-ORACLE`, `R9-S06-INVENTORY`. |
+| `R9-GATE` | **PASS**: Controlled WRITE corpus, UNKNOWN_COMMIT_STATE no-retry, post-write verification. The complete workspace regression includes prior fault/receipt/cancellation/resource suites. |
+
+Frozen Python requirement statuses/fingerprints are unchanged. This ledger records
+the Rust R9 gate's evidence, without claiming later trust/package, audit/replay,
+worker/reconciliation transport or protected Platform integration completion.
+
+```bash
+cd rust
+cargo test --locked -p nsl-runtime --test controlled_runtime --test controlled_write_gate -- --nocapture
+cargo test --locked -p nsl-write --test write_invocation --test write_faults --test write_outcomes --test post_write_verification
+```
+
+Generate the original full-flow corpus from a fixed archive, then hash the
+recorded repository artifacts:
+
+```bash
+.venv/bin/python -I -B rust/crates/nsl-runtime/tests/fixtures/generate_controlled_write_gate.py "$oracle_dir"
+.venv/bin/python rust/crates/nsl-runtime/tests/fixtures/generate_controlled_write_inventory.py
+```
+
+| New artifact | SHA-256 |
+| --- | --- |
+| `controlled-write-gate-oracle.tsv` | `e8d5bd13c83e928a6ed70d55e383c382771a5965e349f077ae349a06e5c0732d` |
+| `controlled-write-gate-manifest.json` | `2f6e1738958a12f3bea57bce1b44416881975c5a87c576d9a827ed96e925289f` |
+
+Pinned **Rust 1.99.1 / Edition 2024** passes metadata, locked workspace check,
+fmt, all-target/all-feature Clippy with warnings denied, **308 Rust tests**, the
+architecture guard and **8 guard tests**, and frozen workspace build. The mandatory
+Python quality command ran **exactly once locally for R9-S06**: **2,391 passed**,
+statement **99.28%**, branch **98.11%**. Existing traceability/readiness,
+architecture, performance and certification checks pass; the existing Python
+v0.1 CONDITIONAL findings remain unchanged.
+
+Pinned `nightly-2026-11-15` LLVM coverage retains the same workspace
+`crates/**/src/` executable-line aggregation for Rust statement reporting:
+**99.01%** (15,748/15,905), branch **98.34%** (2,187/2,224). No source/branch
+exclusions or embedded-unit-test aggregation changed, and test-harness lines
+remain outside production coverage. Rust/Python are separate measurements.
+Cargo.lock SHA-256 remains
+`294e934fa954969fc16f4b1d9d2d345dd0e671d5749de669b1db8d799ff0f1ce`.

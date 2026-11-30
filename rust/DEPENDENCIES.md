@@ -283,3 +283,11 @@ architecture guard and frozen build verify the graph, with before/after lock has
 ```text
 294e934fa954969fc16f4b1d9d2d345dd0e671d5749de669b1db8d799ff0f1ce
 ```
+
+## R9-S06 differential / fault exit gate
+
+The Runtime test harness reuses existing Core/IR/Contract/WRITE/Runtime models,
+SHA-256, Tokio `rt`/`time`/`test-util` and `std`. No production source, manifest,
+crate direction, external package, feature, version or checksum changes. All
+17 external package records and Cargo.lock remain byte-identical to R9-S05:
+`294e934fa954969fc16f4b1d9d2d345dd0e671d5749de669b1db8d799ff0f1ce`.

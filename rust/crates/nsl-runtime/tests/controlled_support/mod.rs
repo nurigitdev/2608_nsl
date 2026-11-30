@@ -1,4 +1,6 @@
 #![allow(dead_code)]
+mod faults;
+pub mod flow;
 use crate::{guard_support as g, invocation_support as i, support::*};
 use nsl_contract::*;
 use nsl_core::*;
@@ -283,6 +285,8 @@ pub struct State {
     pub outcomes: Vec<ValueData>,
     pub verification: usize,
     pub writes: usize,
+    pub mutations: usize,
+    pub cleanups: usize,
 }
 pub struct Ports {
     pub b: ValueData,
@@ -398,13 +402,18 @@ impl IdempotencyEvidencePort for Ports {
         Box::pin(async move {
             self.event("reserve");
             Ok(IdempotencyReservation::new(
-                match self.mode.as_str() {
+                match g::opt(&self.b, "fault")
+                    .map(|c| get(c, "disposition"))
+                    .unwrap_or(self.mode.as_str())
+                {
                     "reused" | "pending" => IdempotencyDisposition::Reused,
                     "conflict" => IdempotencyDisposition::Conflict,
                     _ => IdempotencyDisposition::Created,
                 },
                 r.clone(),
-                if self.mode == "reused" {
+                if self.mode == "reused"
+                    || g::opt(&self.b, "fault").is_some_and(|c| get(c, "disposition") == "reused")
+                {
                     Some("result:original".into())
                 } else {
                     None
@@ -443,6 +452,9 @@ impl WriteExecutionPort for Ports {
         c: WriteCancellationSignal,
     ) -> WriteExecutionFuture<'a> {
         Box::pin(async move {
+            if let Some(config) = g::opt(&self.b, "fault") {
+                return self.fault(config, r, c).await;
+            }
             self.event("provider");
             self.state.lock().unwrap().writes += 1;
             if self.mode == "cleanup-committed" {
@@ -522,7 +534,10 @@ impl PostWriteVerificationPort for Ports {
         Box::pin(async move {
             self.event("verification");
             self.state.lock().unwrap().verification += 1;
-            if self.mode == "verification-unknown" {
+            let mode = g::opt(&self.b, "fault")
+                .map(|c| get(c, "verification"))
+                .unwrap_or(self.mode.as_str());
+            if mode == "verification-unknown" || mode == "unknown" {
                 return Err(VerificationPortError::Timeout);
             }
             if self.mode == "verification-cancelled" {
@@ -531,7 +546,7 @@ impl PostWriteVerificationPort for Ports {
             Ok(VerificationObservation::new(VerificationObservationSpec {
                 request_hash: r.request_hash().unwrap().to_string(),
                 business_reference: r.metadata().business_reference.clone(),
-                matched: self.mode != "verification-failed",
+                matched: mode != "verification-failed" && mode != "failed",
                 evidence_ref: "verification:0063".into(),
                 observed_at: g::instant(
                     &self.b,
@@ -541,7 +556,7 @@ impl PostWriteVerificationPort for Ports {
                         "observed_at"
                     },
                 ),
-                reason_code: if self.mode == "verification-failed" {
+                reason_code: if mode == "verification-failed" || mode == "failed" {
                     Some("PROVIDER_STATE_MISMATCH".into())
                 } else {
                     None

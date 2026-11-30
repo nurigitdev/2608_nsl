@@ -93,3 +93,7 @@ rust/crates/nsl-write/tests/fixtures/verification-normal-oracle.tsv text eol=lf
 rust/crates/nsl-write/tests/fixtures/verification-exceptions-oracle.tsv text eol=lf
 
 rust/crates/nsl-runtime/tests/fixtures/controlled-runtime-oracle.tsv text eol=lf
+
+rust/crates/nsl-runtime/tests/fixtures/controlled-write-gate-oracle.tsv text eol=lf
+rust/crates/nsl-runtime/tests/fixtures/generate_controlled_write_gate.py text eol=lf
+rust/crates/nsl-runtime/tests/fixtures/generate_controlled_write_inventory.py text eol=lf

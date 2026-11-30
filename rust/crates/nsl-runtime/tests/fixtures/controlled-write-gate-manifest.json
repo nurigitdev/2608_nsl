@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "gate_id": "R9-GATE",
+  "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+  "oracle_lock_sha256": "0fa65de90dd3fb1742e51754615cd14bfab371128e92338d985191648d1d37ce",
+  "cases": 83,
+  "exact_scenarios": 77,
+  "approved_exception_scenarios": 6,
+  "independent_archive_generations": 2,
+  "identical_bytes_and_sha256": true,
+  "profile": "Full prefix/checkpoint/suspension/claim/resume/guard/reservation/requested/provider/outcome/verification/suffix; deterministic in-memory host adapters, no business I/O",
+  "approved_difference_ids": [
+    "R8-S01-SNAPSHOT-METADATA",
+    "R8-S03-CURRENT-PRINCIPAL-SCOPE",
+    "R8-S04-RESERVATION-DISPOSITION",
+    "R8-S05-DECLARED-CONTRACT-BINDING",
+    "R9-S04-ORIGINAL-CONTRACT",
+    "R9-S04-OBSERVATION-FRESHNESS",
+    "R9-S05-VERIFICATION-TERMINAL-STATUS"
+  ],
+  "comparisons": [
+    "result",
+    "semantic",
+    "events",
+    "writes",
+    "mutations",
+    "cleanups",
+    "verification",
+    "requested",
+    "outcomes",
+    "journal",
+    "requested_hashes",
+    "outcome_hashes",
+    "automatic_retry_allowed"
+  ],
+  "required_cases": [
+    "committed",
+    "not-committed",
+    "unknown-commit",
+    "duplicate",
+    "conflict",
+    "verification-verified",
+    "verification-failed",
+    "verification-unknown"
+  ],
+  "fixtures": [
+    {
+      "path": "rust/crates/nsl-write/tests/fixtures/write-invocation-models-oracle.tsv",
+      "sha256": "0700804d0a5608c2e4d147f53e2d447a642bf95f4f8f6ff78a00dcb060b58ea6",
+      "rows": 155
+    },
+    {
+      "path": "rust/crates/nsl-write/tests/fixtures/write-invocation-invocation-oracle.tsv",
+      "sha256": "718d23c5d2798a202a9777938e2c2ebb34c73da1d157d5ba15ebb22d1ecb946f",
+      "rows": 9
+    },
+    {
+      "path": "rust/crates/nsl-write/tests/fixtures/write-faults-oracle.tsv",
+      "sha256": "ebc08434e57f1cc37cc03d0b68e1732127d16392638a12d3dbd05cea30215817",
+      "rows": 81
+    },
+    {
+      "path": "rust/crates/nsl-write/tests/fixtures/write-outcomes-models-oracle.tsv",
+      "sha256": "94bf65cd85f0fc8e41af43e23903bff56977558af10f6c9c7575a3110895d42d",
+      "rows": 67
+    },
+    {
+      "path": "rust/crates/nsl-write/tests/fixtures/write-outcomes-records-oracle.tsv",
+      "sha256": "1bd1aceb685cab714e2d8df40ecc7314cfcada559f47868f6203a903fb4b90b6",
+      "rows": 26
+    },
+    {
+      "path": "rust/crates/nsl-write/tests/fixtures/write-outcomes-persistence-oracle.tsv",
+      "sha256": "3b4c1d6358b3430860775a9e0a6832b8f667f84ffe537521b231284cd1ce685c",
+      "rows": 50
+    },
+    {
+      "path": "rust/crates/nsl-write/tests/fixtures/verification-models-oracle.tsv",
+      "sha256": "4bebbdc4b9c758980fc874b9d992d4b57d3b9ae4676355cb82f94ef868b218e9",
+      "rows": 229
+    },
+    {
+      "path": "rust/crates/nsl-write/tests/fixtures/verification-hashes-oracle.tsv",
+      "sha256": "68ff6470b206042f7bc58bcc0c2619c8b322e3124ad428c32d029653a091de7b",
+      "rows": 27
+    },
+    {
+      "path": "rust/crates/nsl-write/tests/fixtures/verification-normal-oracle.tsv",
+      "sha256": "f9daa95b90d92e9864bddd4220ef7296907c81bd54acf8b70869919f9b469559",
+      "rows": 28
+    },
+    {
+      "path": "rust/crates/nsl-write/tests/fixtures/verification-exceptions-oracle.tsv",
+      "sha256": "3331f09b9c3beacba1164f84408c5f25eabc69e02572acf97350c5ea976bee3e",
+      "rows": 5
+    },
+    {
+      "path": "rust/crates/nsl-runtime/tests/fixtures/controlled-runtime-base.json",
+      "sha256": "195a339fab932c45b54a1269cc19d4e2ffd045ac72fbba5c675b79c9dc7a1004",
+      "rows": null
+    },
+    {
+      "path": "rust/crates/nsl-runtime/tests/fixtures/controlled-runtime-oracle.tsv",
+      "sha256": "ddefd34719b6759f099c7206f63f11489694663943d3272033bcd4f4a392d560",
+      "rows": 5
+    },
+    {
+      "path": "rust/crates/nsl-runtime/tests/fixtures/controlled-runtime-manifest.json",
+      "sha256": "86d024205135236b163a08f93fcc1b320576a4f2d3a991c5c912addcab3457a7",
+      "rows": null
+    },
+    {
+      "path": "rust/crates/nsl-runtime/tests/fixtures/approval-gate-manifest.json",
+      "sha256": "6ff20c98450bb3270f22313c82cd22ba95eebdb0aa237ce85e3bc7104d9e12ad",
+      "rows": null
+    },
+    {
+      "path": "rust/crates/nsl-runtime/tests/fixtures/controlled-write-gate-oracle.tsv",
+      "sha256": "e8d5bd13c83e928a6ed70d55e383c382771a5965e349f077ae349a06e5c0732d",
+      "rows": 83
+    },
+    {
+      "path": "rust/crates/nsl-runtime/tests/fixtures/generate_controlled_write_gate.py",
+      "sha256": "70114e4f85dd2541a27d08a1f6883c8f5af5fd5334650eb8ac318eaff283555f",
+      "rows": null
+    },
+    {
+      "path": "rust/crates/nsl-integration/tests/fixtures/write-gate-manifest.json",
+      "sha256": "1f087f0d05dda4af76e499cdcac5087b0adddd743f3ab2adffeffdde011374d7",
+      "rows": null
+    }
+  ]
+}
