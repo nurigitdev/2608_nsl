@@ -65,7 +65,10 @@ jobs:
       - name: Run workspace tests
         run: |
           cargo test --locked --workspace --all-targets
-          cargo test --locked --doc -p nsl-package -p nsl-trust
+          cargo test --locked --doc -p nsl-audit -p nsl-package -p nsl-trust
+
+      - name: Run the audit Oracle compatibility gate
+        run: cargo test --locked -p nsl-audit --test audit_oracle -- --nocapture
 
       - name: Run the bounded package security and fuzz gate
         run: cargo test --locked -p nsl-package --test package_security -- --nocapture

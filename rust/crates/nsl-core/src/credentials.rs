@@ -62,7 +62,8 @@ pub fn ensure_no_credential_material(value: &ValueData) -> Result<(), Credential
     Ok(())
 }
 
-fn is_credential_key(key: &str) -> bool {
+/// Oracle credential-key normalization, shared by validation and audit redaction.
+pub fn is_credential_key(key: &str) -> bool {
     // Of the non-ASCII lowercase mappings in the Oracle, only these leave
     // ASCII letters after its normalization removes non-ASCII characters.
     let normalized = key.chars().filter_map(|character| match character {

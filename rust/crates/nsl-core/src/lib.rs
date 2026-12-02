@@ -15,7 +15,8 @@ mod value;
 
 pub use canonical_json::{CanonicalJsonError, MAX_JSON_INTEGER_DIGITS, canonical_json};
 pub use credentials::{
-    CredentialMaterialError, REDACTED, ensure_no_credential_material, redact_text,
+    CredentialMaterialError, REDACTED, ensure_no_credential_material, is_credential_key,
+    redact_text,
 };
 pub use decimal::{DecimalError, NslDecimal};
 pub use identity::{

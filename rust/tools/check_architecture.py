@@ -29,11 +29,13 @@ APPROVED_EXTERNAL: dict[str, set[tuple[str, str]]] = {
     },
 }
 FORBIDDEN_WORKSPACE = {
-    "nsl-compiler": {"nsl-runtime"},
+    "nsl-compiler": {"nsl-runtime", "nsl-audit", "nsl-replay"},
+    "nsl-source": {"nsl-audit", "nsl-replay"},
     "nsl-runtime": {"nsl-compiler", "nsl-source"},
     "nsl-write": {"nsl-compiler", "nsl-runtime", "nsl-source"},
     "nsl-package": {"nsl-compiler", "nsl-runtime", "nsl-source", "nsl-write", "nsl-trust"},
     "nsl-trust": {"nsl-compiler", "nsl-runtime", "nsl-source", "nsl-write"},
+    "nsl-audit": {"nsl-compiler", "nsl-runtime", "nsl-source", "nsl-write", "nsl-package", "nsl-trust", "nsl-replay"},
 }
 
 

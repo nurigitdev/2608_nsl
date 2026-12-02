@@ -4,7 +4,7 @@
   "cryptography": "46.0.7",
   "inputs": {
     "rust-transition/baseline/python-oracle-lock.json": "0fa65de90dd3fb1742e51754615cd14bfab371128e92338d985191648d1d37ce",
-    "rust/Cargo.lock": "693333d0f67a39c7f623ba1b5b206f8878fae3377c2a3d5657c874a94ca2cddd",
+    "rust/Cargo.lock": "900ef5a1fb9287df1ae9c61ca4be73e72bb7a10d692de396efd608e460d6f6c3",
     "rust/tools/check_crypto.py": "538ecbd0fa16a1467fc48f003105affc147a8351bee4e811383eb83dec6744d4",
     "rust/crates/nsl-package/examples/crypto_interop.rs": "7e36e8f9db4dd7a9e5ad19958996b5868de97728279bf8ffb9b657551522a760",
     "rust/crates/nsl-package/tests/fixtures/package-oracle.tsv": "eac18420d1a4a3227b6e7feb0af717a8d8c3176e544bb6312d60069ab27b19e4",

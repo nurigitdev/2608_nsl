@@ -110,3 +110,5 @@ rust/crates/nsl-trust/tests/fixtures/generate_trust.py text eol=lf
 rust/crates/nsl-trust/tests/fixtures/preflight-oracle.tsv text eol=lf
 rust/crates/nsl-trust/tests/fixtures/generate_preflight.py text eol=lf
 rust/crates/nsl-package/tests/package_security.rs text eol=lf
+rust/crates/nsl-audit/tests/fixtures/audit-oracle.tsv text eol=lf
+rust/crates/nsl-audit/tests/fixtures/generate_audit.py text eol=lf

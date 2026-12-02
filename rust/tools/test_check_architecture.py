@@ -7,10 +7,24 @@ import unittest
 from check_architecture import WORKSPACE, check, crypto_policy_violations, dependency_violations
 
 
-PACKAGES = ("nsl-core", "nsl-ir", "nsl-compiler", "nsl-runtime", "nsl-source", "nsl-write", "bridge", "nsl-package", "nsl-trust")
+PACKAGES = ("nsl-core", "nsl-ir", "nsl-compiler", "nsl-runtime", "nsl-source", "nsl-write", "bridge", "nsl-package", "nsl-trust", "nsl-audit", "nsl-replay")
 
 
 class ArchitectureGuardTests(unittest.TestCase):
+    def test_source_and_compiler_cannot_reach_audit(self):
+        owners = ("nsl-source", "nsl-compiler")
+        self.workspace({owner: '[dependencies]\nnsl-audit = {path = "../nsl-audit"}\n' for owner in owners})
+        self.lock()
+        self.assertEqual(check(self.root), sorted(f"forbidden dependency: {owner} -> nsl-audit" for owner in owners))
+
+    def test_audit_cannot_reach_runtime_through_an_adapter(self):
+        self.workspace({
+            "nsl-audit": '[dependencies]\nbridge = {path = "../bridge"}\n',
+            "bridge": '[dependencies]\nnsl-runtime = {path = "../nsl-runtime"}\n',
+        })
+        self.lock()
+        self.assertEqual(check(self.root), ["forbidden dependency: nsl-audit -> bridge -> nsl-runtime"])
+
     def test_trust_cannot_reach_runtime_through_an_adapter(self):
         self.workspace({
             "nsl-trust": '[dependencies]\nnsl-package = {path = "../nsl-package"}\nbridge = {path = "../bridge"}\n',

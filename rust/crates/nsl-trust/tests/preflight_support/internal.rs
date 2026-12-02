@@ -315,7 +315,10 @@ fn inventory_keeps_baseline_and_old_crypto_observations_intact() {
     let d = json(include_bytes!("../../preflight-dependency-review.json"));
     assert_eq!(
         s(at(&d, "cargo_lock_sha256")),
-        sha(include_bytes!("../../../../Cargo.lock"))
+        s(at(
+            &json(include_bytes!("../../../nsl-audit/dependency-review.json")),
+            "previous_cargo_lock_sha256"
+        ))
     );
     let old = json(include_bytes!(
         "../../../nsl-package/tests/fixtures/crypto-cross-language-r10-s04.json"

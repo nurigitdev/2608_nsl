@@ -1,0 +1,18 @@
+{
+  "slice": "R11-S01",
+  "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+  "oracle_lock_sha256": "0fa65de90dd3fb1742e51754615cd14bfab371128e92338d985191648d1d37ce",
+  "cases": 216,
+  "ordinary_cases": 195,
+  "approved_differences": {
+    "audit-metadata-credential": 6,
+    "audit-number-policy": 15
+  },
+  "approval": "User approved preserving Oracle and rejecting credential-bearing audit metadata and non-integer/non-finite numeric metadata before hash/sink/state changes",
+  "independent_archive_generations": 2,
+  "identical_bytes_and_sha256": true,
+  "files": {
+    "generate_audit.py": "ca82d4817de68f9a0e818cc51195431f9681b4bd761178c0ff9d519fc7b83abf",
+    "audit-oracle.tsv": "4fbea180093ed41b48588b56fc0b8de8ea55676cafa17d5a365bb8bab94ce068"
+  }
+}
