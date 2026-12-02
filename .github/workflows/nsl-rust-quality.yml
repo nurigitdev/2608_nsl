@@ -67,6 +67,9 @@ jobs:
           cargo test --locked --workspace --all-targets
           cargo test --locked --doc -p nsl-package -p nsl-trust
 
+      - name: Run the bounded package security and fuzz gate
+        run: cargo test --locked -p nsl-package --test package_security -- --nocapture
+
       - name: Check out the immutable Python Oracle
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -81,4 +84,4 @@ jobs:
         run: python -I -B tools/check_crypto.py --oracle-repository target/r10-s03-oracle --output ../test/r10-s03-crypto-report.json
 
       # Coverage will use a dedicated pinned instrumentation toolchain when added.
-      # Fuzzing will run bounded campaigns when the workspace has fuzz targets.
+      # The deterministic NSP fuzz target above runs with fixed seeds and budgets.

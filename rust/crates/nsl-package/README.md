@@ -297,3 +297,51 @@ Python 3.12 development dependencies installed:
 A separate Oracle git checkout can be supplied with `--oracle-repository PATH`;
 its fixed commit/tree must still match the lock. LF attributes preserve all
 fingerprinted current sources and fixtures across Linux and Windows.
+
+## R10-S06 — Package security / bounded fuzz / R10 exit
+
+The [package security gate](PACKAGE_SECURITY_GATE.md) documents the dedicated
+test-only targets, resource bounds, authority checks and replay commands.
+Production source, public APIs and all 55 external dependency records/features
+are unchanged. `tests/fixtures/security-gate.json` binds exact target bytes,
+Oracle/Cargo locks, the four original corpora and current live crypto report.
+
+* **36** selected Oracle security cases retain their error categories and reach
+  no crypto callback. Real signature/unknown-key/wrong-key/unsigned-production
+  checks use actual Ed25519, including repaired-CRC artifact tamper.
+* **4,253** deterministic inputs exercise archive, manifest, signature metadata
+  and production authentication targets. Fixed caps and four seeds cover random
+  blobs, truncation, hostile metadata, boundary budgets and CRC-repaired payload
+  mutations. Two runs reproduce identical counts and transcript SHA-256, without
+  panic or a new behavioral difference. An explicit CI step checks the same
+  digest on Linux and Windows.
+* Two independent immutable Oracle exports reproduce all **474** original
+  package/crypto/Trust/Preflight records byte for byte. The live **145**-record
+  bidirectional crypto suite also runs twice with identical JSON/SHA-256.
+  Only the previously approved weak-key and expiry-overflow mappings remain.
+  No local-header consistency policy or base64url pad-bit normalization is added.
+
+| Requirement | Status / Slice | Verification ID / evidence |
+| --- | --- | --- |
+| `NSL-RUST-PKG-003/006` | IMPLEMENTED / R10-S06 | `R10-S06-SECURITY/FUZZ`: path/member/size/manifest/artifact/signature negatives and bounded replayable package targets. |
+| `NSL-RUST-PKG-001/002/004/005` | IMPLEMENTED (gate) / R10-S06 | `R10-S06-EXIT`: original content/hash corpora, immutable verified-member tests and actual cross-language package admission. |
+| `NSL-RUST-CRYPTO-001/002/003/004/005/006/007` | IMPLEMENTED (gate) / R10-S06 | `R10-S06-CRYPTO`: original 125 cases, live 145 records, opaque raw-key boundary and strict-verification architecture guard. |
+| `NSL-RUST-QUAL-008/009/010/011/012/015` | IMPLEMENTED (package/R10 scope) / R10-S06 | `R10-S06-INVENTORY/CI`: source/hash inventory, bounded panic/invariant tests, two independent Oracle replays and live crypto in both OS jobs. |
+| `NSL-RUST-QUAL-004` | PARTIAL / R10-S06 | Existing statement-equivalent total **98.86%** remains below the project **99.00%** target; exclusions and production invariants are unchanged. |
+| `NSL-RUST-QUAL-005/006` | IMPLEMENTED (Slice) / R10-S06 | Branch **98.19%**, pinned instrumentation only; production stable stays Rust 1.99.1. |
+| `NSL-RUST-QUAL-016` | PARTIAL / R10-S06 | Bounded panic/invariant checks run here; no sanitizer or exhaustive memory certification is claimed. |
+
+Local Rust **1.99.1 / Edition 2024** passes locked metadata/check, fmt,
+all-target/all-feature Clippy (`-D warnings`), **347 tests**, **2 compile-fail doc
+tests**, the architecture guard, **14 tool tests** and the frozen workspace
+build. Python's mandatory regression command ran **exactly once locally**:
+**2,391 passed**, statement **99.28%**, branch **98.11%**, and all existing
+certification/readiness/traceability/architecture/performance gates pass.
+
+Pinned `nightly-2026-11-15` retains the existing workspace `crates/**/src/`
+executable-line aggregation for the Rust statement figure: **98.86%**
+(17,376/17,576); branch **98.19%** (2,447/2,492), up from 98.07% in R10-S05.
+No source/branch exclusion or aggregation change is used. The remaining 0.14
+percentage-point statement target gap is reported separately from the passing
+R10 Trust/Crypto exit gate. The frozen Python baseline and v0.1 CONDITIONAL
+findings are unchanged. This completes only R10-S06; R11 is outside this change.
