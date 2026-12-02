@@ -1,0 +1,1039 @@
+{
+  "slice": "R10-S03",
+  "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+  "cryptography": "46.0.7",
+  "inputs": {
+    "rust-transition/baseline/python-oracle-lock.json": "0fa65de90dd3fb1742e51754615cd14bfab371128e92338d985191648d1d37ce",
+    "rust/Cargo.lock": "b02eb4944347b31abd49bf3c8d68fd16932186c2c5e5ae5bb9eaab7fee02b462",
+    "rust/tools/check_crypto.py": "538ecbd0fa16a1467fc48f003105affc147a8351bee4e811383eb83dec6744d4",
+    "rust/crates/nsl-package/examples/crypto_interop.rs": "7e36e8f9db4dd7a9e5ad19958996b5868de97728279bf8ffb9b657551522a760",
+    "rust/crates/nsl-package/tests/fixtures/package-oracle.tsv": "eac18420d1a4a3227b6e7feb0af717a8d8c3176e544bb6312d60069ab27b19e4",
+    "rust/crates/nsl-package/tests/fixtures/ed25519-oracle.tsv": "bc9f0a51a5d395d342e08704a2d6bee86b8caab6e5dc001ba3633af8d90699ba",
+    "rust/crates/nsl-package/tests/fixtures/ed25519-manifest.json": "3cdef1545a34ca89d99a627669247313d59065be665f78512997bdf3de1947dc"
+  },
+  "case_count": 145,
+  "approved_difference_count": 4,
+  "directions": {
+    "bidirectional-negative": 24,
+    "byte-equality": 39,
+    "python-to-rust": 43,
+    "rust-to-python": 39
+  },
+  "cases": [
+    {
+      "name": "sign-0-0/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "b2b0939acffbf52e2a69edc03d9b3c99eebaf8df548ef8e17873e32f005cadf9",
+      "actual_sha256": "b2b0939acffbf52e2a69edc03d9b3c99eebaf8df548ef8e17873e32f005cadf9",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-0-0/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-0-0/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-0-1/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "e5cdeb3eebcd4db3598da98ada3d22093c296383d3fb19fd583d33c6545d6231",
+      "actual_sha256": "e5cdeb3eebcd4db3598da98ada3d22093c296383d3fb19fd583d33c6545d6231",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-0-1/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-0-1/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-0-2/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "5969644078f437e33118a8658b9043200ae0e87419cfa3681ac10d2640e9b7b6",
+      "actual_sha256": "5969644078f437e33118a8658b9043200ae0e87419cfa3681ac10d2640e9b7b6",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-0-2/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-0-2/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-0-3/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "b858737a7795c372237b20739b89399ccc2a938ab7e59990f3f59fbf502a612d",
+      "actual_sha256": "b858737a7795c372237b20739b89399ccc2a938ab7e59990f3f59fbf502a612d",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-0-3/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-0-3/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-0-4/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "d5f7970192af196540d4a19068bd9cf8a087604298e7bedf58a11bcdce4c9a2b",
+      "actual_sha256": "d5f7970192af196540d4a19068bd9cf8a087604298e7bedf58a11bcdce4c9a2b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-0-4/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-0-4/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-0-5/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "565d10f3a8a16c7ad7e1938dd4d939b4cb0c804bc372ef4c6a83c8765ac1a230",
+      "actual_sha256": "565d10f3a8a16c7ad7e1938dd4d939b4cb0c804bc372ef4c6a83c8765ac1a230",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-0-5/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-0-5/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-1-0/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "ef4e86d2e7a13ebdbb39c8e2d410a2726b18eda654b3d4b2943e5f358d0bbbb1",
+      "actual_sha256": "ef4e86d2e7a13ebdbb39c8e2d410a2726b18eda654b3d4b2943e5f358d0bbbb1",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-1-0/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-1-0/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-1-1/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "7fa5908f7b635f54d1bbc26a75ad979eeaaa39c34691e6d069634c923c2c926f",
+      "actual_sha256": "7fa5908f7b635f54d1bbc26a75ad979eeaaa39c34691e6d069634c923c2c926f",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-1-1/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-1-1/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-1-2/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "4211d2c86f122717410f1fb5c54b63ee330dbb85af1690aefda3f338b725f3d3",
+      "actual_sha256": "4211d2c86f122717410f1fb5c54b63ee330dbb85af1690aefda3f338b725f3d3",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-1-2/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-1-2/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-1-3/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "7bf34628c207132820bf0097937f615eaf5dfa0c227b658bae2844e53e704ce8",
+      "actual_sha256": "7bf34628c207132820bf0097937f615eaf5dfa0c227b658bae2844e53e704ce8",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-1-3/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-1-3/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-1-4/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "245b58f5cc21a9debd7101acb127f51b20335f9a8220358290bde0facf9459e4",
+      "actual_sha256": "245b58f5cc21a9debd7101acb127f51b20335f9a8220358290bde0facf9459e4",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-1-4/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-1-4/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-1-5/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "d1caf4a7267ce6c611ce951b4fa53145eb04591c47da2efb06018967850a20ef",
+      "actual_sha256": "d1caf4a7267ce6c611ce951b4fa53145eb04591c47da2efb06018967850a20ef",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-1-5/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-1-5/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-2-0/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "3f86850a012f3bd7677dafc97b9faeec876ec04794c6b952586b1d3c6048408d",
+      "actual_sha256": "3f86850a012f3bd7677dafc97b9faeec876ec04794c6b952586b1d3c6048408d",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-2-0/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-2-0/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-2-1/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "ecedacee4ac0e9e84ab810d9a58b5cf4d43a6e6c24685d5241824a919b3b8e67",
+      "actual_sha256": "ecedacee4ac0e9e84ab810d9a58b5cf4d43a6e6c24685d5241824a919b3b8e67",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-2-1/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-2-1/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-2-2/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "2e23804a20338252d052a7a9a987700290b5919a5c0a986dc8482d993900e976",
+      "actual_sha256": "2e23804a20338252d052a7a9a987700290b5919a5c0a986dc8482d993900e976",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-2-2/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-2-2/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-2-3/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "5b9c87f0bfe948ae38a35fad7f1cca68895a951271325b3bcaa605c0332f2468",
+      "actual_sha256": "5b9c87f0bfe948ae38a35fad7f1cca68895a951271325b3bcaa605c0332f2468",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-2-3/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-2-3/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-2-4/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "0173a4f5c6efe78be13efcfdf13bd99cba852d64a57d019558086776c0f10072",
+      "actual_sha256": "0173a4f5c6efe78be13efcfdf13bd99cba852d64a57d019558086776c0f10072",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-2-4/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-2-4/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-2-5/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "0cdfd3eb7c2bee7d975c6d09b327fd0d131e29b6ef2c5d669605967828c55bce",
+      "actual_sha256": "0cdfd3eb7c2bee7d975c6d09b327fd0d131e29b6ef2c5d669605967828c55bce",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-2-5/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-2-5/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-3-0/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "5c0ea32330f89bfd74ed84bc18d4900fa802c62d65c128a6292d7a791bb0eb57",
+      "actual_sha256": "5c0ea32330f89bfd74ed84bc18d4900fa802c62d65c128a6292d7a791bb0eb57",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-3-0/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-3-0/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-3-1/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "6e5f96cf4911a729390c61a857d181fb98213a27dc8a6ced3f2b0448bfe72392",
+      "actual_sha256": "6e5f96cf4911a729390c61a857d181fb98213a27dc8a6ced3f2b0448bfe72392",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-3-1/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-3-1/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-3-2/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "269adacbb2c9fb7a5b038db5cdc5309d370492bf15ceaee3645afa48f6fd0811",
+      "actual_sha256": "269adacbb2c9fb7a5b038db5cdc5309d370492bf15ceaee3645afa48f6fd0811",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-3-2/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-3-2/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-3-3/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "5833906c8bc1f31be83837f4358fbae43e021f61f74523da2c0f743684973a2b",
+      "actual_sha256": "5833906c8bc1f31be83837f4358fbae43e021f61f74523da2c0f743684973a2b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-3-3/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-3-3/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-3-4/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "20c78293ad894eec14f5b4d023df54b57255b4f86332e8f231a438ed4e4a2c7b",
+      "actual_sha256": "20c78293ad894eec14f5b4d023df54b57255b4f86332e8f231a438ed4e4a2c7b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-3-4/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-3-4/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-3-5/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "d7a94bb30f83e32c0a2cad47b4db125b84e16d81ecd55fa3962489483a6dda0f",
+      "actual_sha256": "d7a94bb30f83e32c0a2cad47b4db125b84e16d81ecd55fa3962489483a6dda0f",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-3-5/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-3-5/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-4-0/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "dd74abed88ce8e5684d9b016c284c990da74fd1c72347a8916346637d5965d35",
+      "actual_sha256": "dd74abed88ce8e5684d9b016c284c990da74fd1c72347a8916346637d5965d35",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-4-0/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-4-0/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-4-1/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "128353279a906eeef06c075ac3c3f0269d98fa3d1d258a074e1d50cb162e97d0",
+      "actual_sha256": "128353279a906eeef06c075ac3c3f0269d98fa3d1d258a074e1d50cb162e97d0",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-4-1/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-4-1/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-4-2/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "dc40fe3c782b5a23e01e23af0f72c3ac4948ec42b98907e17e54c7ea73c738c8",
+      "actual_sha256": "dc40fe3c782b5a23e01e23af0f72c3ac4948ec42b98907e17e54c7ea73c738c8",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-4-2/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-4-2/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-4-3/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "f73377d8bec02aa3bc80aa566f1676dab8235e0a4509a61e0f1fe0cef4129690",
+      "actual_sha256": "f73377d8bec02aa3bc80aa566f1676dab8235e0a4509a61e0f1fe0cef4129690",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-4-3/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-4-3/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-4-4/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "0482453ee432ccc82f1728b37bfada1793451cdc935fa20131fd292e8a5b5f64",
+      "actual_sha256": "0482453ee432ccc82f1728b37bfada1793451cdc935fa20131fd292e8a5b5f64",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-4-4/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-4-4/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-4-5/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "ee68af2da9c45afe3d05254265ca2158e6a119ae45b4af9e9439e8d0fcea7147",
+      "actual_sha256": "ee68af2da9c45afe3d05254265ca2158e6a119ae45b4af9e9439e8d0fcea7147",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-4-5/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "sign-4-5/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "approved_difference": null
+    },
+    {
+      "name": "package-ir10-key0/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "e18d298e7610ba901dae12730453b2b63169e62e4f5df53685a058836768db46",
+      "actual_sha256": "e18d298e7610ba901dae12730453b2b63169e62e4f5df53685a058836768db46",
+      "approved_difference": null
+    },
+    {
+      "name": "package-ir10-key0/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "fbcca5eff1818c749ee5be2954df940473ec4f50404c26e22c69f0b265e99bf5",
+      "actual_sha256": "fbcca5eff1818c749ee5be2954df940473ec4f50404c26e22c69f0b265e99bf5",
+      "approved_difference": null
+    },
+    {
+      "name": "package-ir10-key0/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "fbcca5eff1818c749ee5be2954df940473ec4f50404c26e22c69f0b265e99bf5",
+      "actual_sha256": "fbcca5eff1818c749ee5be2954df940473ec4f50404c26e22c69f0b265e99bf5",
+      "approved_difference": null
+    },
+    {
+      "name": "package-ir11-key0/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "de8ced8046ad80db62e7fa411f0709938b9f64a16f478196f6ec58483500ef92",
+      "actual_sha256": "de8ced8046ad80db62e7fa411f0709938b9f64a16f478196f6ec58483500ef92",
+      "approved_difference": null
+    },
+    {
+      "name": "package-ir11-key0/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "07c0052b3ad2793ae17ea4fca7cc5473858ce28f9be26db8aa0576f3eef135e1",
+      "actual_sha256": "07c0052b3ad2793ae17ea4fca7cc5473858ce28f9be26db8aa0576f3eef135e1",
+      "approved_difference": null
+    },
+    {
+      "name": "package-ir11-key0/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "07c0052b3ad2793ae17ea4fca7cc5473858ce28f9be26db8aa0576f3eef135e1",
+      "actual_sha256": "07c0052b3ad2793ae17ea4fca7cc5473858ce28f9be26db8aa0576f3eef135e1",
+      "approved_difference": null
+    },
+    {
+      "name": "package-mixed-key0/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "9bb548890dabe04837f04d72ef1cf4b9e8dbdecd1db35d0c7bbe535654d24813",
+      "actual_sha256": "9bb548890dabe04837f04d72ef1cf4b9e8dbdecd1db35d0c7bbe535654d24813",
+      "approved_difference": null
+    },
+    {
+      "name": "package-mixed-key0/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "4cfb69346ab5bec76fc21c518ac216c3fefddce26fd9e76b5317179a47cc93b7",
+      "actual_sha256": "4cfb69346ab5bec76fc21c518ac216c3fefddce26fd9e76b5317179a47cc93b7",
+      "approved_difference": null
+    },
+    {
+      "name": "package-mixed-key0/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "4cfb69346ab5bec76fc21c518ac216c3fefddce26fd9e76b5317179a47cc93b7",
+      "actual_sha256": "4cfb69346ab5bec76fc21c518ac216c3fefddce26fd9e76b5317179a47cc93b7",
+      "approved_difference": null
+    },
+    {
+      "name": "package-ir10-key1/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "e7a2f66de53d4859eb1e6dca5434ee2886cd08e155058e4bdde2c51d9e444029",
+      "actual_sha256": "e7a2f66de53d4859eb1e6dca5434ee2886cd08e155058e4bdde2c51d9e444029",
+      "approved_difference": null
+    },
+    {
+      "name": "package-ir10-key1/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "f9e27d80c53272ae1cf7e4f2882335ccb79556f93bdf42864a50ce8f0193e183",
+      "actual_sha256": "f9e27d80c53272ae1cf7e4f2882335ccb79556f93bdf42864a50ce8f0193e183",
+      "approved_difference": null
+    },
+    {
+      "name": "package-ir10-key1/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "f9e27d80c53272ae1cf7e4f2882335ccb79556f93bdf42864a50ce8f0193e183",
+      "actual_sha256": "f9e27d80c53272ae1cf7e4f2882335ccb79556f93bdf42864a50ce8f0193e183",
+      "approved_difference": null
+    },
+    {
+      "name": "package-ir11-key1/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "a4487f34eb8d55dff476504d6c56d18deb9c11b699e6395df7d8c70cb3c0a5c4",
+      "actual_sha256": "a4487f34eb8d55dff476504d6c56d18deb9c11b699e6395df7d8c70cb3c0a5c4",
+      "approved_difference": null
+    },
+    {
+      "name": "package-ir11-key1/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "c4702baac1bf2f8e7c982e14aa71d9c4bb611a97a63779e9b433a2b334a1cef0",
+      "actual_sha256": "c4702baac1bf2f8e7c982e14aa71d9c4bb611a97a63779e9b433a2b334a1cef0",
+      "approved_difference": null
+    },
+    {
+      "name": "package-ir11-key1/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "c4702baac1bf2f8e7c982e14aa71d9c4bb611a97a63779e9b433a2b334a1cef0",
+      "actual_sha256": "c4702baac1bf2f8e7c982e14aa71d9c4bb611a97a63779e9b433a2b334a1cef0",
+      "approved_difference": null
+    },
+    {
+      "name": "package-mixed-key1/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "120a76ef6df0e828e351124083d55b46b20b23847610203b874155577575080a",
+      "actual_sha256": "120a76ef6df0e828e351124083d55b46b20b23847610203b874155577575080a",
+      "approved_difference": null
+    },
+    {
+      "name": "package-mixed-key1/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "1832bdfb1ad709be427e30a38eabc50dda2fb4943f152e7017bb44b24260e7c6",
+      "actual_sha256": "1832bdfb1ad709be427e30a38eabc50dda2fb4943f152e7017bb44b24260e7c6",
+      "approved_difference": null
+    },
+    {
+      "name": "package-mixed-key1/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "1832bdfb1ad709be427e30a38eabc50dda2fb4943f152e7017bb44b24260e7c6",
+      "actual_sha256": "1832bdfb1ad709be427e30a38eabc50dda2fb4943f152e7017bb44b24260e7c6",
+      "approved_difference": null
+    },
+    {
+      "name": "package-ir10-key2/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "0418177e8bdb191fc63ad2031a653088a040e35b636d5ef08e26f6ebb585972b",
+      "actual_sha256": "0418177e8bdb191fc63ad2031a653088a040e35b636d5ef08e26f6ebb585972b",
+      "approved_difference": null
+    },
+    {
+      "name": "package-ir10-key2/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "4312daf3626b2232891f72d52400996cef4e2c95dc66ef1ab58a0abc8d149e31",
+      "actual_sha256": "4312daf3626b2232891f72d52400996cef4e2c95dc66ef1ab58a0abc8d149e31",
+      "approved_difference": null
+    },
+    {
+      "name": "package-ir10-key2/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "4312daf3626b2232891f72d52400996cef4e2c95dc66ef1ab58a0abc8d149e31",
+      "actual_sha256": "4312daf3626b2232891f72d52400996cef4e2c95dc66ef1ab58a0abc8d149e31",
+      "approved_difference": null
+    },
+    {
+      "name": "package-ir11-key2/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "002ddcb1d5dd9e4c9cef060720d69ecac2c190f26254983048d9ad3405ad1118",
+      "actual_sha256": "002ddcb1d5dd9e4c9cef060720d69ecac2c190f26254983048d9ad3405ad1118",
+      "approved_difference": null
+    },
+    {
+      "name": "package-ir11-key2/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b92cd663a08c765f607e3fa130f43e1e23e086330d1564e03b7ad75836d14c15",
+      "actual_sha256": "b92cd663a08c765f607e3fa130f43e1e23e086330d1564e03b7ad75836d14c15",
+      "approved_difference": null
+    },
+    {
+      "name": "package-ir11-key2/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b92cd663a08c765f607e3fa130f43e1e23e086330d1564e03b7ad75836d14c15",
+      "actual_sha256": "b92cd663a08c765f607e3fa130f43e1e23e086330d1564e03b7ad75836d14c15",
+      "approved_difference": null
+    },
+    {
+      "name": "package-mixed-key2/bytes",
+      "direction": "byte-equality",
+      "expected_sha256": "7d2f5fc555272d5840e5778df642781064eab76d016968d4b50edd662862439b",
+      "actual_sha256": "7d2f5fc555272d5840e5778df642781064eab76d016968d4b50edd662862439b",
+      "approved_difference": null
+    },
+    {
+      "name": "package-mixed-key2/rust-to-python",
+      "direction": "rust-to-python",
+      "expected_sha256": "b7e48d46a6a307502fc10490fdc122b4fbe202d9114a805496657c44052c1d12",
+      "actual_sha256": "b7e48d46a6a307502fc10490fdc122b4fbe202d9114a805496657c44052c1d12",
+      "approved_difference": null
+    },
+    {
+      "name": "package-mixed-key2/python-to-rust",
+      "direction": "python-to-rust",
+      "expected_sha256": "b7e48d46a6a307502fc10490fdc122b4fbe202d9114a805496657c44052c1d12",
+      "actual_sha256": "b7e48d46a6a307502fc10490fdc122b4fbe202d9114a805496657c44052c1d12",
+      "approved_difference": null
+    },
+    {
+      "name": "raw-wrong-key",
+      "direction": "bidirectional-negative",
+      "expected_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "actual_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "approved_difference": null
+    },
+    {
+      "name": "raw-unknown-key",
+      "direction": "bidirectional-negative",
+      "expected_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "actual_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "approved_difference": null
+    },
+    {
+      "name": "raw-wrong-algorithm",
+      "direction": "bidirectional-negative",
+      "expected_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "actual_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "approved_difference": null
+    },
+    {
+      "name": "raw-message-tamper",
+      "direction": "bidirectional-negative",
+      "expected_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "actual_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "approved_difference": null
+    },
+    {
+      "name": "raw-length-0",
+      "direction": "bidirectional-negative",
+      "expected_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "actual_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "approved_difference": null
+    },
+    {
+      "name": "raw-length-1",
+      "direction": "bidirectional-negative",
+      "expected_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "actual_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "approved_difference": null
+    },
+    {
+      "name": "raw-length-63",
+      "direction": "bidirectional-negative",
+      "expected_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "actual_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "approved_difference": null
+    },
+    {
+      "name": "raw-length-65",
+      "direction": "bidirectional-negative",
+      "expected_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "actual_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "approved_difference": null
+    },
+    {
+      "name": "raw-signature-bit-0",
+      "direction": "bidirectional-negative",
+      "expected_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "actual_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "approved_difference": null
+    },
+    {
+      "name": "raw-signature-bit-31",
+      "direction": "bidirectional-negative",
+      "expected_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "actual_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "approved_difference": null
+    },
+    {
+      "name": "raw-signature-bit-32",
+      "direction": "bidirectional-negative",
+      "expected_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "actual_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "approved_difference": null
+    },
+    {
+      "name": "raw-signature-bit-63",
+      "direction": "bidirectional-negative",
+      "expected_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "actual_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "approved_difference": null
+    },
+    {
+      "name": "package-wrong-key",
+      "direction": "bidirectional-negative",
+      "expected_sha256": "9928e5c8e4dc33ff737f29f4057b8f0f5c2e52254f563efd90240a5847a79cdc",
+      "actual_sha256": "9928e5c8e4dc33ff737f29f4057b8f0f5c2e52254f563efd90240a5847a79cdc",
+      "approved_difference": null
+    },
+    {
+      "name": "package-unknown-key",
+      "direction": "bidirectional-negative",
+      "expected_sha256": "9928e5c8e4dc33ff737f29f4057b8f0f5c2e52254f563efd90240a5847a79cdc",
+      "actual_sha256": "9928e5c8e4dc33ff737f29f4057b8f0f5c2e52254f563efd90240a5847a79cdc",
+      "approved_difference": null
+    },
+    {
+      "name": "package-tampered-signature",
+      "direction": "bidirectional-negative",
+      "expected_sha256": "9928e5c8e4dc33ff737f29f4057b8f0f5c2e52254f563efd90240a5847a79cdc",
+      "actual_sha256": "9928e5c8e4dc33ff737f29f4057b8f0f5c2e52254f563efd90240a5847a79cdc",
+      "approved_difference": null
+    },
+    {
+      "name": "package-signature-length-0",
+      "direction": "bidirectional-negative",
+      "expected_sha256": "921a9a0020cd321812831b90311c938618206a1fad25b602d8a4b05b4449fa57",
+      "actual_sha256": "921a9a0020cd321812831b90311c938618206a1fad25b602d8a4b05b4449fa57",
+      "approved_difference": null
+    },
+    {
+      "name": "package-signature-length-1",
+      "direction": "bidirectional-negative",
+      "expected_sha256": "921a9a0020cd321812831b90311c938618206a1fad25b602d8a4b05b4449fa57",
+      "actual_sha256": "921a9a0020cd321812831b90311c938618206a1fad25b602d8a4b05b4449fa57",
+      "approved_difference": null
+    },
+    {
+      "name": "package-signature-length-63",
+      "direction": "bidirectional-negative",
+      "expected_sha256": "921a9a0020cd321812831b90311c938618206a1fad25b602d8a4b05b4449fa57",
+      "actual_sha256": "921a9a0020cd321812831b90311c938618206a1fad25b602d8a4b05b4449fa57",
+      "approved_difference": null
+    },
+    {
+      "name": "package-signature-length-65",
+      "direction": "bidirectional-negative",
+      "expected_sha256": "921a9a0020cd321812831b90311c938618206a1fad25b602d8a4b05b4449fa57",
+      "actual_sha256": "921a9a0020cd321812831b90311c938618206a1fad25b602d8a4b05b4449fa57",
+      "approved_difference": null
+    },
+    {
+      "name": "package-wrong-algorithm",
+      "direction": "bidirectional-negative",
+      "expected_sha256": "921a9a0020cd321812831b90311c938618206a1fad25b602d8a4b05b4449fa57",
+      "actual_sha256": "921a9a0020cd321812831b90311c938618206a1fad25b602d8a4b05b4449fa57",
+      "approved_difference": null
+    },
+    {
+      "name": "package-hash-substitution",
+      "direction": "bidirectional-negative",
+      "expected_sha256": "72b6f12791d3ac56f6207b0ae11c23a2a968aa4ce59f0d62e9da952405880c04",
+      "actual_sha256": "72b6f12791d3ac56f6207b0ae11c23a2a968aa4ce59f0d62e9da952405880c04",
+      "approved_difference": null
+    },
+    {
+      "name": "package-missing-signature",
+      "direction": "bidirectional-negative",
+      "expected_sha256": "858f0393562112b3330ba5541cfb4ca58f8a019ad2b2d27d254aadf4c90f4ef6",
+      "actual_sha256": "858f0393562112b3330ba5541cfb4ca58f8a019ad2b2d27d254aadf4c90f4ef6",
+      "approved_difference": null
+    },
+    {
+      "name": "package-artifact-tamper",
+      "direction": "bidirectional-negative",
+      "expected_sha256": "72b6f12791d3ac56f6207b0ae11c23a2a968aa4ce59f0d62e9da952405880c04",
+      "actual_sha256": "72b6f12791d3ac56f6207b0ae11c23a2a968aa4ce59f0d62e9da952405880c04",
+      "approved_difference": null
+    },
+    {
+      "name": "package-key-id-substitution",
+      "direction": "bidirectional-negative",
+      "expected_sha256": "9928e5c8e4dc33ff737f29f4057b8f0f5c2e52254f563efd90240a5847a79cdc",
+      "actual_sha256": "9928e5c8e4dc33ff737f29f4057b8f0f5c2e52254f563efd90240a5847a79cdc",
+      "approved_difference": null
+    },
+    {
+      "name": "approved-weak-key/raw-0",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "approved_difference": "strict-weak-key"
+    },
+    {
+      "name": "approved-weak-key/raw-1",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "approved_difference": "strict-weak-key"
+    },
+    {
+      "name": "approved-weak-key/raw-2",
+      "direction": "python-to-rust",
+      "expected_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "actual_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "approved_difference": "strict-weak-key"
+    },
+    {
+      "name": "approved-weak-key/package-ir11",
+      "direction": "python-to-rust",
+      "expected_sha256": "17be5bb56a51039c82aaaf44db1e0f4ffee8e27ea6377e8171d553bec580578a",
+      "actual_sha256": "9928e5c8e4dc33ff737f29f4057b8f0f5c2e52254f563efd90240a5847a79cdc",
+      "approved_difference": "strict-weak-key"
+    }
+  ]
+}

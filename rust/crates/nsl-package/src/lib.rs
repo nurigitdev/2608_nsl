@@ -3,6 +3,7 @@ mod archive;
 mod ed25519;
 mod manifest;
 mod signature;
+mod verified;
 pub use ed25519::{
     Ed25519PackageSigner, Ed25519TrustStore, NSP_SIGNATURE_ALGORITHM, NspCryptoError,
     NspCryptoErrorKind, NspSignatureVerifier, NspSigner,
@@ -13,6 +14,9 @@ use nsl_ir::{NsoCodec, NsoLimits, SkillObject};
 use sha2::{Digest, Sha256};
 pub use signature::{NspSignatureMetadata, signature_message};
 use std::{collections::BTreeMap, fmt};
+pub use verified::{
+    NspEnvironment, NspVerificationPolicy, NspVerifier, VerifiedNspPackage, VerifiedNspSkill,
+};
 
 /// Positive, inclusive archive budgets. No filesystem extraction is performed.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -58,6 +62,9 @@ pub enum NspErrorKind {
     InvalidManifest,
     ContentMismatch,
     InvalidSignatureMetadata,
+    SignatureRequired,
+    SignatureVerifierRequired,
+    InvalidSignature,
     JsonLimit(JsonLimit),
     NsoLimit,
 }
@@ -76,6 +83,9 @@ impl NspError {
             NspErrorKind::InvalidManifest => "NSP_INVALID_MANIFEST",
             NspErrorKind::ContentMismatch => "NSP_CONTENT_MISMATCH",
             NspErrorKind::InvalidSignatureMetadata => "NSP_INVALID_SIGNATURE_METADATA",
+            NspErrorKind::SignatureRequired => "NSP_SIGNATURE_REQUIRED",
+            NspErrorKind::SignatureVerifierRequired => "NSP_SIGNATURE_VERIFIER_REQUIRED",
+            NspErrorKind::InvalidSignature => "NSP_INVALID_SIGNATURE",
             _ => return None,
         })
     }
@@ -212,6 +222,15 @@ impl NspCodec {
         })
     }
     pub fn decode(bytes: &[u8], l: NspCodecLimits) -> Result<DecodedNspPackage> {
+        Self::decode_with_admission(bytes, l, |_| Ok(()))
+    }
+    // Policy admission is intentionally before member/content checks, matching
+    // Oracle SIGNATURE_REQUIRED precedence. Ordinary content decoding is unchanged.
+    fn decode_with_admission(
+        bytes: &[u8],
+        l: NspCodecLimits,
+        admit: impl FnOnce(Option<&NspSignatureMetadata>) -> Result<()>,
+    ) -> Result<DecodedNspPackage> {
         l.archive.validate()?;
         let members = archive::read(bytes, l.archive)?;
         let manifest = NspManifest::decode(
@@ -234,6 +253,7 @@ impl NspCodec {
         {
             return Err(content("$.signature.package_sha256"));
         }
+        admit(signature.as_ref())?;
         if members.len() != 1 + manifest.skills().len() + usize::from(signature.is_some()) {
             return Err(content("$.members"));
         }

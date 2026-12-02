@@ -105,3 +105,5 @@ rust/crates/nsl-package/tests/fixtures/ed25519-oracle.tsv text eol=lf
 rust/crates/nsl-package/tests/fixtures/generate_ed25519.py text eol=lf
 rust/crates/nsl-package/examples/crypto_interop.rs text eol=lf
 rust/tools/check_crypto.py text eol=lf
+rust/crates/nsl-trust/tests/fixtures/trust-oracle.tsv text eol=lf
+rust/crates/nsl-trust/tests/fixtures/generate_trust.py text eol=lf

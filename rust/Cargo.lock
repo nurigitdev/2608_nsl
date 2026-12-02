@@ -339,6 +339,11 @@ version = "0.2.1"
 [[package]]
 name = "nsl-trust"
 version = "0.2.1"
+dependencies = [
+ "nsl-core",
+ "nsl-ir",
+ "nsl-package",
+]
 
 [[package]]
 name = "nsl-write"

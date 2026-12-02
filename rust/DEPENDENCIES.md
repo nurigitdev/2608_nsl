@@ -434,3 +434,23 @@ dependency update or new third-party action is introduced: the separate Oracle
 checkout reuses the already pinned checkout action. The R10-S02 review and
 actual unified-feature guard remain in force. Locked check, Clippy, architecture,
 regression tests and frozen build verify the unchanged Rust graph.
+
+
+## R10-S04 verified package / artifact graph
+
+`nsl-trust` adds internal paths to `nsl-core`, `nsl-ir` and `nsl-package`. It reuses
+Core credential/identity/UTC primitives and IR canonical encoding/SHA-256; no new
+external dependency is necessary. Package has no reverse Trust edge. The guard
+now forbids Trust from reaching Runtime/Compiler/Source/WRITE, and Package from
+reaching Trust. A transitive negative test exercises that boundary.
+
+All **55 external package records and resolved features** are unchanged. The
+R10-S02 crypto dependency review is preserved and chained to the current lock by
+`crates/nsl-trust/dependency-review.json`. The old R10-S03 live report is preserved;
+only its current report's lock input digest is refreshed, with all 145 outcome
+records asserted identical. Locked check, guard, Clippy, tests/doc tests and the
+frozen build verify the graph. Cargo.lock SHA-256:
+
+```text
+d7eb94143bbf23619872277b7a8d5907ada4afb72adc5c51802e7dbd80be44de
+```

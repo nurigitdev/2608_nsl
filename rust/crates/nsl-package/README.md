@@ -64,8 +64,10 @@ before buffer allocation; canonical NSO and manifest growth are bounded too.
 `NspSignatureMetadata` validates and carries canonical Ed25519 *wire metadata*,
 including key-id/base64url shape and package-hash binding. Carrying it never signs,
 authenticates or mints `VerifiedNspPackage`, `VerifiedSkillArtifact` or Runtime
-permission. R10-S02 adds explicit Ed25519 signing/verification below, and R10-S03
-certifies the cross-language crypto gate. Trust artifact creation remains R10-S04.
+permission. R10-S02 adds explicit Ed25519 signing/verification below, R10-S03
+certifies the cross-language crypto gate, and R10-S04 adds a separate verifier and
+the [`nsl-trust`](../nsl-trust/README.md) artifact factory. Content decoding alone
+continues to grant no signed trust.
 The R10-S01 corpus's recording verifier is a synthetic test adapter.
 
 ## Verification / Rust traceability

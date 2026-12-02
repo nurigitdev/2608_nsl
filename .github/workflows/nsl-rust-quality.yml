@@ -63,7 +63,9 @@ jobs:
         run: cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
 
       - name: Run workspace tests
-        run: cargo test --locked --workspace --all-targets
+        run: |
+          cargo test --locked --workspace --all-targets
+          cargo test --locked --doc -p nsl-package -p nsl-trust
 
       - name: Check out the immutable Python Oracle
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0

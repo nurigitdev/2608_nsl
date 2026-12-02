@@ -1,0 +1,8 @@
+{
+  "slice": "R10-S04",
+  "external_package_count": 55,
+  "external_package_records_unchanged": true,
+  "previous_cargo_lock_sha256": "b02eb4944347b31abd49bf3c8d68fd16932186c2c5e5ae5bb9eaab7fee02b462",
+  "cargo_lock_sha256": "d7eb94143bbf23619872277b7a8d5907ada4afb72adc5c51802e7dbd80be44de",
+  "change": "Only nsl-trust internal Core/IR/Package edges; existing R10-S02 crypto dependency review unchanged"
+}

@@ -371,7 +371,10 @@ fn exact_crypto_dependency_review_is_bound_to_current_and_previous_lockfiles() {
     );
     assert_eq!(
         s(at(&review, "cargo_lock_sha256")),
-        hex(&Sha256::digest(include_bytes!("../../../Cargo.lock")))
+        s(at(
+            &json(include_bytes!("../../nsl-trust/dependency-review.json")),
+            "previous_cargo_lock_sha256"
+        ))
     );
     let ValueData::Array(packages) = at(&review, "new_packages") else {
         panic!()

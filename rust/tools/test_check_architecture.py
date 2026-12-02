@@ -7,10 +7,18 @@ import unittest
 from check_architecture import WORKSPACE, check, crypto_policy_violations, dependency_violations
 
 
-PACKAGES = ("nsl-core", "nsl-ir", "nsl-compiler", "nsl-runtime", "nsl-source", "nsl-write", "bridge", "nsl-package")
+PACKAGES = ("nsl-core", "nsl-ir", "nsl-compiler", "nsl-runtime", "nsl-source", "nsl-write", "bridge", "nsl-package", "nsl-trust")
 
 
 class ArchitectureGuardTests(unittest.TestCase):
+    def test_trust_cannot_reach_runtime_through_an_adapter(self):
+        self.workspace({
+            "nsl-trust": '[dependencies]\nnsl-package = {path = "../nsl-package"}\nbridge = {path = "../bridge"}\n',
+            "bridge": '[dependencies]\nnsl-runtime = {path = "../nsl-runtime"}\n',
+        })
+        self.lock()
+        self.assertEqual(check(self.root), ["forbidden dependency: nsl-trust -> bridge -> nsl-runtime"])
+
     def test_crypto_rejects_unified_legacy_and_hazmat_features(self):
         for name in ("ed25519-dalek", "curve25519-dalek"):
             metadata = {"packages": [{"id": "crypto", "name": name}],
