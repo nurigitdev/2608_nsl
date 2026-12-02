@@ -65,5 +65,18 @@ jobs:
       - name: Run workspace tests
         run: cargo test --locked --workspace --all-targets
 
+      - name: Check out the immutable Python Oracle
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: 28a949ec96581cbdc52c8133527b23bb5b72ee0a
+          path: rust/target/r10-s03-oracle
+          persist-credentials: false
+
+      - name: Install the frozen Oracle crypto dependencies
+        run: python -m pip install cryptography==46.0.7 cffi==2.1.1 pycparser==3.12
+
+      - name: Run the live cross-language crypto gate
+        run: python -I -B tools/check_crypto.py --oracle-repository target/r10-s03-oracle --output ../test/r10-s03-crypto-report.json
+
       # Coverage will use a dedicated pinned instrumentation toolchain when added.
       # Fuzzing will run bounded campaigns when the workspace has fuzz targets.

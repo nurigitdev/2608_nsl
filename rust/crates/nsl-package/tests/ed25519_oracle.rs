@@ -386,3 +386,79 @@ fn exact_crypto_dependency_review_is_bound_to_current_and_previous_lockfiles() {
         assert_eq!(at(p, "features"), &ValueData::Array(features));
     }
 }
+
+#[test]
+fn live_cross_language_gate_binds_all_original_inputs_and_only_approved_differences() {
+    let report = json(include_bytes!("fixtures/crypto-cross-language.json"));
+    assert_eq!(
+        s(at(&report, "oracle_commit")),
+        "28a949ec96581cbdc52c8133527b23bb5b72ee0a"
+    );
+    assert_eq!(s(at(&report, "cryptography")), "46.0.7");
+    let ValueData::Array(cases) = at(&report, "cases") else {
+        panic!()
+    };
+    assert_eq!(cases.len(), 145);
+    let names = cases
+        .iter()
+        .map(|c| s(at(c, "name")))
+        .collect::<std::collections::BTreeSet<_>>();
+    assert_eq!(names.len(), cases.len());
+    let mut approved = Vec::new();
+    for case in cases {
+        if at(case, "approved_difference") == &ValueData::Null {
+            assert_eq!(at(case, "expected_sha256"), at(case, "actual_sha256"));
+        } else {
+            assert_eq!(s(at(case, "approved_difference")), "strict-weak-key");
+            assert_ne!(at(case, "expected_sha256"), at(case, "actual_sha256"));
+            approved.push(s(at(case, "name")));
+        }
+    }
+    approved.sort();
+    assert_eq!(
+        approved,
+        [
+            "approved-weak-key/package-ir11",
+            "approved-weak-key/raw-0",
+            "approved-weak-key/raw-1",
+            "approved-weak-key/raw-2"
+        ]
+    );
+    for (name, bytes) in [
+        (
+            "rust-transition/baseline/python-oracle-lock.json",
+            include_bytes!("../../../../rust-transition/baseline/python-oracle-lock.json")
+                .as_slice(),
+        ),
+        (
+            "rust/Cargo.lock",
+            include_bytes!("../../../Cargo.lock").as_slice(),
+        ),
+        (
+            "rust/tools/check_crypto.py",
+            include_bytes!("../../../tools/check_crypto.py").as_slice(),
+        ),
+        (
+            "rust/crates/nsl-package/examples/crypto_interop.rs",
+            include_bytes!("../examples/crypto_interop.rs").as_slice(),
+        ),
+        (
+            "rust/crates/nsl-package/tests/fixtures/package-oracle.tsv",
+            include_bytes!("fixtures/package-oracle.tsv").as_slice(),
+        ),
+        (
+            "rust/crates/nsl-package/tests/fixtures/ed25519-oracle.tsv",
+            include_bytes!("fixtures/ed25519-oracle.tsv").as_slice(),
+        ),
+        (
+            "rust/crates/nsl-package/tests/fixtures/ed25519-manifest.json",
+            include_bytes!("fixtures/ed25519-manifest.json").as_slice(),
+        ),
+    ] {
+        assert_eq!(
+            s(at(at(&report, "inputs"), name)),
+            hex(&Sha256::digest(bytes)),
+            "{name}"
+        );
+    }
+}

@@ -414,3 +414,23 @@ Cargo.lock SHA-256 (also chained to the preserved R10-S01 review):
 ```text
 b02eb4944347b31abd49bf3c8d68fd16932186c2c5e5ae5bb9eaab7fee02b462
 ```
+
+
+## R10-S03 cross-language crypto test graph
+
+The native test example and fixture inventory reuse the existing `nsl-package`
+Core/IR/backend dependencies. No manifest, workspace edge, external package,
+feature, version or checksum changes. All **55 external package records** and
+Cargo.lock remain byte-identical to R10-S02, with SHA-256:
+
+```text
+b02eb4944347b31abd49bf3c8d68fd16932186c2c5e5ae5bb9eaab7fee02b462
+```
+
+The live Python test tool uses only standard-library orchestration plus the
+Oracle lock's exact cryptography 46.0.7 / cffi 2.1.1 / pycparser 3.12 installation.
+CI installs those same versions for the test gate. No Python or Rust production
+dependency update or new third-party action is introduced: the separate Oracle
+checkout reuses the already pinned checkout action. The R10-S02 review and
+actual unified-feature guard remain in force. Locked check, Clippy, architecture,
+regression tests and frozen build verify the unchanged Rust graph.

@@ -64,8 +64,8 @@ before buffer allocation; canonical NSO and manifest growth are bounded too.
 `NspSignatureMetadata` validates and carries canonical Ed25519 *wire metadata*,
 including key-id/base64url shape and package-hash binding. Carrying it never signs,
 authenticates or mints `VerifiedNspPackage`, `VerifiedSkillArtifact` or Runtime
-permission. R10-S02 adds explicit Ed25519 signing/verification below; the complete
-cross-language package gate and trust artifact creation remain R10-S03/S04.
+permission. R10-S02 adds explicit Ed25519 signing/verification below, and R10-S03
+certifies the cross-language crypto gate. Trust artifact creation remains R10-S04.
 The R10-S01 corpus's recording verifier is a synthetic test adapter.
 
 ## Verification / Rust traceability
@@ -195,6 +195,103 @@ Regeneration requires Python 3.12 and a separate original Oracle archive:
 .venv/bin/python -I -B rust/crates/nsl-package/tests/fixtures/generate_ed25519.py "$oracle_dir"
 ```
 
-R10-S03's complete cross-language crypto gate and R10-S04/S05 trust/preflight
-capabilities remain subsequent slices. No Python production code or trust policy
+At the close of R10-S02, the complete cross-language crypto gate and trust/preflight
+capabilities remained subsequent slices. No Python production code or trust policy
 was changed in R10-S02.
+
+
+## R10-S03 — live cross-language crypto gate
+
+`rust/tools/check_crypto.py` builds the test-only `crypto_interop` example, exports
+an independent `git archive` of the immutable Oracle commit/tree, and imports NSL
+only from that temporary archive under isolated Python 3.12. It asserts the
+Oracle lock's cryptography **46.0.7**, cffi **2.1.1** and pycparser **3.12** versions.
+The process calls the real frozen `Ed25519TrustStore` / production-policy
+`NspVerifier` and the real Rust backend/content codec; neither direction is a
+recording verifier or a comparison of precomputed expected values alone.
+
+* Thirty synthetic seed/message combinations exercise empty, single-byte,
+  binary, 1 KiB and 4 KiB messages. Rust signs and Python verifies the actual
+  returned signature; Python signs and Rust verifies its actual signature.
+* Nine actual signed NSPs cover IR 1.0, IR 1.1 and mixed packages across three
+  seed/key-ID profiles, including the 128-character key-ID boundary. Public keys,
+  signatures, protected messages, metadata, manifest and entire deterministic
+  package bytes match. Python's production-policy verifier accepts the actual
+  Rust packages, and Rust independently decodes and authenticates Python packages.
+* Twenty-four negatives start from actual Rust outputs: wrong/unknown key,
+  algorithm substitution, message/signature/artifact tamper, key-ID/hash
+  substitution, missing metadata and raw/envelope signature lengths 0/1/63/65.
+  Both implementations reject; package failure categories also match.
+* Four cases preserve the already approved `strict-weak-key` difference: the
+  three original raw observations plus the same identity-key forgery carried
+  inside an IR 1.1 package. Python accepts, Rust rejects. No new difference is
+  authorized. The exact four names and acceptance/rejection shapes are enforced;
+  three gate-tool tests reject unknown exception names, changed outcomes and
+  wire-type confusion.
+
+The **145 records** comprise **39 byte identities**, **39 Rust→Python positive
+checks**, **39 Python→Rust positive checks**, **24 matching negatives** and
+**4 approved strict rejections**. The golden JSON retains separate result digests
+for both sides and binds the gate/driver sources, original R10-S01/S02 corpus,
+Oracle lock and Cargo.lock. Ordinary Cargo tests validate this inventory; the
+standalone live command actually reruns both implementations and requires an
+identical report. Two separate Oracle exports/runs produced identical bytes and
+SHA-256, with no wall-clock, host path or binary identity embedded in the report.
+
+Both Linux and Windows Rust CI now check out the exact Oracle separately, install
+its three pinned crypto dependencies and run the live gate after workspace tests.
+A failure fails the job. `--write-report` is an explicit local evidence-generation
+option; CI always compares against committed evidence and cannot silently bless
+new observations. The checked-out Oracle is archived again before import, so
+Windows working-tree newline conversion cannot change baseline source bytes.
+
+No product source, public API, Rust dependency, feature, Cargo.lock, Python
+implementation, Oracle identity or Runtime trust capability changes in R10-S03.
+The native executable is a test-only example, not a supported production CLI.
+Verified package/artifact capabilities and preflight remain R10-S04/S05.
+
+### R10-S03 traceability
+
+| Requirement | Status / Slice | Verification ID and evidence |
+| --- | --- | --- |
+| `NSL-RUST-CRYPTO-001/002/003` | IMPLEMENTED / R10-S03 | `R10-S03-LIVE`: real bidirectional signatures and IR 1.0/1.1/mixed packages; approved strict difference retained. |
+| `NSL-RUST-CRYPTO-004` | IMPLEMENTED / R10-S03 | `R10-S03-NEGATIVE`: 24 matching raw/package rejections and exact package error categories. |
+| `NSL-RUST-CRYPTO-005` | PARTIAL / R10-S03 | `R10-S03-BYTES`: exact signed bytes, key IDs and package/artifact identities; publisher policy/evidence remains R10-S04/S05. |
+| `NSL-RUST-PKG-002`, `NSL-RUST-QUAL-011` | IMPLEMENTED / R10-S03 | `R10-S03-PACKAGE`: actual Rust NSPs accepted by frozen Python production verifier, executed by both OS CI jobs. |
+| `NSL-RUST-QUAL-008/012` | IMPLEMENTED (Slice) / R10-S03 | `R10-S03-INVENTORY`: source/hash inventory, strict exception guard and unchanged baseline/dependency identity. |
+
+Frozen Python SRS statuses/fingerprints and its v0.1 CONDITIONAL findings remain
+unchanged. The R10-S02 traceability above describes that earlier Slice's evidence;
+this table records the newly completed crypto gate.
+
+### R10-S03 local verification
+
+Rust **1.99.1 / Edition 2024** passes locked metadata/check, fmt,
+all-target/all-feature Clippy (`-D warnings`), **328 tests**, the architecture
+check, **13 tool tests** (10 architecture/feature + 3 crypto-gate), and the frozen
+workspace build. The mandatory Python quality command ran **exactly once locally**:
+**2,391 passed**, statement **99.28%**, branch **98.11%**, with all existing
+traceability/readiness, architecture, performance and certification gates.
+
+Pinned `nightly-2026-11-15` retains the existing workspace `crates/**/src/`
+executable-line aggregation for the Rust statement figure: **98.90%**
+(16,663/16,849), branch **98.00%** (2,354/2,402). No source/branch exclusions or
+aggregation changes were introduced; test-only examples/tools follow the existing
+production-source scope. Native production code and these totals are unchanged.
+
+`crypto-cross-language.json` SHA-256:
+
+```text
+8a1fe1f240e7d835f641dc1241278e9b81d623b5e4701829f97003830845f8a4
+```
+
+Run the live gate from the repository root with the pinned Rust environment and
+Python 3.12 development dependencies installed:
+
+```bash
+.venv/bin/python -I -B rust/tools/check_crypto.py --output test/r10-s03-crypto-report.json
+```
+
+A separate Oracle git checkout can be supplied with `--oracle-repository PATH`;
+its fixed commit/tree must still match the lock. LF attributes preserve all
+fingerprinted current sources and fixtures across Linux and Windows.
