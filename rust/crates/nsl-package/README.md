@@ -64,8 +64,9 @@ before buffer allocation; canonical NSO and manifest growth are bounded too.
 `NspSignatureMetadata` validates and carries canonical Ed25519 *wire metadata*,
 including key-id/base64url shape and package-hash binding. Carrying it never signs,
 authenticates or mints `VerifiedNspPackage`, `VerifiedSkillArtifact` or Runtime
-permission. Real Ed25519 backend/cross-language crypto and trust artifact creation
-remain R10-S02/S03/S04. The corpus's recording verifier is a synthetic test adapter.
+permission. R10-S02 adds explicit Ed25519 signing/verification below; the complete
+cross-language package gate and trust artifact creation remain R10-S03/S04.
+The R10-S01 corpus's recording verifier is a synthetic test adapter.
 
 ## Verification / Rust traceability
 
@@ -117,3 +118,83 @@ bytes and SHA-256 match. LF attributes bind the corpus and generator across OSes
 | `package-oracle.tsv` | `eac18420d1a4a3227b6e7feb0af717a8d8c3176e544bb6312d60069ab27b19e4` |
 | `generate_package.py` | `db25b36c723e447b3a91dd2dbf2311029de533402792335190dfa8383d117fb5` |
 | Cargo.lock | `82f765bdeaa6d22ee6f15c6c3d27dc1c91bb819f9b4a9112bd6c8626d7574186` |
+
+
+## R10-S02 — strict Ed25519 backend
+
+The private backend adapter exports `Ed25519PackageSigner`, `Ed25519TrustStore`,
+`NspSigner` and `NspSignatureVerifier` using raw byte contracts. Constructors match
+Oracle nonempty key IDs and exact 32-byte seed/public-key lengths. Public-key
+curve admission is deferred to verification so malformed 32-byte keys retain
+Oracle constructor behavior. Every actual check calls `verify_strict`, with no
+ordinary/legacy/hazmat fallback. Backend types and secret bytes never enter public
+wire data, Debug output, errors or Runtime. Owned signing state is zeroized on drop.
+
+`signature_message` produces the exact original `NSP-SIGNATURE-V1\0` domain and
+canonical algorithm/key_id/package_sha256 JSON. Callers provide `JsonLimits` for
+the JSON portion; the fixed 17-byte domain is additional. Metadata `create`,
+`signature_bytes`, `algorithm`, `key_id` and explicit `verify` connect signing and
+verification to the existing wire envelope. Decoding does not normalize the
+Oracle's accepted unused base64url pad bits or assert trust. The boolean verifier
+result does not create a Verified package/Skill Artifact or execution authority.
+Use R10-S01's builder/content codec to establish content binding separately.
+
+### Approved Oracle difference
+
+The fixed Oracle accepts an identity public key with `R=identity, S=0`, including
+a changed message, if that weak key has been registered as trusted. On
+**2026-12-02**, the user approved retaining the Oracle and documenting strict Rust
+rejection. Three original true observations stay intact in `ed25519-oracle.tsv`;
+only their explicit `strict-weak-key` label expects false in Rust. All other
+**122 cases** require ordinary Oracle equality. Metadata admission, constructor
+rules and signed bytes are otherwise unchanged. The [security review](ED25519_SECURITY_REVIEW.md)
+records the boundary, threat model, permitted difference and supply-chain review.
+
+### R10-S02 traceability
+
+Statuses below describe this Slice's scope; frozen Python SRS rows/fingerprints
+and Oracle lock/wheel identity are unchanged.
+
+| Requirement | Status / Slice | Verification ID and evidence |
+| --- | --- | --- |
+| `NSL-RUST-CRYPTO-001` | PARTIAL / R10-S02 | `R10-S02-ORACLE`: strict backend, 125 original cases, three approved weak-key differences. Complete cross-language package gate remains R10-S03. |
+| `NSL-RUST-CRYPTO-002/003` | PARTIAL / R10-S02 | `R10-S02-BYTES`: original public keys, deterministic signatures and protected messages match byte for byte. Dedicated bidirectional package gate remains R10-S03. |
+| `NSL-RUST-CRYPTO-004` | IMPLEMENTED (backend) / R10-S02 | `R10-S02-NEGATIVE`: wrong/unknown keys, algorithm mismatch, tamper, scalar/point/length errors, weak keys/R and 512 single-bit signature mutations rejected. |
+| `NSL-RUST-CRYPTO-005` | PARTIAL / R10-S02 | `R10-S02-BINDING`: algorithm/key ID/package hash message binding and substitution tests; full publisher/artifact trust remains R10-S04/S05. |
+| `NSL-RUST-QUAL-008/013` | IMPLEMENTED (Slice) / R10-S02 | `R10-S02-SECURITY`: security review, exact dependency/OSV inventory, actual unified-feature guard and no secret diagnostics. |
+| `NSL-RUST-QUAL-011` | PLANNED / R10-S03 | Dedicated cross-language crypto exit gate; not claimed complete by this backend Slice. |
+
+### R10-S02 local verification
+
+Rust **1.99.1 / Edition 2024** passes locked workspace metadata/check,
+all-target/all-feature Clippy (`-D warnings`), fmt, **327 tests**, architecture
+checks plus **10 guard tests**, and the frozen build. All **19 package tests**
+pass, including the original R10-S01 archive corpus. The Python quality command
+ran **exactly once locally for R10-S02**: **2,391 passed**, statement **99.28%**,
+branch **98.11%**, with existing traceability/readiness, architecture, performance
+and certification checks. Existing v0.1 CONDITIONAL findings are unchanged.
+
+Pinned `nightly-2026-11-15` coverage retains the existing `crates/**/src/`
+executable-line aggregation for the Rust statement figure: **98.90%**
+(16,663/16,849), branch **98.00%** (2,354/2,402). The raw-key adapter itself is
+67/67 executable lines and 10/10 branches. No source/branch exclusions or
+embedded-test aggregation changes were introduced.
+
+Two independent fixed-commit archives regenerate identical corpus bytes and
+SHA-256. LF attributes preserve the corpus, generator and lockfile on Windows.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `ed25519-oracle.tsv` | `bc9f0a51a5d395d342e08704a2d6bee86b8caab6e5dc001ba3633af8d90699ba` |
+| `generate_ed25519.py` | `1b55fb28803ff4ad19dfd627f32f6f4e5569725540fe8c77e263a4937e2ce2da` |
+| Cargo.lock | `b02eb4944347b31abd49bf3c8d68fd16932186c2c5e5ae5bb9eaab7fee02b462` |
+
+Regeneration requires Python 3.12 and a separate original Oracle archive:
+
+```bash
+.venv/bin/python -I -B rust/crates/nsl-package/tests/fixtures/generate_ed25519.py "$oracle_dir"
+```
+
+R10-S03's complete cross-language crypto gate and R10-S04/S05 trust/preflight
+capabilities remain subsequent slices. No Python production code or trust policy
+was changed in R10-S02.

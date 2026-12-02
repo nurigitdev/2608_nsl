@@ -470,11 +470,13 @@ fn inventory_pins_original_bytes_generator_and_oracle_lock() {
 }
 #[test]
 fn dependency_review_is_bound_to_lockfile_and_disabled_zip_features() {
-    use sha2::{Digest, Sha256};
     let d = json(include_bytes!("../dependency-review.json"));
     assert_eq!(
         text(at(&d, "cargo_lock_sha256")),
-        hex(&Sha256::digest(include_bytes!("../../../Cargo.lock")))
+        text(at(
+            &json(include_bytes!("../ed25519-dependency-review.json")),
+            "previous_cargo_lock_sha256"
+        ))
     );
     let packages = array(at(&d, "new_packages"));
     assert_eq!(packages.len(), 29);

@@ -1,12 +1,17 @@
 #![forbid(unsafe_code)]
 mod archive;
+mod ed25519;
 mod manifest;
 mod signature;
+pub use ed25519::{
+    Ed25519PackageSigner, Ed25519TrustStore, NSP_SIGNATURE_ALGORITHM, NspCryptoError,
+    NspCryptoErrorKind, NspSignatureVerifier, NspSigner,
+};
 pub use manifest::{NspManifest, NspSkillManifest};
 use nsl_core::{JsonLimit, JsonLimits};
 use nsl_ir::{NsoCodec, NsoLimits, SkillObject};
 use sha2::{Digest, Sha256};
-pub use signature::NspSignatureMetadata;
+pub use signature::{NspSignatureMetadata, signature_message};
 use std::{collections::BTreeMap, fmt};
 
 /// Positive, inclusive archive budgets. No filesystem extraction is performed.
@@ -121,7 +126,8 @@ fn decode_nso(bytes: &[u8], limits: NsoLimits, kind: NspErrorKind) -> Result<Ski
 }
 
 /// Content-admitted only: no signature authentication, package trust or Runtime
-/// authority is minted by this type. R10-S02/S04 own those later boundaries.
+/// authority is minted by this type. R10-S02 verifies envelopes explicitly;
+/// R10-S04 owns package trust capabilities.
 #[derive(Debug, Eq, PartialEq)]
 pub struct DecodedNspPackage {
     manifest: NspManifest,

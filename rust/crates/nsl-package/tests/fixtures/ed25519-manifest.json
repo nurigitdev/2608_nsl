@@ -1,0 +1,19 @@
+{
+  "slice": "R10-S02",
+  "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+  "oracle_lock_sha256": "0fa65de90dd3fb1742e51754615cd14bfab371128e92338d985191648d1d37ce",
+  "cases": 125,
+  "independent_archive_generations": 2,
+  "identical_bytes_and_sha256": true,
+  "approved_difference": {
+    "id": "strict-weak-key",
+    "cases": 3,
+    "oracle": "accepts identity public key with R=identity and S=0, including changed messages",
+    "rust": "verify_strict rejects the weak public key without a legacy fallback",
+    "approval": "User approved preserving Oracle and documenting strict rejection on 2026-12-02"
+  },
+  "files": {
+    "ed25519-oracle.tsv": "bc9f0a51a5d395d342e08704a2d6bee86b8caab6e5dc001ba3633af8d90699ba",
+    "generate_ed25519.py": "1b55fb28803ff4ad19dfd627f32f6f4e5569725540fe8c77e263a4937e2ce2da"
+  }
+}

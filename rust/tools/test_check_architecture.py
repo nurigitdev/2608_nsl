@@ -4,13 +4,24 @@ import subprocess
 import tempfile
 import unittest
 
-from check_architecture import WORKSPACE, check, dependency_violations
+from check_architecture import WORKSPACE, check, crypto_policy_violations, dependency_violations
 
 
 PACKAGES = ("nsl-core", "nsl-ir", "nsl-compiler", "nsl-runtime", "nsl-source", "nsl-write", "bridge", "nsl-package")
 
 
 class ArchitectureGuardTests(unittest.TestCase):
+    def test_crypto_rejects_unified_legacy_and_hazmat_features(self):
+        for name in ("ed25519-dalek", "curve25519-dalek"):
+            metadata = {"packages": [{"id": "crypto", "name": name}],
+                        "resolve": {"nodes": [{"id": "crypto", "features": ["zeroize"]}]}}
+            self.assertEqual(crypto_policy_violations(metadata), [])
+            for feature in ("hazmat", "legacy_compatibility"):
+                metadata["resolve"]["nodes"][0]["features"] = ["zeroize", feature]
+                self.assertEqual(crypto_policy_violations(metadata), [
+                    f"forbidden crypto feature: {name} / {feature}",
+                ])
+
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)

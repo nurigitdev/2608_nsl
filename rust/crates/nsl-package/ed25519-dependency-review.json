@@ -1,0 +1,186 @@
+{
+  "slice": "R10-S02",
+  "review_date": "2026-12-02",
+  "toolchain": "1.99.1",
+  "previous_cargo_lock_sha256": "82f765bdeaa6d22ee6f15c6c3d27dc1c91bb819f9b4a9112bd6c8626d7574186",
+  "cargo_lock_sha256": "b02eb4944347b31abd49bf3c8d68fd16932186c2c5e5ae5bb9eaab7fee02b462",
+  "previous_external_package_count": 46,
+  "external_package_count": 55,
+  "advisory_source": "https://api.osv.dev/v1/querybatch",
+  "advisory_queries": [
+    {
+      "package": {
+        "ecosystem": "crates.io",
+        "name": "curve25519-dalek"
+      },
+      "version": "5.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "crates.io",
+        "name": "curve25519-dalek-derive"
+      },
+      "version": "0.1.1"
+    },
+    {
+      "package": {
+        "ecosystem": "crates.io",
+        "name": "ed25519"
+      },
+      "version": "3.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "crates.io",
+        "name": "ed25519-dalek"
+      },
+      "version": "3.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "crates.io",
+        "name": "fiat-crypto"
+      },
+      "version": "0.3.0"
+    },
+    {
+      "package": {
+        "ecosystem": "crates.io",
+        "name": "rustc_version"
+      },
+      "version": "0.4.1"
+    },
+    {
+      "package": {
+        "ecosystem": "crates.io",
+        "name": "semver"
+      },
+      "version": "1.0.28"
+    },
+    {
+      "package": {
+        "ecosystem": "crates.io",
+        "name": "signature"
+      },
+      "version": "3.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "crates.io",
+        "name": "subtle"
+      },
+      "version": "2.6.1"
+    }
+  ],
+  "advisory_results": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+  ],
+  "new_packages": [
+    {
+      "name": "curve25519-dalek",
+      "version": "5.1.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/dalek-cryptography/curve25519-dalek/tree/main/curve25519-dalek",
+      "checksum": "94c1aa5a9b7626ed65ac0cf5ea9d4f1547af89017fbac20bd4de40022fff516f",
+      "features": [
+        "digest",
+        "zeroize"
+      ]
+    },
+    {
+      "name": "curve25519-dalek-derive",
+      "version": "0.1.1",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license": "MIT/Apache-2.0",
+      "repository": "https://github.com/dalek-cryptography/curve25519-dalek",
+      "checksum": "f46882e17999c6cc590af592290432be3bce0428cb0d5f8b6715e4dc7b383eb3",
+      "features": []
+    },
+    {
+      "name": "ed25519",
+      "version": "3.0.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license": "Apache-2.0 OR MIT",
+      "repository": "https://github.com/RustCrypto/signatures",
+      "checksum": "29fcf32e6c73d1079f83ab4d782de2d81620346a5f38c6237a86a22f8368980a",
+      "features": []
+    },
+    {
+      "name": "ed25519-dalek",
+      "version": "3.0.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/dalek-cryptography/curve25519-dalek/tree/main/ed25519-dalek",
+      "checksum": "6ebaa1a2bf1290ab3bfe5a7b771d050ebffab2711c19a81691c683a5144a25de",
+      "features": [
+        "zeroize"
+      ]
+    },
+    {
+      "name": "fiat-crypto",
+      "version": "0.3.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license": "MIT OR Apache-2.0 OR BSD-1-Clause",
+      "repository": "https://github.com/mit-plv/fiat-crypto",
+      "checksum": "64cd1e32ddd350061ae6edb1b082d7c54915b5c672c389143b9a63403a109f24",
+      "features": []
+    },
+    {
+      "name": "rustc_version",
+      "version": "0.4.1",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license": "MIT OR Apache-2.0",
+      "repository": "https://github.com/djc/rustc-version-rs",
+      "checksum": "cfcb3a22ef46e85b45de6ee7e79d063319ebb6594faafcf1c225ea92ab6e9b92",
+      "features": []
+    },
+    {
+      "name": "semver",
+      "version": "1.0.28",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license": "MIT OR Apache-2.0",
+      "repository": "https://github.com/dtolnay/semver",
+      "checksum": "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd",
+      "features": [
+        "default",
+        "std"
+      ]
+    },
+    {
+      "name": "signature",
+      "version": "3.0.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license": "Apache-2.0 OR MIT",
+      "repository": "https://github.com/RustCrypto/traits",
+      "checksum": "28d567dcbaf0049cb8ac2608a76cd95ff9e4412e1899d389ee400918ca7537f5",
+      "features": []
+    },
+    {
+      "name": "subtle",
+      "version": "2.6.1",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license": "BSD-3-Clause",
+      "repository": "https://github.com/dalek-cryptography/subtle",
+      "checksum": "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292",
+      "features": [
+        "const-generics"
+      ]
+    }
+  ],
+  "patched_advisory": {
+    "id": "RUSTSEC-2026-0620",
+    "package": "curve25519-dalek",
+    "patched": ">=5.1.0",
+    "locked": "5.1.0"
+  },
+  "previous_external_package_records_unchanged": true
+}

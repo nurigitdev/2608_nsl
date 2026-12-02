@@ -101,3 +101,5 @@ rust/crates/nsl-package/tests/fixtures/package-oracle.tsv text eol=lf
 rust/crates/nsl-package/tests/fixtures/generate_package.py text eol=lf
 
 rust/Cargo.lock text eol=lf
+rust/crates/nsl-package/tests/fixtures/ed25519-oracle.tsv text eol=lf
+rust/crates/nsl-package/tests/fixtures/generate_ed25519.py text eol=lf

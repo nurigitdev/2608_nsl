@@ -360,3 +360,57 @@ Cargo.lock SHA-256 after locked/frozen verification:
 ```text
 82f765bdeaa6d22ee6f15c6c3d27dc1c91bb819f9b4a9112bd6c8626d7574186
 ```
+
+
+## R10-S02 strict Ed25519 backend review
+
+`nsl-package` pins `ed25519-dalek =3.0.0` with defaults disabled and only
+`zeroize` enabled. A direct, defaults-disabled `curve25519-dalek =5.1.0` constraint
+pins the transitive arithmetic implementation to the patched version for
+[RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620.html).
+No direct curve API is used. Standard-library or existing hash/ZIP dependencies
+cannot supply reviewed Ed25519 signing/verification; cryptography is delegated
+to the backend selected by Contract Closure CC-07, never implemented in NSL.
+
+[Upstream documentation](https://docs.rs/ed25519-dalek/3.0.0/ed25519_dalek/)
+and the downloaded exact sources were reviewed. Only raw 32-byte seed/public-key
+imports, raw 64-byte signatures, safe `Signer::sign` and `verify_strict` are used.
+No legacy, hazmat, batch, RNG, digest/prehash, PKCS#8, PEM or serde feature is
+enabled on the Ed25519 adapter. The resolved curve features are `digest` and
+`zeroize`; the former is upstream's internal SHA-512 arithmetic dependency,
+not a public NSL prehash API. Cargo's all-feature architecture guard rejects
+unified `legacy_compatibility`/`hazmat` features on either Dalek crate.
+
+The signing key's owned seed is zeroized by the enabled upstream feature.
+Borrowed caller input remains the caller's responsibility. The wrapper never
+exports private bytes, derives Debug for secret state, or exposes backend types.
+Dalek's SIMD implementations and proc-macro/build helpers include reviewed
+external unsafe code; NSL retains `forbid(unsafe_code)`. `rustc_version`/`semver`
+are build-time compiler discovery, and `fiat-crypto` is a target-cfg arithmetic
+alternative recorded by all-target metadata. The wrapper calls no filesystem,
+network, key generation or extraction API.
+
+On **2026-12-02**, OSV querybatch returned no advisory IDs for all nine exact
+new package versions. `crates/nsl-package/ed25519-dependency-review.json` records
+queries/results, provenance, versions, checksums, SPDX and resolved features.
+All prior **46 external package records** remain identical; there are now **55**.
+Preserve BSD-3-Clause notices/disclaimers, and the applicable MIT/Apache notices
+when choosing those alternatives for multi-licensed packages.
+
+| New package | Exact version | SPDX | Upstream |
+| --- | --- | --- | --- |
+| `curve25519-dalek` | `5.1.0` | `BSD-3-Clause` | [source](https://github.com/dalek-cryptography/curve25519-dalek/tree/main/curve25519-dalek) |
+| `curve25519-dalek-derive` | `0.1.1` | `MIT/Apache-2.0` | [source](https://github.com/dalek-cryptography/curve25519-dalek) |
+| `ed25519` | `3.0.0` | `Apache-2.0 OR MIT` | [source](https://github.com/RustCrypto/signatures) |
+| `ed25519-dalek` | `3.0.0` | `BSD-3-Clause` | [source](https://github.com/dalek-cryptography/curve25519-dalek/tree/main/ed25519-dalek) |
+| `fiat-crypto` | `0.3.0` | `MIT OR Apache-2.0 OR BSD-1-Clause` | [source](https://github.com/mit-plv/fiat-crypto) |
+| `rustc_version` | `0.4.1` | `MIT OR Apache-2.0` | [source](https://github.com/djc/rustc-version-rs) |
+| `semver` | `1.0.28` | `MIT OR Apache-2.0` | [source](https://github.com/dtolnay/semver) |
+| `signature` | `3.0.0` | `Apache-2.0 OR MIT` | [source](https://github.com/RustCrypto/traits) |
+| `subtle` | `2.6.1` | `BSD-3-Clause` | [source](https://github.com/dalek-cryptography/subtle) |
+
+Cargo.lock SHA-256 (also chained to the preserved R10-S01 review):
+
+```text
+b02eb4944347b31abd49bf3c8d68fd16932186c2c5e5ae5bb9eaab7fee02b462
+```

@@ -109,7 +109,17 @@ def check(workspace: Path) -> list[str]:
         cwd=workspace,
     )
     metadata = json.loads(output)
-    return sorted(dependency_violations(metadata) + unsafe_policy_violations(metadata))
+    return sorted(dependency_violations(metadata) + unsafe_policy_violations(metadata)
+                  + crypto_policy_violations(metadata))
+
+
+def crypto_policy_violations(metadata: dict) -> list[str]:
+    """Feature unification must never enable permissive or hazmat crypto APIs."""
+    crypto = {p["id"]: p["name"] for p in metadata["packages"]
+              if p["name"] in {"ed25519-dalek", "curve25519-dalek"}}
+    return [f"forbidden crypto feature: {crypto[node['id']]} / {feature}"
+            for node in metadata["resolve"]["nodes"] if node["id"] in crypto
+            for feature in sorted(set(node["features"]) & {"legacy_compatibility", "hazmat"})]
 
 
 def main() -> int:
