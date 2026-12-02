@@ -318,6 +318,8 @@ dependencies = [
  "nsl-contract",
  "nsl-core",
  "nsl-ir",
+ "nsl-package",
+ "nsl-trust",
  "nsl-write",
  "num-bigint",
  "sha2",

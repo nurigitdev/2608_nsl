@@ -27,6 +27,24 @@ impl fmt::Display for UtcInstantError {
 }
 impl std::error::Error for UtcInstantError {}
 impl UtcInstant {
+    /// Last microsecond in the Oracle's civil range, measured from 0001-01-01.
+    pub const MAX_ORDINAL_MICROSECONDS: i64 = 315_537_897_599_999_999;
+    pub fn ordinal_microseconds(self) -> i64 {
+        let year = i64::from(self.year) - 1;
+        let mut days = 365 * year + year / 4 - year / 100 + year / 400;
+        let before = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+        days += before[usize::from(self.month - 1)] + i64::from(self.day) - 1;
+        if self.month > 2
+            && self.year.is_multiple_of(4)
+            && (!self.year.is_multiple_of(100) || self.year.is_multiple_of(400))
+        {
+            days += 1;
+        }
+        (((days * 24 + i64::from(self.hour)) * 60 + i64::from(self.minute)) * 60
+            + i64::from(self.second))
+            * 1_000_000
+            + i64::from(self.microsecond)
+    }
     pub fn new(
         year: u16,
         month: u8,

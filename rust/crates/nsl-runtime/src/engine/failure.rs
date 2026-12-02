@@ -22,6 +22,7 @@ pub enum RuntimeTerminalKind {
     ContractEncoding(nsl_contract::ContractEncodingError),
     Encoding(ResultEncodingError),
     Contract(String),
+    Trust(nsl_trust::TrustPreflightError),
     Cancelled,
 }
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -60,6 +61,7 @@ impl fmt::Display for RuntimeTerminalError {
             | RuntimeTerminalKind::ContractEncoding(_) => "runtime encoding limit or model failure",
             RuntimeTerminalKind::Contract(_) => "invalid controlled execution request",
             RuntimeTerminalKind::Cancelled => "runtime execution cancelled",
+            RuntimeTerminalKind::Trust(_) => "runtime trust preflight rejected execution",
         })
     }
 }

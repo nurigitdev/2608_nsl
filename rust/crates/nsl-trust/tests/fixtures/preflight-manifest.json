@@ -1,0 +1,18 @@
+{
+  "slice": "R10-S05",
+  "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+  "oracle_lock_sha256": "0fa65de90dd3fb1742e51754615cd14bfab371128e92338d985191648d1d37ce",
+  "cases": 83,
+  "independent_archive_generations": 2,
+  "identical_bytes_and_sha256": true,
+  "approved_difference": {
+    "id": "expiry-overflow",
+    "oracle": "OverflowError without reason_code",
+    "rust": "typed ExpiryOverflow at $.trust.verified_at without reason_code",
+    "approval": "User approved preserving Oracle and typed overflow termination in R10-S05"
+  },
+  "files": {
+    "generate_preflight.py": "8be4aa85403ac1dcae6cfed8584ef1e44ba799be0465fdd38dd46fe71a80997a",
+    "preflight-oracle.tsv": "b86fbd12784465a6e1cb02b6fc52742cb2cde6ad222b6e649e078d6c53968af7"
+  }
+}

@@ -16,8 +16,8 @@ pub struct ControlledWriteServices<'a> {
     pub outcomes: &'a dyn WriteOutcomeEvidencePort,
     pub verification: Option<&'a dyn PostWriteVerificationPort>,
 }
-/// Explicit trusted host snapshot. R10 package authentication remains host-owned;
-/// these fields cannot replace approval, current policy or durable receipts.
+/// Explicit host readiness snapshot. trust_valid may conservatively deny, but
+/// cannot replace R10 verified artifact/profile admission or mint trust.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct ControlledHostEvidence {
     pub trust_valid: bool,

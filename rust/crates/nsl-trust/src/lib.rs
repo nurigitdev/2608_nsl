@@ -1,4 +1,6 @@
 #![forbid(unsafe_code)]
+mod preflight;
+pub use preflight::*;
 
 use nsl_core::{PayloadHash, UtcInstant, ValueData, ensure_no_credential_material};
 use nsl_ir::{NsoCodec, NsoCodecError, NsoLimits, SkillObject, artifact_sha256};

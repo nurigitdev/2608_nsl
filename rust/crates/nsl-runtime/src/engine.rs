@@ -3,7 +3,9 @@ mod controlled;
 pub use controlled::*;
 mod failure;
 mod privacy;
+mod trust;
 pub use failure::*;
+pub use trust::RuntimeTrustConfiguration;
 
 use crate::*;
 use nsl_contract::ToolContractCatalog;
@@ -44,6 +46,7 @@ pub struct RuntimeEngine<'a> {
     measurements: &'a dyn ToolMeasurementSink,
     options: RuntimeOptions,
     debug: Option<&'a dyn ProtectedRuntimeDebugSink>,
+    trust: Option<RuntimeTrustConfiguration>,
 }
 impl<'a> RuntimeEngine<'a> {
     pub fn new(
@@ -60,6 +63,7 @@ impl<'a> RuntimeEngine<'a> {
             measurements,
             options,
             debug: None,
+            trust: None,
         }
     }
     pub fn with_protected_debug_sink(mut self, sink: &'a dyn ProtectedRuntimeDebugSink) -> Self {
@@ -166,6 +170,8 @@ impl<'a> RuntimeEngine<'a> {
                 .check_deadline()
                 .map_err(StatementExecutionError::from)?;
             self.preflight(&skill, prefix_end.is_some())?;
+            self.validate_trust(&skill, ctx.tenant_id(), None)
+                .map_err(RuntimeTerminalKind::Trust)?;
             // Oracle evaluates these canonical hashes even with a null audit sink.
             for values in [ctx.request().inputs(), ctx.request().runtime_context()] {
                 tool_result_hash(

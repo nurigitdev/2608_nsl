@@ -454,3 +454,20 @@ frozen build verify the graph. Cargo.lock SHA-256:
 ```text
 d7eb94143bbf23619872277b7a8d5907ada4afb72adc5c51802e7dbd80be44de
 ```
+
+
+## R10-S05 Runtime preflight graph
+
+Runtime adds the permitted production edge to nsl-trust and a development-only
+nsl-package edge for real signed regression setup. Trust/Package have no Runtime
+reverse dependency. Core adds an integer UTC civil-microsecond getter with no
+new dependency. All **55 external package records, checksums and resolved features**
+remain unchanged. The R10-S04 review is preserved and chained by
+`crates/nsl-trust/preflight-dependency-review.json`. The former live crypto report
+is preserved separately; all 145 case outcome records are unchanged and only the
+current lock input digest is updated. Locked checks, guards, Clippy, regression,
+doc tests and frozen build verify the graph. Cargo.lock SHA-256:
+
+```text
+693333d0f67a39c7f623ba1b5b206f8878fae3377c2a3d5657c874a94ca2cddd
+```

@@ -47,6 +47,8 @@ impl RuntimeEngine<'_> {
         }
         let ctx = &mut execution.context;
         let skill = ctx.skill_arc();
+        self.validate_trust(&skill, ctx.tenant_id(), Some(o.now))
+            .map_err(|e| RuntimeTerminalError::capture(RuntimeTerminalKind::Trust(e), ctx))?;
         let plan = Plan::new(&skill)?;
         self.preflight(&skill, true).map_err(boundary)?;
         ctx.guard()

@@ -1,5 +1,26 @@
 use nsl_core::{UtcInstant, UtcInstantError};
 #[test]
+fn ordinal_microseconds_preserve_leap_rules_and_range_without_rounding() {
+    let micros = |s: &str| s.parse::<UtcInstant>().unwrap().ordinal_microseconds();
+    assert_eq!(micros("0001-01-01T00:00:00Z"), 0);
+    assert_eq!(
+        micros("9999-12-31T23:59:59.999999Z"),
+        UtcInstant::MAX_ORDINAL_MICROSECONDS
+    );
+    for (from, to, days) in [
+        ("1900-02-28T00:00:00Z", "1900-03-01T00:00:00Z", 1),
+        ("2000-02-28T00:00:00Z", "2000-03-01T00:00:00Z", 2),
+        ("2024-02-28T00:00:00Z", "2024-03-01T00:00:00Z", 2),
+        ("0001-12-31T00:00:00Z", "0002-01-01T00:00:00Z", 1),
+    ] {
+        assert_eq!(micros(to) - micros(from), days * 86_400_000_000);
+    }
+    assert_eq!(
+        micros("2026-12-01T23:59:59.999999Z") + 1,
+        micros("2026-12-02T00:00:00Z")
+    );
+}
+#[test]
 fn utc_civil_and_fraction_boundaries_reject_invalid_fields_without_panics() {
     for (year, month, day, hour, minute, second, micro) in [
         (0, 1, 1, 0, 0, 0, 0),

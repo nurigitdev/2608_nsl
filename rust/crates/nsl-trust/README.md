@@ -112,3 +112,78 @@ Oracle archive (no pytest invocation):
 `dependency-review.json` binds this Slice's lock and preceding review. All 55
 external package records/features remain unchanged; no new crypto implementation
 or dependency version was introduced.
+
+
+## R10-S05 — Runtime preflight
+
+`ExecutionTrustProfile`, `TrustPreflightEvidence`, `TrustPreflightStatus`,
+`RuntimePreflightValidator`, `PreflightReason` and typed `TrustPreflightError`
+provide the frozen Oracle preflight model. Profiles own immutable validated
+specifications. Production requires all expected identities, publisher/key
+allowlists, explicit bounded age and no unsigned allowance. Version is pinned by
+the expected semantic/artifact hashes; status must be VERIFIED. Development and
+unsigned READ NOT_REQUIRED behavior preserve Oracle semantics.
+
+The validator rechecks bounded canonical artifact/hash and semantic identity,
+then ordered package/status/binding/policy/publisher/key/future/freshness rules.
+Normal rejections retain exact Oracle reason codes and safe messages. UTC civil
+microseconds preserve the 1µs-before/exact/after half-open expiry boundary.
+The approved year-9999 overflow returns a typed error at `$.trust.verified_at`
+with no reason/diagnostic code, preserving future-evidence precedence. NsoLimits
+remain explicit; resource exhaustion is also codeless and typed.
+
+Runtime's `with_trust(RuntimeTrustConfiguration::new(artifact, profile, checked_at))`
+accepts immutable Arc snapshots. It binds profile environment and tenant to the
+actual execution and requires the execution object to match the artifact.
+Production WRITE cannot rely on an old trust_valid boolean. Approval resume
+revalidates at the current explicit now before policy/reservation/storage/provider
+work. READ-only low-level APIs preserve their existing behavior. Rejected resume
+retains its context/evidence and cannot automatically retry. See the
+[security review](PREFLIGHT_SECURITY_REVIEW.md) for authority, ordering, typed
+bounds, allowlist compatibility and the canonical zero-budget regression detail.
+
+| Requirement | Status / Slice | Verification ID / evidence |
+| --- | --- | --- |
+| `NSL-RUST-TRUST-001/002/003/004` | IMPLEMENTED / R10-S05 | `R10-S05-IDENTITY`: signed production admission, canonical artifact/semantic/version identity, status, policy/publisher/key/current-profile binding. |
+| `NSL-RUST-TRUST-005/006/007` | IMPLEMENTED / R10-S05 | `R10-S05-RUNTIME`: actual tenant/environment bindings; explicit unsigned development; Production unsigned WRITE denied before tool effects. |
+| `NSL-RUST-TRUST-008/009/010` | IMPLEMENTED / R10-S05 | `R10-S05-ORACLE/EFFECTS`: safe evidence/errors, ordered frozen reasons/messages and zero policy/reservation/storage/WRITE calls on rejection. |
+| `NSL-RUST-QUAL-008/012/013` | IMPLEMENTED (Slice) / R10-S05 | `R10-S05-BOUNDS/INVENTORY`: temporal/resource/tamper tests, current-profile resume and unchanged external dependency graph. |
+
+The original corpus has **83 cases**: **82 ordinary matches** plus **one approved
+codeless overflow mapping**. It includes READ/WRITE/environment/unsigned policy
+matrices, profile blanks/credentials/age/set bounds, all identity reasons and safe
+messages, private object-tamper defenses, precedence and UTC/microsecond edges.
+Two independent exports of Oracle `28a949e` produce identical bytes and SHA-256.
+The old 145-case crypto report's outcomes remain unchanged; its R10-S04 version is
+preserved as `crypto-cross-language-r10-s04.json`. Only the current report's lock
+input digest changes for the internal Runtime/Trust dependency edges.
+
+Local Rust **1.99.1 / Edition 2024** passes locked metadata/check, fmt,
+all-target/all-feature Clippy with warnings denied, **342 tests**, **2 compile-fail
+doc tests**, architecture guard plus **14 tool tests**, and the frozen build.
+The pre-change 335-test regression was run before structural Runtime integration.
+Python's mandatory quality command ran **exactly once locally**: **2,391 passed**,
+statement **99.28%**, branch **98.11%**, with existing certification, readiness,
+traceability, architecture and performance checks. v0.1 CONDITIONAL findings stay
+unchanged. No Python source or frozen baseline/fingerprint was modified.
+
+Pinned `nightly-2026-11-15` retains the existing `crates/**/src/` executable-line
+aggregation for Rust statement coverage: **98.86%** (17,376/17,576), branch
+**98.07%** (2,444/2,492). No source/branch exclusion or aggregation rule changes.
+New private tamper test helpers live under tests; all new production code is in
+scope. The original 256 KiB stack and 16-level execution limits remain.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `preflight-oracle.tsv` | `b86fbd12784465a6e1cb02b6fc52742cb2cde6ad222b6e649e078d6c53968af7` |
+| `generate_preflight.py` | `8be4aa85403ac1dcae6cfed8584ef1e44ba799be0465fdd38dd46fe71a80997a` |
+| Cargo.lock | `693333d0f67a39c7f623ba1b5b206f8878fae3377c2a3d5657c874a94ca2cddd` |
+| Current crypto report | `b237ad349db02d4041e51c7f5ad9da7608cc0ec097cdd8296cb94447b64d5c61` |
+
+`preflight-dependency-review.json` chains the current lock to the preserved R10-S04
+review. All 55 external package records/features remain unchanged. Regeneration
+uses the isolated Python 3.12 Oracle archive, without a pytest invocation:
+
+```bash
+.venv/bin/python -I -B rust/crates/nsl-trust/tests/fixtures/generate_preflight.py "$oracle_dir"
+```

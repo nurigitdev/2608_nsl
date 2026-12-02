@@ -3,6 +3,7 @@ mod expression_support;
 mod read_support;
 mod support;
 mod tool_support;
+mod trust_support;
 use engine_support as h;
 use expression_support::arr;
 use nsl_runtime::*;
@@ -37,6 +38,9 @@ fn full_read_and_pre_write_results_semantic_views_requests_measurements_and_orde
         };
         let mut engine =
             RuntimeEngine::new(&catalog, &provider, &auth, &measurements, h::options(f[14]));
+        if f[2] == "prefix" {
+            engine = trust_support::attach(engine, &s, &req.security_context().principal.tenant_id);
+        }
         if f[18] != "off" {
             engine = engine.with_protected_debug_sink(&debug);
         }
@@ -135,6 +139,11 @@ fn approved_recursive_admission_and_statement_exceptions_precede_effects() {
             &measurements,
             h::options("production"),
         );
+        let engine = if f[2] == "prefix" {
+            trust_support::attach(engine, &skill, &req.security_context().principal.tenant_id)
+        } else {
+            engine
+        };
         let oracle = support::decode(f[20]);
         let result = rt.block_on(async {
             if f[2] == "prefix" {

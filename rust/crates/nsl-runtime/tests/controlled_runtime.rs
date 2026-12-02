@@ -5,6 +5,7 @@ mod guard_support;
 mod invocation_support;
 #[path = "../../nsl-write/tests/support/mod.rs"]
 mod support;
+mod trust_support;
 use controlled_support as h;
 use nsl_core::*;
 use nsl_runtime::*;
@@ -203,7 +204,7 @@ fn prefix_admission_validation_limits_and_suspension_bindings_fail_before_public
     "no-check"=>s.body.retain(|n|!matches!(n.kind,nsl_ir::StatementKind::Check{..})),_=>{}
    }
    if mode=="no-check" {s.semantic_hash=s.compute_semantic_sha256_with_limits(h::rt_options().nso_limits).unwrap();}
-   let tools=h::tools(&base,&catalog,mode);let engine=RuntimeEngine::new(&catalog,&tools,&auth,&sink,h::rt_options());let mut limits=snapshot(limits());
+   let tools=h::tools(&base,&catalog,mode);let engine=trust_support::attach(RuntimeEngine::new(&catalog,&tools,&auth,&sink,h::rt_options()),&s,"tenant-finance");let mut limits=snapshot(limits());
    if mode=="canonical-limit" {limits.canonical.canonical.max_bytes=0;}
    if mode=="metadata-limit" {limits.metadata.max_nodes=0;}
    let checkpoints=if mode=="checkpoint-limit" {CheckpointCoordinator::for_oracle(CheckpointLimits{outer:JsonLimits{max_nodes:0,..limits.canonical.canonical},state:limits.canonical.canonical,max_decimal_bytes:100_000})}else{h::checkpoint()};
@@ -214,7 +215,7 @@ fn prefix_admission_validation_limits_and_suspension_bindings_fail_before_public
     Err(e)=>{assert!(!matches!(mode,"no-check"|"check-fail"|"unauthorized"),"{mode}: {e}");assert!(e.detail_code().is_none());assert!(std::error::Error::source(&e).is_none());assert!(!format!("{e:?} {e}").contains("EXPENSE-TRAVEL"));}
    }
   }
-  let tools=h::tools(&base,&catalog,"normal");let engine=RuntimeEngine::new(&catalog,&tools,&auth,&sink,h::rt_options());
+  let tools=h::tools(&base,&catalog,"normal");let engine=trust_support::attach(RuntimeEngine::new(&catalog,&tools,&auth,&sink,h::rt_options()),&h::skill(&base),"tenant-finance");
   let mut p=engine.prepare_controlled(h::skill(&base),h::request(&base,"normal"),&clock,&h::checkpoint(),snapshot(limits())).await.unwrap();
   let pre=PreWriteEvidence::new(p.result().validation.clone().unwrap());let ports=h::Ports::new(base.clone(),"normal");
   for field_name in ["write_node_id","tool_id","approval_id","payload_hash","write_intent_hash"] {
@@ -278,9 +279,14 @@ fn corpus_manifest_pins_both_deterministic_files_and_original_oracle() {
     }
 }
 #[test]
-fn suffix_emit_budget_zero_one_two_and_original_not_requested_keep_real_commit() {
+fn suffix_emit_positive_budgets_and_original_not_requested_keep_real_commit() {
     let rt = runtime();
-    for mode in ["emit-0", "emit-1", "emit-2", "not-requested"] {
+    // Zero is not a valid NSO declared budget. The new signed admission path,
+    // like the frozen Oracle encoder, rejects it before execution can begin.
+    let mut zero = (*h::skill(&h::base())).clone();
+    zero.limits.emitted_rows = 0.into();
+    assert!(trust_support::signed(&zero).is_err());
+    for mode in ["emit-1", "emit-2", "not-requested"] {
         let (e, ports) = rt.block_on(run(mode));
         assert!(e.failure().is_none(), "{mode}: {:?}", e.failure());
         let result = e.result().unwrap();

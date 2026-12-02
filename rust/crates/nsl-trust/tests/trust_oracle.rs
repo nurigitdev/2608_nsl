@@ -453,7 +453,10 @@ fn inventory_preserves_original_oracle_and_prior_live_observations() {
     let review = json(include_bytes!("../dependency-review.json"));
     assert_eq!(
         s(at(&review, "cargo_lock_sha256")),
-        sha(include_bytes!("../../../Cargo.lock"))
+        s(at(
+            &json(include_bytes!("../preflight-dependency-review.json")),
+            "previous_cargo_lock_sha256"
+        ))
     );
     assert_eq!(
         at(&review, "previous_cargo_lock_sha256"),

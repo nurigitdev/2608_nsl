@@ -64,7 +64,16 @@ pub async fn run_fault(
     let tools = h::tools(&b, &catalog, mode);
     let auth = StaticReadAuthorizer::default();
     let sink = NullToolMeasurementSink;
-    let engine = RuntimeEngine::new(&catalog, &tools, &auth, &sink, h::rt_options());
+    let mut initial_options = h::rt_options();
+    if mode == "r10-dev-unsigned" {
+        initial_options.environment = RuntimeEnvironment::Development;
+    }
+    let engine = crate::trust_support::attach_mode(
+        RuntimeEngine::new(&catalog, &tools, &auth, &sink, initial_options),
+        &skill,
+        "tenant-finance",
+        if mode == "r10-dev-unsigned" { mode } else { "" },
+    );
     let checkpoints = h::checkpoint();
     let clock = h::Clock;
     let mut prefix = engine
@@ -211,10 +220,18 @@ pub async fn run_fault(
     }
     let late_catalog = h::catalog(&late_base);
     let mut options = h::rt_options();
+    if mode == "r10-dev-unsigned" {
+        options.environment = RuntimeEnvironment::Development;
+    }
     if mode == "preflight-limit" {
         options.nso_limits.max_bytes = 0;
     }
-    let runner = RuntimeEngine::new(&late_catalog, &tools, &auth, &sink, options);
+    let runner = crate::trust_support::attach_mode(
+        RuntimeEngine::new(&late_catalog, &tools, &auth, &sink, options),
+        &skill,
+        "tenant-finance",
+        mode,
+    );
     let cancellation = WriteCancellationSignal::default();
     let trace_refs = ["trace-voucher:0063".into()];
     let output = runner.execute_approved(

@@ -1583,3 +1583,30 @@ exclusions or embedded-unit-test aggregation changed, and test-harness lines
 remain outside production coverage. Rust/Python are separate measurements.
 Cargo.lock SHA-256 remains
 `294e934fa954969fc16f4b1d9d2d345dd0e671d5749de669b1db8d799ff0f1ce`.
+
+
+## R10-S05 Runtime trust admission
+
+`RuntimeTrustConfiguration` owns Arc snapshots of a verified Skill Artifact and
+ExecutionTrustProfile plus an explicit UTC check time. `RuntimeEngine::with_trust`
+installs it. Structural admission and principal authorization keep their earlier
+order; current artifact/profile admission precedes binding/statement/tool work.
+Production WRITE requires signed package evidence; development unsigned WRITE
+requires an explicit matching development profile. Profile tenant/environment and
+the complete execution SkillObject are bound to the configured artifact. Resume
+uses current ControlledWriteOptions.now, and cannot substitute an initial check
+time or the old trust_valid readiness boolean for proof. A false readiness flag
+can still conservatively deny. No error gains automatic WRITE retry authority.
+
+Typed trust failures are retained in RuntimeTerminalKind::Trust; normal trust
+reason codes stay on the component error. Environment binding, explicit resource
+limits and approved expiry overflow are codeless typed failures. Result/IR wire
+fields are unchanged. READ-only unconfigured execution remains compatible.
+
+The 83-case frozen Oracle preflight corpus, provider/storage/policy spies and
+legacy READ/pre-WRITE/full Controlled WRITE corpus pass. Tests now supply actual
+signed synthetic admission for valid production WRITE scenarios. Canonical NSO
+zero declared budgets are rejected before admission as in the Oracle; statement
+resource-boundary and positive suffix commit tests remain. See
+[Trust evidence and validation](../nsl-trust/README.md) and its security review for
+traceability, validation totals, coverage and the single approved overflow mapping.

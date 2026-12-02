@@ -5,6 +5,7 @@ mod guard_support;
 mod invocation_support;
 #[path = "../../nsl-write/tests/support/mod.rs"]
 mod support;
+mod trust_support;
 use controlled_support as h;
 use nsl_core::*;
 use nsl_runtime::*;
