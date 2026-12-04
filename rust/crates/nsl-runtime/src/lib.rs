@@ -13,6 +13,7 @@ mod read;
 mod resource;
 mod result;
 mod security;
+mod snapshot_access;
 mod statement;
 mod tool_execution;
 mod tool_measurement;

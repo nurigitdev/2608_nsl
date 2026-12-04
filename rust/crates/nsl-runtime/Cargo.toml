@@ -6,6 +6,7 @@ rust-version.workspace = true
 publish.workspace = true
 
 [dependencies]
+nsl-audit = { path = "../nsl-audit" }
 nsl-core = { path = "../nsl-core" }
 nsl-ir = { path = "../nsl-ir" }
 nsl-contract = { path = "../nsl-contract" }

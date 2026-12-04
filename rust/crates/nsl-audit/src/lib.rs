@@ -3,6 +3,8 @@ mod data;
 mod event;
 mod input;
 mod recorder;
+mod snapshot;
+mod snapshot_time;
 pub use data::{nsl_value_hash, value_hash};
 pub use event::{AuditCorrelation, AuditEvent, AuditEventFields, AuditPrincipal};
 pub use input::{AuditInput, redact_data};
@@ -10,6 +12,11 @@ use nsl_core::{DataClassification, Integer, JsonLimits, ValueData};
 pub use recorder::{
     AuditPolicy, AuditRecorder, AuditSink, AuditSinkError, AuditSnapshotEvidence, InMemoryAuditSink,
 };
+pub use snapshot::{
+    DevelopmentInMemorySnapshotStore, SnapshotError, SnapshotErrorKind, SnapshotOperation,
+    SnapshotPrincipal, SnapshotRef, SnapshotResult, SnapshotStore, SnapshotValue,
+};
+pub use snapshot_time::{SnapshotClock, SnapshotTime};
 use std::fmt;
 
 pub const AUDIT_SCHEMA_VERSION: &str = "1.1";

@@ -70,6 +70,9 @@ jobs:
       - name: Run the audit Oracle compatibility gate
         run: cargo test --locked -p nsl-audit --test audit_oracle -- --nocapture
 
+      - name: Run the snapshot Oracle compatibility gate
+        run: cargo test --locked -p nsl-runtime --test snapshot_oracle -- --nocapture
+
       - name: Run the bounded package security and fuzz gate
         run: cargo test --locked -p nsl-package --test package_security -- --nocapture
 

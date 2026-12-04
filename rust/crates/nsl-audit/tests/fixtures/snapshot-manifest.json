@@ -1,0 +1,18 @@
+{
+  "slice": "R11-S02",
+  "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+  "oracle_lock_sha256": "0fa65de90dd3fb1742e51754615cd14bfab371128e92338d985191648d1d37ce",
+  "cases": 156,
+  "ordinary_cases": 147,
+  "approved_differences": {
+    "snapshot-clock-awareness": 1,
+    "snapshot-put-atomicity": 8
+  },
+  "approval": "User approved real-offset clock validation, typed expiry overflow, and counter/record preservation on failed put; valid fixed offsets retained",
+  "independent_archive_generations": 2,
+  "identical_bytes_and_sha256": true,
+  "files": {
+    "generate_snapshot.py": "2e61e1cecabf93acce4f6e50cd7a1d10a3a18e9f1c525688d8d6537a3ac57adc",
+    "snapshot-oracle.tsv": "cf28f4f42ccddc3274aecfda222aaa64d12c1cdf1ba817082c11139741b4d6c7"
+  }
+}

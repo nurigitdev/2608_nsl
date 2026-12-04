@@ -686,7 +686,10 @@ fn dependency_chain_and_previous_security_crypto_outcomes_remain_unchanged() {
     let review = json(include_bytes!("../dependency-review.json"));
     assert_eq!(
         s(at(&review, "cargo_lock_sha256")),
-        hex(&Sha256::digest(include_bytes!("../../../Cargo.lock")))
+        s(at(
+            &json(include_bytes!("../snapshot-dependency-review.json")),
+            "previous_cargo_lock_sha256"
+        ))
     );
     assert_eq!(
         s(at(&review, "previous_cargo_lock_sha256")),

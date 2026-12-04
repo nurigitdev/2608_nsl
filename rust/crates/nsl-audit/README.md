@@ -1,5 +1,11 @@
 # Canonical audit evidence — R11-S01
 
+The [R11-S02 Snapshot contract](SNAPSHOT_CONTRACT.md) adds the store/clock/reference
+ports and a clearly named development memory implementation, with a Runtime
+adapter for current principal validation. The R11-S01 evidence below records that
+Slice's original state; R11-S02 retains the same audit outcomes and both approved
+audit rejection policies.
+
 `nsl-audit` provides `AuditEvent`, exact hash material, independent event
 verification/decoding, `AuditSink` and `AuditRecorder`. It depends on Core and the
 already pinned, default-features-disabled `sha2` 0.11.1. It does not depend on

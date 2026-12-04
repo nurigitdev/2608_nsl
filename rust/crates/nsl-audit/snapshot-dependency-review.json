@@ -1,0 +1,8 @@
+{
+  "slice": "R11-S02",
+  "external_package_count": 55,
+  "external_package_records_unchanged": true,
+  "previous_cargo_lock_sha256": "900ef5a1fb9287df1ae9c61ca4be73e72bb7a10d692de396efd608e460d6f6c3",
+  "cargo_lock_sha256": "953719b02d9582292cee7f6b79655c5e9e5e41b969db96bd60e6ee120b0ddfb5",
+  "change": "Runtime -> Audit principal adapter; Snapshot contract remains independent of Runtime; external versions/checksums/features unchanged"
+}

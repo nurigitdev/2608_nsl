@@ -319,6 +319,7 @@ version = "0.2.1"
 name = "nsl-runtime"
 version = "0.2.1"
 dependencies = [
+ "nsl-audit",
  "nsl-contract",
  "nsl-core",
  "nsl-ir",
