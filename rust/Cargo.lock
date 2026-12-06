@@ -314,6 +314,14 @@ dependencies = [
 [[package]]
 name = "nsl-replay"
 version = "0.2.1"
+dependencies = [
+ "nsl-audit",
+ "nsl-contract",
+ "nsl-core",
+ "nsl-ir",
+ "nsl-runtime",
+ "tokio",
+]
 
 [[package]]
 name = "nsl-runtime"

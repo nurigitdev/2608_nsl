@@ -1,0 +1,21 @@
+{
+  "slice": "R11-S03",
+  "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+  "oracle_lock_sha256": "0fa65de90dd3fb1742e51754615cd14bfab371128e92338d985191648d1d37ce",
+  "independent_git_archives": 2,
+  "identical_bytes_and_sha256": true,
+  "case_count": 215,
+  "case_counts": {
+    "approved-record-rejection": 8,
+    "comparison": 15,
+    "pipeline": 12,
+    "record": 168,
+    "replay": 12
+  },
+  "ordinary_oracle_cases": 207,
+  "approved_rejection_order_cases": 8,
+  "files": {
+    "generate_replay.py": "c3d679270424f78cb580091152de32f5dad3850e52ba6244fdaa153726385fcb",
+    "replay-oracle.jsonl": "8a846420f08ba3b7520e2c82e320dedb4206ac2a141def54dc82863ec70eafe5"
+  }
+}

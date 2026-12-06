@@ -11,6 +11,11 @@ PACKAGES = ("nsl-core", "nsl-ir", "nsl-compiler", "nsl-runtime", "nsl-source", "
 
 
 class ArchitectureGuardTests(unittest.TestCase):
+    def test_replay_composes_runtime_without_reversing_the_dependency(self):
+        self.workspace({"nsl-runtime": '[dependencies]\nnsl-replay = {path = "../nsl-replay"}\n'})
+        self.lock()
+        self.assertEqual(check(self.root), ["forbidden dependency: nsl-runtime -> nsl-replay"])
+
     def test_source_and_compiler_cannot_reach_audit(self):
         owners = ("nsl-source", "nsl-compiler")
         self.workspace({owner: '[dependencies]\nnsl-audit = {path = "../nsl-audit"}\n' for owner in owners})

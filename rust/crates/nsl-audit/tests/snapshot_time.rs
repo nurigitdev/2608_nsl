@@ -175,7 +175,10 @@ fn snapshot_inventory_keeps_original_oracle_and_dependency_review_chain() {
     let review = json(include_bytes!("../snapshot-dependency-review.json"));
     assert_eq!(
         field(review.clone(), "cargo_lock_sha256"),
-        sha(include_bytes!("../../../Cargo.lock"))
+        field(
+            json(include_bytes!("../../nsl-replay/dependency-review.json")),
+            "previous_cargo_lock_sha256"
+        )
     );
     assert_eq!(
         field(review, "previous_cargo_lock_sha256"),
