@@ -65,7 +65,7 @@ jobs:
       - name: Run workspace tests
         run: |
           cargo test --locked --workspace --all-targets
-          cargo test --locked --doc -p nsl-audit -p nsl-package -p nsl-trust -p nsl-replay
+          cargo test --locked --doc -p nsl-audit -p nsl-package -p nsl-trust -p nsl-replay -p nsl-integration
 
       - name: Run the audit Oracle compatibility gate
         run: cargo test --locked -p nsl-audit --test audit_oracle -- --nocapture
@@ -96,6 +96,9 @@ jobs:
 
       - name: Run the R11 Audit and Replay exit gate
         run: python -I -B tools/check_audit_replay.py --oracle-repository target/r10-s03-oracle --output ../test/r11-s05-exit-report.json
+
+      - name: Run the integration wire Oracle and result security gate
+        run: python -I -B tools/check_wire.py --oracle-repository target/r10-s03-oracle --output ../test/r12-s01-wire-report.json
 
       - name: Run the live cross-language crypto gate
         run: python -I -B tools/check_crypto.py --oracle-repository target/r10-s03-oracle --output ../test/r10-s03-crypto-report.json

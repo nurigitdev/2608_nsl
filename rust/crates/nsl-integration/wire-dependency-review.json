@@ -1,0 +1,16 @@
+{
+  "slice": "R12-S01",
+  "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+  "previous_cargo_lock_sha256": "ea67b8a986e5ae26dc0e8386385c07a31b2ae5df2324abc13ac8b214920e8bec",
+  "current_cargo_lock_sha256": "ea67b8a986e5ae26dc0e8386385c07a31b2ae5df2324abc13ac8b214920e8bec",
+  "production_dependencies": ["nsl-core", "nsl-runtime"],
+  "promoted_from_existing_development_dependencies": true,
+  "new_external_packages": [],
+  "external_package_records_unchanged": true,
+  "external_package_count": 55,
+  "workspace_direction": "Integration composes existing exact value/security/runtime models; lower layers do not depend on Integration",
+  "forbidden_reachable_workspace_crates": ["nsl-compiler", "nsl-source", "nsl-replay"],
+  "business_io": "none; codec only",
+  "wire_crypto_representations": "none; no new signing or verification API",
+  "historical_crypto_and_security_evidence": "unchanged because Cargo.lock and reviewed external packages are byte-identical"
+}

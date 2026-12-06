@@ -121,3 +121,7 @@ rust/crates/nsl-replay/tests/fixtures/generate_write_replay.py text eol=lf
 rust/crates/nsl-replay/tests/fixtures/r11-gate-oracle.jsonl text eol=lf
 rust/crates/nsl-replay/tests/fixtures/generate_r11_gate.py text eol=lf
 rust/tools/check_audit_replay.py text eol=lf
+rust/crates/nsl-integration/tests/fixtures/generate_wire.py text eol=lf
+rust/crates/nsl-integration/tests/fixtures/wire-oracle.jsonl text eol=lf
+rust/tools/check_wire.py text eol=lf
+rust/crates/nsl-integration/tests/fixtures/probe_result_wire.py text eol=lf

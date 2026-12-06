@@ -1,0 +1,27 @@
+{
+  "slice": "R12-S01",
+  "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+  "oracle_lock_sha256": "0fa65de90dd3fb1742e51754615cd14bfab371128e92338d985191648d1d37ce",
+  "observations": {
+    "case_count": 368,
+    "case_counts": {
+      "context": 50,
+      "inputs": 50,
+      "job": 60,
+      "job-bytes": 7,
+      "policy": 26,
+      "principal": 42,
+      "progress": 67,
+      "progress-bytes": 7,
+      "provenance": 8,
+      "result": 51
+    },
+    "approved_result_rejections": 21
+  },
+  "files": {
+    "generate_wire.py": "eae99e873b44ca8c9e1a4c4dbeb6e7b8f261007a2f221400d8cecc13c7f32f16",
+    "wire-oracle.jsonl": "9041a5faab4261a995b463491325a1fd6a6c509786286117e548b9dede20e49c",
+    "probe_result_wire.py": "794972ee4fc34c966241488da464f42220948e15ac5b1aea9b54073d07672785",
+    "result-wire-finding.json": "010474d625d0000d8f1ca2f63786808f65aab8a6bc541e57ffc55c4c3b5bfbf2"
+  }
+}

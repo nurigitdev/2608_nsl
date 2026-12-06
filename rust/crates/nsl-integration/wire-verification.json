@@ -1,0 +1,133 @@
+{
+  "slice": "R12-S01",
+  "local_execution_date": "2026-12-07",
+  "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+  "stable_toolchain": "1.99.1",
+  "coverage_toolchain": "nightly-2026-11-15",
+  "wire_gate": {
+    "slice": "R12-S01",
+    "status": "PASS",
+    "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+    "case_count": 368,
+    "case_counts": {
+      "context": 50,
+      "inputs": 50,
+      "job": 60,
+      "job-bytes": 7,
+      "policy": 26,
+      "principal": 42,
+      "progress": 67,
+      "progress-bytes": 7,
+      "provenance": 8,
+      "result": 51
+    },
+    "approved_result_rejections": 21,
+    "independent_git_archives": 2,
+    "identical_bytes_and_sha256": true,
+    "corpus_sha256": "9041a5faab4261a995b463491325a1fd6a6c509786286117e548b9dede20e49c",
+    "original_reproduction_sha256": "010474d625d0000d8f1ca2f63786808f65aab8a6bc541e57ffc55c4c3b5bfbf2",
+    "cargo_lock_sha256": "ea67b8a986e5ae26dc0e8386385c07a31b2ae5df2324abc13ac8b214920e8bec",
+    "scope": "Job/Result/Progress wire codec; approved result-wide credential admission; no runner or worker"
+  },
+  "r11_exit_gate": {
+    "slice": "R11-S05",
+    "status": "PASS",
+    "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+    "scope": "Audit/Replay ports; native Runtime READ orchestration; recorded WRITE sessions",
+    "criteria": {
+      "audit_hash": "PASS",
+      "argument_identity": "PASS",
+      "result_identity": "PASS",
+      "mismatch_rejection": "PASS",
+      "unconsumed_rejection": "PASS",
+      "no_live_write": "PASS"
+    },
+    "case_count": 49,
+    "case_counts": {
+      "runtime": 42,
+      "write": 7
+    },
+    "protocol_rejection_cases": 28,
+    "false_match_regressions": 4,
+    "live_write_provider_calls": 0,
+    "independent_git_archives": 2,
+    "identical_bytes_and_sha256": true,
+    "corpus_sha256": "6fb0fc31ae450e5b0e8523d6524bd8f04ddc03f90be309aeca0a1856db4e64e3",
+    "component_observations": {
+      "audit": 216,
+      "snapshot": 156,
+      "read": 215,
+      "write": 111
+    },
+    "cargo_lock_sha256": "ea67b8a986e5ae26dc0e8386385c07a31b2ae5df2324abc13ac8b214920e8bec"
+  },
+  "approved_difference": {
+    "result_credential_rejection_cases": 21,
+    "rejected_before_public_wire_data_or_bytes": true,
+    "diagnostic_code": null,
+    "detector": "existing nsl-core credential rules; no new regex",
+    "error_value_or_backend_chain": false,
+    "immutable_detached_frames": true,
+    "current_python_changed": false
+  },
+  "rust_quality": {
+    "workspace_all_targets_passed": 405,
+    "compile_fail_doc_tests_passed": 7,
+    "tool_tests_passed": 24,
+    "metadata_locked": "PASS",
+    "architecture": "PASS",
+    "fmt": "PASS",
+    "clippy_all_targets_all_features": "PASS"
+  },
+  "python_quality": {
+    "local_invocations": 1,
+    "passed": 2391,
+    "statement_percent": 99.28,
+    "branch_percent": 98.11
+  },
+  "rust_coverage": {
+    "scope": "crates/**/src/**; existing LLVM executable-line statement proxy including inline unit tests",
+    "statement_covered": 20686,
+    "statement_total": 20935,
+    "statement_percent": 98.81,
+    "branch_covered": 2860,
+    "branch_total": 2916,
+    "branch_percent": 98.08,
+    "new_exclusions": [],
+    "normal_summary_export_exit": 0,
+    "mapping_diagnostic": {
+      "diagnostic_exit": -11,
+      "timeout_seconds": 10,
+      "timed_out": false,
+      "records": 117,
+      "unique_functions": [
+        "_RNvMNtNtCs59NDWDYfQlA_3zip6format5magicNtB2_5Magic5to_le",
+        "_RNvNtCs0ggrP4Q2tCt_9hashbrown4util8unlikely",
+        "_RNvXs7_NtNtCs59NDWDYfQlA_3zip6format6blocksNtB5_18ZipLocalEntryBlockNtB5_14FixedSizeBlock5to_le"
+      ],
+      "workspace_named_records": 0,
+      "used_for_metrics": false
+    }
+  },
+  "crypto_gate": {
+    "live_cases": 145,
+    "approved_differences": 4,
+    "report_sha256": "dd9c8253cc58dc45c71711af50f789f3476253fe467a67f93a0625fc4cc96daa",
+    "historical_outcomes_unchanged": true
+  },
+  "dependency_review": {
+    "cargo_lock_sha256": "ea67b8a986e5ae26dc0e8386385c07a31b2ae5df2324abc13ac8b214920e8bec",
+    "external_packages": 55,
+    "external_packages_and_lock_unchanged": true,
+    "production_local_crates": [
+      "nsl-core",
+      "nsl-runtime"
+    ]
+  },
+  "ci_required_on_final_commit": [
+    "Rust Quality Gate (ubuntu-latest)",
+    "Rust Quality Gate (windows-latest)",
+    "Quality Gate (Python 3.12 / Linux)",
+    "Quality Gate (Python 3.12 / Windows) including wheel"
+  ]
+}

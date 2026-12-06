@@ -1,10 +1,15 @@
+# Integration crate
+
+Current production API: [R12-S01 wire contracts](WIRE.md). The material below
+preserves the earlier R8-S05 development-only gate evidence.
+
 # R8-S05 — Pre-invocation safety gate
 
 R8-EXIT composes the native R8 boundaries against frozen Python Oracle
 **28a949ec96581cbdc52c8133527b23bb5b72ee0a**. The integration crate adds only
 **development** dependencies on the existing Core/IR/Contract/Runtime/WRITE
-workspace crates and reviewed SHA-256 package. Its production library remains
-empty. There is no business-provider, HTTP, SQL, filesystem-storage, commit-state
+workspace crates and reviewed SHA-256 package. At R8-S05 its production library remained
+empty; R12-S01 now adds the wire codec described above. There is no business-provider, HTTP, SQL, filesystem-storage, commit-state
 or post-WRITE verification implementation in this Slice.
 
 ## Required guard binding and approved difference

@@ -33,6 +33,7 @@ FORBIDDEN_WORKSPACE = {
     "nsl-source": {"nsl-audit", "nsl-replay"},
     "nsl-runtime": {"nsl-compiler", "nsl-source", "nsl-replay"},
     "nsl-replay": {"nsl-compiler", "nsl-source"},
+    "nsl-integration": {"nsl-compiler", "nsl-source", "nsl-replay"},
     "nsl-write": {"nsl-compiler", "nsl-runtime", "nsl-source"},
     "nsl-package": {"nsl-compiler", "nsl-runtime", "nsl-source", "nsl-write", "nsl-trust"},
     "nsl-trust": {"nsl-compiler", "nsl-runtime", "nsl-source", "nsl-write"},

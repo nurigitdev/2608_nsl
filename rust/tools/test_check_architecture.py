@@ -7,10 +7,23 @@ import unittest
 from check_architecture import WORKSPACE, check, crypto_policy_violations, dependency_violations
 
 
-PACKAGES = ("nsl-core", "nsl-ir", "nsl-compiler", "nsl-runtime", "nsl-source", "nsl-write", "bridge", "nsl-package", "nsl-trust", "nsl-audit", "nsl-replay")
+PACKAGES = ("nsl-core", "nsl-ir", "nsl-compiler", "nsl-runtime", "nsl-source", "nsl-write", "bridge", "nsl-package", "nsl-trust", "nsl-audit", "nsl-replay", "nsl-integration")
 
 
 class ArchitectureGuardTests(unittest.TestCase):
+    def test_integration_can_compose_runtime_without_a_compiler_edge(self):
+        self.workspace({"nsl-integration": '[dependencies]\nnsl-runtime = {path = "../nsl-runtime"}\n'})
+        self.lock()
+        self.assertEqual(check(self.root), [])
+
+    def test_integration_cannot_reach_compiler_through_an_adapter(self):
+        self.workspace({
+            "nsl-integration": '[dependencies]\nbridge = {path = "../bridge"}\n',
+            "bridge": '[dependencies]\nnsl-compiler = {path = "../nsl-compiler"}\n',
+        })
+        self.lock()
+        self.assertEqual(check(self.root), ["forbidden dependency: nsl-integration -> bridge -> nsl-compiler"])
+
     def test_replay_composes_runtime_without_reversing_the_dependency(self):
         self.workspace({"nsl-runtime": '[dependencies]\nnsl-replay = {path = "../nsl-replay"}\n'})
         self.lock()
