@@ -12,7 +12,7 @@
     "corpus_sha256": "8a846420f08ba3b7520e2c82e320dedb4206ac2a141def54dc82863ec70eafe5"
   },
   "rust_tests": {
-    "workspace_all_targets_passed": 380,
+    "workspace_all_targets_passed": 381,
     "compile_fail_doc_tests_passed": 4,
     "tool_tests_passed": 17,
     "clippy_all_targets_all_features": "PASS",
@@ -28,13 +28,12 @@
   },
   "rust_coverage": {
     "scope": "crates/**/src/**; existing LLVM executable-line statement proxy, including inline unit tests",
-    "statement_covered": 18987,
-    "statement_total": 19224,
+    "statement_covered": 18990,
+    "statement_total": 19227,
     "statement_percent": 98.77,
-    "branch_covered": 2649,
-    "branch_total": 2702,
+    "branch_covered": 2651,
+    "branch_total": 2704,
     "branch_percent": 98.04,
-    "fresh_independent_target_totals_identical": true,
     "new_exclusions": [],
     "llvm_mapping_warning_records": 99,
     "unique_external_mismatch_functions": [
@@ -45,11 +44,13 @@
     "workspace_function_mismatch_records": 0,
     "normal_summary_export_exit": 0,
     "diagnostic_dump_exit": -11,
-    "diagnostic_dump_used_for_metrics": false
+    "diagnostic_dump_used_for_metrics": false,
+    "isolated_target_and_profile_directory": true
   },
   "crypto_gate": {
     "live_case_count": 145,
     "prior_case_outcomes_unchanged": true,
     "approved_differences": 4
-  }
+  },
+  "blank_replay_execution_id_boundaries": 8
 }

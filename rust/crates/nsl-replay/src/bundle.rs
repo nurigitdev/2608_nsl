@@ -249,7 +249,11 @@ pub async fn replay_previous_execution(
     runtime: &ReplayRuntime<'_>,
     limits: ReplayLimits,
 ) -> ReplayResult<ReplayExecution> {
-    if request.execution_id.trim().is_empty() {
+    if request
+        .execution_id
+        .chars()
+        .all(|ch| ch.is_whitespace() || matches!(ch, '\u{1c}'..='\u{1f}'))
+    {
         return Err(error(ReplayErrorKind::Identity, "$.replay_execution_id"));
     }
     if bundle.semantic_hash != skill.semantic_hash.as_str() {

@@ -85,7 +85,7 @@ with a change flag; version changes alone do not reject replay.
 | NSL-RUST-REPLAY-005 | IMPLEMENTED for READ | `R11-S03-REJECT`: Extra/mismatched/unconsumed cases and current-principal denials; documented Oracle cursor behavior |
 | NSL-RUST-REPLAY-007 | IMPLEMENTED for READ | `R11-S03-REPORT`: Exact semantic results, call counts, differences and version-change flags |
 | NSL-RUST-REPLAY-001 / 006 | PARTIAL; READ evidence | `R11-S03-NO-LIVE-READ`: No live provider seam; provider counts unchanged by replay. Controlled WRITE remains R11-S04 |
-| NSL-RUST-AUD-003 / 005 | READ integration | `R11-S03-RECORD-BOUNDARY`: Contract classification validated before injected SnapshotStore access |
+| NSL-RUST-AUD-003 / 005 | PARTIAL; READ integration | `R11-S03-RECORD-BOUNDARY`: Contract classification validated before injected SnapshotStore access |
 
 The manifest binds **215 observations** from two independent `git archive`
 exports: **207 ordinary cases and 8 approved rejection-order differences**.
@@ -104,19 +104,19 @@ are added. The combined Audit/Replay exit gate remains R11-S05.
 ## Local verification result (2026-12-06)
 
 Pinned Rust 1.99.1 passed locked metadata, fmt, architecture guard (17 tool tests),
-Clippy and **380 workspace tests**, plus the existing **4 compile-fail doc tests**.
+Clippy and **381 workspace tests**, plus the existing **4 compile-fail doc tests**.
 The Python quality gate ran exactly once: **2,391 passed**, statement **99.28%**,
 branch **98.11%**. Live cross-language crypto remained **145 cases**, retaining
 all previous case outcomes and four approved differences.
 
 Rust coverage on pinned nightly-2026-11-15 is **98.77% statement proxy**
-(18,987 / 19,224 executable source lines) and **98.04% branches** (2,649 / 2,702).
+(18,990 / 19,227 executable source lines) and **98.04% branches** (2,651 / 2,704).
 The statement proxy uses the existing `crates/**/src/**` LLVM executable-line
 scope, including inline unit-test code as in prior Slices. It is not a native
 statement counter. The 99% statement goal remains 0.23 percentage points away;
 no source exclusions were added to reach these numbers.
 
-A fresh, independent target/profile directory reproduced the same totals.
+Final metrics use an isolated target/profile directory.
 LLVM's 99 mapping warnings identify only three external `zip`/`hashbrown`
 functions with no profile record (repeated across linked objects); these are
 outside the workspace-source metric scope. No `nsl-*` function appears in those
@@ -124,3 +124,7 @@ mismatch records. Normal summary export succeeded; the diagnostic `--dump`
 mode emitted those names and then crashed, so its output was not used to compute
 coverage. Counts come from the successful ordinary exports, not that diagnostic.
 See [verification.json](verification.json) for exact local evidence.
+
+Replay execution IDs follow Python `str.strip`, including U+001C–U+001F.
+Blank-ID admission is checked before snapshot access, even if the store would
+otherwise fail. Eight empty/Unicode-whitespace boundary cases assert this order.

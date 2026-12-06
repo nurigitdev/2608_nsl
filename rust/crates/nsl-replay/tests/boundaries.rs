@@ -886,3 +886,60 @@ fn oversized_provider_values_and_decimal_expansion_fail_before_store_calls() {
         assert!(rec.recorded_calls().unwrap().is_empty());
     }
 }
+
+#[test]
+fn oracle_control_character_whitespace_ids_fail_before_snapshot_access() {
+    let rt = rt();
+    let c = contract(ty("Int"), DataClassification::Confidential);
+    let catalog = catalog(c.clone());
+    let store = store();
+    let provider = DynamicProvider(Provider::new(result(&c, Value::Int(7.into()))));
+    let rec = RecordingToolExecutor::new(
+        &provider,
+        &catalog,
+        &store,
+        DataHandlingPolicy::default(),
+        limits(),
+    );
+    let skill = seed();
+    let original = live(&rt, skill.clone(), &catalog, &rec);
+    let bundle = create_replay_bundle(
+        &skill,
+        &execution_request(),
+        &original,
+        &rec,
+        &store,
+        REPLAY_RUNTIME_VERSION,
+        limits(),
+    )
+    .unwrap();
+    let denied = ExpiredStore(&store);
+    let environment = ReplayRuntime {
+        catalog: &catalog,
+        authorizer: &StaticReadAuthorizer::default(),
+        measurements: &InMemoryToolMeasurementSink::default(),
+        options: options(),
+    };
+    // Python str.strip includes these four C0 separators beyond Rust str.trim.
+    // An expired store proves that admission wins over any attempted snapshot read.
+    for execution_id in [
+        "", " ", "\u{1c}", "\u{1d}", "\u{1e}", "\u{1f}", "\u{85}", "\u{a0}",
+    ] {
+        let request = ReplayRequest {
+            execution_id,
+            ..replay_request()
+        };
+        let error = rt
+            .block_on(replay_previous_execution(
+                &bundle,
+                skill.clone(),
+                request,
+                &denied,
+                &environment,
+                limits(),
+            ))
+            .unwrap_err();
+        assert_eq!(error.kind, ReplayErrorKind::Identity);
+        assert_eq!(error.path, "$.replay_execution_id");
+    }
+}
