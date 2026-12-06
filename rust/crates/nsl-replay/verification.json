@@ -1,0 +1,55 @@
+{
+  "slice": "R11-S03",
+  "local_execution_date": "2026-12-06",
+  "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+  "stable_toolchain": "1.99.1",
+  "edition": 2024,
+  "coverage_toolchain": "nightly-2026-11-15",
+  "oracle_cases": {
+    "ordinary": 207,
+    "approved_rejection_order": 8,
+    "two_independent_archives_identical": true,
+    "corpus_sha256": "8a846420f08ba3b7520e2c82e320dedb4206ac2a141def54dc82863ec70eafe5"
+  },
+  "rust_tests": {
+    "workspace_all_targets_passed": 380,
+    "compile_fail_doc_tests_passed": 4,
+    "tool_tests_passed": 17,
+    "clippy_all_targets_all_features": "PASS",
+    "fmt": "PASS",
+    "metadata_locked": "PASS",
+    "architecture": "PASS"
+  },
+  "python_quality": {
+    "local_invocations": 1,
+    "passed": 2391,
+    "statement_percent": 99.28,
+    "branch_percent": 98.11
+  },
+  "rust_coverage": {
+    "scope": "crates/**/src/**; existing LLVM executable-line statement proxy, including inline unit tests",
+    "statement_covered": 18987,
+    "statement_total": 19224,
+    "statement_percent": 98.77,
+    "branch_covered": 2649,
+    "branch_total": 2702,
+    "branch_percent": 98.04,
+    "fresh_independent_target_totals_identical": true,
+    "new_exclusions": [],
+    "llvm_mapping_warning_records": 99,
+    "unique_external_mismatch_functions": [
+      "zip::format::magic::Magic::to_le",
+      "zip::format::blocks::ZipLocalEntryBlock::to_le",
+      "hashbrown::util::unlikely"
+    ],
+    "workspace_function_mismatch_records": 0,
+    "normal_summary_export_exit": 0,
+    "diagnostic_dump_exit": -11,
+    "diagnostic_dump_used_for_metrics": false
+  },
+  "crypto_gate": {
+    "live_case_count": 145,
+    "prior_case_outcomes_unchanged": true,
+    "approved_differences": 4
+  }
+}
