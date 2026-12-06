@@ -118,3 +118,6 @@ rust/crates/nsl-replay/tests/fixtures/replay-oracle.jsonl text eol=lf
 rust/crates/nsl-replay/tests/fixtures/generate_replay.py text eol=lf
 rust/crates/nsl-replay/tests/fixtures/write-replay-oracle.jsonl text eol=lf
 rust/crates/nsl-replay/tests/fixtures/generate_write_replay.py text eol=lf
+rust/crates/nsl-replay/tests/fixtures/r11-gate-oracle.jsonl text eol=lf
+rust/crates/nsl-replay/tests/fixtures/generate_r11_gate.py text eol=lf
+rust/tools/check_audit_replay.py text eol=lf

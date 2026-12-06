@@ -150,6 +150,7 @@ struct ReplayState {
 pub struct ReplayToolExecutor<'a> {
     calls: &'a [RecordedToolCall],
     snapshots: &'a dyn SnapshotStore,
+    catalog: Option<&'a ToolContractCatalog>,
     limits: ReplayLimits,
     state: Mutex<ReplayState>,
 }
@@ -162,6 +163,7 @@ impl<'a> ReplayToolExecutor<'a> {
         Self {
             calls,
             snapshots,
+            catalog: None,
             limits,
             state: Mutex::new(ReplayState {
                 index: 0,
@@ -169,6 +171,12 @@ impl<'a> ReplayToolExecutor<'a> {
                 last_error: None,
             }),
         }
+    }
+    /// The Runtime facade supplies its actual registered contracts. Standalone
+    /// callers still get identity, structured-value and result-hash validation.
+    pub fn with_catalog(mut self, catalog: &'a ToolContractCatalog) -> Self {
+        self.catalog = Some(catalog);
+        self
     }
     pub fn call_count(&self) -> ReplayResult<usize> {
         self.state
@@ -181,47 +189,139 @@ impl<'a> ReplayToolExecutor<'a> {
             .state
             .lock()
             .map_err(|_| error(ReplayErrorKind::State, "$.calls"))?;
+        if let Some(first) = &s.last_error {
+            return Err(first.clone());
+        }
         if s.index != self.calls.len() {
             return Err(error(ReplayErrorKind::Unconsumed, "$.calls"));
         }
         Ok(())
     }
-    /// Captures the protected port failure for orchestration after Runtime has
-    /// projected its user-safe TOOL_ERROR. Cursor advancement matches Oracle.
+    /// First protocol failure, shared by direct and ToolExecutionPort entry
+    /// points. A later success/error can never erase or replace it.
     pub fn last_error(&self) -> ReplayResult<Option<ReplayError>> {
         self.state
             .lock()
             .map(|s| s.last_error.clone())
             .map_err(|_| error(ReplayErrorKind::State, "$.calls"))
     }
+    fn complete(
+        &self,
+        result: ReplayResult<ToolResultEnvelope>,
+    ) -> ReplayResult<ToolResultEnvelope> {
+        let mut s = self
+            .state
+            .lock()
+            .map_err(|_| error(ReplayErrorKind::State, "$.calls"))?;
+        // A concurrent call can fail while this call is inside a foreign store.
+        if let Some(first) = &s.last_error {
+            return Err(first.clone());
+        }
+        if let Err(e) = &result {
+            s.last_error = Some(e.clone());
+        }
+        result
+    }
+    fn locate(index: usize, section: &str, e: ReplayError) -> ReplayError {
+        error(
+            e.kind,
+            &format!(
+                "$.calls[{index}]{section}{}",
+                e.path.trim_start_matches('$')
+            ),
+        )
+    }
+    fn restore(
+        &self,
+        index: usize,
+        expected: &RecordedToolCall,
+        request: &ToolCallRequest,
+    ) -> ReplayResult<ToolResultEnvelope> {
+        let at = |field: &str| {
+            error(
+                ReplayErrorKind::Invocation,
+                &format!("$.calls[{index}].{field}"),
+            )
+        };
+        if expected.tool_id != request.tool_id {
+            return Err(at("tool_id"));
+        }
+        if expected.tool_version != request.tool_version {
+            return Err(at("tool_version"));
+        }
+        let hash = argument_hash(request, self.limits).map_err(|e| Self::locate(index, "", e))?;
+        if expected.argument_hash != hash {
+            return Err(at("arguments"));
+        }
+        let contract = self
+            .catalog
+            .map(|c| {
+                c.resolve(&request.tool_id, &request.tool_version)
+                    .map_err(|_| at("contract"))
+            })
+            .transpose()?;
+        if let Some(c) = contract {
+            if c.capability().known() != Some(ToolCapability::Read) {
+                return Err(at("contract.capability"));
+            }
+            ToolContractValidator
+                .validate_request(request, c)
+                .map_err(|_| at("request"))?;
+        }
+        let stored = self
+            .snapshots
+            .get(&expected.result_ref, &request.principal)
+            .map_err(|e| Self::locate(index, ".snapshot", e.into()))?;
+        let mut result =
+            crate::envelope::decode(stored, self.limits).map_err(|e| Self::locate(index, "", e))?;
+        if result.tool_id != expected.tool_id {
+            return Err(at("result.tool_id"));
+        }
+        if result.tool_version != expected.tool_version {
+            return Err(at("result.tool_version"));
+        }
+        result.invocation_id = request.invocation_id.clone();
+        ToolContractValidator
+            .validate_result_structure(Some(&result), request)
+            .map_err(|_| at("result"))?;
+        if !tool_value_conforms_to_type(&result.value, &result.type_info) {
+            return Err(at("result.value"));
+        }
+        ToolContractValidator
+            .validate_result_hash(&result, self.limits.max_decimal_bytes)
+            .map_err(|_| at("result.result_hash"))?;
+        if let Some(c) = contract {
+            ToolContractValidator
+                .validate_result(&result, c)
+                .map_err(|_| at("result.contract"))?;
+        }
+        result.snapshot_ref = Some(expected.result_ref.snapshot_id.clone());
+        Ok(result)
+    }
     pub fn replay(&self, request: &ToolCallRequest) -> ReplayResult<ToolResultEnvelope> {
-        let expected = {
+        let index = {
             let mut s = self
                 .state
                 .lock()
                 .map_err(|_| error(ReplayErrorKind::State, "$.calls"))?;
+            // Attempts remain telemetry even after failure; no later cursor
+            // movement or snapshot access is permitted in a failed session.
             s.call_count = s.call_count.saturating_add(1);
-            let expected = self
-                .calls
-                .get(s.index)
-                .ok_or_else(|| error(ReplayErrorKind::ExtraCall, "$.calls"))?;
+            if let Some(first) = &s.last_error {
+                return Err(first.clone());
+            }
+            let index = s.index;
+            if index >= self.calls.len() {
+                let e = error(ReplayErrorKind::ExtraCall, &format!("$.calls[{index}]"));
+                s.last_error = Some(e.clone());
+                return Err(e);
+            }
+            // Preserve the Oracle's initial reservation/cursor order. Validity
+            // is now a separate invariant from exhaustion.
             s.index += 1;
-            expected
+            index
         };
-        if expected.tool_id != request.tool_id
-            || expected.tool_version != request.tool_version
-            || expected.argument_hash != argument_hash(request, self.limits)?
-        {
-            return Err(error(ReplayErrorKind::Invocation, "$.calls"));
-        }
-        let mut result = crate::envelope::decode(
-            self.snapshots
-                .get(&expected.result_ref, &request.principal)?,
-            self.limits,
-        )?;
-        result.invocation_id = request.invocation_id.clone();
-        result.snapshot_ref = Some(expected.result_ref.snapshot_id.clone());
-        Ok(result)
+        self.complete(self.restore(index, &self.calls[index], request))
     }
 }
 impl ToolExecutionPort for ReplayToolExecutor<'_> {
@@ -230,14 +330,7 @@ impl ToolExecutionPort for ReplayToolExecutor<'_> {
         request: &'a ToolCallRequest,
         _: CancellationSignal,
     ) -> ToolExecutionFuture<'a> {
-        Box::pin(async move {
-            self.replay(request).map_err(|e| {
-                if let Ok(mut state) = self.state.lock() {
-                    state.last_error = Some(e.clone());
-                }
-                port_error(e)
-            })
-        })
+        Box::pin(async move { self.replay(request).map_err(port_error) })
     }
 }
 

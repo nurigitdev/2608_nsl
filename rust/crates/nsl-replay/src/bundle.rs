@@ -260,7 +260,8 @@ pub async fn replay_previous_execution(
         return Err(error(ReplayErrorKind::Binding, "$.semantic_hash"));
     }
     let (inputs, context) = load_replay_inputs(bundle, snapshots, &request.principal, limits)?;
-    let tools = ReplayToolExecutor::new(&bundle.tool_calls, snapshots, limits);
+    let tools = ReplayToolExecutor::new(&bundle.tool_calls, snapshots, limits)
+        .with_catalog(runtime.catalog);
     let request = ExecutionRequest::new(
         request.execution_id.into(),
         inputs,
@@ -280,8 +281,12 @@ pub async fn replay_previous_execution(
         runtime.options,
     )
     .execute(skill, request)
-    .await
-    .map_err(|_| error(ReplayErrorKind::Runtime, "$.execution"))?;
+    .await;
+    // Replay validity takes precedence over generic Runtime error projection.
+    if let Some(first) = tools.last_error()? {
+        return Err(first);
+    }
+    let result = result.map_err(|_| error(ReplayErrorKind::Runtime, "$.execution"))?;
     tools.assert_consumed()?;
     Ok(ReplayExecution {
         result,

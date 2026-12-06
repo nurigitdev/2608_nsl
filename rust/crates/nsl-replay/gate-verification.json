@@ -1,0 +1,99 @@
+{
+  "slice": "R11-S05",
+  "local_execution_date": "2026-12-06",
+  "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+  "stable_toolchain": "1.99.1",
+  "coverage_toolchain": "nightly-2026-11-15",
+  "r11_exit_gate": {
+    "slice": "R11-S05",
+    "status": "PASS",
+    "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+    "scope": "Audit/Replay ports; native Runtime READ orchestration; recorded WRITE sessions",
+    "criteria": {
+      "audit_hash": "PASS",
+      "argument_identity": "PASS",
+      "result_identity": "PASS",
+      "mismatch_rejection": "PASS",
+      "unconsumed_rejection": "PASS",
+      "no_live_write": "PASS"
+    },
+    "case_count": 49,
+    "case_counts": {
+      "runtime": 42,
+      "write": 7
+    },
+    "protocol_rejection_cases": 28,
+    "false_match_regressions": 4,
+    "live_write_provider_calls": 0,
+    "independent_git_archives": 2,
+    "identical_bytes_and_sha256": true,
+    "corpus_sha256": "6fb0fc31ae450e5b0e8523d6524bd8f04ddc03f90be309aeca0a1856db4e64e3",
+    "component_observations": {
+      "audit": 216,
+      "snapshot": 156,
+      "read": 215,
+      "write": 111
+    },
+    "cargo_lock_sha256": "ea67b8a986e5ae26dc0e8386385c07a31b2ae5df2324abc13ac8b214920e8bec"
+  },
+  "approved_read_failure_difference": {
+    "first_error_is_sticky": true,
+    "later_snapshot_reads": 0,
+    "false_matches_blocked": 4,
+    "legacy_failed_completion_cases_strengthened": 9,
+    "diagnostic_code": null
+  },
+  "rust_quality": {
+    "workspace_all_targets_passed": 396,
+    "compile_fail_doc_tests_passed": 6,
+    "tool_tests_passed": 20,
+    "metadata_locked": "PASS",
+    "architecture": "PASS",
+    "fmt": "PASS",
+    "clippy_all_targets_all_features": "PASS"
+  },
+  "python_quality": {
+    "local_invocations": 1,
+    "passed": 2391,
+    "statement_percent": 99.28,
+    "branch_percent": 98.11
+  },
+  "rust_coverage": {
+    "scope": "crates/**/src/**; existing LLVM executable-line statement proxy including inline unit tests",
+    "statement_covered": 19804,
+    "statement_total": 20046,
+    "statement_percent": 98.79,
+    "branch_covered": 2723,
+    "branch_total": 2776,
+    "branch_percent": 98.09,
+    "new_exclusions": [],
+    "normal_summary_export_exit": 0,
+    "diagnostic_dump_used_for_metrics": false,
+    "mapping_diagnostic": {
+      "diagnostic_exit": -15,
+      "records": 111,
+      "unique_functions": [
+        "_RNvMNtNtCs59NDWDYfQlA_3zip6format5magicNtB2_5Magic5to_le",
+        "_RNvNtCs0ggrP4Q2tCt_9hashbrown4util8unlikely",
+        "_RNvXs7_NtNtCs59NDWDYfQlA_3zip6format6blocksNtB5_18ZipLocalEntryBlockNtB5_14FixedSizeBlock5to_le"
+      ],
+      "workspace_named_records": 0,
+      "termination_reason": "optional dump reported allocator corruption and stalled; terminated with SIGTERM; metrics use successful ordinary summary only"
+    }
+  },
+  "crypto_gate": {
+    "live_cases": 145,
+    "approved_differences": 4,
+    "report_sha256": "dd9c8253cc58dc45c71711af50f789f3476253fe467a67f93a0625fc4cc96daa",
+    "historical_outcomes_unchanged": true
+  },
+  "supply_chain": {
+    "external_packages": 55,
+    "cargo_lock_unchanged": true
+  },
+  "ci_required_on_final_commit": [
+    "Rust Quality Gate (ubuntu-latest)",
+    "Rust Quality Gate (windows-latest)",
+    "Quality Gate (Python 3.12 / Windows) including wheel"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "slice": "R11-S05",
+  "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+  "oracle_lock_sha256": "0fa65de90dd3fb1742e51754615cd14bfab371128e92338d985191648d1d37ce",
+  "observations": {
+    "case_count": 49,
+    "case_counts": {
+      "runtime": 42,
+      "write": 7
+    },
+    "protocol_rejection_cases": 28,
+    "false_match_regressions": 4,
+    "live_write_provider_calls": 0
+  },
+  "files": {
+    "generate_r11_gate.py": "ded7b087dc6144b2bb33b712d1069e980466e5fc6b7c1f73615d17bac5e52a54",
+    "r11-gate-oracle.jsonl": "6fb0fc31ae450e5b0e8523d6524bd8f04ddc03f90be309aeca0a1856db4e64e3"
+  }
+}

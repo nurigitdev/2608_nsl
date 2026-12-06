@@ -492,7 +492,10 @@ fn explicit_comparison_limits_and_detached_replay_values() {
         exe.last_error().unwrap().unwrap().kind,
         ReplayErrorKind::Invocation
     );
-    exe.assert_consumed().unwrap();
+    assert_eq!(
+        exe.assert_consumed().unwrap_err().kind,
+        ReplayErrorKind::Invocation
+    );
     let exe = ReplayToolExecutor::new(&[], &store, limits());
     assert!(exe.last_error().unwrap().is_none());
     assert!(
@@ -503,7 +506,10 @@ fn explicit_comparison_limits_and_detached_replay_values() {
         exe.last_error().unwrap().unwrap().kind,
         ReplayErrorKind::ExtraCall
     );
-    exe.assert_consumed().unwrap();
+    assert_eq!(
+        exe.assert_consumed().unwrap_err().kind,
+        ReplayErrorKind::ExtraCall
+    );
     let err = compare_replay_values(
         &v,
         &v,

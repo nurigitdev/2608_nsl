@@ -194,11 +194,19 @@ fn frozen_oracle_record_replay_pipeline_and_comparison() {
                     "{name}"
                 );
                 assert_eq!(failed, *at(expected, "error") != ValueData::Null, "{name}");
-                assert_eq!(
-                    exe.assert_consumed().is_ok(),
-                    boolean(at(expected, "consumed")),
-                    "{name}"
-                );
+                // S05 approved difference: frozen observations stay intact;
+                // protocol-failed sessions are no longer "consumed successfully".
+                if failed {
+                    assert!(boolean(at(expected, "consumed")), "{name}");
+                    assert!(exe.assert_consumed().is_err(), "{name}");
+                    assert!(exe.last_error().unwrap().is_some());
+                } else {
+                    assert_eq!(
+                        exe.assert_consumed().is_ok(),
+                        boolean(at(expected, "consumed")),
+                        "{name}"
+                    );
+                }
                 assert_eq!(num(exe.call_count().unwrap()), *at(expected, "call_count"));
                 assert_eq!(provider.count(), 1);
             }

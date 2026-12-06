@@ -89,8 +89,13 @@ jobs:
           path: rust/target/r10-s03-oracle
           persist-credentials: false
 
-      - name: Install the frozen Oracle crypto dependencies
-        run: python -m pip install cryptography==46.0.7 cffi==2.1.1 pycparser==3.12
+      - name: Install the frozen Oracle crypto and fixture dependencies
+        # R11 fixture generation calls synthetic helpers from an Oracle test
+        # module that imports pytest; it does not run a pytest regression suite.
+        run: python -m pip install cryptography==46.0.7 cffi==2.1.1 pycparser==3.12 pytest==8.3.5
+
+      - name: Run the R11 Audit and Replay exit gate
+        run: python -I -B tools/check_audit_replay.py --oracle-repository target/r10-s03-oracle --output ../test/r11-s05-exit-report.json
 
       - name: Run the live cross-language crypto gate
         run: python -I -B tools/check_crypto.py --oracle-repository target/r10-s03-oracle --output ../test/r10-s03-crypto-report.json

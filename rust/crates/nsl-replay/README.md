@@ -1,5 +1,9 @@
 # READ Replay — R11-S03
 
+Current behavior and R11 exit evidence are in [R11-S05 Audit/Replay gate](R11_GATE.md).
+In particular, its approved first-error policy supersedes the historical
+R11-S03 cursor-only completion behavior described below.
+
 The [R11-S04 Controlled WRITE Replay](WRITE_REPLAY.md) adds protected recorded
 evidence and strict no-live-WRITE sessions. The material below preserves the
 R11-S03 evidence and measurements.
@@ -67,9 +71,10 @@ Replay accepts no live provider. It checks call order, tool ID/version and argum
 hash, restores the envelope and rebinds invocation ID/snapshot reference.
 Extra/mismatched calls, inaccessible/expired/malformed snapshots and unconsumed
 calls fail. The Oracle cursor advances before checking invocation/snapshot access;
-failed/extra attempts are counted. This quirk is retained: `assert_consumed`
-proves exhaustion only. Callers inspect execution/report or direct replay errors;
-protected port failure metadata is available through `last_error`.
+failed/extra attempts are counted. R11-S03 originally retained exhaustion-only
+`assert_consumed`; **R11-S05 supersedes that behavior**. The first protocol error
+now blocks later calls and completion and propagates from Runtime orchestration
+before semantic comparison. See [the approved policy](R11_GATE.md).
 
 Comparison preserves sorted keys, list order, escaped JSON-pointer paths and
 `{"$missing":true}` for missing values. Absence always produces a difference,
