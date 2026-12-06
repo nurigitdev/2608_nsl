@@ -116,3 +116,5 @@ rust/crates/nsl-audit/tests/fixtures/snapshot-oracle.tsv text eol=lf
 rust/crates/nsl-audit/tests/fixtures/generate_snapshot.py text eol=lf
 rust/crates/nsl-replay/tests/fixtures/replay-oracle.jsonl text eol=lf
 rust/crates/nsl-replay/tests/fixtures/generate_replay.py text eol=lf
+rust/crates/nsl-replay/tests/fixtures/write-replay-oracle.jsonl text eol=lf
+rust/crates/nsl-replay/tests/fixtures/generate_write_replay.py text eol=lf

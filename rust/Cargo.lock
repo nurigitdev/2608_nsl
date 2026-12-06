@@ -320,6 +320,8 @@ dependencies = [
  "nsl-core",
  "nsl-ir",
  "nsl-runtime",
+ "nsl-write",
+ "sha2",
  "tokio",
 ]
 

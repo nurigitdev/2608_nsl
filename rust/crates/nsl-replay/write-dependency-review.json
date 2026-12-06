@@ -1,0 +1,8 @@
+{
+  "slice": "R11-S04",
+  "external_package_count": 55,
+  "external_package_records_unchanged": true,
+  "previous_cargo_lock_sha256": "3ba601a9ac07cab33fbf9b09a2c418b9549ac311624fcc7c49a3825ce4d4e29f",
+  "cargo_lock_sha256": "ea67b8a986e5ae26dc0e8386385c07a31b2ae5df2324abc13ac8b214920e8bec",
+  "change": "Replay -> Write direct typed model reuse and existing default-features-disabled sha2; all external versions/checksums unchanged"
+}

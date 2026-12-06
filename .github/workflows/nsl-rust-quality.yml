@@ -65,7 +65,7 @@ jobs:
       - name: Run workspace tests
         run: |
           cargo test --locked --workspace --all-targets
-          cargo test --locked --doc -p nsl-audit -p nsl-package -p nsl-trust
+          cargo test --locked --doc -p nsl-audit -p nsl-package -p nsl-trust -p nsl-replay
 
       - name: Run the audit Oracle compatibility gate
         run: cargo test --locked -p nsl-audit --test audit_oracle -- --nocapture
@@ -74,7 +74,10 @@ jobs:
         run: cargo test --locked -p nsl-runtime --test snapshot_oracle -- --nocapture
 
       - name: Run the READ replay Oracle compatibility gate
-        run: cargo test --locked -p nsl-replay --all-targets -- --nocapture
+        run: cargo test --locked -p nsl-replay --test oracle --test boundaries -- --nocapture
+
+      - name: Run the recorded WRITE replay and no-live-provider gate
+        run: cargo test --locked -p nsl-replay --test write_oracle --test write_boundaries -- --nocapture
 
       - name: Run the bounded package security and fuzz gate
         run: cargo test --locked -p nsl-package --test package_security -- --nocapture

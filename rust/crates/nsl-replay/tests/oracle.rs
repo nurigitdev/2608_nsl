@@ -335,7 +335,11 @@ fn corpus_hashes_oracle_lock_and_dependency_review_remain_bound() {
     let review = json(include_bytes!("../dependency-review.json"));
     assert_eq!(
         *at(&review, "cargo_lock_sha256"),
-        sha(include_bytes!("../../../Cargo.lock"))
+        at(
+            &json(include_bytes!("../write-dependency-review.json")),
+            "previous_cargo_lock_sha256"
+        )
+        .clone()
     );
     assert_eq!(
         *at(&review, "previous_cargo_lock_sha256"),

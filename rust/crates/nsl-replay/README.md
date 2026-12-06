@@ -1,5 +1,9 @@
 # READ Replay — R11-S03
 
+The [R11-S04 Controlled WRITE Replay](WRITE_REPLAY.md) adds protected recorded
+evidence and strict no-live-WRITE sessions. The material below preserves the
+R11-S03 evidence and measurements.
+
 `nsl-replay` implements `RecordedToolCall`, `ReplayBundle`, recording/replay
 executors, Runtime orchestration and structured comparison reports. Replay
 composes Core, IR, Contract, Runtime and Audit. Runtime/Audit cannot depend on

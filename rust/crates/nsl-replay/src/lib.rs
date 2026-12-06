@@ -4,9 +4,11 @@ mod bundle;
 mod comparison;
 mod envelope;
 mod executor;
+mod write;
 pub use bundle::*;
 pub use comparison::*;
 pub use executor::*;
+pub use write::*;
 
 use nsl_audit::{SnapshotError, SnapshotValue};
 use nsl_core::{JsonLimits, ValueData, redact_text};
@@ -30,6 +32,9 @@ pub enum ReplayErrorKind {
     Encoding,
     Runtime,
     State,
+    Protection,
+    Limit,
+    FailedClosed,
 }
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct ReplayError {
