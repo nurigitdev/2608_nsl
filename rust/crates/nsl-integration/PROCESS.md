@@ -122,5 +122,5 @@ line proxy over `crates/**/src/**`, with native branch counters and no exclusion
 | NSL-RUST-INT-004/010/011 | VERIFIED payload cap and safe error/debug projection | R12-S03-BOUNDS, R12-S03-SAFE; wire credential screening remains R12-S01/S02 |
 | NSL-RUST-INT-012/014 | VERIFIED one exchange, native callable seam preserved | R12-S03-PORT; process lifecycle transport remains a host obligation |
 | NSL-RUST-ASYNC-003, NSL-RUST-PERF-007/008 | VERIFIED no automatic retry or commit inference | R12-S03-CLEANUP, R12-S03-NO-RETRY; business reconciliation remains existing WRITE authority |
-| NSL-RUST-INT-015 | PLANNED R12-S04 | Worker/progress not changed |
+| NSL-RUST-INT-015 | Outside R12-S03; IMPLEMENTED / VERIFIED R12-S04 | See ../nsl-cli/WORKER.md for Worker/progress evidence |
 | R12 end-to-end bridge smoke | PLANNED R12-S05 | No OS launcher or full bridge acceptance claimed here |

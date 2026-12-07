@@ -131,3 +131,6 @@ rust/tools/check_runner.py text eol=lf
 rust/crates/nsl-integration/tests/fixtures/process/*.py text eol=lf
 rust/crates/nsl-integration/tests/fixtures/process/oracle.jsonl text eol=lf
 rust/tools/check_process.py text eol=lf
+rust/crates/nsl-cli/tests/fixtures/worker/*.py text eol=lf
+rust/crates/nsl-cli/tests/fixtures/worker/oracle.jsonl text eol=lf
+rust/tools/check_worker.py text eol=lf

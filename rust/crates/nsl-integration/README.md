@@ -6,6 +6,9 @@ preserves the earlier R8-S05 development-only gate evidence.
 [R12-S03 process classification](PROCESS.md) adds portable failure models;
 the cooperative deadline supervisor lives in the outer `nsl-cli` host layer.
 
+[R12-S04 Worker/progress](../nsl-cli/WORKER.md) composes the existing wire model
+with bound progress ports; the Worker and native Runtime adapter live in `nsl-cli`.
+
 # R8-S05 — Pre-invocation safety gate
 
 R8-EXIT composes the native R8 boundaries against frozen Python Oracle

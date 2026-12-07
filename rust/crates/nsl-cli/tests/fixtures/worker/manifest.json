@@ -1,0 +1,20 @@
+{
+  "slice": "R12-S04",
+  "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+  "case_count": 69,
+  "case_counts": {
+    "worker": 58,
+    "sink": 11
+  },
+  "original_observations_unchanged": true,
+  "approved_bindings": 18,
+  "inherited_input_rejections": 2,
+  "ordinary_cases": 49,
+  "files": {
+    "generate_worker.py": "99e5fc3c498e6d806543be4df5e2884fea3ae816601707c6cfc450aa89ee74cf",
+    "identity-observation.json": "9bc9ff5eb8b1e3b0c3ad25fcf8d0b069752ca60cb58f0d789bf041388fb65eb0",
+    "oracle.jsonl": "0bb7edc8cb82b0d10019aa8d4d5dc3ccc4a62278c0574cb4586fe2000de3f470",
+    "probe_identity.py": "446bded25f373e357ba510205c18d2d9d0b318e349e7d20a2f62ad14873a9126",
+    "python-oracle-lock.json": "0fa65de90dd3fb1742e51754615cd14bfab371128e92338d985191648d1d37ce"
+  }
+}

@@ -1,5 +1,8 @@
 # R12-S02 — One-job native runner
 
+Current [R12-S04 Worker/progress boundary](WORKER.md) is a separate callable
+host library API; the executable's protocol remains one Job / one Result.
+
 `nsl-rs-runner` reads one canonical `SkillExecutionJob` 1.0 from stdin through
 EOF, runs the existing native Runtime once, and writes exactly one canonical
 `RuntimeResultEnvelope` 1.0 to stdout. Successful protocol output has no banner
@@ -162,4 +165,4 @@ launcher or change `nsl-rs-runner` framing. R12-S05 retains the real bridge smok
 | NSL-RUST-INT-008/009/012 | IMPLEMENTED / VERIFIED one-process one-Job frame | R12-S02-PROCESS: executable corpus, EOF, no banner/newline, multi-Job denial |
 | NSL-RUST-INT-010/011 | IMPLEMENTED / VERIFIED safe operational/result boundary | R12-S02-SAFE: credential/identity rejection before stdout, static stderr |
 | NSL-RUST-INT-014 | VERIFIED callable native seam remains | R12-S02-LAYER: JobHost/serve_one, architecture guard |
-| NSL-RUST-INT-013/015 | Outside R12-S02 | R12-S03 now implements classification/deadline policy; worker/progress remain R12-S04 |
+| NSL-RUST-INT-013/015 | Outside R12-S02 | R12-S03 implements classification/deadline policy; R12-S04 implements Worker/progress (WORKER.md) |
