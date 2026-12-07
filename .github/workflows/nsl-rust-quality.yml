@@ -100,6 +100,9 @@ jobs:
       - name: Run the integration wire Oracle and result security gate
         run: python -I -B tools/check_wire.py --oracle-repository target/r10-s03-oracle --output ../test/r12-s01-wire-report.json
 
+      - name: Run the one-job runner and mock host boundary gate
+        run: python -I -B tools/check_runner.py --oracle-repository target/r10-s03-oracle --output ../test/r12-s02-runner-report.json
+
       - name: Run the live cross-language crypto gate
         run: python -I -B tools/check_crypto.py --oracle-repository target/r10-s03-oracle --output ../test/r10-s03-crypto-report.json
 

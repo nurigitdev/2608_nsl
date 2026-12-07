@@ -1,0 +1,191 @@
+{
+  "slice": "R12-S02",
+  "security_cases": [
+    {
+      "family": "path traversal",
+      "name": "path-'../escape'"
+    },
+    {
+      "family": "path traversal",
+      "name": "path-'/absolute'"
+    },
+    {
+      "family": "path traversal",
+      "name": "path-'C:/drive'"
+    },
+    {
+      "family": "path traversal",
+      "name": "path-'skills//x'"
+    },
+    {
+      "family": "path traversal",
+      "name": "path-'skills/./x'"
+    },
+    {
+      "family": "path traversal",
+      "name": "path-'skills/../x'"
+    },
+    {
+      "family": "path traversal",
+      "name": "path-'skills\\\\x'"
+    },
+    {
+      "family": "path traversal",
+      "name": "invalid-raw-name"
+    },
+    {
+      "family": "invalid member",
+      "name": "duplicate"
+    },
+    {
+      "family": "invalid member",
+      "name": "compressed"
+    },
+    {
+      "family": "invalid member",
+      "name": "encrypted"
+    },
+    {
+      "family": "invalid member",
+      "name": "mode-41471"
+    },
+    {
+      "family": "invalid member",
+      "name": "mode-16877"
+    },
+    {
+      "family": "invalid member",
+      "name": "mode-8630"
+    },
+    {
+      "family": "invalid member",
+      "name": "mode-4516"
+    },
+    {
+      "family": "invalid member",
+      "name": "wrong-member-set-same-count"
+    },
+    {
+      "family": "invalid member",
+      "name": "missing-manifest"
+    },
+    {
+      "family": "malformed manifest",
+      "name": "manifest-raw-106"
+    },
+    {
+      "family": "malformed manifest",
+      "name": "manifest-raw-107"
+    },
+    {
+      "family": "malformed manifest",
+      "name": "manifest-raw-108"
+    },
+    {
+      "family": "malformed manifest",
+      "name": "manifest-raw-109"
+    },
+    {
+      "family": "malformed manifest",
+      "name": "manifest-raw-110"
+    },
+    {
+      "family": "malformed manifest",
+      "name": "manifest-raw-111"
+    },
+    {
+      "family": "malformed manifest",
+      "name": "duplicate-id"
+    },
+    {
+      "family": "tampered artifact",
+      "name": "bad-artifact-113"
+    },
+    {
+      "family": "tampered artifact",
+      "name": "bad-artifact-114"
+    },
+    {
+      "family": "tampered artifact",
+      "name": "field-artifact_sha256-sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "family": "tampered artifact",
+      "name": "field-semantic_sha256-sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "family": "oversize",
+      "name": "limit-max_package_bytes-10543"
+    },
+    {
+      "family": "oversize",
+      "name": "limit-max_members-1"
+    },
+    {
+      "family": "oversize",
+      "name": "limit-max_member_bytes-9877"
+    },
+    {
+      "family": "oversize",
+      "name": "limit-max_total_uncompressed_bytes-10313"
+    },
+    {
+      "family": "oversize",
+      "name": "manifest-count-limit"
+    },
+    {
+      "family": "bad signature metadata",
+      "name": "signature-algorithm-BAD"
+    },
+    {
+      "family": "bad signature metadata",
+      "name": "signature-key_id-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "family": "bad signature metadata",
+      "name": "signature-signature-======================================================================================"
+    }
+  ],
+  "fuzz": {
+    "seeds": [
+      "28a949e010f00001",
+      "28a949e010f00002",
+      "28a949e010f00003",
+      "28a949e010f00004"
+    ],
+    "rounds_per_seed": 512,
+    "max_input_bytes": 65536,
+    "archive_members": 16,
+    "member_bytes": 49152,
+    "total_uncompressed_bytes": 65536,
+    "json_depth": 32,
+    "json_nodes": 4096,
+    "nso_depth": 32,
+    "nso_nodes": 8192,
+    "outcome": "4253:61:3:1:1:0f867efe4ff5ef7c1293557ad1dcd78efe9b21f4035f6fdf02a040f4cb84e97b"
+  },
+  "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+  "independent_oracle_replays": 2,
+  "approved_differences": [
+    "strict-weak-key",
+    "expiry-overflow"
+  ],
+  "files": {
+    "python-oracle-lock.json": "0fa65de90dd3fb1742e51754615cd14bfab371128e92338d985191648d1d37ce",
+    "Cargo.lock": "c1c61eb62b6ccef1446674c341b20fb2d627a122af5c6b55a68e6f264fa848ba",
+    "package_security.rs": "a0fdf9c9cad62d1d4b73f954e1c1aa371070dd38385822f985036e17f0e8cff6",
+    "package-oracle.tsv": "eac18420d1a4a3227b6e7feb0af717a8d8c3176e544bb6312d60069ab27b19e4",
+    "ed25519-oracle.tsv": "bc9f0a51a5d395d342e08704a2d6bee86b8caab6e5dc001ba3633af8d90699ba",
+    "trust-oracle.tsv": "f94287a9856e95edc1bed4371bef6aeebda4c45bd24a46961589db173859325c",
+    "preflight-oracle.tsv": "b86fbd12784465a6e1cb02b6fc52742cb2cde6ad222b6e649e078d6c53968af7",
+    "crypto-cross-language-r12-s02.json": "f5bfa337b8f785fb8e3ff07e0330d17de5993fbe22b48bc7ab70f08152472ca7"
+  },
+  "original_corpora": {
+    "package": 160,
+    "ed25519": 125,
+    "trust": 106,
+    "preflight": 83,
+    "live_cross_language": 145
+  },
+  "source_slice": "R10-S06"
+}

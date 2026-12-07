@@ -224,8 +224,14 @@ fn write_replay_corpus_oracle_lock_dependency_chain_and_previous_security_eviden
         assert_eq!(*at(at(&m, "files"), name), sha(bytes));
     }
     let review = json(include_bytes!("../write-dependency-review.json"));
+    // Historical S04 evidence links through the additive runner edge review.
+    let runner = json(include_bytes!("../../nsl-cli/dependency-review.json"));
     assert_eq!(
         *at(&review, "cargo_lock_sha256"),
+        *at(&runner, "previous_cargo_lock_sha256")
+    );
+    assert_eq!(
+        *at(&runner, "cargo_lock_sha256"),
         sha(include_bytes!("../../../Cargo.lock"))
     );
     assert_eq!(

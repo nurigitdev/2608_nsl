@@ -21,7 +21,8 @@ from zipfile import ZipFile, ZipInfo, ZIP_STORED
 ROOT = Path(__file__).resolve().parents[2]
 PIN = "28a949ec96581cbdc52c8133527b23bb5b72ee0a"
 FIXTURES = ROOT / "rust/crates/nsl-package/tests/fixtures"
-GOLDEN = FIXTURES / "crypto-cross-language.json"
+HISTORICAL = FIXTURES / "crypto-cross-language.json"
+GOLDEN = FIXTURES / "crypto-cross-language-r12-s02.json"
 APPROVED = frozenset({"approved-weak-key/raw-0", "approved-weak-key/raw-1",
                       "approved-weak-key/raw-2", "approved-weak-key/package-ir11"})
 INPUTS = (
@@ -263,6 +264,10 @@ def main():
         oracle=Path(directory).resolve()
         export_oracle(args.oracle_repository.resolve(), oracle)
         report=live_gate(oracle, binary)
+    # Preserve the frozen observations; a new report binds the runner's reviewed
+    # workspace-edge lock without overwriting historical Oracle/security files.
+    if report["cases"] != json.loads(HISTORICAL.read_bytes())["cases"]:
+        raise GateFailure("historical cross-language case outcomes changed")
     encoded=json.dumps(report, indent=2, ensure_ascii=False).encode("utf-8")+b"\n"
     if args.write_report:
         args.write_report.write_bytes(encoded)

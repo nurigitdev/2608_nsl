@@ -392,7 +392,11 @@ fn exact_crypto_dependency_review_is_bound_to_current_and_previous_lockfiles() {
 
 #[test]
 fn live_cross_language_gate_binds_all_original_inputs_and_only_approved_differences() {
-    let report = json(include_bytes!("fixtures/crypto-cross-language.json"));
+    let report = json(include_bytes!(
+        "fixtures/crypto-cross-language-r12-s02.json"
+    ));
+    let historical = json(include_bytes!("fixtures/crypto-cross-language.json"));
+    assert_eq!(at(&report, "cases"), at(&historical, "cases"));
     assert_eq!(
         s(at(&report, "oracle_commit")),
         "28a949ec96581cbdc52c8133527b23bb5b72ee0a"

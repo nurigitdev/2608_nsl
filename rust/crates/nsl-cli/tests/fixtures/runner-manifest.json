@@ -1,0 +1,24 @@
+{
+  "slice": "R12-S02",
+  "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+  "observations": {
+    "case_count": 31,
+    "ordinary_runtime_byte_matches": 28,
+    "inherited_input_type_failures": 2,
+    "controlled_write_host_denials": 1,
+    "live_write_calls": 0
+  },
+  "files": {
+    "rust/crates/nsl-cli/tests/fixtures/generate_runner.py": "1f5d07d6875660435321575488dd1bb0bb099512a60c00df2d76a913988c4796",
+    "rust/crates/nsl-cli/tests/fixtures/runner-oracle.jsonl": "fbae9a5c5359530dc60eae87d57f19011858156c699b538dde575255dc8d6cc9",
+    "rust/crates/nsl-runtime/tests/fixtures/controlled-runtime-base.json": "195a339fab932c45b54a1269cc19d4e2ffd045ac72fbba5c675b79c9dc7a1004",
+    "rust-transition/baseline/python-oracle-lock.json": "0fa65de90dd3fb1742e51754615cd14bfab371128e92338d985191648d1d37ce",
+    "rust/crates/nsl-cli/examples/runner/contracts.json": "5df154e1c4be3afaca72d2dbc4363ee51617dc3626730a270c6e7287816740ad",
+    "rust/crates/nsl-cli/examples/runner/fixtures.json": "89bd0daeee88ed97de55dffe421f2a7c2da2185af7056cad3cd8da0d596d9d18",
+    "rust/crates/nsl-cli/examples/runner/host.json": "319703f16d9ac11e7373a700c2f62b135dc86d459b33f4e7801a1f8edd09c6fb",
+    "rust/crates/nsl-cli/examples/runner/job.json": "2944cb914966dcbc97ce4370ca04a9afb60bc8481867b177c2fce6c8b12562d7",
+    "rust/crates/nsl-cli/examples/runner/result.json": "166efe470f3236f7ed2fc3da53cca5c229c9bfafba1725f576bfa48bd68ee4f2",
+    "rust/crates/nsl-cli/examples/runner/skill.nsp": "e6225468aa0f5abed09a83c549af1dd592a95c44cf5fb190f1b0a8f3d4ec8bca",
+    "rust/crates/nsl-cli/examples/runner/trust.json": "33c56ea0d7d92123a81b822fb70696072a24928338f758a236031aedf975df0b"
+  }
+}

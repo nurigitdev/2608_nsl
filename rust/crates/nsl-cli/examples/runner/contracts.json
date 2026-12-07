@@ -1,0 +1,1 @@
+{"tools":[{"capability":"READ","empty_is_valid":true,"inputs":[{"name":"x","type":{"kind":"primitive","name":"Int"}}],"output":{"kind":"primitive","name":"Int"},"output_classification":"INTERNAL","required_scope":"read","risk":"READ_ONLY","timeout_ms":30000,"tool_id":"TEST.READ","version":"1.0.0"}]}

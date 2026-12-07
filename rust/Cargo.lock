@@ -250,6 +250,16 @@ dependencies = [
 [[package]]
 name = "nsl-cli"
 version = "0.2.1"
+dependencies = [
+ "nsl-contract",
+ "nsl-core",
+ "nsl-integration",
+ "nsl-ir",
+ "nsl-package",
+ "nsl-runtime",
+ "nsl-trust",
+ "tokio",
+]
 
 [[package]]
 name = "nsl-compiler"

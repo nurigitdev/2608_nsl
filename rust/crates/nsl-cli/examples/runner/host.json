@@ -1,0 +1,1 @@
+{"format":"NEX-NSL-RUNNER-HOST","mock_fixture":"fixtures.json","mode":"DEVELOPMENT_MOCK","packages":["skill.nsp"],"schema_version":"1.0","tool_contracts":"contracts.json","trust":"trust.json"}

@@ -146,7 +146,16 @@ impl NspSignatureVerifier for RecordingVerifier<'_> {
 #[test]
 fn security_rejections_keep_oracle_codes_and_do_not_reach_crypto() {
     let rows = rows();
-    let manifest = json(include_bytes!("fixtures/security-gate.json"));
+    let manifest = json(include_bytes!("fixtures/security-gate-r12-s02.json"));
+    let historical = json(include_bytes!("fixtures/security-gate.json"));
+    for key in [
+        "security_cases",
+        "fuzz",
+        "approved_differences",
+        "original_corpora",
+    ] {
+        assert_eq!(field(&manifest, key), field(&historical, key));
+    }
     let store = Ed25519TrustStore::new(BTreeMap::new()).unwrap();
     let spy = RecordingVerifier {
         inner: &store,
@@ -604,8 +613,17 @@ fn forged_directory_counts_and_deep_json_are_bounded_without_authentication() {
 
 #[test]
 fn r10_exit_inventory_binds_original_evidence_and_only_approved_differences() {
-    let manifest = json(include_bytes!("fixtures/security-gate.json"));
-    assert_eq!(text(field(&manifest, "slice")), "R10-S06");
+    let manifest = json(include_bytes!("fixtures/security-gate-r12-s02.json"));
+    let historical = json(include_bytes!("fixtures/security-gate.json"));
+    for key in [
+        "security_cases",
+        "fuzz",
+        "approved_differences",
+        "original_corpora",
+    ] {
+        assert_eq!(field(&manifest, key), field(&historical, key));
+    }
+    assert_eq!(text(field(&manifest, "slice")), "R12-S02");
     assert_eq!(
         text(field(&manifest, "oracle_commit")),
         "28a949ec96581cbdc52c8133527b23bb5b72ee0a"
@@ -641,8 +659,8 @@ fn r10_exit_inventory_binds_original_evidence_and_only_approved_differences() {
             include_bytes!("../../nsl-trust/tests/fixtures/preflight-oracle.tsv").as_slice(),
         ),
         (
-            "crypto-cross-language.json",
-            include_bytes!("fixtures/crypto-cross-language.json").as_slice(),
+            "crypto-cross-language-r12-s02.json",
+            include_bytes!("fixtures/crypto-cross-language-r12-s02.json").as_slice(),
         ),
     ] {
         assert_eq!(
@@ -651,7 +669,9 @@ fn r10_exit_inventory_binds_original_evidence_and_only_approved_differences() {
             "{name}"
         );
     }
-    let live = json(include_bytes!("fixtures/crypto-cross-language.json"));
+    let live = json(include_bytes!(
+        "fixtures/crypto-cross-language-r12-s02.json"
+    ));
     assert_eq!(number(field(&live, "case_count")), 145);
     assert_eq!(number(field(&live, "approved_difference_count")), 4);
     let differences = array(field(&manifest, "approved_differences"));

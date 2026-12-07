@@ -1,1 +1,9 @@
 #![forbid(unsafe_code)]
+//! One-job bridge. Filesystem bootstrap belongs to this CLI host adapter only.
+mod config;
+mod filesystem;
+mod host;
+mod protocol;
+pub use filesystem::load_host_profile;
+pub use host::{AssetSource, DevelopmentMockHost};
+pub use protocol::{JobHost, RunnerError, RunnerErrorKind, runner_limits, serve_one};

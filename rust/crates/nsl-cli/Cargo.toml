@@ -5,5 +5,15 @@ edition.workspace = true
 rust-version.workspace = true
 publish.workspace = true
 
+[dependencies]
+nsl-core = { path = "../nsl-core" }
+nsl-integration = { path = "../nsl-integration" }
+nsl-runtime = { path = "../nsl-runtime" }
+nsl-contract = { path = "../nsl-contract" }
+nsl-ir = { path = "../nsl-ir" }
+nsl-package = { path = "../nsl-package" }
+nsl-trust = { path = "../nsl-trust" }
+tokio = { version = "=1.54.1", default-features = false, features = ["rt", "time"] }
+
 [lints]
 workspace = true
