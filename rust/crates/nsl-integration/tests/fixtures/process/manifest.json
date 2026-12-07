@@ -1,0 +1,21 @@
+{
+  "slice": "R12-S03",
+  "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+  "case_count": 56,
+  "case_counts": {
+    "frame": 40,
+    "spawn": 6,
+    "config": 10
+  },
+  "independent_archives": 2,
+  "identical_bytes_and_sha256": true,
+  "approved_difference": "whole lifecycle deadline; pre-deadline frame cannot override late child exit",
+  "files": {
+    "deadline-observation-2.json": "1498423747a8ab9c57db3d204278265e29e7af366956638200fc28b2b9aabbe8",
+    "probe_deadline.py": "0cc1e0abb8b7ad1c26d9d0628bed6bd9ada2ae20368686ee069f35d15a68ab45",
+    "deadline-observation-1.json": "cd84ae8a1ef1e6dd63a9a8f70b8777ab270c2d477258a76635093dda26f18e79",
+    "generate_process.py": "a6bcf2c9537e36bd6a9af02af456393b30577ff1d334b5381cbae09844553577",
+    "oracle.jsonl": "355a0a20d1e3a64d3c5a4f9331522f4c884ab574168b10ca09cdd0fc02d53809",
+    "python-oracle-lock.json": "0fa65de90dd3fb1742e51754615cd14bfab371128e92338d985191648d1d37ce"
+  }
+}

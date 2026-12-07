@@ -3,7 +3,9 @@
 mod config;
 mod filesystem;
 mod host;
+mod process;
 mod protocol;
 pub use filesystem::load_host_profile;
 pub use host::{AssetSource, DevelopmentMockHost};
+pub use process::*;
 pub use protocol::{JobHost, RunnerError, RunnerErrorKind, runner_limits, serve_one};

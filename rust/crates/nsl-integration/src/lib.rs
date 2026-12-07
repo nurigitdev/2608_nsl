@@ -1,11 +1,14 @@
 #![forbid(unsafe_code)]
-//! NeX wire contracts. No process, transport, worker or business I/O is owned here.
+//! NeX wire and process classification contracts. No OS process, transport,
+//! worker or business I/O is owned here.
 mod job;
+mod process;
 mod progress;
 mod result;
 mod structured;
 mod wire;
 pub use job::*;
+pub use process::*;
 pub use progress::*;
 pub use result::*;
 pub use structured::{

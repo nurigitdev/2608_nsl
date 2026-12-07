@@ -1,0 +1,188 @@
+{
+  "slice": "R12-S03",
+  "local_execution_date": "2026-12-07",
+  "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+  "stable_toolchain": "1.99.1",
+  "coverage_toolchain": "nightly-2026-11-15",
+  "process_gate": {
+    "slice": "R12-S03",
+    "status": "PASS",
+    "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+    "case_count": 56,
+    "case_counts": {
+      "frame": 40,
+      "spawn": 6,
+      "config": 10
+    },
+    "independent_archives": 2,
+    "identical_bytes_and_sha256": true,
+    "corpus_sha256": "355a0a20d1e3a64d3c5a4f9331522f4c884ab574168b10ca09cdd0fc02d53809",
+    "cargo_lock_sha256": "c1c61eb62b6ccef1446674c341b20fb2d627a122af5c6b55a68e6f264fa848ba",
+    "approved_difference": "end-to-end deadline; no payload on late exit",
+    "automatic_retries": 0,
+    "live_write_calls": 0,
+    "scope": "transport-independent classifier + cooperative host process session; OS adapter obligations remain explicit"
+  },
+  "approved_difference": {
+    "user_approved": true,
+    "one_monotonic_deadline": [
+      "input delivery",
+      "output collection",
+      "confirmed child exit"
+    ],
+    "exact_deadline": "expired",
+    "late_payload": "discarded",
+    "cleanup_budget": "explicit independent budget",
+    "cleanup_errors": "sticky and separate from primary result",
+    "original_observations_preserved": true,
+    "current_python_changed": false,
+    "automatic_retries": 0,
+    "commit_inference": false
+  },
+  "scope": {
+    "classifier": "nsl-integration",
+    "supervisor": "nsl-cli cooperative host process port",
+    "new_os_launcher": false,
+    "os_transport": "host/R12-S05 obligation",
+    "worker_progress": "R12-S04"
+  },
+  "rust_quality": {
+    "workspace_all_targets_passed": 428,
+    "compile_fail_doc_tests_passed": 8,
+    "tool_tests_passed": 29,
+    "metadata_locked": "PASS",
+    "architecture": "PASS",
+    "fmt": "PASS",
+    "clippy_all_targets_all_features": "PASS"
+  },
+  "python_quality": {
+    "local_invocations": 1,
+    "passed": 2391,
+    "statement_percent": 99.28,
+    "branch_percent": 98.11
+  },
+  "rust_coverage": {
+    "scope": "crates/**/src/** including inline unit tests; LLVM executable-line statement proxy and native branch counters",
+    "statement_covered": 21362,
+    "statement_total": 21632,
+    "statement_percent": 98.75,
+    "branch_covered": 2990,
+    "branch_total": 3050,
+    "branch_percent": 98.03,
+    "new_modules": {
+      "statement_covered": 207,
+      "statement_total": 207,
+      "statement_percent": 100.0,
+      "branch_covered": 40,
+      "branch_total": 40,
+      "branch_percent": 100.0
+    },
+    "new_exclusions": [],
+    "normal_summary_export_exit": 0,
+    "mapping_diagnostic": {
+      "diagnostic_exit": -11,
+      "timeout_seconds": 10,
+      "timed_out": false,
+      "records": 135,
+      "unique_functions": [
+        "_RNvMNtNtCs59NDWDYfQlA_3zip6format5magicNtB2_5Magic5to_le",
+        "_RNvNtCs0ggrP4Q2tCt_9hashbrown4util8unlikely",
+        "_RNvXs7_NtNtCs59NDWDYfQlA_3zip6format6blocksNtB5_18ZipLocalEntryBlockNtB5_14FixedSizeBlock5to_le"
+      ],
+      "workspace_named_records": 0,
+      "used_for_metrics": false
+    }
+  },
+  "existing_gates": {
+    "runner": {
+      "slice": "R12-S02",
+      "status": "PASS",
+      "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+      "case_count": 31,
+      "ordinary_runtime_byte_matches": 28,
+      "inherited_input_type_failures": 2,
+      "controlled_write_host_denials": 1,
+      "live_write_calls": 0,
+      "executable_process_cases": 31,
+      "independent_git_archives": 2,
+      "identical_bytes_and_sha256": true,
+      "corpus_sha256": "fbae9a5c5359530dc60eae87d57f19011858156c699b538dde575255dc8d6cc9",
+      "cargo_lock_sha256": "c1c61eb62b6ccef1446674c341b20fb2d627a122af5c6b55a68e6f264fa848ba",
+      "mode": "DEVELOPMENT_MOCK",
+      "protocol": "one canonical Job / one admitted Result / one process"
+    },
+    "wire": {
+      "slice": "R12-S01",
+      "status": "PASS",
+      "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+      "case_count": 368,
+      "case_counts": {
+        "context": 50,
+        "inputs": 50,
+        "job": 60,
+        "job-bytes": 7,
+        "policy": 26,
+        "principal": 42,
+        "progress": 67,
+        "progress-bytes": 7,
+        "provenance": 8,
+        "result": 51
+      },
+      "approved_result_rejections": 21,
+      "independent_git_archives": 2,
+      "identical_bytes_and_sha256": true,
+      "corpus_sha256": "9041a5faab4261a995b463491325a1fd6a6c509786286117e548b9dede20e49c",
+      "original_reproduction_sha256": "010474d625d0000d8f1ca2f63786808f65aab8a6bc541e57ffc55c4c3b5bfbf2",
+      "cargo_lock_sha256": "c1c61eb62b6ccef1446674c341b20fb2d627a122af5c6b55a68e6f264fa848ba",
+      "scope": "Job/Result/Progress wire codec; approved result-wide credential admission; no runner or worker"
+    },
+    "audit_replay": {
+      "slice": "R11-S05",
+      "status": "PASS",
+      "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+      "scope": "Audit/Replay ports; native Runtime READ orchestration; recorded WRITE sessions",
+      "criteria": {
+        "audit_hash": "PASS",
+        "argument_identity": "PASS",
+        "result_identity": "PASS",
+        "mismatch_rejection": "PASS",
+        "unconsumed_rejection": "PASS",
+        "no_live_write": "PASS"
+      },
+      "case_count": 49,
+      "case_counts": {
+        "runtime": 42,
+        "write": 7
+      },
+      "protocol_rejection_cases": 28,
+      "false_match_regressions": 4,
+      "live_write_provider_calls": 0,
+      "independent_git_archives": 2,
+      "identical_bytes_and_sha256": true,
+      "corpus_sha256": "6fb0fc31ae450e5b0e8523d6524bd8f04ddc03f90be309aeca0a1856db4e64e3",
+      "component_observations": {
+        "audit": 216,
+        "snapshot": 156,
+        "read": 215,
+        "write": 111
+      },
+      "cargo_lock_sha256": "c1c61eb62b6ccef1446674c341b20fb2d627a122af5c6b55a68e6f264fa848ba"
+    },
+    "crypto_cases": 145,
+    "crypto_approved_differences": 4,
+    "crypto_report_sha256": "f5bfa337b8f785fb8e3ff07e0330d17de5993fbe22b48bc7ab70f08152472ca7"
+  },
+  "dependency_review": {
+    "cargo_lock_sha256": "c1c61eb62b6ccef1446674c341b20fb2d627a122af5c6b55a68e6f264fa848ba",
+    "cargo_lock_unchanged": true,
+    "external_package_count": 55,
+    "external_packages_and_features_unchanged": true,
+    "new_dependencies": []
+  },
+  "ci_required_on_final_commit": [
+    "Rust Quality Gate (ubuntu-latest)",
+    "Rust Quality Gate (windows-latest)",
+    "Quality Gate (Python 3.12 / Linux)",
+    "Quality Gate (Python 3.12 / Windows) including wheel"
+  ]
+}

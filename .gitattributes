@@ -128,3 +128,6 @@ rust/crates/nsl-integration/tests/fixtures/probe_result_wire.py text eol=lf
 rust/crates/nsl-cli/tests/fixtures/generate_runner.py text eol=lf
 rust/crates/nsl-cli/tests/fixtures/runner-oracle.jsonl text eol=lf
 rust/tools/check_runner.py text eol=lf
+rust/crates/nsl-integration/tests/fixtures/process/*.py text eol=lf
+rust/crates/nsl-integration/tests/fixtures/process/oracle.jsonl text eol=lf
+rust/tools/check_process.py text eol=lf

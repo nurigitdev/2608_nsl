@@ -144,6 +144,14 @@ path regression checks all 11 inventory names, empty/single collections and
 foreign roots; measured follow-up evidence is in `portability-verification.json`
 (`R12-S02-PATHS`, NSL-RUST-INT-003/008, 27 tool tests).
 
+## R12-S03 process deadline layer
+
+`supervise_process` adds the separately documented
+[R12-S03 process classification and whole lifecycle deadline](../nsl-integration/PROCESS.md).
+Its injected process port owns OS handles; the supervisor preserves cleanup
+errors and returns that owner even after timeout. It does not add a subprocess
+launcher or change `nsl-rs-runner` framing. R12-S05 retains the real bridge smoke.
+
 ## R12-S02 traceability
 
 | Requirement | Status in this Slice | Verification ID / evidence |
@@ -154,4 +162,4 @@ foreign roots; measured follow-up evidence is in `portability-verification.json`
 | NSL-RUST-INT-008/009/012 | IMPLEMENTED / VERIFIED one-process one-Job frame | R12-S02-PROCESS: executable corpus, EOF, no banner/newline, multi-Job denial |
 | NSL-RUST-INT-010/011 | IMPLEMENTED / VERIFIED safe operational/result boundary | R12-S02-SAFE: credential/identity rejection before stdout, static stderr |
 | NSL-RUST-INT-014 | VERIFIED callable native seam remains | R12-S02-LAYER: JobHost/serve_one, architecture guard |
-| NSL-RUST-INT-013/015 | PLANNED R12-S03/R12-S04 | Caller structured failures and worker/progress are outside R12-S02 |
+| NSL-RUST-INT-013/015 | Outside R12-S02 | R12-S03 now implements classification/deadline policy; worker/progress remain R12-S04 |
