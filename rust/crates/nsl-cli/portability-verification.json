@@ -1,0 +1,49 @@
+{
+  "slice": "R12-S02",
+  "verification_id": "R12-S02-PATHS",
+  "local_execution_date": "2026-12-07",
+  "previous_commit": "445ec85e3c0af6cf0eaed230c593884c9aa0f9c2",
+  "change": "manifest identifiers use POSIX relative paths on Windows and Linux; no observation or manifest change",
+  "tool_tests_passed": 27,
+  "runner_gate": {
+    "slice": "R12-S02",
+    "status": "PASS",
+    "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+    "case_count": 31,
+    "ordinary_runtime_byte_matches": 28,
+    "inherited_input_type_failures": 2,
+    "controlled_write_host_denials": 1,
+    "live_write_calls": 0,
+    "executable_process_cases": 31,
+    "independent_git_archives": 2,
+    "identical_bytes_and_sha256": true,
+    "corpus_sha256": "fbae9a5c5359530dc60eae87d57f19011858156c699b538dde575255dc8d6cc9",
+    "cargo_lock_sha256": "c1c61eb62b6ccef1446674c341b20fb2d627a122af5c6b55a68e6f264fa848ba",
+    "mode": "DEVELOPMENT_MOCK",
+    "protocol": "one canonical Job / one admitted Result / one process"
+  },
+  "python_quality": {
+    "local_invocations": 1,
+    "passed": 2391,
+    "statement_percent": 99.28,
+    "branch_percent": 98.11
+  },
+  "rust_coverage": {
+    "production_rust_sources_unchanged": true,
+    "source_report": "verification.json",
+    "statement_percent": 98.74,
+    "branch_percent": 98.01,
+    "remeasured": false
+  },
+  "preserved_files": {
+    "rust/crates/nsl-cli/tests/fixtures/runner-manifest.json": "3ab713a691f760bdca71932aa2724a0c0f5afc2b9f7599dac34b6ec7b203f4c7",
+    "rust/crates/nsl-cli/tests/fixtures/runner-oracle.jsonl": "fbae9a5c5359530dc60eae87d57f19011858156c699b538dde575255dc8d6cc9",
+    "rust-transition/baseline/python-oracle-lock.json": "0fa65de90dd3fb1742e51754615cd14bfab371128e92338d985191648d1d37ce"
+  },
+  "ci_required_on_final_commit": [
+    "Rust Quality Gate (ubuntu-latest)",
+    "Rust Quality Gate (windows-latest)",
+    "Quality Gate (Python 3.12 / Linux)",
+    "Quality Gate (Python 3.12 / Windows) including wheel"
+  ]
+}

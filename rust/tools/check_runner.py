@@ -22,6 +22,8 @@ class GateFailure(Exception):pass
 
 def digest(v):return hashlib.sha256(v).hexdigest()
 def canonical(v):return json.dumps(v,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode('utf-8')
+def manifest_names(paths,root):
+    return {path.relative_to(root).as_posix() for path in paths}
 def inventory(data):
     rows=[json.loads(line)for line in data.splitlines()]
     if len(rows)!=31 or len({r['name']for r in rows})!=31:raise GateFailure('case count/identity changed')
@@ -49,8 +51,8 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--oracle-repository',type=Path,default=ROOT);p.add_argument('--output',type=Path);args=p.parse_args()
     manifest=json.loads(MANIFEST.read_bytes())
     example=ROOT/'rust/crates/nsl-cli/examples/runner'
-    required={str(p.relative_to(ROOT)) for p in (GENERATOR,GOLDEN,BASE,ROOT/'rust-transition/baseline/python-oracle-lock.json')}
-    required.update(str((example/name).relative_to(ROOT)) for name in ('host.json','job.json','result.json','skill.nsp','contracts.json','fixtures.json','trust.json'))
+    required=manifest_names((GENERATOR,GOLDEN,BASE,ROOT/'rust-transition/baseline/python-oracle-lock.json'),ROOT)
+    required.update(manifest_names((example/name for name in ('host.json','job.json','result.json','skill.nsp','contracts.json','fixtures.json','trust.json')),ROOT))
     if set(manifest['files'])!=required:raise GateFailure('incomplete fingerprints')
     for path,expected in manifest['files'].items():
         if digest((ROOT/path).read_bytes())!=expected:raise GateFailure('fingerprint mismatch: '+path)

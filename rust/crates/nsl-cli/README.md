@@ -136,6 +136,14 @@ Measured quality evidence is recorded in `verification.json`. Rust statement
 coverage uses the existing LLVM executable-line proxy over `crates/**/src/**`,
 including inline unit tests; branches are LLVM branch counters. No new exclusions.
 
+R12-S02 portability follow-up: the manifest comparison now projects relative
+paths with `as_posix()` on both operating systems. Previously Windows backslashes
+caused `incomplete fingerprints` before the differential gate could run. The
+frozen manifest, corpus and example bytes remain unchanged. A pure Windows/POSIX
+path regression checks all 11 inventory names, empty/single collections and
+foreign roots; measured follow-up evidence is in `portability-verification.json`
+(`R12-S02-PATHS`, NSL-RUST-INT-003/008, 27 tool tests).
+
 ## R12-S02 traceability
 
 | Requirement | Status in this Slice | Verification ID / evidence |
