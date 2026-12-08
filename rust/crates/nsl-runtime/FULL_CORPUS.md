@@ -9,6 +9,8 @@ explicitly approved Checkpoint decoder correction is isolated in bounded commit
 prerequisite retains the separate R13-S01 parity gate.
 The approved POSIX-label collector is separately committed as
 `5cc962aeb789a124076c73d4c44f99b12c82bde1`; it adds no Runtime behavior.
+The approved synthetic-ZIP collectors are separately committed as
+`91d3f3e7620972f99892035cee9a6aeafdbd40e1`, with zero additional Runtime changes.
 
 ## Corpus and native execution
 
@@ -68,17 +70,18 @@ failure is never used to infer a WRITE commit or retry.
 The historical `full-corpus-baseline.json` fingerprints **707 existing files**: native source,
 comparators/helpers, old generators/corpora, trust/evidence/dependency manifests,
 compatibility/example inputs, toolchain/lock and the existing verification tools.
-It remains unchanged, as does the later 710-file
-`full-corpus-cpython312-ci-baseline.json`. The current additive
-`full-corpus-portable-baseline.json` fingerprints **714 files**, including both
-previous manifests, environment evidence and the approved collector/tests.
+It remains unchanged, as do the later 710-file
+`full-corpus-cpython312-ci-baseline.json` and 714-file
+`full-corpus-portable-baseline.json`. The current additive
+`full-corpus-zip-portable-baseline.json` fingerprints **720 files**, including
+all three previous manifests, environment evidence and approved collectors/tests.
 Only two historical input hashes may
 change: the decoder and its native comparison/boundary test, both in the bounded
 fix commit. Its exact 12 families, 84 steps, output identities, Controlled WRITE inventory
 and prior-rule registry must match. Missing, extra, duplicated or changed inputs
 cannot become PASS. The current complete output inventory SHA-256 is
 `d9b4052ecf7578eace88455bd5bff00fafd7b87ce1b5f50742250cbe43ac5425`,
-also recorded in `full-corpus-portable-verification.json`. The historical
+also recorded in `full-corpus-zip-portable-verification.json`. The historical
 inventories and verification files remain unchanged.
 
 The original R6–R12 observations are unchanged. Existing native differences stay
@@ -91,8 +94,8 @@ expiry-overflow handling, and the approved process/Worker/host boundaries.
 No exception field in the new manifest can broaden those rules. The original
 native tests remain responsible for exact divergence paths and effect counts.
 **New approved historical differences: 1. Unapproved differences: 0.**
-There is also one separately registered collection rule for fixture file labels;
-it adds zero Runtime semantic differences.
+There are also two separately registered collection rules for fixture file labels
+and synthetic ZIP metadata; they add zero Runtime semantic differences.
 
 ### Approved Checkpoint environment correction
 
@@ -133,12 +136,40 @@ The gate validates the old generator/corpus hashes, collector identity and
 path-label-only evidence before generation. Unit tests cover both path flavours,
 Unicode, invalid roots, candidate ordering and unchanged nested values.
 
+### Approved synthetic ZIP fixture metadata
+
+The original Trust tamper fixture uses default `ZipInfo.create_system`: Unix 3
+on Linux, FAT 0 on Windows. Changing only the creator OS bytes of 17 central
+directory entries in six wire values reproduces the exact Windows CI SHA-256
+`89937a99f0efa0acc66a481d16016131be6b7686cc64ecf417c961ddf6d144fe`.
+Original Trust observations remain unchanged at
+`f94287a9856e95edc1bed4371bef6aeebda4c45bd24a46961589db173859325c`.
+Package fixture construction has the same native default, including its append
+helper and implicit ZIP64 member creation.
+
+The user approved separate static Trust/Package collectors which explicitly set
+creator OS 3 only in fixture construction, reproducing the historical corpus.
+The Oracle production builder already sets 3 and remains untouched. The standard
+library class is never globally patched. The source guard verifies that each
+collector's vectors, model calls and expected-result logic are identical to the
+original generator except the exact approved fixture-construction substitutions.
+No generated stdout or archive bytes are normalized after execution.
+
+`nsl-package/synthetic-zip-environments.json` preserves provenance, hashes and
+the exact metadata-only Windows proof. The full Trust 106-row and Package
+160-row generated outputs must match their old complete bytes/SHA-256. Tests
+simulate native constructor defaults 0/3 through a fixture-local dependency,
+check identical bytes and unchanged stdlib class identity, and preserve Unicode,
+binary data, timestamps, modes, compression, append-prefix behavior and errors.
+The gate verifies both source guards, original corpus/generator hashes and the
+six-row/17-byte proof before generating either output.
+
 A future intentional fix needs its separate bounded commit and reviewed gate
 evidence. This tool has no baseline-write or automatic waiver option. The new
 unit tests exercise missing/extra/duplicate inventories, hash boundaries, changed
 mode/retry, two independent archives, exact bytes, native failure propagation,
 malformed/unsafe prerequisite evidence, original environment identity and the
-single approved result-column delta and the approved portable collection rule.
+single approved result-column delta and the two approved collection rules.
 
 ## Required real-integration evidence
 
@@ -171,7 +202,7 @@ on Linux and Windows after its existing component/process/bridge steps. Relevant
 checkout inputs have explicit LF attributes; binary artifact bytes keep their
 original attributes. No existing corpus is rewritten for host defaults.
 
-Current local evidence is in `full-corpus-portable-verification.json`.
+Current local evidence is in `full-corpus-zip-portable-verification.json`.
 The existing project `.venv` remains CPython 3.12.3; the full-corpus rerun used
 the separately built 3.12.10 interpreter, without replacing that environment or
 changing the Oracle. The Slice's one local Python quality invocation is retained;
@@ -191,7 +222,8 @@ Runtime bundle-freeze gates.
 | --- | --- | --- |
 | NSL-RUST-RUN-001–018 | VERIFIED existing corpus scope | R13-S02-RUNTIME: unchanged execution comparators, full engine, protected errors, resource/type/scoping boundaries and architecture guard |
 | NSL-RUST-DIFF-005–010 | VERIFIED Runtime/evidence scope | R13-S02-PARITY: original semantic results, CHECK/resources, WRITE identities/outcomes, Audit/Replay and all prior differences |
-| NSL-RUST-CORPUS-003–007 | VERIFIED Runtime scope | R13-S02-INVENTORY: original 707/710-file snapshots retained; additive 714-file snapshot, 84 outputs twice, exact approved rule registry |
+| NSL-RUST-CORPUS-003–007 | VERIFIED Runtime scope | R13-S02-INVENTORY: original 707/710/714-file snapshots retained; additive 720-file snapshot, 84 outputs twice, exact approved rule registry |
 | NSL-RUST-RUN-001–018 / NSL-RUST-DIFF-005–010 | VERIFIED bounded correction | R13-S02-CHECKPOINT-BASE64-ENV: original CI environment, exact one-row historical delta, native rejection and boundary tests |
 | NSL-RUST-CORPUS-003–007 / NSL-RUST-DIFF-005–010 | VERIFIED collection contract | R13-S02-WRITE-GOLDEN-POSIX: original generator/corpus retained; separate collector and exact old bytes on both hosts |
+| NSL-RUST-CORPUS-003–007 / NSL-RUST-DIFF-005–010 | VERIFIED collection contract | R13-S02-SYNTHETIC-ZIP-UNIX: explicit fixture-only creator OS, exact original Trust/Package bytes, source guards and unchanged Oracle/stdlib |
 | Existing Approval/Checkpoint/Idempotency/WRITE/Trust/Audit/Replay/Integration requirements | Prior implementation evidence retained and reverified | R13-S02-COMPONENTS: unchanged component ledgers/comparators plus seven prerequisite reports |

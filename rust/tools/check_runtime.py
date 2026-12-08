@@ -1,12 +1,13 @@
 """R13-S02 Runtime Full Corpus with one explicitly approved environment fix.
-Historical observations, baselines and generators are retained. One approved
-collector emits portable file labels while reusing original Oracle helpers.
+Historical observations, baselines and generators are retained. Approved
+collectors emit portable file labels and explicit synthetic ZIP metadata.
 """
 from __future__ import annotations
-import argparse,binascii,json,platform,runpy,subprocess,sys,tempfile,unicodedata
+import argparse,binascii,io,json,platform,runpy,struct,subprocess,sys,tempfile,unicodedata
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
+from zipfile import ZipFile
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from check_compiler import ROOT,PIN,GENERATOR_PYTHON_FLAGS,digest,canonical,relative,export,load_manifest,GateFailure
 
@@ -14,13 +15,16 @@ CRATES=('runtime','write','trust','audit','replay','integration','cli','package'
 FAMILIES=('v0_1_compatibility','v0_2_read_check_emit','approval','checkpoint_resume','idempotency','controlled_write','commit_uncertainty','verification','trust','audit','replay','integration')
 HISTORICAL_MANIFEST=ROOT/'rust/crates/nsl-runtime/full-corpus-baseline.json'
 PREVIOUS_MANIFEST=ROOT/'rust/crates/nsl-runtime/full-corpus-cpython312-ci-baseline.json'
-MANIFEST=ROOT/'rust/crates/nsl-runtime/full-corpus-portable-baseline.json'
+PORTABLE_MANIFEST=ROOT/'rust/crates/nsl-runtime/full-corpus-portable-baseline.json'
+MANIFEST=ROOT/'rust/crates/nsl-runtime/full-corpus-zip-portable-baseline.json'
 ENVIRONMENT_EVIDENCE=ROOT/'rust/crates/nsl-runtime/checkpoint-base64-environments.json'
 PATH_EVIDENCE=ROOT/'rust/crates/nsl-write/golden-path-environments.json'
+ZIP_EVIDENCE=ROOT/'rust/crates/nsl-package/synthetic-zip-environments.json'
 APPROVED_DIFFERENCES=['R13-S02-CHECKPOINT-BASE64-ENV']
-COLLECTION_RULES={'R13-S02-WRITE-GOLDEN-POSIX':'Separate collector emits POSIX file labels; unchanged Oracle model/canonical bytes/hashes and original generator/corpus'}
+COLLECTION_RULES={'R13-S02-WRITE-GOLDEN-POSIX':'Separate collector emits POSIX file labels; unchanged Oracle model/canonical bytes/hashes and original generator/corpus','R13-S02-SYNTHETIC-ZIP-UNIX':'Separate static Trust/Package collectors explicitly set fixture creator OS 3; original Oracle/stdlib/generators/corpora unchanged; no output normalization'}
 BOUNDED_FIX_COMMIT='018c645c0f309a835818461665a1037e74130eee'
 COLLECTOR_FIX_COMMIT='5cc962aeb789a124076c73d4c44f99b12c82bde1'
+ZIP_FIX_COMMIT='91d3f3e7620972f99892035cee9a6aeafdbd40e1'
 @dataclass(frozen=True)
 class Step:
     name:str
@@ -97,7 +101,7 @@ STEPS=(
     Step('write_verification_hashes_oracle','write','generate_verification.py','verification-hashes-oracle.tsv',('{oracle}', 'hashes')),
     Step('write_verification_normal_oracle','write','generate_verification.py','verification-normal-oracle.tsv',('{oracle}', 'normal')),
     Step('write_verification_exceptions_oracle','write','generate_verification.py','verification-exceptions-oracle.tsv',('{oracle}', 'exceptions')),
-    Step('trust_trust_oracle','trust','generate_trust.py','trust-oracle.tsv',('{oracle}',)),
+    Step('trust_trust_oracle','trust','collect_trust_unix_zip.py','trust-oracle.tsv',('{oracle}',)),
     Step('trust_preflight_oracle','trust','generate_preflight.py','preflight-oracle.tsv',('{oracle}',)),
     Step('audit_audit_oracle','audit','generate_audit.py','audit-oracle.tsv',('{oracle}',)),
     Step('audit_snapshot_oracle','audit','generate_snapshot.py','snapshot-oracle.tsv',('{oracle}',)),
@@ -113,7 +117,7 @@ STEPS=(
     Step('cli_runner_oracle','cli','generate_runner.py','runner-oracle.jsonl',('{oracle}',)),
     Step('cli_worker_oracle','cli','worker/generate_worker.py','worker/oracle.jsonl',('{oracle}',)),
     Step('cli_bridge_oracle.json','cli','bridge/generate_bridge.py','bridge/oracle.json',('{oracle}', 'base')),
-    Step('package_package_oracle','package','generate_package.py','package-oracle.tsv',('{oracle}',)),
+    Step('package_package_oracle','package','collect_package_unix_zip.py','package-oracle.tsv',('{oracle}',)),
     Step('package_ed25519_oracle','package','generate_ed25519.py','ed25519-oracle.tsv',('{oracle}',)),
 )
 
@@ -167,7 +171,7 @@ CORPUS_REPORTS={
 AUDIT_CRITERIA={'audit_hash','argument_identity','result_identity','mismatch_rejection','unconsumed_rejection','no_live_write'}
 
 def input_paths():
-    paths={ROOT/'rust/Cargo.lock',ROOT/'rust/Cargo.toml',ROOT/'rust/rust-toolchain.toml',ROOT/'rust-transition/baseline/python-oracle-lock.json',ROOT/'rust/crates/nsl-compiler/full-corpus-baseline.json',HISTORICAL_MANIFEST,PREVIOUS_MANIFEST,ENVIRONMENT_EVIDENCE,PATH_EVIDENCE}
+    paths={ROOT/'rust/Cargo.lock',ROOT/'rust/Cargo.toml',ROOT/'rust/rust-toolchain.toml',ROOT/'rust-transition/baseline/python-oracle-lock.json',ROOT/'rust/crates/nsl-compiler/full-corpus-baseline.json',HISTORICAL_MANIFEST,PREVIOUS_MANIFEST,PORTABLE_MANIFEST,ENVIRONMENT_EVIDENCE,PATH_EVIDENCE,ZIP_EVIDENCE}
     suffixes={'.rs','.py','.json','.jsonl','.tsv','.ns','.nso','.nsp'}
     for base in (ROOT/'rust/crates').iterdir():
         if not base.is_dir():continue
@@ -216,7 +220,39 @@ def validate_manifest(m):
     if m['controlled_write']!=summary:raise GateFailure('Controlled WRITE summary mismatch')
     validate_environment_observations()
     path_label_evidence()
+    synthetic_zip_evidence()
     return summary
+
+def synthetic_zip_evidence():
+    from synthetic_zip import verify_collector
+    evidence=load_manifest(ZIP_EVIDENCE.read_bytes());outputs={}
+    for kind in ('trust','package'):
+        entry=evidence['outputs'][kind]
+        original=ROOT/entry['original_generator'];collector=ROOT/entry['collector'];corpus=ROOT/entry['original_corpus']
+        raw=corpus.read_bytes()
+        if digest(original.read_bytes())!=entry['original_generator_sha256']or digest(collector.read_bytes())!=entry['collector_sha256']or digest(raw)!=entry['original_corpus_sha256']or len(raw)!=entry['bytes']or len(raw.splitlines())-1!=entry['rows']:raise GateFailure('synthetic ZIP input identity changed: '+kind)
+        verify_collector(original,collector,kind)
+        step=next(s for s in STEPS if s.name==entry['step'])
+        if step.script()!=collector or step.path()!=corpus:raise GateFailure('unapproved synthetic ZIP collector')
+        outputs[kind]=dict(rows=entry['rows'],collector_sha256=entry['collector_sha256'],original_corpus_sha256=entry['original_corpus_sha256'],source_guard='PASS')
+    raw=(ROOT/evidence['outputs']['trust']['original_corpus']).read_bytes();rewritten=[];changed=[];members=0
+    for line in raw.splitlines(keepends=True):
+        if line.startswith(b'#'):rewritten.append(line);continue
+        name,encoded=line.rstrip(b'\n').split(b'\t');v=json.loads(bytes.fromhex(encoded.decode()))
+        if v['kind']=='package'and v['input']['tamper']and v['wire']is not None:
+            wire=bytearray.fromhex(v['wire']);archive=ZipFile(io.BytesIO(wire));at=archive.start_dir
+            for _ in archive.infolist():
+                if wire[at:at+4]!=b'PK\x01\x02'or wire[at+5]!=3:raise GateFailure('unexpected synthetic ZIP central directory')
+                # Historical evidence only; actual generator/archive output is
+                # never rewritten. Only creator OS changes in this memory copy.
+                wire[at+5]=0;members+=1
+                n,e,c=struct.unpack_from('<HHH',wire,at+28);at+=46+n+e+c
+            archive.close();v['wire']=wire.hex();changed.append(name.decode())
+            encoded=json.dumps(v,ensure_ascii=False,allow_nan=False,sort_keys=True,separators=(',',':')).encode().hex().encode()
+        rewritten.append(name+b'\t'+encoded+b'\n')
+    observation=evidence['trust_windows_observation']
+    if changed!=observation['changed_rows']or members!=observation['changed_creator_bytes']or digest(b''.join(rewritten))!=observation['actual_sha256']:raise GateFailure('synthetic ZIP metadata-only evidence changed')
+    return dict(rule_id=evidence['rule_id'],evidence_sha256=digest(ZIP_EVIDENCE.read_bytes()),creator_os=3,outputs=outputs,trust_changed_rows=len(changed),trust_changed_creator_bytes=members,legacy_windows_observation_sha256=observation['actual_sha256'],runtime_semantic_changes=0)
 
 def path_label_evidence():
     evidence=load_manifest(PATH_EVIDENCE.read_bytes())
@@ -319,7 +355,7 @@ def main():
         generate(next(s for s in STEPS if s.name==a.generate),a.archive);return
     m=load_manifest(MANIFEST.read_bytes());summary=validate_manifest(m)
     prior=prerequisite_reports(a.prior_reports);generated=generations(a.oracle_repository.resolve());rust_tests()
-    report=dict(slice='R13-S02',status='PASS',oracle_commit=PIN,oracle_environment=environment,bounded_fix_commit=BOUNDED_FIX_COMMIT,collector_fix_commit=COLLECTOR_FIX_COMMIT,historical_manifest_sha256=digest(HISTORICAL_MANIFEST.read_bytes()),previous_manifest_sha256=digest(PREVIOUS_MANIFEST.read_bytes()),approved_collection_rules=COLLECTION_RULES,collection_evidence=path_label_evidence(),families=list(FAMILIES),regenerated_outputs=len(STEPS),independent_archives=2,identical_bytes_and_sha256=True,outputs=generated,aggregate_sha256=digest(canonical(generated)),input_file_count=len(m['files']),manifest_sha256=digest(MANIFEST.read_bytes()),cargo_lock_sha256=digest((ROOT/'rust/Cargo.lock').read_bytes()),controlled_write=summary,prerequisites=prior,existing_rules=EXISTING_RULES,new_approved_differences=APPROVED_DIFFERENCES,unapproved_differences=0,semantic_changes=1,live_write_provider_calls=0,rust_crates=['nsl-'+c for c in CRATES])
+    report=dict(slice='R13-S02',status='PASS',oracle_commit=PIN,oracle_environment=environment,bounded_fix_commit=BOUNDED_FIX_COMMIT,collector_fix_commit=COLLECTOR_FIX_COMMIT,zip_fix_commit=ZIP_FIX_COMMIT,historical_manifest_sha256=digest(HISTORICAL_MANIFEST.read_bytes()),previous_manifest_sha256=digest(PREVIOUS_MANIFEST.read_bytes()),portable_manifest_sha256=digest(PORTABLE_MANIFEST.read_bytes()),approved_collection_rules=COLLECTION_RULES,collection_evidence=path_label_evidence(),synthetic_zip_evidence=synthetic_zip_evidence(),families=list(FAMILIES),regenerated_outputs=len(STEPS),independent_archives=2,identical_bytes_and_sha256=True,outputs=generated,aggregate_sha256=digest(canonical(generated)),input_file_count=len(m['files']),manifest_sha256=digest(MANIFEST.read_bytes()),cargo_lock_sha256=digest((ROOT/'rust/Cargo.lock').read_bytes()),controlled_write=summary,prerequisites=prior,existing_rules=EXISTING_RULES,new_approved_differences=APPROVED_DIFFERENCES,unapproved_differences=0,semantic_changes=1,live_write_provider_calls=0,rust_crates=['nsl-'+c for c in CRATES])
     if a.output:a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_bytes(json.dumps(report,indent=2).encode()+b'\n')
     print(json.dumps(report,sort_keys=True))
 if __name__=='__main__':

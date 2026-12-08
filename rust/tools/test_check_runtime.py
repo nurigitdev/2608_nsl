@@ -20,6 +20,15 @@ class RuntimeGateTests(unittest.TestCase):
         self.assertEqual(proof['original_corpus_sha256'],'91d490ad7fb907ccacbfe1e9905a64da08fcff487f7309298d4964504277cb1a')
         with patch.object(g,'STEPS',tuple(s for s in g.STEPS if s!=step)+(g.Step(step.name,step.crate,'generate_write_intents.py',step.output,step.args),)):
             with self.assertRaises(g.GateFailure):g.path_label_evidence()
+    def test_synthetic_zip_contract_preserves_vectors_and_exact_windows_evidence(self):
+        proof=g.synthetic_zip_evidence();self.assertEqual(proof['creator_os'],3);self.assertEqual(proof['runtime_semantic_changes'],0)
+        self.assertEqual(proof['trust_changed_rows'],6);self.assertEqual(proof['trust_changed_creator_bytes'],17)
+        self.assertEqual(proof['outputs']['trust']['rows'],106);self.assertEqual(proof['outputs']['package']['rows'],160)
+        for kind in ('trust','package'):
+            self.assertEqual(proof['outputs'][kind]['source_guard'],'PASS')
+            step=next(s for s in g.STEPS if s.name==kind+'_'+kind+'_oracle')
+            with patch.object(g,'STEPS',tuple(s for s in g.STEPS if s!=step)+(g.Step(step.name,step.crate,'generate_'+kind+'.py',step.output,step.args),)):
+                with self.assertRaises(g.GateFailure):g.synthetic_zip_evidence()
     def test_original_environment_versions_and_base64_behavior_are_required(self):
         for implementation,version,unicode in [('PyPy','3.12.10','15.0.0'),('CPython','3.12.3','15.0.0'),('CPython','3.12.11','15.0.0'),('CPython','3.12.16','16.0.0')]:
             with patch.object(g.platform,'python_implementation',return_value=implementation),patch.object(g.platform,'python_version',return_value=version),patch.object(g.unicodedata,'unidata_version',unicode):
