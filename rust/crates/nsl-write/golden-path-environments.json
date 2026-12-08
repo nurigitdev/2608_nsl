@@ -1,0 +1,40 @@
+{
+  "slice": "R13-S02",
+  "rule_id": "R13-S02-WRITE-GOLDEN-POSIX",
+  "approval": "User approved preserving Oracle, original corpus and generator while adding a separate POSIX-label collector for this item.",
+  "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+  "original_generator": "rust/crates/nsl-write/tests/fixtures/generate_write_intents.py",
+  "original_generator_sha256": "4fc97ea3980a54a75f3bad79055f3934e4649543c87e88749be833017f1428e9",
+  "original_mode": "goldens",
+  "collector": "rust/crates/nsl-write/tests/fixtures/collect_write_goldens_posix.py",
+  "original_corpus": "rust/crates/nsl-write/tests/fixtures/write-goldens-oracle.tsv",
+  "original_corpus_sha256": "91d490ad7fb907ccacbfe1e9905a64da08fcff487f7309298d4964504277cb1a",
+  "windows_observation_sha256": "d0f34aa82d492c29cadbc1c2aabfae69512303a53370b462a2fed603a67bb005",
+  "observation_run": "https://github.com/nurigitdev/2608_nsl/actions/runs/47994816908",
+  "observation_commit": "a41cc1b77e2ddab529e698530c4b69216192dd46",
+  "windows_job": 147235514799,
+  "windows_python": "3.12.10",
+  "difference": "Only column zero, a repository-relative fixture file identifier, uses native Path string separators in the original generator. Replacing its six POSIX labels with native Windows labels in memory exactly reproduces the Windows SHA-256.",
+  "labels_and_indices": [
+    ["idempotency/idempotency-conflict/scenario.json", "0"],
+    ["idempotency/idempotency-conflict/scenario.json", "1"],
+    ["idempotency/idempotency-duplicate/scenario.json", "0"],
+    ["idempotency/idempotency-duplicate/scenario.json", "1"],
+    ["write/add-many-mock-platform/observation.json", "0"],
+    ["write/update-mock-platform/observation.json", "0"]
+  ],
+  "collector_contract": {
+    "label": "path.relative_to(root).as_posix() at source emission; stable POSIX label ordering",
+    "encoding": "explicit UTF-8 file reads and existing UTF-8/LF gate output",
+    "oracle_model_and_hash_functions": "reused directly from the unchanged original generator against the frozen Oracle archive",
+    "oracle_result_columns": "exact unchanged index, canonical input hex and canonical Oracle result hex",
+    "stdout_replacement_or_normalization": false,
+    "original_corpus_generator_or_oracle_modified": false,
+    "runtime_semantic_changes": 0
+  },
+  "local_reproduction": {
+    "python": "3.12.10",
+    "actual_collector_output_equals_original_bytes": true,
+    "output_sha256": "91d490ad7fb907ccacbfe1e9905a64da08fcff487f7309298d4964504277cb1a"
+  }
+}
