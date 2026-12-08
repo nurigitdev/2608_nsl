@@ -12,6 +12,9 @@ and the append helper. Package ZIP64 writes receive explicit ZipInfo objects
 instead of letting ZipFile create host-dependent metadata. Oracle test helpers
 remain untouched; the collector calls a separate equivalent append adapter.
 Source review guards permit only these exact construction substitutions.
+Package construction calls are qualified through the private `_fixture_zip`
+module binding; the original wildcard Oracle import must not overwrite the
+fixture constructor with its exported standard-library `ZipInfo` class.
 The factory also preserves the original Linux raw member name, including the
 intentionally invalid `skills\x` vector, while retaining NUL truncation. Native
 Windows constructor sanitization must not silently change the verifier input.

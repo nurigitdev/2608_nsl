@@ -1,5 +1,6 @@
 """Fixture metadata determinism without changing Oracle/stdlib globals."""
 from io import BytesIO
+import ast
 from pathlib import Path
 import tempfile
 import unittest
@@ -11,6 +12,15 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class SyntheticZipTests(unittest.TestCase):
+    def test_package_fixture_calls_are_qualified_against_wildcard_import_shadowing(self):
+        path = ROOT / "rust/crates/nsl-package/tests/fixtures/collect_package_unix_zip.py"
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        calls = [node.func for node in ast.walk(tree) if isinstance(node, ast.Call)]
+        self.assertFalse(any(isinstance(f, ast.Name) and f.id in ("ZipInfo", "append_member") for f in calls))
+        qualified = [f.attr for f in calls if isinstance(f, ast.Attribute) and isinstance(f.value, ast.Name) and f.value.id == "_fixture_zip"]
+        self.assertEqual(qualified.count("unix_zip_info"), 5)
+        self.assertEqual(qualified.count("append_member"), 5)
+
     def test_native_creator_defaults_cannot_change_fixture_bytes_or_global_class(self):
         native_class = zipfile.ZipInfo
         observed = []

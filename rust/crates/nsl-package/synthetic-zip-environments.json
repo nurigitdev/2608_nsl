@@ -41,7 +41,7 @@
       "original_generator": "rust/crates/nsl-package/tests/fixtures/generate_package.py",
       "original_generator_sha256": "db25b36c723e447b3a91dd2dbf2311029de533402792335190dfa8383d117fb5",
       "collector": "rust/crates/nsl-package/tests/fixtures/collect_package_unix_zip.py",
-      "collector_sha256": "b2cbf1de07e9534e1a26f587ec9ab5347b52fbf89019b48b0d5c7d33826cc7d2",
+      "collector_sha256": "9ce1e28239b7390b362d8fb67ced8d378e2d49d263e5a847406b13fe12ebf065",
       "original_corpus": "rust/crates/nsl-package/tests/fixtures/package-oracle.tsv",
       "original_corpus_sha256": "eac18420d1a4a3227b6e7feb0af717a8d8c3176e544bb6312d60069ab27b19e4",
       "rows": 160,
@@ -52,5 +52,6 @@
   "post_generation_normalization": false,
   "oracle_or_stdlib_global_patch": false,
   "runtime_semantic_changes": 0,
-  "raw_member_name_preservation": "The approved original-archive-byte contract also requires preserving original Linux raw member names (including intentionally invalid backslashes) and existing NUL truncation. Native Windows ZipInfo sanitization must not change Oracle verifier input. Only fixture-owned object fields change; Oracle and stdlib globals remain untouched."
+  "raw_member_name_preservation": "The approved original-archive-byte contract also requires preserving original Linux raw member names (including intentionally invalid backslashes) and existing NUL truncation. Native Windows ZipInfo sanitization must not change Oracle verifier input. Only fixture-owned object fields change; Oracle and stdlib globals remain untouched.",
+  "qualified_fixture_constructor_binding": "Every Package fixture constructor/append call uses the private _fixture_zip module binding. Original Oracle wildcard imports cannot shadow the fixture adapter."
 }

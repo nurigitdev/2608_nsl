@@ -5,7 +5,7 @@ from pathlib import Path
 from io import BytesIO
 from zipfile import ZipFile,ZIP_STORED,ZIP_DEFLATED
 sys.path.insert(0,str(Path(__file__).resolve().parents[4]/'tools'))
-from synthetic_zip import unix_zip_info as ZipInfo,append_member
+import synthetic_zip as _fixture_zip
 sys.path.insert(0,str(Path(sys.argv[1]).resolve()))
 from nsl.nsp import NspBuilder
 from nsl.nsp_verification import *
@@ -33,7 +33,7 @@ def package(payload,artifact=NSO):return wire_package(canonical_json(payload),ar
 def archive(members):
  stream=BytesIO()
  with ZipFile(stream,'w',compression=ZIP_STORED) as z:
-  for name,data in members:z.writestr(ZipInfo(name,date_time=(1980,1,1,0,0,0)),data)
+  for name,data in members:z.writestr(_fixture_zip.unix_zip_info(name,date_time=(1980,1,1,0,0,0)),data)
  return stream.getvalue()
 def changed(field,value):
  m=copy.deepcopy(M);m['skills'][0][field]=value;h['_recompute_package_hash'](m);return package(m)
@@ -44,15 +44,15 @@ for name,p in [('base',BASE),('two',NspBuilder().build(inputs[:2])),('mixed',Nsp
 for name,off,value,n in [('local-compression',8,8,2),('local-encryption',6,1,2),('local-crc',14,0,4),('local-size',18,0,4)]:
  x=bytearray(BASE.data);x[off:off+n]=value.to_bytes(n,'little');emit(name,'decode',x.hex())
 for path in ['../escape','/absolute','C:/drive','skills//x','skills/./x','skills/../x','skills/한글','skills\\x','skills/','skills/link']:
- with warnings.catch_warnings():warnings.simplefilter('ignore');x=append_member(BASE.data,path)
+ with warnings.catch_warnings():warnings.simplefilter('ignore');x=_fixture_zip.append_member(BASE.data,path)
  emit('path-'+repr(path),'decode',x.hex())
 for mode in [0,0o100644,0o120777,0o040755,0o020666,0o010644]:
  s=BytesIO()
  with ZipFile(s,'w') as z:
   for name,data in [('manifest.json',canonical_json(M)),('skills/0001.nso',NSO)]:
-   i=ZipInfo(name);i.create_system=3;i.external_attr=mode<<16;z.writestr(i,data)
+   i=_fixture_zip.unix_zip_info(name);i.create_system=3;i.external_attr=mode<<16;z.writestr(i,data)
  emit('mode-'+str(mode),'decode',s.getvalue().hex())
-for name,x in [('duplicate',append_member(BASE.data,'manifest.json')),('extra',append_member(BASE.data,'other.json')),('compressed',append_member(BASE.data,'bad',compression=ZIP_DEFLATED)),('encrypted',h['_set_first_central_flag'](BASE.data,1)),('missing-manifest',archive([('other',b'{}')])),('missing-skill',package(M,None)),('not-zip',b'bad'),('empty-zip',archive([]))]:emit(name,'decode',x.hex())
+for name,x in [('duplicate',_fixture_zip.append_member(BASE.data,'manifest.json')),('extra',_fixture_zip.append_member(BASE.data,'other.json')),('compressed',_fixture_zip.append_member(BASE.data,'bad',compression=ZIP_DEFLATED)),('encrypted',h['_set_first_central_flag'](BASE.data,1)),('missing-manifest',archive([('other',b'{}')])),('missing-skill',package(M,None)),('not-zip',b'bad'),('empty-zip',archive([]))]:emit(name,'decode',x.hex())
 for n in [0,1,21,22,len(BASE.data)-23,len(BASE.data)-1]:emit('truncated-'+str(n),'decode',BASE.data[:n].hex())
 for suffix in [b'junk',b'PK\x05\x06junk']:emit('trailing-'+suffix.hex(),'decode',(BASE.data+suffix).hex())
 for off in [30,BASE.data.find(b'PK\x01\x02')+16]:
@@ -82,14 +82,14 @@ for field,n in thresholds.items():
 s=BytesIO()
 with ZipFile(s,'w') as z:
  for name,data in [('manifest.json',canonical_json(M)),('skills/0001.nso',NSO)]:
-  with z.open(ZipInfo(name),'w',force_zip64=True) as f:f.write(data)
+  with z.open(_fixture_zip.unix_zip_info(name),'w',force_zip64=True) as f:f.write(data)
 emit('zip64-local','decode',s.getvalue().hex())
 class Stream(BytesIO):
  def seekable(self):return False
  def seek(self,*a):raise OSError('not seekable')
 s=Stream()
 with ZipFile(s,'w') as z:
- z.writestr(ZipInfo('manifest.json'),canonical_json(M));z.writestr(ZipInfo('skills/0001.nso'),NSO)
+ z.writestr(_fixture_zip.unix_zip_info('manifest.json'),canonical_json(M));z.writestr(_fixture_zip.unix_zip_info('skills/0001.nso'),NSO)
 emit('data-descriptor','decode',s.getvalue().hex())
 # Signed wire metadata admission, with a recording test verifier only.
 signed=NspBuilder().build([NSO],h['DeterministicSigner']())
@@ -99,7 +99,7 @@ for field,values in [('key_id',['',None,'a'*128,'a'*129,'bad key','가']),('sign
   m=copy.deepcopy(meta);m[field]=value;x=archive([('manifest.json',canonical_json(M)),('skills/0001.nso',NSO),('signature.json',canonical_json(m))]);emit('signature-'+field+'-'+str(value),'decode',x.hex())
 # Structural failure precedence and metadata limits, including invalid raw names.
 x=bytearray(BASE.data);x[0]^=1;emit('bad-local-magic','decode',x.hex())
-x=append_member(BASE.data,'skills/evil.nso').replace(b'skills/evil.nso',b'skills/\xffvil.nso');emit('invalid-raw-name','decode',x.hex())
+x=_fixture_zip.append_member(BASE.data,'skills/evil.nso').replace(b'skills/evil.nso',b'skills/\xffvil.nso');emit('invalid-raw-name','decode',x.hex())
 emit('wrong-member-set-same-count','decode',archive([('manifest.json',canonical_json(M)),('skills/0002.nso',NSO)]).hex())
 m=copy.deepcopy(M);m['skills'].append(dict(m['skills'][0],path='skills/0002.nso',skill_id='FINANCE.SECOND'));h['_recompute_package_hash'](m);emit('manifest-count-limit','decode',package(m,None).hex(),{'max_members':2})
 emit('negative-size','decode',changed('size_bytes',-1).hex())
