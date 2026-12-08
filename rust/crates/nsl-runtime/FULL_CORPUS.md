@@ -7,6 +7,8 @@ generators, Oracle lock, dependencies and Cargo.lock remain unchanged. One
 explicitly approved Checkpoint decoder correction is isolated in bounded commit
 `018c645c0f309a835818461665a1037e74130eee`, before this gate rerun. The compiler
 prerequisite retains the separate R13-S01 parity gate.
+The approved POSIX-label collector is separately committed as
+`5cc962aeb789a124076c73d4c44f99b12c82bde1`; it adds no Runtime behavior.
 
 ## Corpus and native execution
 
@@ -66,16 +68,18 @@ failure is never used to infer a WRITE commit or retry.
 The historical `full-corpus-baseline.json` fingerprints **707 existing files**: native source,
 comparators/helpers, old generators/corpora, trust/evidence/dependency manifests,
 compatibility/example inputs, toolchain/lock and the existing verification tools.
-It remains unchanged. The additive `full-corpus-cpython312-ci-baseline.json`
-fingerprints **710 files**, including that original manifest, environment evidence
-and the additional Checkpoint observation. Only two historical input hashes may
+It remains unchanged, as does the later 710-file
+`full-corpus-cpython312-ci-baseline.json`. The current additive
+`full-corpus-portable-baseline.json` fingerprints **714 files**, including both
+previous manifests, environment evidence and the approved collector/tests.
+Only two historical input hashes may
 change: the decoder and its native comparison/boundary test, both in the bounded
 fix commit. Its exact 12 families, 84 steps, output identities, Controlled WRITE inventory
 and prior-rule registry must match. Missing, extra, duplicated or changed inputs
 cannot become PASS. The current complete output inventory SHA-256 is
 `d9b4052ecf7578eace88455bd5bff00fafd7b87ce1b5f50742250cbe43ac5425`,
-also recorded in `full-corpus-cpython312-ci-verification.json`. The historical
-inventory and verification file remain unchanged.
+also recorded in `full-corpus-portable-verification.json`. The historical
+inventories and verification files remain unchanged.
 
 The original R6–R12 observations are unchanged. Existing native differences stay
 in their original component ledgers, exception files and assertion code, all
@@ -87,6 +91,8 @@ expiry-overflow handling, and the approved process/Worker/host boundaries.
 No exception field in the new manifest can broaden those rules. The original
 native tests remain responsible for exact divergence paths and effect counts.
 **New approved historical differences: 1. Unapproved differences: 0.**
+There is also one separately registered collection rule for fixture file labels;
+it adds zero Runtime semantic differences.
 
 ### Approved Checkpoint environment correction
 
@@ -107,12 +113,32 @@ The gate proves the two full tables differ only in the `TWFu==` result column;
 every other byte/field is compared without a waiver. Native tests check both
 tables plus empty/partial/full/repeated quartets and extra-padding boundaries.
 
+### Approved portable WRITE fixture labels
+
+The original `generate_write_intents.py` uses native `str(Path)` for column-zero
+file labels in its six `goldens` rows. Replacing only those labels in memory
+with Windows separators reproduces the actual Windows CI SHA-256
+`d0f34aa82d492c29cadbc1c2aabfae69512303a53370b462a2fed603a67bb005`.
+The approved separate `collect_write_goldens_posix.py` emits POSIX labels at
+source and reuses the original frozen-Oracle helpers for every model, canonical
+input/result byte and payload/write-intent hash. Captured stdout is never
+rewritten; backslashes inside values are unchanged.
+
+The original generator/corpus remain unchanged. Both platforms must produce the
+original full bytes at SHA-256
+`91d490ad7fb907ccacbfe1e9905a64da08fcff487f7309298d4964504277cb1a`.
+`nsl-write/golden-path-environments.json` records the environments, exact six
+labels and proof; `approved_collection_rules` cannot accept extra exceptions.
+The gate validates the old generator/corpus hashes, collector identity and
+path-label-only evidence before generation. Unit tests cover both path flavours,
+Unicode, invalid roots, candidate ordering and unchanged nested values.
+
 A future intentional fix needs its separate bounded commit and reviewed gate
 evidence. This tool has no baseline-write or automatic waiver option. The new
 unit tests exercise missing/extra/duplicate inventories, hash boundaries, changed
 mode/retry, two independent archives, exact bytes, native failure propagation,
 malformed/unsafe prerequisite evidence, original environment identity and the
-single approved result-column delta.
+single approved result-column delta and the approved portable collection rule.
 
 ## Required real-integration evidence
 
@@ -145,11 +171,14 @@ on Linux and Windows after its existing component/process/bridge steps. Relevant
 checkout inputs have explicit LF attributes; binary artifact bytes keep their
 original attributes. No existing corpus is rewritten for host defaults.
 
-Fresh local quality and coverage are in `full-corpus-cpython312-ci-verification.json`.
+Current local evidence is in `full-corpus-portable-verification.json`.
 The existing project `.venv` remains CPython 3.12.3; the full-corpus rerun used
 the separately built 3.12.10 interpreter, without replacing that environment or
 changing the Oracle. The Slice's one local Python quality invocation is retained;
-no Python production code changed in this correction.
+no Python production code changed in these corrections. The collector continuation
+changes no Rust source/build inputs (316 identities checked); its recorded native
+coverage measurement remains valid with the same scope. The full Runtime native
+suite is rerun locally, and final CI reruns the entire workspace on both hosts.
 Statement coverage remains the LLVM executable-line proxy over resolved
 `crates/**/src/**`, and branches use native LLVM counters; inline units and the
 optional smoke feature are included, with no new exclusions. This closes the
@@ -162,6 +191,7 @@ Runtime bundle-freeze gates.
 | --- | --- | --- |
 | NSL-RUST-RUN-001–018 | VERIFIED existing corpus scope | R13-S02-RUNTIME: unchanged execution comparators, full engine, protected errors, resource/type/scoping boundaries and architecture guard |
 | NSL-RUST-DIFF-005–010 | VERIFIED Runtime/evidence scope | R13-S02-PARITY: original semantic results, CHECK/resources, WRITE identities/outcomes, Audit/Replay and all prior differences |
-| NSL-RUST-CORPUS-003–007 | VERIFIED Runtime scope | R13-S02-INVENTORY: original 707 fingerprints retained; additive 710-file snapshot, 84 outputs twice, exact approved rule registry |
+| NSL-RUST-CORPUS-003–007 | VERIFIED Runtime scope | R13-S02-INVENTORY: original 707/710-file snapshots retained; additive 714-file snapshot, 84 outputs twice, exact approved rule registry |
 | NSL-RUST-RUN-001–018 / NSL-RUST-DIFF-005–010 | VERIFIED bounded correction | R13-S02-CHECKPOINT-BASE64-ENV: original CI environment, exact one-row historical delta, native rejection and boundary tests |
+| NSL-RUST-CORPUS-003–007 / NSL-RUST-DIFF-005–010 | VERIFIED collection contract | R13-S02-WRITE-GOLDEN-POSIX: original generator/corpus retained; separate collector and exact old bytes on both hosts |
 | Existing Approval/Checkpoint/Idempotency/WRITE/Trust/Audit/Replay/Integration requirements | Prior implementation evidence retained and reverified | R13-S02-COMPONENTS: unchanged component ledgers/comparators plus seven prerequisite reports |

@@ -12,6 +12,14 @@ class RuntimeGateTests(unittest.TestCase):
     def test_complete_snapshot_and_controlled_scenarios(self):
         summary=g.validate_manifest(self.m);self.assertEqual(summary['cases'],83);self.assertEqual(summary['automatic_write_retries'],0);self.assertEqual(len(g.STEPS),84)
         self.assertEqual(self.m['new_approved_differences'],['R13-S02-CHECKPOINT-BASE64-ENV'])
+        self.assertEqual(self.m['approved_collection_rules'],g.COLLECTION_RULES)
+    def test_only_the_approved_collector_and_unchanged_six_rows_are_registered(self):
+        proof=g.path_label_evidence();self.assertEqual(proof['rows'],6);self.assertEqual(proof['runtime_semantic_changes'],0)
+        step=next(s for s in g.STEPS if s.name=='write_write_goldens_oracle')
+        self.assertEqual(step.generator,'collect_write_goldens_posix.py');self.assertEqual(step.args,('{oracle}',))
+        self.assertEqual(proof['original_corpus_sha256'],'91d490ad7fb907ccacbfe1e9905a64da08fcff487f7309298d4964504277cb1a')
+        with patch.object(g,'STEPS',tuple(s for s in g.STEPS if s!=step)+(g.Step(step.name,step.crate,'generate_write_intents.py',step.output,step.args),)):
+            with self.assertRaises(g.GateFailure):g.path_label_evidence()
     def test_original_environment_versions_and_base64_behavior_are_required(self):
         for implementation,version,unicode in [('PyPy','3.12.10','15.0.0'),('CPython','3.12.3','15.0.0'),('CPython','3.12.11','15.0.0'),('CPython','3.12.16','16.0.0')]:
             with patch.object(g.platform,'python_implementation',return_value=implementation),patch.object(g.platform,'python_version',return_value=version),patch.object(g.unicodedata,'unidata_version',unicode):
@@ -48,7 +56,7 @@ class RuntimeGateTests(unittest.TestCase):
         name=next(iter(self.m['files']))
         for h in ('','0','0'*63,'0'*64,'0'*65,'F'*64,None):
             m=deepcopy(self.m);m['files'][name]=h;self.reject(m)
-        for key,value in [('slice','R13-S03'),('oracle_commit','f'*40),('existing_rules',{}),('new_approved_differences',['waive']),('corpora',{}),('controlled_write',{})]:
+        for key,value in [('slice','R13-S03'),('oracle_commit','f'*40),('existing_rules',{}),('new_approved_differences',['waive']),('approved_collection_rules',{}),('corpora',{}),('controlled_write',{})]:
             m=deepcopy(self.m);m[key]=value;self.reject(m)
     def test_controlled_write_missing_duplicate_changed_mode_and_retry(self):
         step=next(s for s in g.STEPS if s.output=='controlled-write-gate-oracle.tsv');raw=step.path().read_bytes();ls=raw.splitlines()

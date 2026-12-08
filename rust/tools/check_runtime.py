@@ -1,5 +1,6 @@
 """R13-S02 Runtime Full Corpus with one explicitly approved environment fix.
-Historical observations and baseline are retained; generators remain unchanged.
+Historical observations, baselines and generators are retained. One approved
+collector emits portable file labels while reusing original Oracle helpers.
 """
 from __future__ import annotations
 import argparse,binascii,json,platform,runpy,subprocess,sys,tempfile,unicodedata
@@ -12,10 +13,14 @@ from check_compiler import ROOT,PIN,GENERATOR_PYTHON_FLAGS,digest,canonical,rela
 CRATES=('runtime','write','trust','audit','replay','integration','cli','package')
 FAMILIES=('v0_1_compatibility','v0_2_read_check_emit','approval','checkpoint_resume','idempotency','controlled_write','commit_uncertainty','verification','trust','audit','replay','integration')
 HISTORICAL_MANIFEST=ROOT/'rust/crates/nsl-runtime/full-corpus-baseline.json'
-MANIFEST=ROOT/'rust/crates/nsl-runtime/full-corpus-cpython312-ci-baseline.json'
+PREVIOUS_MANIFEST=ROOT/'rust/crates/nsl-runtime/full-corpus-cpython312-ci-baseline.json'
+MANIFEST=ROOT/'rust/crates/nsl-runtime/full-corpus-portable-baseline.json'
 ENVIRONMENT_EVIDENCE=ROOT/'rust/crates/nsl-runtime/checkpoint-base64-environments.json'
+PATH_EVIDENCE=ROOT/'rust/crates/nsl-write/golden-path-environments.json'
 APPROVED_DIFFERENCES=['R13-S02-CHECKPOINT-BASE64-ENV']
+COLLECTION_RULES={'R13-S02-WRITE-GOLDEN-POSIX':'Separate collector emits POSIX file labels; unchanged Oracle model/canonical bytes/hashes and original generator/corpus'}
 BOUNDED_FIX_COMMIT='018c645c0f309a835818461665a1037e74130eee'
+COLLECTOR_FIX_COMMIT='5cc962aeb789a124076c73d4c44f99b12c82bde1'
 @dataclass(frozen=True)
 class Step:
     name:str
@@ -67,7 +72,7 @@ STEPS=(
     Step('write_write_metadata_oracle','write','generate_write_intents.py','write-metadata-oracle.tsv',('{oracle}', 'metadata')),
     Step('write_write_admission_oracle','write','generate_write_intents.py','write-admission-oracle.tsv',('{oracle}', 'admission')),
     Step('write_write_models_oracle','write','generate_write_intents.py','write-models-oracle.tsv',('{oracle}', 'models')),
-    Step('write_write_goldens_oracle','write','generate_write_intents.py','write-goldens-oracle.tsv',('{oracle}', 'goldens')),
+    Step('write_write_goldens_oracle','write','collect_write_goldens_posix.py','write-goldens-oracle.tsv',('{oracle}',)),
     Step('write_write_negative_oracle','write','generate_write_intents.py','write-negative-oracle.tsv',('{oracle}', 'negative')),
     Step('write_idempotency_keys_oracle','write','generate_idempotency.py','idempotency-keys-oracle.tsv',('{oracle}', 'keys')),
     Step('write_idempotency_models_oracle','write','generate_idempotency.py','idempotency-models-oracle.tsv',('{oracle}', 'models')),
@@ -162,7 +167,7 @@ CORPUS_REPORTS={
 AUDIT_CRITERIA={'audit_hash','argument_identity','result_identity','mismatch_rejection','unconsumed_rejection','no_live_write'}
 
 def input_paths():
-    paths={ROOT/'rust/Cargo.lock',ROOT/'rust/Cargo.toml',ROOT/'rust/rust-toolchain.toml',ROOT/'rust-transition/baseline/python-oracle-lock.json',ROOT/'rust/crates/nsl-compiler/full-corpus-baseline.json',HISTORICAL_MANIFEST,ENVIRONMENT_EVIDENCE}
+    paths={ROOT/'rust/Cargo.lock',ROOT/'rust/Cargo.toml',ROOT/'rust/rust-toolchain.toml',ROOT/'rust-transition/baseline/python-oracle-lock.json',ROOT/'rust/crates/nsl-compiler/full-corpus-baseline.json',HISTORICAL_MANIFEST,PREVIOUS_MANIFEST,ENVIRONMENT_EVIDENCE,PATH_EVIDENCE}
     suffixes={'.rs','.py','.json','.jsonl','.tsv','.ns','.nso','.nsp'}
     for base in (ROOT/'rust/crates').iterdir():
         if not base.is_dir():continue
@@ -198,11 +203,11 @@ def controlled_inventory(raw):
     return dict(cases=83,**actual,automatic_write_retries=0)
 
 def validate_manifest(m):
-    keys={'slice','oracle_commit','families','steps','files','corpora','existing_rules','new_approved_differences','controlled_write'}
+    keys={'slice','oracle_commit','families','steps','files','corpora','existing_rules','new_approved_differences','approved_collection_rules','controlled_write'}
     if not isinstance(m,dict)or set(m)!=keys or m['slice']!='R13-S02'or m['oracle_commit']!=PIN:raise GateFailure('invalid Runtime manifest')
     expected={relative(p)for p in input_paths()}
     if not isinstance(m['files'],dict)or set(m['files'])!=expected or m['families']!=list(FAMILIES)or m['steps']!=[s.name for s in STEPS]:raise GateFailure('missing/extra Runtime corpus inputs or families')
-    if m['existing_rules']!=EXISTING_RULES or m['new_approved_differences']!=APPROVED_DIFFERENCES:raise GateFailure('unapproved Runtime difference policy')
+    if m['existing_rules']!=EXISTING_RULES or m['new_approved_differences']!=APPROVED_DIFFERENCES or m['approved_collection_rules']!=COLLECTION_RULES:raise GateFailure('unapproved Runtime difference/collection policy')
     for name,h in m['files'].items():
         if not isinstance(h,str)or len(h)!=64 or any(c not in '0123456789abcdef'for c in h)or digest((ROOT/name).read_bytes())!=h:raise GateFailure('Runtime input fingerprint mismatch: '+name)
     inventory=corpus_inventory()
@@ -210,7 +215,25 @@ def validate_manifest(m):
     summary=controlled_inventory((ROOT/'rust/crates/nsl-runtime/tests/fixtures/controlled-write-gate-oracle.tsv').read_bytes())
     if m['controlled_write']!=summary:raise GateFailure('Controlled WRITE summary mismatch')
     validate_environment_observations()
+    path_label_evidence()
     return summary
+
+def path_label_evidence():
+    evidence=load_manifest(PATH_EVIDENCE.read_bytes())
+    generator=(ROOT/evidence['original_generator']).read_bytes()
+    raw=(ROOT/evidence['original_corpus']).read_bytes()
+    if digest(generator)!=evidence['original_generator_sha256']or digest(raw)!=evidence['original_corpus_sha256']:raise GateFailure('original WRITE golden generator/corpus changed')
+    rows=raw.splitlines(keepends=True);windows=[rows[0]];labels=[]
+    for row in rows[1:]:
+        fields=row.split(b'\t')
+        if len(fields)!=4 or b'\\'in fields[0]:raise GateFailure('invalid portable golden row')
+        labels.append([fields[0].decode(),fields[1].decode()])
+        # Evidence reconstruction only. Actual generated output is never changed.
+        windows.append(b'\t'.join([fields[0].replace(b'/',b'\\'),*fields[1:]]))
+    if len(labels)!=6 or labels!=evidence['labels_and_indices']or digest(b''.join(windows))!=evidence['windows_observation_sha256']:raise GateFailure('WRITE path-label-only proof changed')
+    step=next(s for s in STEPS if s.name=='write_write_goldens_oracle')
+    if relative(step.script())!=evidence['collector']:raise GateFailure('unapproved WRITE collector')
+    return dict(rule_id=evidence['rule_id'],rows=6,evidence_sha256=digest(PATH_EVIDENCE.read_bytes()),collector_sha256=digest(step.script().read_bytes()),original_generator_sha256=digest(generator),original_corpus_sha256=digest(raw),legacy_windows_observation_sha256=evidence['windows_observation_sha256'],runtime_semantic_changes=0)
 
 def validate_environment_observations():
     """No rewriting or general waiver: the two full tables differ in one field."""
@@ -296,7 +319,7 @@ def main():
         generate(next(s for s in STEPS if s.name==a.generate),a.archive);return
     m=load_manifest(MANIFEST.read_bytes());summary=validate_manifest(m)
     prior=prerequisite_reports(a.prior_reports);generated=generations(a.oracle_repository.resolve());rust_tests()
-    report=dict(slice='R13-S02',status='PASS',oracle_commit=PIN,oracle_environment=environment,bounded_fix_commit=BOUNDED_FIX_COMMIT,historical_manifest_sha256=digest(HISTORICAL_MANIFEST.read_bytes()),families=list(FAMILIES),regenerated_outputs=len(STEPS),independent_archives=2,identical_bytes_and_sha256=True,outputs=generated,aggregate_sha256=digest(canonical(generated)),input_file_count=len(m['files']),manifest_sha256=digest(MANIFEST.read_bytes()),cargo_lock_sha256=digest((ROOT/'rust/Cargo.lock').read_bytes()),controlled_write=summary,prerequisites=prior,existing_rules=EXISTING_RULES,new_approved_differences=APPROVED_DIFFERENCES,unapproved_differences=0,semantic_changes=1,live_write_provider_calls=0,rust_crates=['nsl-'+c for c in CRATES])
+    report=dict(slice='R13-S02',status='PASS',oracle_commit=PIN,oracle_environment=environment,bounded_fix_commit=BOUNDED_FIX_COMMIT,collector_fix_commit=COLLECTOR_FIX_COMMIT,historical_manifest_sha256=digest(HISTORICAL_MANIFEST.read_bytes()),previous_manifest_sha256=digest(PREVIOUS_MANIFEST.read_bytes()),approved_collection_rules=COLLECTION_RULES,collection_evidence=path_label_evidence(),families=list(FAMILIES),regenerated_outputs=len(STEPS),independent_archives=2,identical_bytes_and_sha256=True,outputs=generated,aggregate_sha256=digest(canonical(generated)),input_file_count=len(m['files']),manifest_sha256=digest(MANIFEST.read_bytes()),cargo_lock_sha256=digest((ROOT/'rust/Cargo.lock').read_bytes()),controlled_write=summary,prerequisites=prior,existing_rules=EXISTING_RULES,new_approved_differences=APPROVED_DIFFERENCES,unapproved_differences=0,semantic_changes=1,live_write_provider_calls=0,rust_crates=['nsl-'+c for c in CRATES])
     if a.output:a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_bytes(json.dumps(report,indent=2).encode()+b'\n')
     print(json.dumps(report,sort_keys=True))
 if __name__=='__main__':
