@@ -26,6 +26,7 @@ BOUNDED_FIX_COMMIT='018c645c0f309a835818461665a1037e74130eee'
 COLLECTOR_FIX_COMMIT='5cc962aeb789a124076c73d4c44f99b12c82bde1'
 ZIP_FIX_COMMIT='91d3f3e7620972f99892035cee9a6aeafdbd40e1'
 ZIP_MEMBER_FIX_COMMIT='2a674ceeb3eca86ad2371f93013832e1326d95a5'
+ZIP_BINDING_FIX_COMMIT='7b6bc277da35d7d898514bc5080a385122e534e6'
 @dataclass(frozen=True)
 class Step:
     name:str
@@ -381,7 +382,7 @@ def main():
         generate(next(s for s in STEPS if s.name==a.generate),a.archive);return
     m=load_manifest(MANIFEST.read_bytes());summary=validate_manifest(m)
     prior=prerequisite_reports(a.prior_reports);generated=generations(a.oracle_repository.resolve());rust_tests()
-    report=dict(slice='R13-S02',status='PASS',oracle_commit=PIN,oracle_environment=environment,bounded_fix_commit=BOUNDED_FIX_COMMIT,collector_fix_commit=COLLECTOR_FIX_COMMIT,zip_fix_commit=ZIP_FIX_COMMIT,zip_member_fix_commit=ZIP_MEMBER_FIX_COMMIT,historical_manifest_sha256=digest(HISTORICAL_MANIFEST.read_bytes()),previous_manifest_sha256=digest(PREVIOUS_MANIFEST.read_bytes()),portable_manifest_sha256=digest(PORTABLE_MANIFEST.read_bytes()),approved_collection_rules=COLLECTION_RULES,collection_evidence=path_label_evidence(),synthetic_zip_evidence=synthetic_zip_evidence(),families=list(FAMILIES),regenerated_outputs=len(STEPS),independent_archives=2,identical_bytes_and_sha256=True,outputs=generated,aggregate_sha256=digest(canonical(generated)),input_file_count=len(m['files']),manifest_sha256=digest(MANIFEST.read_bytes()),cargo_lock_sha256=digest((ROOT/'rust/Cargo.lock').read_bytes()),controlled_write=summary,prerequisites=prior,existing_rules=EXISTING_RULES,new_approved_differences=APPROVED_DIFFERENCES,unapproved_differences=0,semantic_changes=1,live_write_provider_calls=0,rust_crates=['nsl-'+c for c in CRATES])
+    report=dict(slice='R13-S02',status='PASS',oracle_commit=PIN,oracle_environment=environment,bounded_fix_commit=BOUNDED_FIX_COMMIT,collector_fix_commit=COLLECTOR_FIX_COMMIT,zip_fix_commit=ZIP_FIX_COMMIT,zip_member_fix_commit=ZIP_MEMBER_FIX_COMMIT,zip_binding_fix_commit=ZIP_BINDING_FIX_COMMIT,historical_manifest_sha256=digest(HISTORICAL_MANIFEST.read_bytes()),previous_manifest_sha256=digest(PREVIOUS_MANIFEST.read_bytes()),portable_manifest_sha256=digest(PORTABLE_MANIFEST.read_bytes()),approved_collection_rules=COLLECTION_RULES,collection_evidence=path_label_evidence(),synthetic_zip_evidence=synthetic_zip_evidence(),families=list(FAMILIES),regenerated_outputs=len(STEPS),independent_archives=2,identical_bytes_and_sha256=True,outputs=generated,aggregate_sha256=digest(canonical(generated)),input_file_count=len(m['files']),manifest_sha256=digest(MANIFEST.read_bytes()),cargo_lock_sha256=digest((ROOT/'rust/Cargo.lock').read_bytes()),controlled_write=summary,prerequisites=prior,existing_rules=EXISTING_RULES,new_approved_differences=APPROVED_DIFFERENCES,unapproved_differences=0,semantic_changes=1,live_write_provider_calls=0,rust_crates=['nsl-'+c for c in CRATES])
     if a.output:a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_bytes(json.dumps(report,indent=2).encode()+b'\n')
     print(json.dumps(report,sort_keys=True))
 if __name__=='__main__':

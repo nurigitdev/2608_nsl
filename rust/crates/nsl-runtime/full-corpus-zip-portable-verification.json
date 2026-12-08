@@ -20,6 +20,7 @@
     "collector_fix_commit": "5cc962aeb789a124076c73d4c44f99b12c82bde1",
     "zip_fix_commit": "91d3f3e7620972f99892035cee9a6aeafdbd40e1",
     "zip_member_fix_commit": "2a674ceeb3eca86ad2371f93013832e1326d95a5",
+    "zip_binding_fix_commit": "7b6bc277da35d7d898514bc5080a385122e534e6",
     "historical_manifest_sha256": "05f9299ce8860809e04db7dd336fe03b1c5569db948d7d97fe269c13f4d71064",
     "previous_manifest_sha256": "0caea4d88487345e2cc2c8bb6cd59b1ce543d6b3e5461ce7cfbd9a38c46438c8",
     "portable_manifest_sha256": "8ce5821605ec99b0669f29efabd2dac077ce9a266f0f8b1b8683d52a775b4da6",
@@ -39,8 +40,8 @@
     },
     "synthetic_zip_evidence": {
       "rule_id": "R13-S02-SYNTHETIC-ZIP-UNIX",
-      "evidence_sha256": "5934aa237ca5ac17efdcdc971b2247a1bc47fa6c2db0d06bd3ac7ec8db2c2bc9",
-      "helper_sha256": "215a8a549547393a9db8e720a27d09c93e5f8fab695565e7efd082c0e41a4957",
+      "evidence_sha256": "8fee88c1136a8c452d4c796b19e1cdd2de8da1f2767f3480aac7a02ea05cec75",
+      "helper_sha256": "5729c3b42bbfcb53ae2c5902ce2d673112e6c89b165244034a908b0d3c1be28f",
       "creator_os": 3,
       "raw_member_names_preserved": true,
       "outputs": {
@@ -52,7 +53,7 @@
         },
         "package": {
           "rows": 160,
-          "collector_sha256": "b2cbf1de07e9534e1a26f587ec9ab5347b52fbf89019b48b0d5c7d33826cc7d2",
+          "collector_sha256": "9ce1e28239b7390b362d8fb67ced8d378e2d49d263e5a847406b13fe12ebf065",
           "original_corpus_sha256": "eac18420d1a4a3227b6e7feb0af717a8d8c3176e544bb6312d60069ab27b19e4",
           "source_guard": "PASS"
         }
@@ -419,7 +420,7 @@
     },
     "aggregate_sha256": "d9b4052ecf7578eace88455bd5bff00fafd7b87ce1b5f50742250cbe43ac5425",
     "input_file_count": 720,
-    "manifest_sha256": "3c2d35a5fdbe9825cf9b2b52fba64781f07cbfc6494b5f18df718c67393d3a25",
+    "manifest_sha256": "e26ac0461192ed4ac67f1514c4202d79093ca4c5ca54be6e72820e97a8d6cf38",
     "cargo_lock_sha256": "851c8d351ab34bd3327f706c6e461bb1689bc0e91a004cab7ba2b66023010837",
     "controlled_write": {
       "cases": 83,
@@ -544,12 +545,12 @@
     "workspace_tests": 444,
     "workspace_features": "--all-features",
     "doctests": 10,
-    "python_tool_tests": 74,
-    "new_gate_unit_tests": 12,
+    "python_tool_tests": 75,
+    "new_gate_unit_tests": 13,
     "checkpoint_tests": 13,
     "collector_unit_tests": 4,
     "retained_unchanged_rust_tree_checks": "Workspace 444 and doc tests 10 passed locally and in prior CI; no Rust source/build identities changed (316 checked). Runtime component tests 312 rerun in current gate; final CI reruns the entire workspace.",
-    "synthetic_zip_unit_tests": 6,
+    "synthetic_zip_unit_tests": 7,
     "mismatch_diagnostic_unit_tests": 1
   },
   "python_quality": {
@@ -639,12 +640,14 @@
       "kind": "trust",
       "rows": 106,
       "sha256": "f94287a9856e95edc1bed4371bef6aeebda4c45bd24a46961589db173859325c",
+      "fixture_constructor_calls": 17,
       "stdlib_class_unchanged": true
     },
     {
       "kind": "package",
       "rows": 160,
       "sha256": "eac18420d1a4a3227b6e7feb0af717a8d8c3176e544bb6312d60069ab27b19e4",
+      "fixture_constructor_calls": 213,
       "stdlib_class_unchanged": true
     }
   ],
@@ -656,5 +659,16 @@
     "step": "package_package_oracle",
     "actual_sha256": "0f0a5d64d7efcb0908286b9ab3a4c117059b37ff509667bdebaf9bb3435b0251",
     "note": "Trust passed. Additional fixture construction review found native member-name sanitization; the bounded member-preservation completion and full fixture-local constructor probes now match original outputs. Final real Windows CI remains required."
+  },
+  "zip_binding_fix_commit": "7b6bc277da35d7d898514bc5080a385122e534e6",
+  "intermediate_constructor_shadowing": {
+    "commit": "92bec8bb6db1c75e25be3c5219cfb3a0c154a3f9",
+    "run": 48185248358,
+    "windows_job": 147898447931,
+    "step": "package_package_oracle",
+    "actual_sha256": "dc13de90b6520114013b4ec141192788cdc6f83c8c7369da2367a72e86cd8183",
+    "changed_rows": 87,
+    "diagnostics": "Only input fields differed in the reported first eight rows. Original wildcard import overwrote the unqualified constructor alias.",
+    "fix": "Qualify all five constructor and five append call sites through private _fixture_zip module; source regression guard and 213-call fixture-local Windows-constructor probe pass without changing stdlib class."
   }
 }

@@ -13,6 +13,11 @@ The approved synthetic-ZIP collectors are separately committed as
 `91d3f3e7620972f99892035cee9a6aeafdbd40e1`, with zero additional Runtime changes.
 Bounded fixture completion `2a674ceeb3eca86ad2371f93013832e1326d95a5` also
 preserves the original malformed member names against native sanitization.
+Package fixture construction is module-qualified to prevent the original
+wildcard import from overwriting the fixed constructor binding. Regression
+guards check all five constructor and five append call sites. Fixture-local
+Windows-constructor probes exercise 17 Trust and 213 Package factory calls and
+still reproduce the entire original outputs with unchanged stdlib identity.
 
 ## Corpus and native execution
 
