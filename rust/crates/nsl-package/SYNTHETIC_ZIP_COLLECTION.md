@@ -12,6 +12,10 @@ and the append helper. Package ZIP64 writes receive explicit ZipInfo objects
 instead of letting ZipFile create host-dependent metadata. Oracle test helpers
 remain untouched; the collector calls a separate equivalent append adapter.
 Source review guards permit only these exact construction substitutions.
+The factory also preserves the original Linux raw member name, including the
+intentionally invalid `skills\x` vector, while retaining NUL truncation. Native
+Windows constructor sanitization must not silently change the verifier input.
+The actual Oracle reader/path rejection remains untouched.
 
 No captured stdout or archive bytes are normalized after generation. Timestamps,
 compression, external attributes, malformed members, CRC/payload/signature and
@@ -31,6 +35,8 @@ Tests simulate constructor defaults 0 and 3 through a fixture-local dependency,
 assert identical archive bytes and unchanged standard-library class identity,
 and cover Unicode/binary data, timestamps, empty/single/multiple members,
 compression, external modes, append prefixes, errors and source-guard rejection.
+The fixture-local tests also simulate Windows member-name sanitization and
+assert preservation of the original malformed names and unchanged stdlib class.
 The full Runtime gate generates both complete corpora twice with the fixed
 Oracle and executes the native comparators unchanged.
 

@@ -35,11 +35,27 @@ class SyntheticZipTests(unittest.TestCase):
             for when in ((1980, 1, 1, 0, 0, 0), (2026, 12, 9, 1, 2, 4)):
                 info = s.unix_zip_info(name, when)
                 reference = zipfile.ZipInfo(name, date_time=when)
-                for field in ("filename", "date_time", "compress_type", "flag_bits", "internal_attr", "external_attr"):
+                self.assertEqual(info.filename, name.split("\x00", 1)[0])
+                for field in ("date_time", "compress_type", "flag_bits", "internal_attr", "external_attr"):
                     self.assertEqual(getattr(info, field), getattr(reference, field))
                 self.assertEqual(info.create_system, 3)
         with self.assertRaises(ValueError):
             s.unix_zip_info("bad", (1979, 1, 1, 0, 0, 0))
+
+    def test_intentionally_invalid_raw_member_names_survive_native_sanitization(self):
+        native_class = zipfile.ZipInfo
+        def windows_info(filename, **kwargs):
+            info = native_class(filename, **kwargs)
+            info.filename = filename.split("\x00", 1)[0].replace("\\", "/")
+            info.create_system = 0
+            return info
+        for raw in ("skills\\x", "\\absolute", "a\\..\\x", "a\x00suffix"):
+            with patch.object(s, "ZipInfo", side_effect=windows_info):
+                info = s.unix_zip_info(raw)
+            self.assertEqual(info.orig_filename, raw)
+            self.assertEqual(info.filename, raw.split("\x00", 1)[0])
+            self.assertEqual(info.create_system, 3)
+            self.assertIs(zipfile.ZipInfo, native_class)
 
     def test_append_empty_single_multiple_archives_preserves_original_members(self):
         for count in (0, 1, 2, 8):

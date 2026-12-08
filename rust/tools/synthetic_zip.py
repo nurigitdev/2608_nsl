@@ -6,6 +6,10 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 def unix_zip_info(filename="NoName", date_time=(1980, 1, 1, 0, 0, 0)):
     info = ZipInfo(filename, date_time=date_time)
+    # Preserve the original Linux fixture's raw member name, including an
+    # intentionally invalid backslash. Native Windows ZipInfo sanitizes it.
+    # Retain the original constructor's NUL truncation on both hosts.
+    info.filename = filename.split("\x00", 1)[0]
     info.create_system = 3
     return info
 

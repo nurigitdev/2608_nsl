@@ -51,5 +51,6 @@
   },
   "post_generation_normalization": false,
   "oracle_or_stdlib_global_patch": false,
-  "runtime_semantic_changes": 0
+  "runtime_semantic_changes": 0,
+  "raw_member_name_preservation": "The approved original-archive-byte contract also requires preserving original Linux raw member names (including intentionally invalid backslashes) and existing NUL truncation. Native Windows ZipInfo sanitization must not change Oracle verifier input. Only fixture-owned object fields change; Oracle and stdlib globals remain untouched."
 }
