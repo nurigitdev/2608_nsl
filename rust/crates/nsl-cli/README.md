@@ -1,5 +1,8 @@
 # R12-S02 — One-job native runner
 
+[R12-S05 process bridge smoke and R12 exit](BRIDGE.md) adds an approved,
+default-off synthetic WRITE acceptance host; default READ behavior is unchanged.
+
 Current [R12-S04 Worker/progress boundary](WORKER.md) is a separate callable
 host library API; the executable's protocol remains one Job / one Result.
 

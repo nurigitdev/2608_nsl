@@ -54,3 +54,20 @@ pub fn load_host_profile(path: &Path) -> Result<DevelopmentMockHost> {
     let root = path.parent().ok_or_else(bad)?.to_owned();
     DevelopmentMockHost::from_profile(&bytes, &Files { root })
 }
+
+/// Feature-only smoke composition; the existing READ loader remains unchanged.
+#[cfg(feature = "bridge-smoke")]
+pub fn load_runner_host_profile(path: &Path) -> Result<Box<dyn JobHost>> {
+    ensure_no_credential_material(&ValueData::String(path.to_string_lossy().into()))
+        .map_err(|_| bad())?;
+    let bytes = regular_read(path, MAX_PROFILE_BYTES)?;
+    let d = crate::config::json(&bytes, MAX_PROFILE_BYTES)?;
+    if crate::config::object(&d)?.get("mode") == Some(&ValueData::from("CONTROLLED_WRITE_MOCK")) {
+        let path = path.canonicalize().map_err(|_| bad())?;
+        let root = path.parent().ok_or_else(bad)?.to_owned();
+        return Ok(Box::new(
+            crate::bridge_smoke::ControlledMockHost::from_profile(&bytes, &Files { root })?,
+        ));
+    }
+    Ok(Box::new(load_host_profile(path)?))
+}

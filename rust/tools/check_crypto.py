@@ -23,6 +23,7 @@ PIN = "28a949ec96581cbdc52c8133527b23bb5b72ee0a"
 FIXTURES = ROOT / "rust/crates/nsl-package/tests/fixtures"
 HISTORICAL = FIXTURES / "crypto-cross-language.json"
 GOLDEN = FIXTURES / "crypto-cross-language-r12-s02.json"
+CURRENT = FIXTURES / "crypto-cross-language-r12-s05.json"
 APPROVED = frozenset({"approved-weak-key/raw-0", "approved-weak-key/raw-1",
                       "approved-weak-key/raw-2", "approved-weak-key/package-ir11"})
 INPUTS = (
@@ -268,10 +269,14 @@ def main():
     # workspace-edge lock without overwriting historical Oracle/security files.
     if report["cases"] != json.loads(HISTORICAL.read_bytes())["cases"]:
         raise GateFailure("historical cross-language case outcomes changed")
+    if digest(GOLDEN.read_bytes()) != "f5bfa337b8f785fb8e3ff07e0330d17de5993fbe22b48bc7ab70f08152472ca7":
+        raise GateFailure("R12-S02 evidence changed")
+    if report["cases"] != json.loads(GOLDEN.read_bytes())["cases"]:
+        raise GateFailure("R12-S02 outcomes changed")
     encoded=json.dumps(report, indent=2, ensure_ascii=False).encode("utf-8")+b"\n"
     if args.write_report:
         args.write_report.write_bytes(encoded)
-    elif encoded != GOLDEN.read_bytes():
+    elif encoded != CURRENT.read_bytes():
         raise GateFailure("live cross-language report differs from the pinned golden evidence")
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

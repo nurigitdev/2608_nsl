@@ -33,7 +33,7 @@ pub(crate) fn logical_path(p: &str) -> Result<()> {
     }
     Ok(())
 }
-fn asset(source: &dyn AssetSource, v: &ValueData) -> Result<Vec<u8>> {
+pub(crate) fn asset(source: &dyn AssetSource, v: &ValueData) -> Result<Vec<u8>> {
     let p = string(v)?;
     logical_path(p)?;
     let bytes = source.read(p, MAX_INTEGRATION_DOCUMENT_BYTES)?;
@@ -42,7 +42,7 @@ fn asset(source: &dyn AssetSource, v: &ValueData) -> Result<Vec<u8>> {
     }
     Ok(bytes)
 }
-fn package_limits() -> NspCodecLimits {
+pub(crate) fn package_limits() -> NspCodecLimits {
     let l = runner_limits();
     NspCodecLimits {
         archive: NspLimits {

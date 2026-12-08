@@ -232,6 +232,20 @@ fn write_replay_corpus_oracle_lock_dependency_chain_and_previous_security_eviden
     );
     assert_eq!(
         *at(&runner, "cargo_lock_sha256"),
+        *at(
+            &json(include_bytes!(
+                "../../nsl-cli/bridge-dependency-review.json"
+            )),
+            "previous_cargo_lock_sha256"
+        )
+    );
+    assert_eq!(
+        *at(
+            &json(include_bytes!(
+                "../../nsl-cli/bridge-dependency-review.json"
+            )),
+            "cargo_lock_sha256"
+        ),
         sha(include_bytes!("../../../Cargo.lock"))
     );
     assert_eq!(

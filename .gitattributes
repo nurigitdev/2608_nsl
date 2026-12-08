@@ -134,3 +134,4 @@ rust/tools/check_process.py text eol=lf
 rust/crates/nsl-cli/tests/fixtures/worker/*.py text eol=lf
 rust/crates/nsl-cli/tests/fixtures/worker/oracle.jsonl text eol=lf
 rust/tools/check_worker.py text eol=lf
+rust/crates/nsl-cli/tests/fixtures/bridge/*.py text eol=lf

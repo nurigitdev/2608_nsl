@@ -628,6 +628,23 @@ fn r10_exit_inventory_binds_original_evidence_and_only_approved_differences() {
         text(field(&manifest, "oracle_commit")),
         "28a949ec96581cbdc52c8133527b23bb5b72ee0a"
     );
+    assert_eq!(
+        hex(&Sha256::digest(include_bytes!(
+            "fixtures/security-gate-r12-s02.json"
+        ))),
+        "c33e20b641663d4daa64f321fdcb7385979a1cd5f11d02ee5977cbeb1dd6a142"
+    );
+    let current = json(include_bytes!("fixtures/security-gate-r12-s05.json"));
+    for key in [
+        "security_cases",
+        "fuzz",
+        "approved_differences",
+        "original_corpora",
+    ] {
+        assert_eq!(field(&current, key), field(&manifest, key));
+    }
+    assert_eq!(text(field(&current, "slice")), "R12-S05");
+    let manifest = current;
     for (name, bytes) in [
         (
             "python-oracle-lock.json",
@@ -661,6 +678,10 @@ fn r10_exit_inventory_binds_original_evidence_and_only_approved_differences() {
         (
             "crypto-cross-language-r12-s02.json",
             include_bytes!("fixtures/crypto-cross-language-r12-s02.json").as_slice(),
+        ),
+        (
+            "crypto-cross-language-r12-s05.json",
+            include_bytes!("fixtures/crypto-cross-language-r12-s05.json").as_slice(),
         ),
     ] {
         assert_eq!(

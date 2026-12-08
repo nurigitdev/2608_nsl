@@ -1,5 +1,9 @@
 #![forbid(unsafe_code)]
-use nsl_cli::{RunnerError, RunnerErrorKind, load_host_profile, serve_one};
+#[cfg(not(feature = "bridge-smoke"))]
+use nsl_cli::load_host_profile;
+#[cfg(feature = "bridge-smoke")]
+use nsl_cli::load_runner_host_profile;
+use nsl_cli::{RunnerError, RunnerErrorKind, serve_one};
 use std::{
     io::{self, Write},
     path::Path,
@@ -10,8 +14,15 @@ fn run() -> Result<(), RunnerError> {
     if args.len() != 3 || args[1] != "--host-profile" {
         return Err(RunnerError(RunnerErrorKind::Usage));
     }
+    #[cfg(not(feature = "bridge-smoke"))]
     let host = load_host_profile(Path::new(&args[2]))?;
-    serve_one(&mut io::stdin().lock(), &mut io::stdout().lock(), &host)
+    #[cfg(feature = "bridge-smoke")]
+    let host = load_runner_host_profile(Path::new(&args[2]))?;
+    #[cfg(feature = "bridge-smoke")]
+    let host = host.as_ref();
+    #[cfg(not(feature = "bridge-smoke"))]
+    let host = &host;
+    serve_one(&mut io::stdin().lock(), &mut io::stdout().lock(), host)
 }
 fn main() -> ExitCode {
     // Never let a panic payload/backtrace echo Job, fixture, principal or OS paths.

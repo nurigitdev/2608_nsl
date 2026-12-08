@@ -1,0 +1,12 @@
+{
+  "slice": "R12-S05",
+  "files": {
+    "generate_bridge.py": "984bc838883d73579ca21b841d4447568facc52719f172418ce24bb4cdcaada0",
+    "oracle.json": "2b2ba99e08876e82fc2cea42beeef70461a0115d22cf8713391cac9345a91386",
+    "controlled.json": "6fa1f415123c85ac54b88e77b425122f8571f5f27350919eb39f1a35bdcf74eb",
+    "job.json": "97ebb1ad4c7d009349097ceef1f0d95719626629750d55c64b9df0ad91a59d84",
+    "trust.json": "d6cb790c058e8aada6038e226b9e0499f49efa43b0c536c45341890decb78676",
+    "skill.nsp": "e869175337e5fbf9ab530432aac451463563faffc30558b755ff8b37077f959b",
+    "host.json": "8b7a16f1abb0c8c87cf8d581ddc8f60726bd5df762f1f253c61ca32344a900b6"
+  }
+}

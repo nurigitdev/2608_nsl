@@ -64,7 +64,7 @@ jobs:
 
       - name: Run workspace tests
         run: |
-          cargo test --locked --workspace --all-targets
+          cargo test --locked --workspace --all-targets --all-features
           cargo test --locked --doc -p nsl-audit -p nsl-package -p nsl-trust -p nsl-replay -p nsl-integration -p nsl-cli
 
       - name: Run the audit Oracle compatibility gate
@@ -108,6 +108,9 @@ jobs:
 
       - name: Run the Worker and safe progress boundary gate
         run: python -I -B tools/check_worker.py --oracle-repository target/r10-s03-oracle --output ../test/r12-s04-worker-report.json
+
+      - name: Run the Python to Rust bridge and R12 exit gate
+        run: python -I -B tools/check_bridge.py --oracle-repository target/r10-s03-oracle --output ../test/r12-s05-exit-report.json
 
       - name: Run the live cross-language crypto gate
         run: python -I -B tools/check_crypto.py --oracle-repository target/r10-s03-oracle --output ../test/r10-s03-crypto-report.json

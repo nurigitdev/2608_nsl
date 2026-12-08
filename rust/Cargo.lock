@@ -258,6 +258,7 @@ dependencies = [
  "nsl-package",
  "nsl-runtime",
  "nsl-trust",
+ "nsl-write",
  "tokio",
 ]
 

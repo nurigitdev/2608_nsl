@@ -431,6 +431,19 @@ fn live_cross_language_gate_binds_all_original_inputs_and_only_approved_differen
             "approved-weak-key/raw-2"
         ]
     );
+    // Additive S05 evidence binds the new optional local edge. Retain and pin
+    // the complete S02 report and all original observations above.
+    assert_eq!(
+        hex(&Sha256::digest(include_bytes!(
+            "fixtures/crypto-cross-language-r12-s02.json"
+        ))),
+        "f5bfa337b8f785fb8e3ff07e0330d17de5993fbe22b48bc7ab70f08152472ca7"
+    );
+    let current = json(include_bytes!(
+        "fixtures/crypto-cross-language-r12-s05.json"
+    ));
+    assert_eq!(at(&current, "cases"), at(&report, "cases"));
+    let report = current;
     for (name, bytes) in [
         (
             "rust-transition/baseline/python-oracle-lock.json",
