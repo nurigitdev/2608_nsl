@@ -1,0 +1,245 @@
+{
+  "slice": "R13-S01",
+  "local_execution_date": "2026-12-08",
+  "baseline_implementation_commit": "e3bacd177cf5636e7875b75849c2f29156caf6c9",
+  "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+  "compiler_gate": {
+    "slice": "R13-S01",
+    "status": "PASS",
+    "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+    "families": [
+      "source",
+      "lexer_parser",
+      "include",
+      "type",
+      "bounds",
+      "tool_contract",
+      "approval_linkage",
+      "write_safety",
+      "ir",
+      "nso",
+      "diagnostics",
+      "hash"
+    ],
+    "compiler_inventory": {
+      "case_count": 797,
+      "outcomes": {
+        "abort": 2,
+        "error": 651,
+        "ok": 144
+      },
+      "groups": {
+        "approval": 385,
+        "bounds": 61,
+        "canonical": 2,
+        "include": 16,
+        "lexer": 12,
+        "lowering": 83,
+        "parser": 16,
+        "protection": 12,
+        "symbols": 65,
+        "types": 95,
+        "write": 50
+      },
+      "typed_aborts": [
+        "bounds:diagnostic_digits_inner_9:0.1",
+        "bounds:diagnostic_digits_inner_9:0.2"
+      ],
+      "repeat_compilations": 1594
+    },
+    "regenerated_outputs": 29,
+    "independent_archives": 2,
+    "identical_bytes_and_sha256": true,
+    "outputs": {
+      "core": {
+        "sha256": "6583947980829c295e670071bdaefd4b9c9ca00328881b0e91656ce015652248",
+        "bytes": 3048
+      },
+      "decimal_money": {
+        "sha256": "57d95e17e95c15e673a77e23c6ac7b970ab886da783f2618733e6fdc44da9f39",
+        "bytes": 5464
+      },
+      "redaction": {
+        "sha256": "cb19fb07231f52d9bd1518e8e451ab606a1e938a807ff7687e3b2052da982075",
+        "bytes": 1144340
+      },
+      "word_table": {
+        "sha256": "e22c27ee1476772919c7bfa9f8edd28490a3a249b989489585c5e711bda326b5",
+        "bytes": 13238
+      },
+      "source": {
+        "sha256": "3bee4c5ef9f9be9ea396e1d7edbc6c72e78dd01c180b6cbc01171060e3bdece7",
+        "bytes": 7869
+      },
+      "lexer": {
+        "sha256": "425b60657bc7e91720be5d1381a145d01b03b44c719abc3abfd70f1cedbbb9f7",
+        "bytes": 26968
+      },
+      "digit_table": {
+        "sha256": "f654b797e0a23f8391ed46c96cacf5c45d433666fec2caaea2e581feca9c11ad",
+        "bytes": 1241
+      },
+      "parser": {
+        "sha256": "187cb3e0a43419a24f3d4c1903956059f2cd9e5f0f07e432230d1d97bd9a32e1",
+        "bytes": 96463
+      },
+      "include": {
+        "sha256": "92f79f569872de653c3a1c736653762720799a1547d03e4834c1536614e4c772",
+        "bytes": 121592
+      },
+      "symbols": {
+        "sha256": "de75fd70f9ec9b8d69040e084fd52d311974e82f550c3714c5df7a2292208da5",
+        "bytes": 78700
+      },
+      "type_rules": {
+        "sha256": "8ee6c2a4e04b3b23a1ee5c9a73e448eac3d46f02bdb5871123d37e79e7b6a29f",
+        "bytes": 547272
+      },
+      "type_skills": {
+        "sha256": "a352b4812e14ba8357d7cac57e923deb3c7641e8b2af1d2b26aeed07e6cab40a",
+        "bytes": 175543
+      },
+      "repr_table": {
+        "sha256": "181ce0e11808f3433f7182a105477ac998897ea9af350dfc23f214b7b7ef3e9a",
+        "bytes": 12564
+      },
+      "bounds_model": {
+        "sha256": "7fb7491e3594b1ef58555a1a32a973dce98c952c2a1bcadc5d5b14af171537f0",
+        "bytes": 215156
+      },
+      "bounds_source": {
+        "sha256": "a3537979ca66c8efc635bbbca0cc16419cd22c6bb3fcc8c7f5481d86445b9dbf",
+        "bytes": 413128
+      },
+      "approval": {
+        "sha256": "f9a6e09728076959289cc0da170a074d50d899f4bf3389ad3b21ba19166a1da1",
+        "bytes": 543716
+      },
+      "write_source": {
+        "sha256": "31fcec86d798fab8df7c0d1d40779d38d23515a0be2a3341729026ba2b7d52be",
+        "bytes": 49002
+      },
+      "write_policy": {
+        "sha256": "8644c56d66b725490c58bb4b0587b4a04bffc56020eaada80a661f9e59b7ead5",
+        "bytes": 6783
+      },
+      "write_admission": {
+        "sha256": "74d5f4886dd1471fa596284d837e7f9b45e413c5f8962ad24bcdb8456cb9ddb5",
+        "bytes": 1440
+      },
+      "compiler": {
+        "sha256": "b5d60ad74ae99dc45129d1e21c129dd442377a852bf409c35735392d6409b65f",
+        "bytes": 526360
+      },
+      "compiler_limits": {
+        "sha256": "3de41e15b0c1a03c234c68c16271aa7def9dc674f878cc430032d636eb525adf",
+        "bytes": 1303
+      },
+      "full_compiler": {
+        "sha256": "aeaf4a268fd2ae94da588aaaa32f886d25a0d5da90de5581797adef35220ac0a",
+        "bytes": 2483139
+      },
+      "contract_model": {
+        "sha256": "85dc3bd701f098a62886db75a8f713246f3eb9de4193de0bfeda2640457521d9",
+        "bytes": 20983
+      },
+      "contract_identity": {
+        "sha256": "7041d9d399f746c7e87e1aa6fe199819142c595c0a3b47c675fb005f7335905c",
+        "bytes": 12108
+      },
+      "ir_model": {
+        "sha256": "4258d9517cd90121cc995f12b8d774131a0d72fbdbcb8b593805e16e4f20e815",
+        "bytes": 66441
+      },
+      "ir_schema": {
+        "sha256": "657fdec6011ae2c8eb57771396592df6a6a819f7489413e0b5c1a7f368ffc5d9",
+        "bytes": 34239
+      },
+      "nso_scalars": {
+        "sha256": "c0ba120446bd2c7a7c3c7ab31120556e0e158db57c019e14e208a18facd7bcf6",
+        "bytes": 5197
+      },
+      "hash": {
+        "sha256": "31a7c0b7e471b0430d96ca496ab4b1bf23e85ebf5a77d6d5ad709616d306f0ca",
+        "bytes": 964
+      },
+      "roundtrip": {
+        "sha256": "d702fd71fb5ce91eaad5a654537b6387a4d06214b80a330dd2b9663049ffb32d",
+        "bytes": 5733
+      }
+    },
+    "aggregate_sha256": "1e8da80fe80853297bb3313d0ff672061e3c5e6a0df4b2f8e1f662d8f7ab5e76",
+    "manifest_sha256": "f0d145b25a7b95fe95be932f35dd70d35ecdb49ab49c85320ab81d13e33b9d49",
+    "input_file_count": 299,
+    "cargo_lock_sha256": "851c8d351ab34bd3327f706c6e461bb1689bc0e91a004cab7ba2b66023010837",
+    "existing_boundaries": {
+      "duration_numeric_abort": "R4-S02: codeless typed duration conversion error with original span",
+      "parser_numeric_nesting": "R4-S03: caller nesting budget; codeless numeric/nesting errors",
+      "include_identity": "R4-S04: relative logical paths; exact path/SourceId/content identity",
+      "optional_contract": "R5-S02: model permits Optional; canonical identity rejects it",
+      "bounds_format_abort": "R5-S05: codeless >4300-digit diagnostic formatting error with span",
+      "compiler_output_limits": "R5-S08: explicit inclusive output byte/depth/node limits",
+      "diagnostic_protection": "R5-S09: original code/phase/span; shared Oracle redaction"
+    },
+    "new_approved_differences": [],
+    "unapproved_differences": 0,
+    "semantic_changes": 0,
+    "rust_crates": [
+      "nsl-core",
+      "nsl-source",
+      "nsl-contract",
+      "nsl-compiler",
+      "nsl-ir"
+    ]
+  },
+  "production_source_files": 66,
+  "original_fingerprinted_files_unchanged": true,
+  "new_approved_differences": [],
+  "semantic_changes": 0,
+  "rust_quality": {
+    "toolchain": "1.99.1",
+    "metadata": "PASS",
+    "fmt": "PASS",
+    "clippy": "PASS; --all-targets --all-features -D warnings",
+    "architecture": "PASS",
+    "compiler_component_tests": 132,
+    "workspace_tests": 443,
+    "workspace_features": "--all-features",
+    "doctests": 10,
+    "python_tool_tests": 50,
+    "new_gate_unit_tests": 9
+  },
+  "python_quality": {
+    "command": "COVERAGE_FILE=test/.coverage .venv/bin/python tools/run_quality.py",
+    "local_pytest_invocations": 1,
+    "passed": 2391,
+    "failed": 0,
+    "statement_percent": 99.28,
+    "branch_percent": 98.11
+  },
+  "rust_coverage": {
+    "toolchain": "nightly-2026-11-15",
+    "scope": "resolved crates/**/src/** including inline unit tests and bridge-smoke; workspace --all-targets --all-features; LLVM executable-line statement proxy and native branch counters",
+    "statement_covered": 22441,
+    "statement_total": 22759,
+    "statement_percent": 98.6,
+    "branch_covered": 3064,
+    "branch_total": 3146,
+    "branch_percent": 97.39,
+    "normal_export_exit": 0,
+    "normal_warning_function_instances": 150,
+    "note": "Same scope and native source as R12-S05; no new exclusions. Coverage-release target closure belongs to R13-S04."
+  },
+  "dependency_review": {
+    "cargo_lock_unchanged": true,
+    "cargo_lock_sha256": "851c8d351ab34bd3327f706c6e461bb1689bc0e91a004cab7ba2b66023010837",
+    "external_package_count": 55,
+    "new_dependencies": []
+  },
+  "ci_required_on_final_commit": [
+    "Rust Quality Gate (ubuntu-latest) including R13 Compiler full corpus",
+    "Rust Quality Gate (windows-latest) including R13 Compiler full corpus",
+    "Quality Gate (Python 3.12 / Linux)",
+    "Quality Gate (Python 3.12 / Windows) including wheel"
+  ]
+}
