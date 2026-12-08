@@ -19,12 +19,13 @@
     "bounded_fix_commit": "018c645c0f309a835818461665a1037e74130eee",
     "collector_fix_commit": "5cc962aeb789a124076c73d4c44f99b12c82bde1",
     "zip_fix_commit": "91d3f3e7620972f99892035cee9a6aeafdbd40e1",
+    "zip_member_fix_commit": "2a674ceeb3eca86ad2371f93013832e1326d95a5",
     "historical_manifest_sha256": "05f9299ce8860809e04db7dd336fe03b1c5569db948d7d97fe269c13f4d71064",
     "previous_manifest_sha256": "0caea4d88487345e2cc2c8bb6cd59b1ce543d6b3e5461ce7cfbd9a38c46438c8",
     "portable_manifest_sha256": "8ce5821605ec99b0669f29efabd2dac077ce9a266f0f8b1b8683d52a775b4da6",
     "approved_collection_rules": {
       "R13-S02-WRITE-GOLDEN-POSIX": "Separate collector emits POSIX file labels; unchanged Oracle model/canonical bytes/hashes and original generator/corpus",
-      "R13-S02-SYNTHETIC-ZIP-UNIX": "Separate static Trust/Package collectors explicitly set fixture creator OS 3; original Oracle/stdlib/generators/corpora unchanged; no output normalization"
+      "R13-S02-SYNTHETIC-ZIP-UNIX": "Separate static Trust/Package collectors explicitly set fixture creator OS 3 and preserve original raw member names; original Oracle/stdlib/generators/corpora unchanged; no output normalization"
     },
     "collection_evidence": {
       "rule_id": "R13-S02-WRITE-GOLDEN-POSIX",
@@ -38,8 +39,10 @@
     },
     "synthetic_zip_evidence": {
       "rule_id": "R13-S02-SYNTHETIC-ZIP-UNIX",
-      "evidence_sha256": "fdc9cc4b743dcd05163d5e3ea94ca7d522fc5d4d403374fc42cbd2356ab9291d",
+      "evidence_sha256": "5934aa237ca5ac17efdcdc971b2247a1bc47fa6c2db0d06bd3ac7ec8db2c2bc9",
+      "helper_sha256": "215a8a549547393a9db8e720a27d09c93e5f8fab695565e7efd082c0e41a4957",
       "creator_os": 3,
+      "raw_member_names_preserved": true,
       "outputs": {
         "trust": {
           "rows": 106,
@@ -416,7 +419,7 @@
     },
     "aggregate_sha256": "d9b4052ecf7578eace88455bd5bff00fafd7b87ce1b5f50742250cbe43ac5425",
     "input_file_count": 720,
-    "manifest_sha256": "e3cf5e180680c6d5e4f8c551090a0fbba1316fb8d13ef10b183d23caaac53ffc",
+    "manifest_sha256": "3c2d35a5fdbe9825cf9b2b52fba64781f07cbfc6494b5f18df718c67393d3a25",
     "cargo_lock_sha256": "851c8d351ab34bd3327f706c6e461bb1689bc0e91a004cab7ba2b66023010837",
     "controlled_write": {
       "cases": 83,
@@ -541,12 +544,13 @@
     "workspace_tests": 444,
     "workspace_features": "--all-features",
     "doctests": 10,
-    "python_tool_tests": 72,
+    "python_tool_tests": 74,
     "new_gate_unit_tests": 12,
     "checkpoint_tests": 13,
     "collector_unit_tests": 4,
     "retained_unchanged_rust_tree_checks": "Workspace 444 and doc tests 10 passed locally and in prior CI; no Rust source/build identities changed (316 checked). Runtime component tests 312 rerun in current gate; final CI reruns the entire workspace.",
-    "synthetic_zip_unit_tests": 5
+    "synthetic_zip_unit_tests": 6,
+    "mismatch_diagnostic_unit_tests": 1
   },
   "python_quality": {
     "command": "COVERAGE_FILE=test/.coverage .venv/bin/python tools/run_quality.py",
@@ -628,5 +632,29 @@
     "trust_changed_creator_bytes": 17,
     "original_generator_corpus_oracle_stdlib_unchanged": true,
     "additional_runtime_semantic_changes": 0
+  },
+  "zip_member_fix_commit": "2a674ceeb3eca86ad2371f93013832e1326d95a5",
+  "fixture_local_windows_constructor_probes": [
+    {
+      "kind": "trust",
+      "rows": 106,
+      "sha256": "f94287a9856e95edc1bed4371bef6aeebda4c45bd24a46961589db173859325c",
+      "stdlib_class_unchanged": true
+    },
+    {
+      "kind": "package",
+      "rows": 160,
+      "sha256": "eac18420d1a4a3227b6e7feb0af717a8d8c3176e544bb6312d60069ab27b19e4",
+      "stdlib_class_unchanged": true
+    }
+  ],
+  "approved_zip_member_completion": "Within the approved unchanged-member/whole-byte collection contract, preserve original Linux malformed names and NUL truncation so native constructor sanitization cannot alter verifier input. No Oracle/stdlib global change.",
+  "intermediate_package_failure": {
+    "commit": "5c833619d066cb7e3fdeac22621e36e8037a32a8",
+    "run": 48182824801,
+    "job": 147890020678,
+    "step": "package_package_oracle",
+    "actual_sha256": "0f0a5d64d7efcb0908286b9ab3a4c117059b37ff509667bdebaf9bb3435b0251",
+    "note": "Trust passed. Additional fixture construction review found native member-name sanitization; the bounded member-preservation completion and full fixture-local constructor probes now match original outputs. Final real Windows CI remains required."
   }
 }

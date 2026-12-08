@@ -29,6 +29,16 @@ class RuntimeGateTests(unittest.TestCase):
             step=next(s for s in g.STEPS if s.name==kind+'_'+kind+'_oracle')
             with patch.object(g,'STEPS',tuple(s for s in g.STEPS if s!=step)+(g.Step(step.name,step.crate,'generate_'+kind+'.py',step.output,step.args),)):
                 with self.assertRaises(g.GateFailure):g.synthetic_zip_evidence()
+    def test_fixture_mismatch_diagnostics_are_bounded_and_do_not_disclose_payloads(self):
+        step=SimpleNamespace(name='package_package_oracle')
+        def row(code):return b'case\t'+json.dumps(dict(input='sensitive-synthetic-marker',expected=['error',code])).encode().hex().encode()+b'\n'
+        a=row('NSP_UNSAFE_MEMBER_PATH');b=row('NSP_CONTENT_MISMATCH')
+        d=g.mismatch_details(step,a*10,b*10)
+        self.assertEqual(d['changed_rows'],10);self.assertEqual(len(d['first_differences']),8)
+        self.assertEqual(d['first_differences'][0]['changed_fields'],['expected'])
+        self.assertNotIn('sensitive-synthetic-marker',json.dumps(d))
+        self.assertEqual(g.mismatch_details(SimpleNamespace(name='other'),a,b),{})
+        self.assertEqual(g.mismatch_details(step,b'bad',b'broken')['first_differences'][0]['format'],'unparseable')
     def test_original_environment_versions_and_base64_behavior_are_required(self):
         for implementation,version,unicode in [('PyPy','3.12.10','15.0.0'),('CPython','3.12.3','15.0.0'),('CPython','3.12.11','15.0.0'),('CPython','3.12.16','16.0.0')]:
             with patch.object(g.platform,'python_implementation',return_value=implementation),patch.object(g.platform,'python_version',return_value=version),patch.object(g.unicodedata,'unidata_version',unicode):

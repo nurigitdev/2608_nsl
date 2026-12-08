@@ -11,6 +11,8 @@ The approved POSIX-label collector is separately committed as
 `5cc962aeb789a124076c73d4c44f99b12c82bde1`; it adds no Runtime behavior.
 The approved synthetic-ZIP collectors are separately committed as
 `91d3f3e7620972f99892035cee9a6aeafdbd40e1`, with zero additional Runtime changes.
+Bounded fixture completion `2a674ceeb3eca86ad2371f93013832e1326d95a5` also
+preserves the original malformed member names against native sanitization.
 
 ## Corpus and native execution
 
@@ -161,6 +163,12 @@ the exact metadata-only Windows proof. The full Trust 106-row and Package
 simulate native constructor defaults 0/3 through a fixture-local dependency,
 check identical bytes and unchanged stdlib class identity, and preserve Unicode,
 binary data, timestamps, modes, compression, append-prefix behavior and errors.
+The fixture factory preserves original Linux raw member names (including the
+intentionally invalid backslash case) and existing NUL truncation; native Windows
+sanitization must not change the actual verifier input. The Oracle's path checks
+remain unchanged. Full fixture-local probes with simulated Windows constructor
+defaults/sanitization reproduce both complete original corpora without changing
+the standard-library class or Oracle globals.
 The gate verifies both source guards, original corpus/generator hashes and the
 six-row/17-byte proof before generating either output.
 

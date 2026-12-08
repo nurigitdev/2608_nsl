@@ -495,7 +495,7 @@
     "rust/crates/nsl-package/src/manifest.rs": "a398c9d35aa0610f56e66a5f405e315a9e2ccf1cf9b49b9eb024f15da86a5bad",
     "rust/crates/nsl-package/src/signature.rs": "b0a1ac92f326a33aedae604a7e594ef126283840fda3aed7e61cd77c7d401076",
     "rust/crates/nsl-package/src/verified.rs": "20f6ac4b588e45062cadbc1aa0e8cebc13044fb0a8b0112dded20ba7284edaf6",
-    "rust/crates/nsl-package/synthetic-zip-environments.json": "fdc9cc4b743dcd05163d5e3ea94ca7d522fc5d4d403374fc42cbd2356ab9291d",
+    "rust/crates/nsl-package/synthetic-zip-environments.json": "5934aa237ca5ac17efdcdc971b2247a1bc47fa6c2db0d06bd3ac7ec8db2c2bc9",
     "rust/crates/nsl-package/tests/ed25519_oracle.rs": "375c96f7c32b3acbb05e916c8a668ed6f506d747940c967a7decc6568efc8c40",
     "rust/crates/nsl-package/tests/fixtures/collect_package_unix_zip.py": "b2cbf1de07e9534e1a26f587ec9ab5347b52fbf89019b48b0d5c7d33826cc7d2",
     "rust/crates/nsl-package/tests/fixtures/crypto-cross-language-r10-s03.json": "8a1fe1f240e7d835f641dc1241278e9b81d623b5e4701829f97003830845f8a4",
@@ -810,7 +810,7 @@
     "rust/tools/check_runner.py": "465a1978efd56e00124dd645193d051fd34ab48f99032ea3bde52c64c4746ee6",
     "rust/tools/check_wire.py": "7bafa780fdbbb89a55fe9c6ea22c3b2940b95937aecad336753125b6f5592b6f",
     "rust/tools/check_worker.py": "2767e0cac8a3a5fa78ee6cd340e24c39c2b6de819e51007ff6dbb486c2048d1c",
-    "rust/tools/synthetic_zip.py": "351bf3c6032debfc7b811bb52c4b999065f4a9b5f41809c0c9b1e06f3f4774da",
+    "rust/tools/synthetic_zip.py": "215a8a549547393a9db8e720a27d09c93e5f8fab695565e7efd082c0e41a4957",
     "rust/tools/test_bridge_harness.py": "a586be54bf1c35b1d775ed7888e5214b16b10ae3e2406fd44e798a58b4d1fa29",
     "rust/tools/test_check_architecture.py": "136ebc3fae986cddf83b206156751611d9d272ab3204c0e025b2a59deb24d2cf",
     "rust/tools/test_check_audit_replay.py": "9d756fe7059e1e524be9ef78c785f1bf3447a190b383eeaca821eeba07907515",
@@ -821,7 +821,7 @@
     "rust/tools/test_check_wire.py": "1091a492ad6dbb337419aa5c8e9a1bc1da00fef6c48306418973cb3437800a07",
     "rust/tools/test_check_worker.py": "b9d7cf09696f378c9fbe0ce7208b6b5d0ed4c76197ba5f5805e4c0e9857e0af5",
     "rust/tools/test_collect_write_goldens.py": "0d6a6f90a89d603a39b16079c469430c43ff10d3688995e81561dd34525b36a5",
-    "rust/tools/test_synthetic_zip.py": "4af216ddd29d85d7475f1f6b2f68abdebc9442924056e517d91f8f4986528e92"
+    "rust/tools/test_synthetic_zip.py": "6d0c56fc1a70b14df0acb952e4a7534a5b13de93091d4638ca91402cd0ee7055"
   },
   "corpora": {
     "runtime_models_oracle": {
@@ -1395,6 +1395,6 @@
   },
   "approved_collection_rules": {
     "R13-S02-WRITE-GOLDEN-POSIX": "Separate collector emits POSIX file labels; unchanged Oracle model/canonical bytes/hashes and original generator/corpus",
-    "R13-S02-SYNTHETIC-ZIP-UNIX": "Separate static Trust/Package collectors explicitly set fixture creator OS 3; original Oracle/stdlib/generators/corpora unchanged; no output normalization"
+    "R13-S02-SYNTHETIC-ZIP-UNIX": "Separate static Trust/Package collectors explicitly set fixture creator OS 3 and preserve original raw member names; original Oracle/stdlib/generators/corpora unchanged; no output normalization"
   }
 }
