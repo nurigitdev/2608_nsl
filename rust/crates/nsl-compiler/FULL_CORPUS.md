@@ -58,7 +58,11 @@ rejects duplicate keys and files over 1 MiB.
 The tool validates the original Oracle commit/tree and exports **two independent
 Git archives**. Existing generators run in fresh `python -I -B` processes; each
 script inserts its frozen Oracle root rather than importing current Python NSL.
-The wrapper sets UTF-8 and LF for text output on Linux/Windows. This controls the
+The child uses explicit `-X utf8` because `-I` ignores `PYTHONUTF8` and some
+original generators use default-encoding `Path.read_text()`. This pins fixture
+file I/O even on non-UTF-8 host locales; a real child regression covers that
+case without changing those generators. The wrapper also sets UTF-8 and LF for
+text output on Linux/Windows. This controls the
 text stream's encoding/newline, without rewriting source text, diagnostics or
 canonical artifact contents. The two original generated Rust IR model/schema
 files use their established `rustfmt +1.99.1 --edition 2024` formatting step;

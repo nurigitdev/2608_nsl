@@ -1,6 +1,6 @@
 """R13-S01 gate cannot accept missing evidence, new waivers or changed bytes."""
 from copy import deepcopy
-import json,tempfile,unittest
+import json,os,sys,tempfile,unittest
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -56,6 +56,7 @@ class CompilerGateTests(unittest.TestCase):
             with patch.object(g,'STEPS',(step,)),patch.object(g,'export')as export,patch.object(g.subprocess,'check_output',return_value=b'exact\n')as run:
                 observed=g.generations(Path(t));self.assertEqual(export.call_count,2);self.assertEqual(run.call_count,2)
                 self.assertNotEqual(export.call_args_list[0].args[1],export.call_args_list[1].args[1]);self.assertEqual(observed['stub']['sha256'],g.digest(b'exact\n'))
+                self.assertEqual(run.call_args_list[0].args[0][1:5],['-I','-B','-X','utf8'])
             for mismatch in (b'',b'exact',b'exact\r\n',b'different\n'):
                 with patch.object(g,'STEPS',(step,)),patch.object(g,'export'),patch.object(g.subprocess,'check_output',return_value=mismatch):
                     with self.assertRaises(g.GateFailure):g.generations(Path(t))
@@ -72,3 +73,10 @@ class CompilerGateTests(unittest.TestCase):
             command=run.call_args.args[0]
             self.assertEqual(command,['cargo','test','--locked',*[part for c in g.CRATES for part in ('-p','nsl-'+c)],'--all-targets'])
             self.assertTrue(run.call_args.kwargs['check'])
+    def test_generator_default_file_encoding_is_utf8_in_non_utf8_host_locale(self):
+        with tempfile.TemporaryDirectory()as t:
+            source=Path(t)/'source.ns';raw='UTF-8 예산 🌏\n'.encode('utf-8');source.write_bytes(raw)
+            env=dict(os.environ,LC_ALL='C',LC_CTYPE='C',PYTHONUTF8='0')
+            code='import sys;from pathlib import Path;assert sys.flags.utf8_mode==1;sys.stdout.buffer.write(Path(sys.argv[1]).read_text().encode("utf-8"))'
+            actual=g.subprocess.check_output([sys.executable,*g.GENERATOR_PYTHON_FLAGS,'-c',code,str(source)],env=env)
+            self.assertEqual(actual,raw)

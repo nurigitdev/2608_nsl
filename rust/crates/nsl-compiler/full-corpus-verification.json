@@ -206,8 +206,8 @@
     "workspace_tests": 443,
     "workspace_features": "--all-features",
     "doctests": 10,
-    "python_tool_tests": 50,
-    "new_gate_unit_tests": 9
+    "python_tool_tests": 51,
+    "new_gate_unit_tests": 10
   },
   "python_quality": {
     "command": "COVERAGE_FILE=test/.coverage .venv/bin/python tools/run_quality.py",
@@ -241,5 +241,17 @@
     "Rust Quality Gate (windows-latest) including R13 Compiler full corpus",
     "Quality Gate (Python 3.12 / Linux)",
     "Quality Gate (Python 3.12 / Windows) including wheel"
-  ]
+  ],
+  "generator_environment": {
+    "python_flags": [
+      "-I",
+      "-B",
+      "-X",
+      "utf8"
+    ],
+    "default_fixture_file_io": "UTF-8 explicitly, independent of host locale",
+    "stdout": "UTF-8 / LF",
+    "non_utf8_host_locale_regression": "PASS",
+    "original_generators_and_corpora_unchanged": true
+  }
 }

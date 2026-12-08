@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 PIN='28a949ec96581cbdc52c8133527b23bb5b72ee0a'
 CRATES=('core','source','contract','compiler','ir')
+GENERATOR_PYTHON_FLAGS=('-I','-B','-X','utf8')
 MANIFEST=ROOT/'rust/crates/nsl-compiler/full-corpus-baseline.json'
 FAMILIES=('source','lexer_parser','include','type','bounds','tool_contract','approval_linkage','write_safety','ir','nso','diagnostics','hash')
 EXPECTED_GROUPS={'approval':385,'bounds':61,'canonical':2,'include':16,'lexer':12,'lowering':83,'parser':16,'protection':12,'symbols':65,'types':95,'write':50}
@@ -144,7 +145,9 @@ def generations(repository):
             base=Path(t).resolve();oracle=base/'oracle';oracle.mkdir();export(repository,oracle)
             compiler=base/'compiler-oracle.tsv'
             for step in STEPS:
-                command=[sys.executable,'-I','-B',str(Path(__file__).resolve()),'--generate',step.name,'--archive',str(oracle),'--compiler-input',str(compiler)]
+                # -I ignores PYTHONUTF8; explicitly pin default fixture file I/O
+                # as well as stdout, including on Windows/non-UTF-8 host locales.
+                command=[sys.executable,*GENERATOR_PYTHON_FLAGS,str(Path(__file__).resolve()),'--generate',step.name,'--archive',str(oracle),'--compiler-input',str(compiler)]
                 raw=subprocess.check_output(command,timeout=120)
                 if step.formatted:
                     raw=subprocess.check_output(['rustfmt','+1.99.1','--edition','2024','--emit','stdout'],input=raw,timeout=30)
