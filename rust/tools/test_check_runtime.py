@@ -11,6 +11,31 @@ class RuntimeGateTests(unittest.TestCase):
         with self.assertRaises(g.GateFailure):g.validate_manifest(m)
     def test_complete_snapshot_and_controlled_scenarios(self):
         summary=g.validate_manifest(self.m);self.assertEqual(summary['cases'],83);self.assertEqual(summary['automatic_write_retries'],0);self.assertEqual(len(g.STEPS),84)
+        self.assertEqual(self.m['new_approved_differences'],['R13-S02-CHECKPOINT-BASE64-ENV'])
+    def test_original_environment_versions_and_base64_behavior_are_required(self):
+        for implementation,version,unicode in [('PyPy','3.12.10','15.0.0'),('CPython','3.12.3','15.0.0'),('CPython','3.12.11','15.0.0'),('CPython','3.12.16','16.0.0')]:
+            with patch.object(g.platform,'python_implementation',return_value=implementation),patch.object(g.platform,'python_version',return_value=version),patch.object(g.unicodedata,'unidata_version',unicode):
+                with self.assertRaises(g.GateFailure):g.oracle_environment()
+        def original(s,**kw):
+            self.assertEqual(kw,dict(strict_mode=True))
+            if s=='TWFu==':raise g.binascii.Error('Excess padding not allowed')
+            return b'f'
+        for version in ('3.12.10','3.12.16'):
+            with patch.object(g.platform,'python_version',return_value=version),patch.object(g.binascii,'a2b_base64',side_effect=original):
+                self.assertEqual(g.oracle_environment()['version'],version)
+            for behavior in ([b'Man'],[g.binascii.Error(),b'wrong']):
+                with patch.object(g.platform,'python_version',return_value=version),patch.object(g.binascii,'a2b_base64',side_effect=behavior):
+                    with self.assertRaises(g.GateFailure):g.oracle_environment()
+    def test_checkpoint_environment_delta_is_exactly_one_result_column(self):
+        evidence=g.load_manifest(g.ENVIRONMENT_EVIDENCE.read_bytes())
+        before=(g.ROOT/evidence['historical']['path']).read_bytes();after=(g.ROOT/evidence['original_ci']['path']).read_bytes()
+        g.validate_checkpoint_delta(before,after)
+        for a,b in [(b'',after),(before,b''),(before,before),(after,after),(before,after.replace(b'alias',b'other',1)),(before,after+b'\nextra'),(before,after.rstrip(b'\n')),(before,after.replace(b'\n',b'\r\n'))]:
+            with self.assertRaises(g.GateFailure):g.validate_checkpoint_delta(a,b)
+        rows=after.splitlines();index=next(i for i,(a,b)in enumerate(zip(before.splitlines(),rows))if a!=b)
+        for field in range(5):
+            changed=rows[:];columns=changed[index].split(b'\t');columns[field]+=b'00';changed[index]=b'\t'.join(columns)
+            with self.assertRaises((g.GateFailure,ValueError)):g.validate_checkpoint_delta(before,b'\n'.join(changed)+b'\n')
     def test_required_collections_empty_single_missing_extra_duplicate(self):
         for key in ('families','steps'):
             v=self.m[key]

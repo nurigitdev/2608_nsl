@@ -2,9 +2,11 @@
 
 `tools/check_runtime.py` composes the existing Runtime, WRITE, Trust,
 Audit/Replay and Integration corpora into one fail-closed gate. The Oracle is
-still **28a949ec96581cbdc52c8133527b23bb5b72ee0a**. No production behavior,
-existing fixture/generator/comparator, dependency or Cargo.lock changes in this
-Slice. The compiler prerequisite retains the separate R13-S01 parity gate.
+still **28a949ec96581cbdc52c8133527b23bb5b72ee0a**. The original corpora,
+generators, Oracle lock, dependencies and Cargo.lock remain unchanged. One
+explicitly approved Checkpoint decoder correction is isolated in bounded commit
+`018c645c0f309a835818461665a1037e74130eee`, before this gate rerun. The compiler
+prerequisite retains the separate R13-S01 parity gate.
 
 ## Corpus and native execution
 
@@ -12,7 +14,11 @@ The gate regenerates **84 outputs** in each of **two independent Git archives**
 of the commit/tree validated against `python-oracle-lock.json`. Existing
 scripts run in fresh `python -I -B -X utf8` children. UTF-8 file I/O and UTF-8/LF
 stdout are explicit on Linux and Windows. There is no post-generation byte
-normalization, patched expected result or newly accepted exception.
+normalization or patched generator result. Python is pinned to the original
+Oracle CI versions: CPython **3.12.16 on Linux / 3.12.10 on Windows**, Unicode
+15.0. The gate checks the version and actual strict Base64 behavior before
+generation and reports its environment identity. Other Python patch versions
+fail closed rather than silently changing observations.
 
 | Owner | Outputs | Existing evidence |
 | --- | ---: | --- |
@@ -33,7 +39,7 @@ component/end-to-end scenarios; 84 is a file count, not a unique-program count.
 
 All targets of `nsl-runtime`, `nsl-write`, `nsl-trust`, `nsl-audit`, `nsl-replay`,
 `nsl-integration`, `nsl-cli` and `nsl-package` run with locked dependencies and
-`--all-features`, including the approved `bridge-smoke` host: **311 native test
+`--all-features`, including the approved `bridge-smoke` host: **312 native test
 functions**. This includes their existing robust boundaries and bounded fault/
 fuzz tests. It adds no new live business provider or security campaign.
 
@@ -57,14 +63,19 @@ failure is never used to infer a WRITE commit or retry.
 
 ## Frozen inputs and previous differences
 
-`full-corpus-baseline.json` fingerprints **707 existing files**: native source,
+The historical `full-corpus-baseline.json` fingerprints **707 existing files**: native source,
 comparators/helpers, old generators/corpora, trust/evidence/dependency manifests,
 compatibility/example inputs, toolchain/lock and the existing verification tools.
-Its exact 12 families, 84 steps, output identities, Controlled WRITE inventory
+It remains unchanged. The additive `full-corpus-cpython312-ci-baseline.json`
+fingerprints **710 files**, including that original manifest, environment evidence
+and the additional Checkpoint observation. Only two historical input hashes may
+change: the decoder and its native comparison/boundary test, both in the bounded
+fix commit. Its exact 12 families, 84 steps, output identities, Controlled WRITE inventory
 and prior-rule registry must match. Missing, extra, duplicated or changed inputs
-cannot become PASS. The current complete output inventory SHA-256 is:
-
-`b56a79fdfa63baf909b763a0337998b00a9964dd7562c6df4383a6a037643984`
+cannot become PASS. The current complete output inventory SHA-256 is
+`d9b4052ecf7578eace88455bd5bff00fafd7b87ce1b5f50742250cbe43ac5425`,
+also recorded in `full-corpus-cpython312-ci-verification.json`. The historical
+inventory and verification file remain unchanged.
 
 The original R6–R12 observations are unchanged. Existing native differences stay
 in their original component ledgers, exception files and assertion code, all
@@ -75,13 +86,33 @@ freshness/terminal state, replay recording/first-error rules, strict weak-key an
 expiry-overflow handling, and the approved process/Worker/host boundaries.
 No exception field in the new manifest can broaden those rules. The original
 native tests remain responsible for exact divergence paths and effect counts.
-**New approved differences: 0. Unapproved differences: 0.**
+**New approved historical differences: 1. Unapproved differences: 0.**
+
+### Approved Checkpoint environment correction
+
+The historical CPython 3.12.3 observation accepts `TWFu==`. The original Oracle
+CI's CPython 3.12.10/3.12.16 rejects padding after a complete quartet. The user
+approved matching those original CI environments. Rust now rejects that case
+with its existing codeless `Invalid` error at `$.state_payload`; canonical
+encodings, hashes, resource limits and `Zh==` pad-bit alias behavior are retained.
+
+`checkpoint-base64-environments.json` records both environments, original CI
+identity, source/provenance and exact hashes. The new
+`tests/fixtures/checkpoints-wire-cpython312-ci.tsv` is actual unmodified-generator
+output from the frozen Oracle on an independently built official CPython 3.12.10.
+Its SHA-256 `11bc8f5390d70de25b7993f85cb46c57dca04cebe5c9c5806230f1eb517f8631`
+matches both CI observations. The original 24-row table remains unchanged at
+`f6edbe1853d756598792e57d0874c12e10290f4aa16885491865bc120a93d5d3`.
+The gate proves the two full tables differ only in the `TWFu==` result column;
+every other byte/field is compared without a waiver. Native tests check both
+tables plus empty/partial/full/repeated quartets and extra-padding boundaries.
 
 A future intentional fix needs its separate bounded commit and reviewed gate
 evidence. This tool has no baseline-write or automatic waiver option. The new
 unit tests exercise missing/extra/duplicate inventories, hash boundaries, changed
-mode/retry, two independent archives, exact bytes, native failure propagation
-and malformed/unsafe prerequisite evidence.
+mode/retry, two independent archives, exact bytes, native failure propagation,
+malformed/unsafe prerequisite evidence, original environment identity and the
+single approved result-column delta.
 
 ## Required real-integration evidence
 
@@ -101,10 +132,11 @@ separate from process framing; a Runtime CHECK failure may still be a correctly
 received Result. The gate does not relabel a transport error as a Runtime result.
 
 Generate the existing prerequisite reports first, then run from the repository
-root with pinned Rust 1.99.1 and Python 3.12:
+root with pinned Rust 1.99.1 and CPython 3.12.10 or 3.12.16 (with the frozen
+fixture dependencies installed):
 
 ```bash
-.venv/bin/python -I -B rust/tools/check_runtime.py --output test/r13-s02-runtime-report.json
+python3.12 -I -B rust/tools/check_runtime.py --output test/r13-s02-runtime-report.json
 ```
 
 `--prior-reports` selects an alternate report directory; `--oracle-repository`
@@ -113,7 +145,11 @@ on Linux and Windows after its existing component/process/bridge steps. Relevant
 checkout inputs have explicit LF attributes; binary artifact bytes keep their
 original attributes. No existing corpus is rewritten for host defaults.
 
-Fresh local quality and coverage are in `full-corpus-verification.json`.
+Fresh local quality and coverage are in `full-corpus-cpython312-ci-verification.json`.
+The existing project `.venv` remains CPython 3.12.3; the full-corpus rerun used
+the separately built 3.12.10 interpreter, without replacing that environment or
+changing the Oracle. The Slice's one local Python quality invocation is retained;
+no Python production code changed in this correction.
 Statement coverage remains the LLVM executable-line proxy over resolved
 `crates/**/src/**`, and branches use native LLVM counters; inline units and the
 optional smoke feature are included, with no new exclusions. This closes the
@@ -126,5 +162,6 @@ Runtime bundle-freeze gates.
 | --- | --- | --- |
 | NSL-RUST-RUN-001–018 | VERIFIED existing corpus scope | R13-S02-RUNTIME: unchanged execution comparators, full engine, protected errors, resource/type/scoping boundaries and architecture guard |
 | NSL-RUST-DIFF-005–010 | VERIFIED Runtime/evidence scope | R13-S02-PARITY: original semantic results, CHECK/resources, WRITE identities/outcomes, Audit/Replay and all prior differences |
-| NSL-RUST-CORPUS-003–007 | VERIFIED Runtime scope | R13-S02-INVENTORY: 707 fingerprints, 84 outputs twice, exact old rule registry and no new waivers |
+| NSL-RUST-CORPUS-003–007 | VERIFIED Runtime scope | R13-S02-INVENTORY: original 707 fingerprints retained; additive 710-file snapshot, 84 outputs twice, exact approved rule registry |
+| NSL-RUST-RUN-001–018 / NSL-RUST-DIFF-005–010 | VERIFIED bounded correction | R13-S02-CHECKPOINT-BASE64-ENV: original CI environment, exact one-row historical delta, native rejection and boundary tests |
 | Existing Approval/Checkpoint/Idempotency/WRITE/Trust/Audit/Replay/Integration requirements | Prior implementation evidence retained and reverified | R13-S02-COMPONENTS: unchanged component ledgers/comparators plus seven prerequisite reports |

@@ -1,8 +1,8 @@
-"""R13-S02 Runtime Full Corpus: frozen observations and unchanged comparators.
-No production behavior, golden data or approval policy is changed by this gate.
+"""R13-S02 Runtime Full Corpus with one explicitly approved environment fix.
+Historical observations and baseline are retained; generators remain unchanged.
 """
 from __future__ import annotations
-import argparse,json,runpy,subprocess,sys,tempfile,unicodedata
+import argparse,binascii,json,platform,runpy,subprocess,sys,tempfile,unicodedata
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
@@ -11,7 +11,11 @@ from check_compiler import ROOT,PIN,GENERATOR_PYTHON_FLAGS,digest,canonical,rela
 
 CRATES=('runtime','write','trust','audit','replay','integration','cli','package')
 FAMILIES=('v0_1_compatibility','v0_2_read_check_emit','approval','checkpoint_resume','idempotency','controlled_write','commit_uncertainty','verification','trust','audit','replay','integration')
-MANIFEST=ROOT/'rust/crates/nsl-runtime/full-corpus-baseline.json'
+HISTORICAL_MANIFEST=ROOT/'rust/crates/nsl-runtime/full-corpus-baseline.json'
+MANIFEST=ROOT/'rust/crates/nsl-runtime/full-corpus-cpython312-ci-baseline.json'
+ENVIRONMENT_EVIDENCE=ROOT/'rust/crates/nsl-runtime/checkpoint-base64-environments.json'
+APPROVED_DIFFERENCES=['R13-S02-CHECKPOINT-BASE64-ENV']
+BOUNDED_FIX_COMMIT='018c645c0f309a835818461665a1037e74130eee'
 @dataclass(frozen=True)
 class Step:
     name:str
@@ -47,7 +51,7 @@ STEPS=(
     Step('runtime_checkpoints_oracle','runtime','generate_checkpoints.py','checkpoints-oracle.tsv',('{oracle}', 'normal')),
     Step('runtime_checkpoints_negative_oracle','runtime','generate_checkpoints.py','checkpoints-negative-oracle.tsv',('{oracle}', 'negative')),
     Step('runtime_checkpoints_exceptions','runtime','generate_checkpoints.py','checkpoints-exceptions.tsv',('{oracle}', 'exceptions')),
-    Step('runtime_checkpoints_wire_oracle','runtime','generate_checkpoints.py','checkpoints-wire-oracle.tsv',('{oracle}', 'wire')),
+    Step('runtime_checkpoints_wire_oracle','runtime','generate_checkpoints.py','checkpoints-wire-cpython312-ci.tsv',('{oracle}', 'wire')),
     Step('runtime_checkpoints_values_oracle','runtime','generate_checkpoints.py','checkpoints-values-oracle.tsv',('{oracle}', 'values')),
     Step('runtime_suspensions_oracle','runtime','generate_suspensions.py','suspensions-oracle.tsv',('{oracle}', 'normal')),
     Step('runtime_suspensions_exceptions','runtime','generate_suspensions.py','suspensions-exceptions.tsv',('{oracle}', 'exceptions')),
@@ -158,7 +162,7 @@ CORPUS_REPORTS={
 AUDIT_CRITERIA={'audit_hash','argument_identity','result_identity','mismatch_rejection','unconsumed_rejection','no_live_write'}
 
 def input_paths():
-    paths={ROOT/'rust/Cargo.lock',ROOT/'rust/Cargo.toml',ROOT/'rust/rust-toolchain.toml',ROOT/'rust-transition/baseline/python-oracle-lock.json',ROOT/'rust/crates/nsl-compiler/full-corpus-baseline.json'}
+    paths={ROOT/'rust/Cargo.lock',ROOT/'rust/Cargo.toml',ROOT/'rust/rust-toolchain.toml',ROOT/'rust-transition/baseline/python-oracle-lock.json',ROOT/'rust/crates/nsl-compiler/full-corpus-baseline.json',HISTORICAL_MANIFEST,ENVIRONMENT_EVIDENCE}
     suffixes={'.rs','.py','.json','.jsonl','.tsv','.ns','.nso','.nsp'}
     for base in (ROOT/'rust/crates').iterdir():
         if not base.is_dir():continue
@@ -198,14 +202,50 @@ def validate_manifest(m):
     if not isinstance(m,dict)or set(m)!=keys or m['slice']!='R13-S02'or m['oracle_commit']!=PIN:raise GateFailure('invalid Runtime manifest')
     expected={relative(p)for p in input_paths()}
     if not isinstance(m['files'],dict)or set(m['files'])!=expected or m['families']!=list(FAMILIES)or m['steps']!=[s.name for s in STEPS]:raise GateFailure('missing/extra Runtime corpus inputs or families')
-    if m['existing_rules']!=EXISTING_RULES or m['new_approved_differences']!=[]:raise GateFailure('unapproved Runtime difference policy')
+    if m['existing_rules']!=EXISTING_RULES or m['new_approved_differences']!=APPROVED_DIFFERENCES:raise GateFailure('unapproved Runtime difference policy')
     for name,h in m['files'].items():
         if not isinstance(h,str)or len(h)!=64 or any(c not in '0123456789abcdef'for c in h)or digest((ROOT/name).read_bytes())!=h:raise GateFailure('Runtime input fingerprint mismatch: '+name)
     inventory=corpus_inventory()
     if m['corpora']!=inventory:raise GateFailure('Runtime corpus inventory mismatch')
     summary=controlled_inventory((ROOT/'rust/crates/nsl-runtime/tests/fixtures/controlled-write-gate-oracle.tsv').read_bytes())
     if m['controlled_write']!=summary:raise GateFailure('Controlled WRITE summary mismatch')
+    validate_environment_observations()
     return summary
+
+def validate_environment_observations():
+    """No rewriting or general waiver: the two full tables differ in one field."""
+    historical=load_manifest(HISTORICAL_MANIFEST.read_bytes())
+    current={relative(p):digest(p.read_bytes())for p in input_paths()}
+    changed={p for p,h in historical['files'].items()if current.get(p)!=h}
+    if changed!={'rust/crates/nsl-runtime/src/checkpoint/wire.rs','rust/crates/nsl-runtime/tests/checkpoints.rs'}:raise GateFailure('unreviewed historical input change')
+    evidence=load_manifest(ENVIRONMENT_EVIDENCE.read_bytes())
+    before=(ROOT/evidence['historical']['path']).read_bytes();after=(ROOT/evidence['original_ci']['path']).read_bytes()
+    if digest(before)!=evidence['historical']['sha256']or digest(after)!=evidence['original_ci']['sha256']:raise GateFailure('checkpoint environment observation hash mismatch')
+    validate_checkpoint_delta(before,after)
+
+def validate_checkpoint_delta(before,after):
+    if any(not raw.endswith(b'\n')or b'\r'in raw for raw in (before,after)):raise GateFailure('checkpoint environment bytes must retain LF framing')
+    rows_before=before.splitlines();rows_after=after.splitlines()
+    if len(rows_before)!=25 or len(rows_after)!=25:raise GateFailure('checkpoint environment row count changed')
+    changed=0
+    for a,b in zip(rows_before,rows_after):
+        if a==b:continue
+        x=a.split(b'\t');y=b.split(b'\t')
+        if len(x)!=5 or len(y)!=5 or x[:4]!=y[:4]or x[0]!=b'alias':raise GateFailure('unapproved checkpoint environment difference')
+        wire=json.loads(bytes.fromhex(x[1].decode()))
+        old=json.loads(bytes.fromhex(x[4].decode()));new=json.loads(bytes.fromhex(y[4].decode()))
+        if wire['state_payload']!='TWFu=='or old!=['ok',x[2].decode()]or new!=['error','CheckpointError','$.state_payload: invalid base64 payload']:raise GateFailure('unapproved checkpoint environment result')
+        changed+=1
+    if changed!=1:raise GateFailure('missing/extra checkpoint environment delta')
+
+def oracle_environment():
+    version=platform.python_version()
+    if platform.python_implementation()!='CPython'or version not in ('3.12.10','3.12.16')or unicodedata.unidata_version!='15.0.0':raise GateFailure('original Oracle CI CPython 3.12.10/3.12.16 / Unicode 15.0 required')
+    try:binascii.a2b_base64('TWFu==',strict_mode=True)
+    except binascii.Error:pass
+    else:raise GateFailure('Oracle environment accepted excess Base64 padding')
+    if binascii.a2b_base64('Zh==',strict_mode=True)!=b'f':raise GateFailure('Oracle environment pad-bit alias changed')
+    return dict(implementation='CPython',version=version,unicode=unicodedata.unidata_version,system=platform.system(),excess_base64_padding='rejected',nonzero_pad_bits='accepted',evidence_sha256=digest(ENVIRONMENT_EVIDENCE.read_bytes()))
 
 def generate(step,oracle):
     sys.stdout.reconfigure(encoding='utf-8',newline='\n')
@@ -250,13 +290,13 @@ def rust_tests():
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--oracle-repository',type=Path,default=ROOT);p.add_argument('--prior-reports',type=Path,default=ROOT/'test');p.add_argument('--output',type=Path);p.add_argument('--generate',choices=[s.name for s in STEPS],help=argparse.SUPPRESS);p.add_argument('--archive',type=Path,help=argparse.SUPPRESS);a=p.parse_args()
-    if sys.version_info[:2]!=(3,12)or unicodedata.unidata_version!='15.0.0':raise GateFailure('Python 3.12 / Unicode 15.0 required')
+    environment=oracle_environment()
     if a.generate:
         if a.archive is None:raise GateFailure('Runtime archive required')
         generate(next(s for s in STEPS if s.name==a.generate),a.archive);return
     m=load_manifest(MANIFEST.read_bytes());summary=validate_manifest(m)
     prior=prerequisite_reports(a.prior_reports);generated=generations(a.oracle_repository.resolve());rust_tests()
-    report=dict(slice='R13-S02',status='PASS',oracle_commit=PIN,families=list(FAMILIES),regenerated_outputs=len(STEPS),independent_archives=2,identical_bytes_and_sha256=True,outputs=generated,aggregate_sha256=digest(canonical(generated)),input_file_count=len(m['files']),manifest_sha256=digest(MANIFEST.read_bytes()),cargo_lock_sha256=digest((ROOT/'rust/Cargo.lock').read_bytes()),controlled_write=summary,prerequisites=prior,existing_rules=EXISTING_RULES,new_approved_differences=[],unapproved_differences=0,semantic_changes=0,live_write_provider_calls=0,rust_crates=['nsl-'+c for c in CRATES])
+    report=dict(slice='R13-S02',status='PASS',oracle_commit=PIN,oracle_environment=environment,bounded_fix_commit=BOUNDED_FIX_COMMIT,historical_manifest_sha256=digest(HISTORICAL_MANIFEST.read_bytes()),families=list(FAMILIES),regenerated_outputs=len(STEPS),independent_archives=2,identical_bytes_and_sha256=True,outputs=generated,aggregate_sha256=digest(canonical(generated)),input_file_count=len(m['files']),manifest_sha256=digest(MANIFEST.read_bytes()),cargo_lock_sha256=digest((ROOT/'rust/Cargo.lock').read_bytes()),controlled_write=summary,prerequisites=prior,existing_rules=EXISTING_RULES,new_approved_differences=APPROVED_DIFFERENCES,unapproved_differences=0,semantic_changes=1,live_write_provider_calls=0,rust_crates=['nsl-'+c for c in CRATES])
     if a.output:a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_bytes(json.dumps(report,indent=2).encode()+b'\n')
     print(json.dumps(report,sort_keys=True))
 if __name__=='__main__':
