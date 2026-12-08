@@ -1,0 +1,55 @@
+{
+  "slice": "R13-S02",
+  "rule_id": "R13-S02-SYNTHETIC-ZIP-UNIX",
+  "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+  "approval": "User approved preserving original Oracle/corpora/generators and explicitly setting creator OS 3 in separate Trust and Package synthetic ZIP collectors, without Oracle/stdlib global patches.",
+  "creator_os": 3,
+  "source_review_guard": "rust/tools/synthetic_zip.py: verify_collector; only exact fixture-owned construction substitutions are permitted; static collectors execute independently of this source-comparison guard.",
+  "trust_windows_observation": {
+    "run": "https://github.com/nurigitdev/2608_nsl/actions/runs/47999417186",
+    "job_id": 147250609793,
+    "commit": "1f354640da090291d0068e6732c5beba247ead04",
+    "expected_sha256": "f94287a9856e95edc1bed4371bef6aeebda4c45bd24a46961589db173859325c",
+    "actual_sha256": "89937a99f0efa0acc66a481d16016131be6b7686cc64ecf417c961ddf6d144fe",
+    "changed_rows": [
+      "tamper-False-artifact",
+      "tamper-False-extra",
+      "tamper-False-hash",
+      "tamper-True-artifact",
+      "tamper-True-extra",
+      "tamper-True-hash"
+    ],
+    "changed_creator_bytes": 17,
+    "proof": "Changing only the six synthetic wire values central-directory creator OS bytes from 3 to 0 in memory exactly reproduces the actual Windows hash; all other input/result fields and payload bytes remain unchanged."
+  },
+  "package_prior_windows_observation": "Not reached before approval; same native ZipInfo default confirmed by source inspection, including the fixture append helper and implicit ZIP64 creation.",
+  "outputs": {
+    "trust": {
+      "step": "trust_trust_oracle",
+      "original_generator": "rust/crates/nsl-trust/tests/fixtures/generate_trust.py",
+      "original_generator_sha256": "9738c0d72fc3f9edb5e98038b29019cbfd80ce593ee6deff84e44ffd97655b72",
+      "collector": "rust/crates/nsl-trust/tests/fixtures/collect_trust_unix_zip.py",
+      "collector_sha256": "ecfcd130ed78448b9305b0d1f0d1f0e56648939266db7d8429fd388d1e0a9e9f",
+      "original_corpus": "rust/crates/nsl-trust/tests/fixtures/trust-oracle.tsv",
+      "original_corpus_sha256": "f94287a9856e95edc1bed4371bef6aeebda4c45bd24a46961589db173859325c",
+      "rows": 106,
+      "bytes": 6363828,
+      "local_actual_generated_bytes_match_original": true
+    },
+    "package": {
+      "step": "package_package_oracle",
+      "original_generator": "rust/crates/nsl-package/tests/fixtures/generate_package.py",
+      "original_generator_sha256": "db25b36c723e447b3a91dd2dbf2311029de533402792335190dfa8383d117fb5",
+      "collector": "rust/crates/nsl-package/tests/fixtures/collect_package_unix_zip.py",
+      "collector_sha256": "b2cbf1de07e9534e1a26f587ec9ab5347b52fbf89019b48b0d5c7d33826cc7d2",
+      "original_corpus": "rust/crates/nsl-package/tests/fixtures/package-oracle.tsv",
+      "original_corpus_sha256": "eac18420d1a4a3227b6e7feb0af717a8d8c3176e544bb6312d60069ab27b19e4",
+      "rows": 160,
+      "bytes": 8414621,
+      "local_actual_generated_bytes_match_original": true
+    }
+  },
+  "post_generation_normalization": false,
+  "oracle_or_stdlib_global_patch": false,
+  "runtime_semantic_changes": 0
+}
