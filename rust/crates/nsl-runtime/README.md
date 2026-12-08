@@ -1,5 +1,8 @@
 # NSL Runtime models, context, tools, expressions and READ
 
+[R13-S02 Runtime Full Corpus](FULL_CORPUS.md) composes the existing execution,
+WRITE, trust, evidence and real process integration gates.
+
 ## R6-S01 scope and ownership
 
 This Slice provides `ExecutionIdentity`, `ExecutionPrincipal`, `DataHandlingPolicy`, `ExecutionSecurityContext` (also exported as `SecurityContext`), `ExecutionRequest`, `CheckResult`, `ValidationSummary`, `EmitRecord`, `ResourceUsage`, `RuntimeErrorInfo`, `ExecutionResult`, `ExecutionContext`, `RuntimeClock` and `ResourceGuard`. It also provides the typed optional result summaries and named approval/write/idempotency/checkpoint state containers required to represent the Oracle's existing context and result schemas. These are data models and validation/resource components; Tool Execution Port integration, expression evaluation, READ, CHECK, FOREACH/EMIT execution, approval/resume and WRITE execution remain the following slices.

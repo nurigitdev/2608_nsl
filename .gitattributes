@@ -153,3 +153,8 @@ rust/crates/nsl-compiler/tests/fixtures/*.py text eol=lf
 rust/crates/nsl-ir/Cargo.toml text eol=lf
 rust/crates/nsl-ir/**/*.rs text eol=lf
 rust/crates/nsl-ir/tests/fixtures/*.py text eol=lf
+# R13-S02 Runtime corpus inputs keep identical checkout bytes on both hosts.
+rust/crates/**/*.rs text eol=lf
+rust/crates/*/Cargo.toml text eol=lf
+rust/crates/*/tests/fixtures/**/*.py text eol=lf
+rust/tools/*.py text eol=lf

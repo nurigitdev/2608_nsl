@@ -118,5 +118,8 @@ jobs:
       - name: Run the live cross-language crypto gate
         run: python -I -B tools/check_crypto.py --oracle-repository target/r10-s03-oracle --output ../test/r10-s03-crypto-report.json
 
+      - name: Run the R13 Runtime full corpus gate
+        run: python -I -B tools/check_runtime.py --oracle-repository target/r10-s03-oracle --output ../test/r13-s02-runtime-report.json
+
       # Coverage will use a dedicated pinned instrumentation toolchain when added.
       # The deterministic NSP fuzz target above runs with fixed seeds and budgets.

@@ -1,0 +1,81 @@
+"""R13-S02 cannot waive missing data, changed comparison rules or WRITE retry."""
+from copy import deepcopy
+import json,tempfile,unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+import check_runtime as g
+class RuntimeGateTests(unittest.TestCase):
+    def setUp(self):self.m=g.load_manifest(g.MANIFEST.read_bytes())
+    def reject(self,m):
+        with self.assertRaises(g.GateFailure):g.validate_manifest(m)
+    def test_complete_snapshot_and_controlled_scenarios(self):
+        summary=g.validate_manifest(self.m);self.assertEqual(summary['cases'],83);self.assertEqual(summary['automatic_write_retries'],0);self.assertEqual(len(g.STEPS),84)
+    def test_required_collections_empty_single_missing_extra_duplicate(self):
+        for key in ('families','steps'):
+            v=self.m[key]
+            for replacement in ([],v[:1],v[:-1],v+[v[0]],v+['unreviewed']):
+                m=deepcopy(self.m);m[key]=replacement;self.reject(m)
+        name=next(iter(self.m['files']))
+        for files in ({},{name:self.m['files'][name]},{k:v for k,v in self.m['files'].items()if k!=name},{**self.m['files'],'../escape':'0'*64}):
+            m=deepcopy(self.m);m['files']=files;self.reject(m)
+    def test_hash_boundaries_and_immutable_oracle_and_exception_rules(self):
+        name=next(iter(self.m['files']))
+        for h in ('','0','0'*63,'0'*64,'0'*65,'F'*64,None):
+            m=deepcopy(self.m);m['files'][name]=h;self.reject(m)
+        for key,value in [('slice','R13-S03'),('oracle_commit','f'*40),('existing_rules',{}),('new_approved_differences',['waive']),('corpora',{}),('controlled_write',{})]:
+            m=deepcopy(self.m);m[key]=value;self.reject(m)
+    def test_controlled_write_missing_duplicate_changed_mode_and_retry(self):
+        step=next(s for s in g.STEPS if s.output=='controlled-write-gate-oracle.tsv');raw=step.path().read_bytes();ls=raw.splitlines()
+        for data in (b'',b'\n'.join(ls[:-1]),b'\n'.join(ls+[ls[-1]]),b'\n'.join(ls[:2]+[ls[1]]+ls[3:])):
+            with self.assertRaises(g.GateFailure):g.controlled_inventory(data)
+        for key,value in [('automatic_retry_allowed',True),('automatic_retry_allowed',None),('mode','unreviewed')]:
+            changed=ls[:];name,encoded=changed[1].split(b'\t');v=json.loads(bytes.fromhex(encoded.decode()))
+            if key=='mode':v['config'][key]=value
+            else:v[key]=value
+            changed[1]=name+b'\t'+json.dumps(v).encode().hex().encode()
+            with self.assertRaises(g.GateFailure):g.controlled_inventory(b'\n'.join(changed))
+    def test_generation_uses_two_archives_utf8_and_exact_unchanged_bytes(self):
+        with tempfile.TemporaryDirectory()as t:
+            golden=Path(t)/'golden';golden.write_bytes(b'exact\n');step=SimpleNamespace(name='test',path=lambda:golden)
+            with patch.object(g,'STEPS',(step,)),patch.object(g,'export')as export,patch.object(g.subprocess,'check_output',return_value=b'exact\n')as run:
+                observed=g.generations(Path(t));self.assertEqual(run.call_count,2);self.assertEqual(export.call_count,2);self.assertNotEqual(export.call_args_list[0].args[1],export.call_args_list[1].args[1]);self.assertEqual(run.call_args.args[0][1:5],['-I','-B','-X','utf8']);self.assertEqual(observed['test']['sha256'],g.digest(b'exact\n'))
+            for raw in (b'',b'exact',b'exact\r\n',b'different'):
+                with patch.object(g,'STEPS',(step,)),patch.object(g,'export'),patch.object(g.subprocess,'check_output',return_value=raw):
+                    with self.assertRaises(g.GateFailure):g.generations(Path(t))
+                self.assertEqual(golden.read_bytes(),b'exact\n')
+    def test_native_failures_propagate_including_optional_bridge_feature(self):
+        with patch.object(g.subprocess,'run',side_effect=g.subprocess.CalledProcessError(101,['cargo']))as run:
+            with self.assertRaises(g.subprocess.CalledProcessError):g.rust_tests()
+            self.assertEqual(run.call_args.args[0],['cargo','test','--locked',*[part for c in g.CRATES for part in ('-p','nsl-'+c)],'--all-targets','--all-features']);self.assertTrue(run.call_args.kwargs['check'])
+    def reports(self):
+        lock=g.digest((g.ROOT/'rust/Cargo.lock').read_bytes());result={}
+        for name,(file,slice_id)in g.PREREQUISITES.items():
+            v=dict(slice=slice_id,status='PASS',oracle_commit=g.PIN,cargo_lock_sha256=lock)
+            if name in g.CORPUS_REPORTS:
+                path,count=g.CORPUS_REPORTS[name];v.update(case_count=count,corpus_sha256=g.digest((g.ROOT/path).read_bytes()))
+            if name=='compiler':v.update(manifest_sha256=g.digest((g.ROOT/'rust/crates/nsl-compiler/full-corpus-baseline.json').read_bytes()),unapproved_differences=0,regenerated_outputs=29)
+            if name=='audit_replay':v.update(live_write_provider_calls=0,criteria={k:'PASS'for k in g.AUDIT_CRITERIA})
+            if name=='bridge':v.update(r12_exit='PASS',controlled_write_mock_calls=1,live_write_calls=0,automatic_write_retries=0,oracle_result_byte_matches=7,corpus_sha256=g.digest((g.ROOT/'rust/crates/nsl-cli/tests/fixtures/bridge/oracle.json').read_bytes()))
+            result[name]=v
+        return result
+    def write_reports(self,path,reports):
+        for name,data in reports.items():(path/g.PREREQUISITES[name][0]).write_text(json.dumps(data))
+    def test_prerequisites_missing_failed_wrong_oracle_lock_and_inventory(self):
+        with tempfile.TemporaryDirectory()as t:
+            p=Path(t);valid=self.reports();self.write_reports(p,valid);self.assertEqual(len(g.prerequisite_reports(p)),7)
+            for name in valid:
+                for key,value in [('status','FAIL'),('slice','other'),('oracle_commit','f'*40),('cargo_lock_sha256','0'*64),('case_count',0)]:
+                    if key=='case_count'and name not in g.CORPUS_REPORTS:continue
+                    data=deepcopy(valid);data[name][key]=value;self.write_reports(p,data)
+                    with self.assertRaises(g.GateFailure):g.prerequisite_reports(p)
+            self.write_reports(p,valid);(p/g.PREREQUISITES['bridge'][0]).unlink()
+            with self.assertRaises(OSError):g.prerequisite_reports(p)
+            self.write_reports(p,valid);(p/g.PREREQUISITES['bridge'][0]).write_text('[]')
+            with self.assertRaises(g.GateFailure):g.prerequisite_reports(p)
+    def test_prerequisites_cannot_hide_live_write_retry_or_missing_comparisons(self):
+        with tempfile.TemporaryDirectory()as t:
+            p=Path(t);valid=self.reports()
+            for name,key,value in [('bridge','automatic_write_retries',1),('bridge','automatic_write_retries',False),('bridge','live_write_calls',1),('bridge','controlled_write_mock_calls',0),('bridge','controlled_write_mock_calls',True),('bridge','oracle_result_byte_matches',6),('bridge','r12_exit','FAIL'),('audit_replay','criteria',{}),('audit_replay','criteria',list(g.AUDIT_CRITERIA)),('audit_replay','live_write_provider_calls',1),('compiler','unapproved_differences',1),('compiler','regenerated_outputs',28)]:
+                data=deepcopy(valid);data[name][key]=value;self.write_reports(p,data)
+                with self.assertRaises(g.GateFailure):g.prerequisite_reports(p)

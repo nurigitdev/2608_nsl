@@ -1,0 +1,130 @@
+# R13-S02 — Runtime Full Corpus
+
+`tools/check_runtime.py` composes the existing Runtime, WRITE, Trust,
+Audit/Replay and Integration corpora into one fail-closed gate. The Oracle is
+still **28a949ec96581cbdc52c8133527b23bb5b72ee0a**. No production behavior,
+existing fixture/generator/comparator, dependency or Cargo.lock changes in this
+Slice. The compiler prerequisite retains the separate R13-S01 parity gate.
+
+## Corpus and native execution
+
+The gate regenerates **84 outputs** in each of **two independent Git archives**
+of the commit/tree validated against `python-oracle-lock.json`. Existing
+scripts run in fresh `python -I -B -X utf8` children. UTF-8 file I/O and UTF-8/LF
+stdout are explicit on Linux and Windows. There is no post-generation byte
+normalization, patched expected result or newly accepted exception.
+
+| Owner | Outputs | Existing evidence |
+| --- | ---: | --- |
+| Runtime | 37 | Models/context/guards, tools/timeouts, expressions, READ/CHECK/FOREACH/EMIT, full engine, approvals, checkpoint/suspension/resume, complete Controlled WRITE |
+| WRITE | 29 | Intent/payload identity, metadata limits, idempotency/reservation/guard, durable request/outcome records, invocation/cancellation faults and verification |
+| Trust | 2 | Verified package/Skill artifact and current execution preflight |
+| Audit | 2 | Canonical Audit chains and protected Snapshot identity/atomicity |
+| Replay | 3 | READ recording/replay, recorded WRITE, combined Runtime Audit/Replay gate |
+| Integration | 6 | Controlled WRITE component gate, Job/Result/Progress wire and process classification |
+| CLI | 3 | One-job runner, Worker/progress and default-off synthetic WRITE process scenario |
+| Package | 2 | NSP admission and original Ed25519 observations used by trust |
+
+One of the 84 outputs is the **existing deterministic R9 inventory manifest**,
+which hashes original evidence rather than producing a new Oracle observation.
+The other 83 outputs carry original models, observations or artifact bytes.
+Original native tests remain the semantic comparators. Row totals overlap
+component/end-to-end scenarios; 84 is a file count, not a unique-program count.
+
+All targets of `nsl-runtime`, `nsl-write`, `nsl-trust`, `nsl-audit`, `nsl-replay`,
+`nsl-integration`, `nsl-cli` and `nsl-package` run with locked dependencies and
+`--all-features`, including the approved `bridge-smoke` host: **311 native test
+functions**. This includes their existing robust boundaries and bounded fault/
+fuzz tests. It adds no new live business provider or security campaign.
+
+| Required family | Integrated comparison |
+| --- | --- |
+| NSL 0.1 compatibility / NSL 0.2 READ-CHECK-EMIT | Original values/status/semantic views, strict Bool/Partial/Unknown behavior, immutable scopes, resources, provider arguments/results and protected failures |
+| Approval / checkpoint-resume | Integer-only summaries, payload/intent/TTL, wire integrity and state, retry ordering, current principal, claim identity/version and release/consume |
+| Idempotency / Controlled WRITE | Stable keys, retention, policy/preconditions, reservation disposition, WRITE_REQUESTED before provider, record/receipt/hash bindings and outcome persistence |
+| Commit uncertainty / verification | Explicit cancellation and cleanup, preserved returned outcomes, no commit inference or automatic WRITE retry, original contract and observation freshness |
+| Trust / Audit / Replay | Signed artifact binding/preflight, canonical evidence identity, protected Snapshot and correlation, protocol/remainder rejection, first-error preservation, live WRITE zero |
+| Integration | Exact wire/progress/Job bindings, one-job process boundary, inclusive limits, full-lifecycle deadlines and real Python-to-Rust smoke |
+
+The existing **83-case Controlled WRITE gate** retains all 13 comparison axes
+and its previous 77 exact / 6 approved exception scenarios. The new gate also
+checks unique scenarios and the exact category inventory: direct 23 / timeout
+30 / cancel 30; created 80 / reused 1 / pending 1 / conflict 1; verified 79 /
+failed 2 / unknown 2. Every original `automatic_retry_allowed` field is the
+boolean **false**. The native comparator checks actual port events, returned
+outcomes, journal/record hashes, resource and final result evidence. A transport
+failure is never used to infer a WRITE commit or retry.
+
+## Frozen inputs and previous differences
+
+`full-corpus-baseline.json` fingerprints **707 existing files**: native source,
+comparators/helpers, old generators/corpora, trust/evidence/dependency manifests,
+compatibility/example inputs, toolchain/lock and the existing verification tools.
+Its exact 12 families, 84 steps, output identities, Controlled WRITE inventory
+and prior-rule registry must match. Missing, extra, duplicated or changed inputs
+cannot become PASS. The current complete output inventory SHA-256 is:
+
+`b56a79fdfa63baf909b763a0337998b00a9964dd7562c6df4383a6a037643984`
+
+The original R6–R12 observations are unchanged. Existing native differences stay
+in their original component ledgers, exception files and assertion code, all
+fingerprinted together. The registry identifies their prior Slice, including
+recursive admission and summary errors, stronger principal/contract/binding
+checks, integer-only protected metadata, reservation disposition, verification
+freshness/terminal state, replay recording/first-error rules, strict weak-key and
+expiry-overflow handling, and the approved process/Worker/host boundaries.
+No exception field in the new manifest can broaden those rules. The original
+native tests remain responsible for exact divergence paths and effect counts.
+**New approved differences: 0. Unapproved differences: 0.**
+
+A future intentional fix needs its separate bounded commit and reviewed gate
+evidence. This tool has no baseline-write or automatic waiver option. The new
+unit tests exercise missing/extra/duplicate inventories, hash boundaries, changed
+mode/retry, two independent archives, exact bytes, native failure propagation
+and malformed/unsafe prerequisite evidence.
+
+## Required real-integration evidence
+
+The new gate requires seven fresh pipeline reports, all PASS for the same
+Oracle and Cargo lock, with exact corpus identity/counts:
+
+* R13-S01 Compiler Full Corpus (29 outputs; no unapproved difference).
+* R11-S05 Audit/Replay exit (49 observations and all six comparison criteria).
+* R12-S01 wire (368), R12-S02 runner (31), R12-S03 process (56), R12-S04 Worker (69).
+* R12-S05 actual Python/Rust bridge and R12 exit (7 exact Result byte matches,
+  synthetic provider exactly once, live WRITE and automatic WRITE retry zero).
+
+A missing report, wrong version/lock/corpus, reduced case count, missing comparison,
+boolean substituted for a numeric effect counter, live WRITE or retry blocks
+completion. Native ExecutionResult/semantic and evidence comparisons remain
+separate from process framing; a Runtime CHECK failure may still be a correctly
+received Result. The gate does not relabel a transport error as a Runtime result.
+
+Generate the existing prerequisite reports first, then run from the repository
+root with pinned Rust 1.99.1 and Python 3.12:
+
+```bash
+.venv/bin/python -I -B rust/tools/check_runtime.py --output test/r13-s02-runtime-report.json
+```
+
+`--prior-reports` selects an alternate report directory; `--oracle-repository`
+selects the repository containing the locked commit. CI executes this same gate
+on Linux and Windows after its existing component/process/bridge steps. Relevant
+checkout inputs have explicit LF attributes; binary artifact bytes keep their
+original attributes. No existing corpus is rewritten for host defaults.
+
+Fresh local quality and coverage are in `full-corpus-verification.json`.
+Statement coverage remains the LLVM executable-line proxy over resolved
+`crates/**/src/**`, and branches use native LLVM counters; inline units and the
+optional smoke feature are included, with no new exclusions. This closes the
+Runtime parity Slice, not the later R13 security/fault, release-coverage or
+Runtime bundle-freeze gates.
+
+## Traceability
+
+| Requirement | R13-S02 status | Verification ID / evidence |
+| --- | --- | --- |
+| NSL-RUST-RUN-001–018 | VERIFIED existing corpus scope | R13-S02-RUNTIME: unchanged execution comparators, full engine, protected errors, resource/type/scoping boundaries and architecture guard |
+| NSL-RUST-DIFF-005–010 | VERIFIED Runtime/evidence scope | R13-S02-PARITY: original semantic results, CHECK/resources, WRITE identities/outcomes, Audit/Replay and all prior differences |
+| NSL-RUST-CORPUS-003–007 | VERIFIED Runtime scope | R13-S02-INVENTORY: 707 fingerprints, 84 outputs twice, exact old rule registry and no new waivers |
+| Existing Approval/Checkpoint/Idempotency/WRITE/Trust/Audit/Replay/Integration requirements | Prior implementation evidence retained and reverified | R13-S02-COMPONENTS: unchanged component ledgers/comparators plus seven prerequisite reports |
