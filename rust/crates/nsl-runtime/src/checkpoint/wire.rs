@@ -368,7 +368,8 @@ fn base64_decode(text: &str, max_bytes: usize) -> Result<Vec<u8>> {
     let padding = text.len() - letters;
     let rem = letters % 4;
     if rem == 1
-        || (letters == 0 && padding > 0)
+        // Match strict Base64 in the locked Oracle CI's CPython 3.12.10/16.
+        || (rem == 0 && padding > 0)
         || !text.as_bytes()[letters..].iter().all(|b| *b == b'=')
         || (rem == 2 && padding != 2)
         || (rem == 3 && padding != 1)

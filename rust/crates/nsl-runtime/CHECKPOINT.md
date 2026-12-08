@@ -40,3 +40,24 @@ canonical state bytes/outer bytes/digests and successful recapture after restore
 must match the fixed Python reference. Typed state schema validation also rejects
 wrong container/scalar kinds rather than coercing malformed CHECK/provenance data.
 Detailed vectors, hashes, traceability and gate results are recorded in README.md.
+
+## R13-S02 Base64 environment correction
+
+The user approved matching the original Oracle CI's CPython 3.12.10/3.12.16
+strict decoder: padding after a complete quartet, including `TWFu==`, is
+rejected with the existing codeless `Invalid` error at `$.state_payload`.
+Canonical empty/unpadded full quartets and required one/two-character padding
+remain accepted. Nonzero pad-bit aliases such as `Zh==` retain Oracle behavior.
+
+The old 3.12.3 observation and generator remain byte-for-byte unchanged. The
+additive `checkpoints-wire-cpython312-ci.tsv` is actual output of that same
+generator against the same frozen Oracle, run on an independently built official
+CPython 3.12.10. Its digest matches both CI observations; only the `TWFu==`
+result column differs. `checkpoint-base64-environments.json` records provenance,
+environment identities, hashes and the exact approved historical difference.
+Tests compare both complete tables and reject extra padding at empty, partial
+and repeated full-quartet boundaries without changing canonical encoding/hashes.
+
+Traceability: NSL-RUST-RUN-001–018 / NSL-RUST-DIFF-005–010 /
+NSL-RUST-CORPUS-003–007 retain prior scope; verification
+`R13-S02-CHECKPOINT-BASE64-ENV` adds this bounded decoder correction and evidence.

@@ -436,13 +436,18 @@ fn bounded_generated_corruptions_never_publish_a_partially_restored_context() {
 
 #[test]
 fn binary_state_base64_padding_and_canonical_reencoding_match_oracle() {
+    check_binary_wire(include_str!("fixtures/checkpoints-wire-oracle.tsv"), true);
+    check_binary_wire(
+        include_str!("fixtures/checkpoints-wire-cpython312-ci.tsv"),
+        false,
+    );
+}
+fn check_binary_wire(corpus: &str, historical: bool) {
     let limits = h::limits();
     let base = h::base();
     let mut count = 0;
-    for line in include_str!("fixtures/checkpoints-wire-oracle.tsv")
-        .lines()
-        .skip(1)
-    {
+    let mut approved_differences = 0;
+    for line in corpus.lines().skip(1) {
         let f = line.split('\t').collect::<Vec<_>>();
         if f[0] == "binary" {
             let mut spec = base.metadata().clone();
@@ -455,17 +460,70 @@ fn binary_state_base64_padding_and_canonical_reencoding_match_oracle() {
                 cp
             );
         } else {
-            let result = ExecutionCheckpoint::from_bytes(&h::decode(f[1]), limits);
+            let wire = h::decode(f[1]);
+            let result = ExecutionCheckpoint::from_bytes(&wire, limits);
             let oracle = String::from_utf8(h::decode(f[4])).unwrap();
-            if oracle.starts_with("[\"ok\",") {
+            let mut data = parse_json_with_limits(&wire, limits.outer).unwrap();
+            if historical
+                && h::at(&mut data, &["state_payload"]) == &ValueData::String("TWFu==".into())
+            {
+                // R13-S02 approved environment delta; retain the 3.12.3 row.
+                assert!(oracle.starts_with("[\"ok\","));
+                let error = result.unwrap_err();
+                assert_eq!(error.path, "$.state_payload");
+                assert_eq!(error.kind, CheckpointErrorKind::Invalid);
+                assert_eq!(error.message, "invalid base64 payload");
+                approved_differences += 1;
+            } else if oracle.starts_with("[\"ok\",") {
                 assert_eq!(result.unwrap().to_bytes(limits).unwrap(), h::decode(f[2]));
             } else {
-                assert!(result.is_err(), "{}", f[1]);
+                let error = result.unwrap_err();
+                assert_eq!(error.path, "$.state_payload");
+                assert_eq!(error.message, "invalid base64 payload");
             }
         }
         count += 1;
     }
     assert_eq!(count, 24);
+    assert_eq!(approved_differences, usize::from(historical));
+}
+#[test]
+fn checkpoint_rejects_padding_after_complete_quartets_and_keeps_other_aliases() {
+    let limits = h::limits();
+    for payload in [b"".as_slice(), b"M", b"Ma", b"Man", b"ManMan"] {
+        let mut spec = h::base().metadata().clone();
+        spec.state_payload = payload.to_vec();
+        let cp = ExecutionCheckpoint::create(spec, limits).unwrap();
+        let mut data = cp.to_data(limits).unwrap();
+        let ValueData::String(encoded) = h::at(&mut data, &["state_payload"]).clone() else {
+            panic!()
+        };
+        assert_eq!(
+            ExecutionCheckpoint::from_bytes(&cp.to_bytes(limits).unwrap(), limits).unwrap(),
+            cp
+        );
+        for excess in [1, 2, 3, 4, 64] {
+            h::obj(&mut data).insert(
+                "state_payload".into(),
+                ValueData::String(format!("{encoded}{}", "=".repeat(excess))),
+            );
+            let error = ExecutionCheckpoint::from_bytes(&canonical_json(&data).unwrap(), limits)
+                .unwrap_err();
+            assert_eq!(error.kind, CheckpointErrorKind::Invalid);
+            assert_eq!(error.path, "$.state_payload");
+            assert_eq!(error.message, "invalid base64 payload");
+        }
+    }
+    // Nonzero pad bits remain accepted, as in both recorded Python environments.
+    let mut spec = h::base().metadata().clone();
+    spec.state_payload = b"f".to_vec();
+    let cp = ExecutionCheckpoint::create(spec, limits).unwrap();
+    let mut data = cp.to_data(limits).unwrap();
+    h::obj(&mut data).insert("state_payload".into(), ValueData::String("Zh==".into()));
+    assert_eq!(
+        ExecutionCheckpoint::from_bytes(&canonical_json(&data).unwrap(), limits).unwrap(),
+        cp
+    );
 }
 #[test]
 fn decoded_journal_value_and_temporal_normalization_match_oracle() {

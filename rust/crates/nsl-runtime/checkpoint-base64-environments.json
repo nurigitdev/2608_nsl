@@ -1,0 +1,50 @@
+{
+  "slice": "R13-S02",
+  "approval": "User approved alignment with the original Oracle CI CPython environments; retain the Oracle and historical corpus unchanged.",
+  "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+  "oracle_lock_sha256": "0fa65de90dd3fb1742e51754615cd14bfab371128e92338d985191648d1d37ce",
+  "generator": "rust/crates/nsl-runtime/tests/fixtures/generate_checkpoints.py",
+  "generator_mode": "wire",
+  "historical": {
+    "python": "CPython 3.12.3",
+    "path": "rust/crates/nsl-runtime/tests/fixtures/checkpoints-wire-oracle.tsv",
+    "sha256": "f6edbe1853d756598792e57d0874c12e10290f4aa16885491865bc120a93d5d3",
+    "excess_padding": "accepted and canonically re-encoded"
+  },
+  "original_ci": {
+    "python_versions": ["3.12.10", "3.12.16"],
+    "path": "rust/crates/nsl-runtime/tests/fixtures/checkpoints-wire-cpython312-ci.tsv",
+    "sha256": "11bc8f5390d70de25b7993f85cb46c57dca04cebe5c9c5806230f1eb517f8631",
+    "original_oracle_run": "https://github.com/nurigitdev/2608_nsl/actions/runs/43410397245",
+    "runtime_observation_run": "https://github.com/nurigitdev/2608_nsl/actions/runs/47975491576",
+    "linux_job": 147171715460,
+    "windows_job": 147171715892,
+    "excess_padding": ["error", "CheckpointError", "$.state_payload: invalid base64 payload"]
+  },
+  "independent_reproduction": {
+    "python": "CPython 3.12.10",
+    "source": "https://www.python.org/ftp/python/3.12.10/Python-3.12.10.tar.xz",
+    "source_sha256": "07ab697474595e06f06647417d3c7fa97ded07afc1a7e4454c5639919b46eaea",
+    "source_md5_matches_python_org_release_page": "0c0a6cce86d7611aed691d61e0599de0",
+    "generator_flags": ["-I", "-B", "-X", "utf8"],
+    "oracle_source_and_generator_modified": false,
+    "output_sha256": "11bc8f5390d70de25b7993f85cb46c57dca04cebe5c9c5806230f1eb517f8631"
+  },
+  "approved_historical_difference": {
+    "id": "R13-S02-CHECKPOINT-BASE64-ENV",
+    "field": "$.state_payload",
+    "corpus_input": "TWFu==",
+    "changed_rows": 1,
+    "changed_columns": [4],
+    "rule": "Reject any padding following a complete Base64 quartet; retain exact required padding and nonzero pad-bit aliases such as Zh==.",
+    "rust_error_kind": "Invalid",
+    "rust_error_message": "invalid base64 payload",
+    "diagnostic_code": null,
+    "unapproved_differences": 0
+  },
+  "primary_sources": [
+    "https://raw.githubusercontent.com/python/cpython/v3.12.3/Modules/binascii.c",
+    "https://raw.githubusercontent.com/python/cpython/v3.12.10/Modules/binascii.c",
+    "https://raw.githubusercontent.com/python/cpython/v3.12.16/Modules/binascii.c"
+  ]
+}
