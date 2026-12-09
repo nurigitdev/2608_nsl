@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "mediaType": "application/vnd.oci.image.manifest.v1+json",
+  "config": {
+    "mediaType": "application/vnd.oci.image.config.v1+json",
+    "digest": "sha256:c7f9f4291dee0554fd9250ace2aa69b0fdb23746d675a9fe7ac6ca4dfddded97",
+    "size": 2805
+  },
+  "layers": [
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:13b7e930469f6d3575a320709035c6acf6f5485a76abcf03d1b92a64c09c2476",
+      "size": 27510394
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:7577a2ab12ee9be5df3b0c322f8c7e4cb7d72c7826b239c5a9581720d332213b",
+      "size": 11150331
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:02c877c591199a05136cbe615838a58a7f442fd6f8ab6f1220d44832d7d85f20",
+      "size": 60945274
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:ec59412da6cf45ab9e51d160d0581ceb16aaba2b62336320ea803478b8e7ec0a",
+      "size": 144974117
+    }
+  ],
+  "annotations": {
+    "com.docker.official-images.bashbrew.arch": "amd64",
+    "org.opencontainers.image.base.digest": "sha256:369f4b09a397d0d40a1c8adba0223197b8fd25b06500c2bd7ab76aec2a3b69a2",
+    "org.opencontainers.image.base.name": "buildpack-deps:focal-scm",
+    "org.opencontainers.image.created": "2024-01-09T01:14:25Z",
+    "org.opencontainers.image.revision": "d0ecd4b7313e9bc6b00d9a4fe62ad5787bc197ae",
+    "org.opencontainers.image.source": "https://github.com/docker-library/buildpack-deps.git#d0ecd4b7313e9bc6b00d9a4fe62ad5787bc197ae:ubuntu/focal",
+    "org.opencontainers.image.url": "https://hub.docker.com/_/buildpack-deps",
+    "org.opencontainers.image.version": "focal"
+  }
+}

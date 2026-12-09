@@ -12,6 +12,23 @@ from test_bundle import linux_fixture
 
 
 class MinimumAbi(unittest.TestCase):
+    def test_classic_and_containerd_ids_resolve_to_the_same_pinned_oci_chain(self):
+        p = a.policy()
+        for key, prefix in (('build_image', 'build'), ('smoke_image', 'smoke')):
+            image = p[key]; manifest = a.chain_from_files(image, prefix)
+            for value in (image['image_id'], image['reference'].split('@')[1], manifest):
+                a.validate_image(dict(Id=value, Architecture='amd64', Os='linux'), image, manifest)
+            for value, arch, os_name in (('sha256:'+'0'*64, 'amd64', 'linux'), (image['image_id'], 'arm64', 'linux'), (image['image_id'], 'amd64', 'windows')):
+                with self.assertRaises(a.AbiError): a.validate_image(dict(Id=value, Architecture=arch, Os=os_name), image, manifest)
+
+    def test_oci_index_manifest_and_configuration_tampering_is_rejected(self):
+        image = a.policy()['build_image']
+        index = (a.DIRECTORY/'images/build-index.oci').read_bytes()
+        manifest = (a.DIRECTORY/'images/build-manifest.oci').read_bytes()
+        for bad_index, bad_manifest, expected in ((index+b' ', manifest, image), (index, manifest+b' ', image),
+                (index, manifest, dict(image, image_id='sha256:'+'0'*64))):
+            with self.assertRaises(a.AbiError): a.image_chain(expected, bad_index, bad_manifest)
+
     def test_numeric_symbol_order_and_minimum_boundaries(self):
         values = a.symbols('Name: GLIBC_2.31\nName: GLIBC_2.9\nName: GLIBC_2.30\nName: GLIBC_2.2.5\nName: GLIBC_2.9')
         self.assertEqual(values, ['2.2.5', '2.9', '2.30', '2.31'])

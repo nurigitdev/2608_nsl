@@ -97,7 +97,8 @@ def payload(binary, corpus, source, compiler, cargo, lock, oracle_lock, epoch, f
             offline=True, source_date_epoch=epoch, source="git archive", incremental=False,
             path_remapping=["<source>=/nsl-source", "<cargo-home>=/nsl-cargo"],
             builder_sha256=sha(Path(__file__).read_bytes()),
-            support_sha256={p.name: sha(p.read_bytes()) for p in (Path(linux_abi.__file__), linux_abi.POLICY, linux_abi.DIRECTORY / "linux-build-packages.tsv")}),
+            support_sha256={p.relative_to(linux_abi.DIRECTORY).as_posix(): sha(p.read_bytes()) for p in
+                (Path(linux_abi.__file__), linux_abi.POLICY, linux_abi.DIRECTORY / "linux-build-packages.tsv", *sorted((linux_abi.DIRECTORY / "images").glob("*.oci")))}),
         compatibility=dict(filename="compatibility-manifest.json", corpus_version=c["corpus_version"],
             sha256=sha(corpus), oracle_commit=ORACLE, oracle_lock_sha256=sha(oracle_lock), full_corpus_manifests=full_corpora))
     raw = canonical(manifest)

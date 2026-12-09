@@ -75,7 +75,15 @@ compatibility check sharing the Docker host kernel; the downloaded Linux artifac
 is also tested on the actual Ubuntu 20.04 development host before completion.
 Windows retains the native MSVC build and records its native OS identity.
 
-The 23 tool tests cover the original bundle contract and the added ABI/version,
+Docker image-store representations are normalized only after verifying the
+original OCI index bytes, its unique linux/amd64 child manifest and the original
+configuration digest. [Moby's containerd implementation](https://github.com/moby/moby/blob/master/daemon/containerd/image_inspect.go)
+reports the target descriptor as `.Id`; classic Docker reports the config digest.
+The frozen image pins, configuration digests, package inventory and ABI checks
+remain identical on both stores. Raw OCI identity proofs are preserved in
+`images/*.oci` and hashed in the build-support manifest.
+
+The 25 tool tests cover the original bundle contract and the added ABI/version,
 image identity, package inventory, loader and offline container boundaries.
 
 From the repository root, after installing the existing development and corpus

@@ -24,6 +24,32 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def image_chain(image, index_raw, manifest_raw):
+    index_digest = image["reference"].split("@")[1]
+    if "sha256:" + digest(index_raw) != index_digest:
+        raise AbiError("OCI index digest mismatch")
+    index = json.loads(index_raw)
+    selected = [d for d in index["manifests"] if d.get("platform") == dict(architecture="amd64", os="linux")]
+    if len(selected) != 1 or selected[0]["digest"] != "sha256:" + digest(manifest_raw):
+        raise AbiError("OCI amd64 manifest digest mismatch")
+    if json.loads(manifest_raw)["config"]["digest"] != image["image_id"]:
+        raise AbiError("OCI configuration digest mismatch")
+    return selected[0]["digest"]
+
+
+def chain_from_files(image, prefix):
+    return image_chain(image, (DIRECTORY / f"images/{prefix}-index.oci").read_bytes(),
+                       (DIRECTORY / f"images/{prefix}-manifest.oci").read_bytes())
+
+
+def validate_image(actual, image, manifest_digest):
+    # Classic Docker exposes the config ID; containerd may expose the pinned
+    # index/platform descriptor instead. All are verified nodes of one OCI DAG.
+    approved = {image["image_id"], image["reference"].split("@")[1], manifest_digest}
+    if actual["Id"] not in approved or actual["Architecture"] != "amd64" or actual["Os"] != "linux":
+        raise AbiError("Linux image content identity mismatch")
+
+
 def policy():
     p = json.loads(POLICY.read_bytes())
     if p["schema_version"] != "1.0" or p["target_triple"] != TARGET or p["minimum_glibc"] != MINIMUM:
@@ -35,6 +61,8 @@ def policy():
             raise AbiError("unpinned Linux image")
     if digest((DIRECTORY / "linux-build-packages.tsv").read_bytes()) != p["build_image"]["packages_sha256"]:
         raise AbiError("Linux build inventory changed")
+    chain_from_files(p["build_image"], "build")
+    chain_from_files(p["smoke_image"], "smoke")
     return p
 
 
@@ -61,8 +89,10 @@ def prepare():
         image = p[key]
         subprocess.run(["docker", "pull", "--platform", "linux/amd64", image["reference"]], check=True, timeout=300)
         actual = json.loads(run(["docker", "image", "inspect", image["reference"]]))[0]
-        if actual["Id"] != image["image_id"] or actual["Architecture"] != "amd64" or actual["Os"] != "linux":
-            raise AbiError("Linux image content identity mismatch")
+        manifest = chain_from_files(image, "build" if key == "build_image" else "smoke")
+        validate_image(actual, image, manifest)
+        print(json.dumps(dict(phase="verified-oci-identity", image=key, docker_id=actual["Id"],
+                              index=image["reference"].split("@")[1], manifest=manifest, config=image["image_id"])), flush=True)
         if run(container(image["reference"]) + ["getconf", "GNU_LIBC_VERSION"]).decode().strip() != "glibc " + MINIMUM:
             raise AbiError("Linux image libc mismatch")
     build = p["build_image"]["reference"]
