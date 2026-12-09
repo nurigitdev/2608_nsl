@@ -1,0 +1,47 @@
+name: NSL Rust Parity Freeze
+
+on:
+  push:
+    branches: [transition/nsl-rust-v0.2.1, master]
+    paths: ['rust-transition/parity/**', 'rust-transition/baseline/rust-parity-lock.json', '.github/workflows/nsl-rust-parity.yml']
+  pull_request:
+    paths: ['rust-transition/parity/**', 'rust-transition/baseline/rust-parity-lock.json', '.github/workflows/nsl-rust-parity.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  parity-lock:
+    name: Parity freeze (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: '3.12.16'
+          - os: windows-latest
+            python: '3.12.10'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Test freeze integrity and failure boundaries
+        run: python -I -B -m unittest discover -s rust-transition/parity/tests -v
+      - name: Verify frozen source, gates and approved compatibility evidence
+        run: python -I -B rust-transition/parity/check_lock.py
+      - name: Revalidate live GitHub evidence and execute the original platform bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_HOST: github.com
+        run: python -I -B rust-transition/parity/check_lock.py --live-github --artifacts
