@@ -1,0 +1,1034 @@
+{
+  "slice": "R13-S03",
+  "local_execution_date": "2026-12-09",
+  "base_commit": "6ae4d0da3d518742fdd3a189e65dffb8dc2c786c",
+  "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+  "security_gate": {
+    "slice": "R13-S03",
+    "status": "PASS",
+    "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+    "oracle_environment": {
+      "implementation": "CPython",
+      "version": "3.12.10",
+      "unicode": "15.0.0",
+      "system": "Linux",
+      "excess_base64_padding": "rejected",
+      "nonzero_pad_bits": "accepted",
+      "evidence_sha256": "f4984cea049f6ad1f711ffaa8e83cb941d9e64d4870a2dba66ca0f7dda017ee5"
+    },
+    "families": {
+      "tamper": {
+        "status": "PASS",
+        "invariant": "Altered NSO/package/checkpoint/Audit/evidence fails closed; invalid content cannot reach crypto/provider or mint trust.",
+        "native_assertion_references": 9,
+        "oracle_outputs": [
+          "compiler:roundtrip",
+          "runtime:package_package_oracle",
+          "runtime:trust_trust_oracle",
+          "runtime:runtime_checkpoints_negative_oracle",
+          "runtime:audit_audit_oracle"
+        ],
+        "host_test_references": 0
+      },
+      "wrong_trust": {
+        "status": "PASS",
+        "invariant": "Wrong/unknown/revoked/unsigned trust cannot authorize a production WRITE; admission precedes all business effects.",
+        "native_assertion_references": 10,
+        "oracle_outputs": [
+          "runtime:package_ed25519_oracle",
+          "runtime:trust_preflight_oracle",
+          "runtime:trust_trust_oracle",
+          "runtime:cli_runner_oracle",
+          "compiler:write_source",
+          "compiler:write_policy"
+        ],
+        "host_test_references": 0
+      },
+      "cross_tenant": {
+        "status": "PASS",
+        "invariant": "Current principal/tenant/scope and every artifact, snapshot, progress and evidence binding are rechecked before claim/access/effects.",
+        "native_assertion_references": 9,
+        "oracle_outputs": [
+          "runtime:runtime_read_security_exceptions",
+          "runtime:runtime_resumes_exceptions",
+          "runtime:runtime_resumes_oracle",
+          "runtime:audit_snapshot_oracle",
+          "runtime:replay_write_replay_oracle"
+        ],
+        "host_test_references": 0
+      },
+      "credential_leakage": {
+        "status": "PASS",
+        "invariant": "Credentials are rejected/redacted throughout source/NSO/state, public errors, Audit/Replay, Job/Result/progress and signer diagnostics.",
+        "native_assertion_references": 12,
+        "oracle_outputs": [
+          "compiler:core",
+          "compiler:redaction",
+          "runtime:runtime_checkpoints_exceptions",
+          "runtime:audit_audit_oracle",
+          "runtime:integration_wire_oracle",
+          "runtime:cli_runner_oracle",
+          "runtime:cli_worker_oracle"
+        ],
+        "host_test_references": 2
+      },
+      "oversize": {
+        "status": "PASS",
+        "invariant": "Byte/depth/node/member/header/Decimal expansion budgets retain inclusive boundaries and fail before allocation/publication/effects.",
+        "native_assertion_references": 13,
+        "oracle_outputs": [
+          "compiler:source",
+          "compiler:bounds_source",
+          "runtime:runtime_checkpoints_exceptions",
+          "runtime:runtime_approval_summary_exceptions",
+          "runtime:write_write_metadata_oracle",
+          "runtime:package_package_oracle",
+          "runtime:integration_wire_oracle"
+        ],
+        "host_test_references": 3
+      },
+      "resource_exhaustion": {
+        "status": "PASS",
+        "invariant": "Worst-case nesting/counts/UTF-8/collections are bounded without panic, wrap, stack exhaustion, partial publication or leaked scopes.",
+        "native_assertion_references": 12,
+        "oracle_outputs": [
+          "compiler:lexer",
+          "compiler:parser",
+          "compiler:include",
+          "compiler:bounds_source",
+          "runtime:runtime_guards_oracle",
+          "runtime:runtime_statements_type_exceptions",
+          "runtime:runtime_runtime_admission_exceptions",
+          "runtime:package_package_oracle"
+        ],
+        "host_test_references": 0
+      },
+      "timeout": {
+        "status": "PASS",
+        "invariant": "Explicit cancellation and cleanup are awaited; returned outcomes/measurements and primary errors survive, with one lifecycle deadline and no WRITE inference/retry.",
+        "native_assertion_references": 9,
+        "oracle_outputs": [
+          "runtime:runtime_timeouts_oracle",
+          "runtime:write_write_faults_oracle",
+          "runtime:runtime_controlled_write_gate_oracle",
+          "runtime:integration_process_oracle"
+        ],
+        "host_test_references": 2
+      },
+      "crash": {
+        "status": "PASS",
+        "invariant": "Crash/unknown exit/protocol/I/O/poisoned-state failures cannot publish partial results or disclose backend details; primary failure and cleanup evidence remain distinct.",
+        "native_assertion_references": 7,
+        "oracle_outputs": [
+          "runtime:integration_process_oracle",
+          "runtime:cli_runner_oracle",
+          "runtime:runtime_controlled_runtime_oracle"
+        ],
+        "host_test_references": 3
+      },
+      "duplicate_resume": {
+        "status": "PASS",
+        "invariant": "Atomic claims, versions and ownership allow at most one resumed context; failed/dropped claims release or remain fail-closed without duplicate business execution.",
+        "native_assertion_references": 7,
+        "oracle_outputs": [
+          "runtime:runtime_resumes_oracle",
+          "runtime:runtime_resumes_exceptions",
+          "runtime:runtime_suspensions_exceptions",
+          "runtime:runtime_approval_gate_oracle"
+        ],
+        "host_test_references": 0
+      },
+      "idempotency_conflict": {
+        "status": "PASS",
+        "invariant": "Stable business identity and payload binding prevent duplicates/conflicts/reuse/pending reservations from making a new durable handoff or provider call.",
+        "native_assertion_references": 8,
+        "oracle_outputs": [
+          "runtime:write_idempotency_keys_oracle",
+          "runtime:write_idempotency_retention_oracle",
+          "runtime:write_idempotency_reservations_oracle",
+          "runtime:write_write_requested_durability_oracle",
+          "runtime:write_write_requested_dispositions_oracle",
+          "runtime:runtime_controlled_write_gate_oracle"
+        ],
+        "host_test_references": 0
+      },
+      "unknown_commit": {
+        "status": "PASS",
+        "invariant": "Only genuinely uncertain outcomes become UNKNOWN_COMMIT_STATE/RECONCILIATION_REQUIRED; returned outcomes and durable evidence survive; automatic WRITE retries stay zero.",
+        "native_assertion_references": 8,
+        "oracle_outputs": [
+          "runtime:write_write_invocation_invocation_oracle",
+          "runtime:write_write_faults_oracle",
+          "runtime:write_write_outcomes_persistence_oracle",
+          "runtime:write_verification_exceptions_oracle",
+          "runtime:runtime_controlled_write_gate_oracle"
+        ],
+        "host_test_references": 0
+      },
+      "replay_side_effect_attempts": {
+        "status": "PASS",
+        "invariant": "Replay validates full current identities/arguments/results and consumes only recorded calls; first protocol failure is sticky, incomplete sessions fail, and live WRITE remains zero.",
+        "native_assertion_references": 10,
+        "oracle_outputs": [
+          "runtime:replay_replay_oracle",
+          "runtime:replay_write_replay_oracle",
+          "runtime:replay_r11_gate_oracle"
+        ],
+        "host_test_references": 0
+      }
+    },
+    "manifest_sha256": "802e24a6861e69418770c99692a6a5a38cbd34f476b69cb9b889b8d206fb8906",
+    "registry_sha256": "7273b9ef91a833c0f0ee5b3c9647274e0b3cf93cecb1ba639332bdcea14f5764",
+    "cargo_lock_sha256": "851c8d351ab34bd3327f706c6e461bb1689bc0e91a004cab7ba2b66023010837",
+    "input_files": 727,
+    "prerequisites": {
+      "full_corpus": {
+        "compiler": {
+          "status": "PASS",
+          "report_sha256": "ee01541892e7f33bc0f0afd6a1502696b493ff4351b945a69664c35b4000db05",
+          "outputs": 29
+        },
+        "runtime": {
+          "status": "PASS",
+          "report_sha256": "1fd1baaf884a48a7d8c5a31e852a6188e10b638e7960b11b2c0e0e413447f9bc",
+          "outputs": 84
+        }
+      },
+      "component_reports": {
+        "compiler": {
+          "status": "PASS",
+          "report_sha256": "ee01541892e7f33bc0f0afd6a1502696b493ff4351b945a69664c35b4000db05"
+        },
+        "audit_replay": {
+          "status": "PASS",
+          "report_sha256": "ce937ade6b0f1dcb8f1fe38868f518d053f2aa6a5a509273581d400c3409c4cb"
+        },
+        "wire": {
+          "status": "PASS",
+          "report_sha256": "84ee39ca71050ae39c19d1b53143396780b7f7060f59871af44c66df516011f2"
+        },
+        "runner": {
+          "status": "PASS",
+          "report_sha256": "11a7a73a72d79e08088be9b99a6b3caba14e8b536b756a478564c3416061ec18"
+        },
+        "process": {
+          "status": "PASS",
+          "report_sha256": "05edacaaff94d007578c15a94d57b7c631cf5cabb81068b5d2e266e62041c8a7"
+        },
+        "worker": {
+          "status": "PASS",
+          "report_sha256": "65922ebc82a1f11fb95cb3692876b58d158643df1b75ab4b7906751fa1c6f2d2"
+        },
+        "bridge": {
+          "status": "PASS",
+          "report_sha256": "32cc1dcb217294b1db54849c62b9f849c2a36ec75f8842a39f44f8a9a42ee3b7"
+        }
+      }
+    },
+    "oracle_outputs": {
+      "compiler:bounds_source": {
+        "sha256": "a3537979ca66c8efc635bbbca0cc16419cd22c6bb3fcc8c7f5481d86445b9dbf",
+        "bytes": 413128
+      },
+      "compiler:core": {
+        "sha256": "6583947980829c295e670071bdaefd4b9c9ca00328881b0e91656ce015652248",
+        "bytes": 3048
+      },
+      "compiler:include": {
+        "sha256": "92f79f569872de653c3a1c736653762720799a1547d03e4834c1536614e4c772",
+        "bytes": 121592
+      },
+      "compiler:lexer": {
+        "sha256": "425b60657bc7e91720be5d1381a145d01b03b44c719abc3abfd70f1cedbbb9f7",
+        "bytes": 26968
+      },
+      "compiler:parser": {
+        "sha256": "187cb3e0a43419a24f3d4c1903956059f2cd9e5f0f07e432230d1d97bd9a32e1",
+        "bytes": 96463
+      },
+      "compiler:redaction": {
+        "sha256": "cb19fb07231f52d9bd1518e8e451ab606a1e938a807ff7687e3b2052da982075",
+        "bytes": 1144340
+      },
+      "compiler:roundtrip": {
+        "sha256": "d702fd71fb5ce91eaad5a654537b6387a4d06214b80a330dd2b9663049ffb32d",
+        "bytes": 5733
+      },
+      "compiler:source": {
+        "sha256": "3bee4c5ef9f9be9ea396e1d7edbc6c72e78dd01c180b6cbc01171060e3bdece7",
+        "bytes": 7869
+      },
+      "compiler:write_policy": {
+        "sha256": "8644c56d66b725490c58bb4b0587b4a04bffc56020eaada80a661f9e59b7ead5",
+        "bytes": 6783
+      },
+      "compiler:write_source": {
+        "sha256": "31fcec86d798fab8df7c0d1d40779d38d23515a0be2a3341729026ba2b7d52be",
+        "bytes": 49002
+      },
+      "runtime:audit_audit_oracle": {
+        "sha256": "4fbea180093ed41b48588b56fc0b8de8ea55676cafa17d5a365bb8bab94ce068",
+        "bytes": 399693
+      },
+      "runtime:audit_snapshot_oracle": {
+        "sha256": "cf28f4f42ccddc3274aecfda222aaa64d12c1cdf1ba817082c11139741b4d6c7",
+        "bytes": 212718
+      },
+      "runtime:cli_runner_oracle": {
+        "sha256": "fbae9a5c5359530dc60eae87d57f19011858156c699b538dde575255dc8d6cc9",
+        "bytes": 347723
+      },
+      "runtime:cli_worker_oracle": {
+        "sha256": "0bb7edc8cb82b0d10019aa8d4d5dc3ccc4a62278c0574cb4586fe2000de3f470",
+        "bytes": 552749
+      },
+      "runtime:integration_process_oracle": {
+        "sha256": "355a0a20d1e3a64d3c5a4f9331522f4c884ab574168b10ca09cdd0fc02d53809",
+        "bytes": 10422
+      },
+      "runtime:integration_wire_oracle": {
+        "sha256": "9041a5faab4261a995b463491325a1fd6a6c509786286117e548b9dede20e49c",
+        "bytes": 197803
+      },
+      "runtime:package_ed25519_oracle": {
+        "sha256": "bc9f0a51a5d395d342e08704a2d6bee86b8caab6e5dc001ba3633af8d90699ba",
+        "bytes": 254517
+      },
+      "runtime:package_package_oracle": {
+        "sha256": "eac18420d1a4a3227b6e7feb0af717a8d8c3176e544bb6312d60069ab27b19e4",
+        "bytes": 8414621
+      },
+      "runtime:replay_r11_gate_oracle": {
+        "sha256": "6fb0fc31ae450e5b0e8523d6524bd8f04ddc03f90be309aeca0a1856db4e64e3",
+        "bytes": 1435797
+      },
+      "runtime:replay_replay_oracle": {
+        "sha256": "8a846420f08ba3b7520e2c82e320dedb4206ac2a141def54dc82863ec70eafe5",
+        "bytes": 261666
+      },
+      "runtime:replay_write_replay_oracle": {
+        "sha256": "f2b48188829e395a1f7790f70ffb428faf122372bce29f10c45d31aa14295974",
+        "bytes": 1444374
+      },
+      "runtime:runtime_approval_gate_oracle": {
+        "sha256": "cf0969c38c3cf8684ea13f96a0cb977e54f003ee32f9df61f20d232242c9bc19",
+        "bytes": 4319001
+      },
+      "runtime:runtime_approval_summary_exceptions": {
+        "sha256": "cbfe66e8126de35349b7f2939637a9b9ea962ac392a068955b18edcc60f3b7e2",
+        "bytes": 13138
+      },
+      "runtime:runtime_checkpoints_exceptions": {
+        "sha256": "2825eb5eb5eec222ebc83017a31779a039fd2b00f11c6cb08406e284ded50a5c",
+        "bytes": 118362
+      },
+      "runtime:runtime_checkpoints_negative_oracle": {
+        "sha256": "be8397f72337e3cae6fee7894516187183333f4d08363d32e717e3ffd6573501",
+        "bytes": 210760
+      },
+      "runtime:runtime_controlled_runtime_oracle": {
+        "sha256": "ddefd34719b6759f099c7206f63f11489694663943d3272033bcd4f4a392d560",
+        "bytes": 58855
+      },
+      "runtime:runtime_controlled_write_gate_oracle": {
+        "sha256": "e8d5bd13c83e928a6ed70d55e383c382771a5965e349f077ae349a06e5c0732d",
+        "bytes": 1175015
+      },
+      "runtime:runtime_guards_oracle": {
+        "sha256": "4b57587c7cdb576bc2b2c14ee1084d61b410784e5555358374470597b81c105d",
+        "bytes": 41580
+      },
+      "runtime:runtime_read_security_exceptions": {
+        "sha256": "2ca3117be5b717cffa47936c977d15a6339d8f5ef5549e6ea95d37e22e5ea297",
+        "bytes": 24811
+      },
+      "runtime:runtime_resumes_exceptions": {
+        "sha256": "4fa1ee2a5d589aa2c66f2e55f6c84152ed8acc6c387ff38528174b745f45e5ea",
+        "bytes": 160963
+      },
+      "runtime:runtime_resumes_oracle": {
+        "sha256": "f23008543293a31c0b4c3f4961bfd02781c3a9556209970ce71a62f057f031b9",
+        "bytes": 2327425
+      },
+      "runtime:runtime_runtime_admission_exceptions": {
+        "sha256": "b35f5ceaaa93fe9fd40c6e34582eabdea5b8ebc7770111e21ec31ced980cca27",
+        "bytes": 678515
+      },
+      "runtime:runtime_statements_type_exceptions": {
+        "sha256": "1aaf1276e97a65d218ca363c54d583def6294b2e54d4343c35d28269c3fa518e",
+        "bytes": 481987
+      },
+      "runtime:runtime_suspensions_exceptions": {
+        "sha256": "1ca9d6ddbc8dc6fc1580eb52ce3d1016f682120db61404b5bd35683a2be6cf82",
+        "bytes": 499229
+      },
+      "runtime:runtime_timeouts_oracle": {
+        "sha256": "a040dcf3b4a4566b8af357595115e5030df6cd8e081382467174995aac694427",
+        "bytes": 2523
+      },
+      "runtime:trust_preflight_oracle": {
+        "sha256": "b86fbd12784465a6e1cb02b6fc52742cb2cde6ad222b6e649e078d6c53968af7",
+        "bytes": 856229
+      },
+      "runtime:trust_trust_oracle": {
+        "sha256": "f94287a9856e95edc1bed4371bef6aeebda4c45bd24a46961589db173859325c",
+        "bytes": 6363828
+      },
+      "runtime:write_idempotency_keys_oracle": {
+        "sha256": "7c0b230f2b60ec108bb9ee870194616fdec1de0bcd57cfd73ce2c0abdc45d31f",
+        "bytes": 11123
+      },
+      "runtime:write_idempotency_reservations_oracle": {
+        "sha256": "19e061de604b47c3fd3728055ff143fde710c21484a00871eb9571ab996ff6cd",
+        "bytes": 57867
+      },
+      "runtime:write_idempotency_retention_oracle": {
+        "sha256": "dcbde22fe82d009838a102a9d76f2ef980e84839752fc9c454721c05c7d65078",
+        "bytes": 35697
+      },
+      "runtime:write_verification_exceptions_oracle": {
+        "sha256": "3331f09b9c3beacba1164f84408c5f25eabc69e02572acf97350c5ea976bee3e",
+        "bytes": 56592
+      },
+      "runtime:write_write_faults_oracle": {
+        "sha256": "ebc08434e57f1cc37cc03d0b68e1732127d16392638a12d3dbd05cea30215817",
+        "bytes": 201752
+      },
+      "runtime:write_write_invocation_invocation_oracle": {
+        "sha256": "718d23c5d2798a202a9777938e2c2ebb34c73da1d157d5ba15ebb22d1ecb946f",
+        "bytes": 45881
+      },
+      "runtime:write_write_metadata_oracle": {
+        "sha256": "75183d7135cf4deaf8d267efe8c0ba16672bab0be1acfa8a0576681625ef7383",
+        "bytes": 8923
+      },
+      "runtime:write_write_outcomes_persistence_oracle": {
+        "sha256": "3b4c1d6358b3430860775a9e0a6832b8f667f84ffe537521b231284cd1ce685c",
+        "bytes": 422863
+      },
+      "runtime:write_write_requested_dispositions_oracle": {
+        "sha256": "e7ae9696baf3a6dd9225da641137bb36ca070a57720f915c84eca6b721e3030a",
+        "bytes": 40920
+      },
+      "runtime:write_write_requested_durability_oracle": {
+        "sha256": "9c26d66417bdbb954fe7e51efff55793b0288dacf677416c303cffa303d1d787",
+        "bytes": 60474
+      }
+    },
+    "regenerated_outputs": 47,
+    "independent_archives": 2,
+    "identical_bytes_and_sha256": true,
+    "aggregate_sha256": "bac6418bc05c024f7c8496ef19654a475ea7c9fe247bf8d1cb741c0944426577",
+    "native_targets": {
+      "nsl-audit/lib/nsl_audit": {
+        "status": "PASS",
+        "tests": [
+          "event::internal::independent_verification_detects_internal_tamper_and_invalid_model_payload",
+          "recorder::internal::sequence_digit_carry_and_poisoned_storage_are_safe_and_preserve_state",
+          "snapshot::internal::reentrant_clock_deletion_and_invalid_host_principal_fail_closed"
+        ],
+        "stdout_sha256": "eae21007e4e397c1f20c1058d2b73697c7d0ff97cd76b75f89db255697414833",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-audit/test/audit_oracle": {
+        "status": "PASS",
+        "tests": [
+          "event_bytes_hashes_classification_redaction_and_correlations_match_frozen_oracle",
+          "inclusive_bytes_depth_nodes_and_integer_boundaries_fail_before_sink_or_state"
+        ],
+        "stdout_sha256": "776a591bbbb8476ba3565313e706a62a3804ad78d1167d49473bffebeb744686",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-cli/test/bridge_smoke": {
+        "status": "PASS",
+        "tests": [
+          "feature_bootstrap_rejects_mode_trust_and_asset_identity_drift",
+          "job_drift_cannot_create_any_mock_write"
+        ],
+        "stdout_sha256": "835891846521e18b361cd00901dc363cda2560d0f51c1eefd160e98db12d93cd",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-cli/test/process_deadline": {
+        "status": "PASS",
+        "tests": [
+          "cleanup_failure_and_partial_progress_do_not_replace_primary_failure",
+          "errors_unknown_exit_and_oversize_never_expose_payload_or_retry",
+          "one_deadline_covers_input_output_and_exit_at_exact_boundaries",
+          "ready_after_budget_and_pending_timer_both_discard_received_payload"
+        ],
+        "stdout_sha256": "7e601c9814d27dade0d4533b65e48365796f4625816be417b426b5698ff37273",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-cli/test/runner_boundaries": {
+        "status": "PASS",
+        "tests": [
+          "output_eight_mib_boundaries_are_checked_before_the_first_write",
+          "read_write_and_flush_errors_are_safe_and_no_retry_occurs",
+          "result_is_bound_to_job_and_rejected_credentials_never_publish_payload",
+          "trust_signature_and_package_failures_never_admit_a_host"
+        ],
+        "stdout_sha256": "27d29ba1f5a556b40af455a030363d4f9a7402c8acdc23dd026470680f1f6581",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-compiler/test/bound_boundaries": {
+        "status": "PASS",
+        "tests": [
+          "deep_ir_and_long_expressions_do_not_require_recursive_analysis"
+        ],
+        "stdout_sha256": "1364d31b3378468b25f950eeeac6a67cb1cd4af4c1fba5f038007cae733c3e4a",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-compiler/test/compiler_boundaries": {
+        "status": "PASS",
+        "tests": [
+          "output_preflight_rejects_wide_bodies_strings_paths_and_nested_types",
+          "public_diagnostics_redact_once_while_preserving_original_source_identity"
+        ],
+        "stdout_sha256": "26dfd46d8f413c7979a76511e7a7d9556d70fc3d23ecb8d4750d55acdb7166bc",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-compiler/test/include_boundaries": {
+        "status": "PASS",
+        "tests": [
+          "large_caller_selected_include_depth_does_not_require_a_large_stack"
+        ],
+        "stdout_sha256": "919c9e9be8eb9b4809e93a66123abb21773b376b956fa0de36eba6ab7de2985a",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-compiler/test/r4_include_gate": {
+        "status": "PASS",
+        "tests": [
+          "default_file_limit_counts_unique_sources_and_keeps_repeat_edges",
+          "default_utf8_budget_counts_root_and_unique_sources_once"
+        ],
+        "stdout_sha256": "21a6208a286ea325bebe20ff8542df967e50c5294b22e67a897c4bedde96c483",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-compiler/test/write_safety_boundaries": {
+        "status": "PASS",
+        "tests": [
+          "grammar_requires_static_tool_names_and_explicit_approval_ids"
+        ],
+        "stdout_sha256": "68804403322124f9eddcffeec01cc9f5fa34765dc869289d1b69893fcdf9e65f",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-core/test/core_gate": {
+        "status": "PASS",
+        "tests": [
+          "credential_rejection_matches_frozen_oracle",
+          "credential_screening_is_explicit_and_errors_omit_input"
+        ],
+        "stdout_sha256": "28a68803d8ff580410c9c1cd3934c55ce0a1b38f11cca1b766b8d2f7c93d3ebe",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-core/test/json_decode": {
+        "status": "PASS",
+        "tests": [
+          "large_ancestor_keys_and_many_children_use_bounded_iterative_admission",
+          "new_json_paths_redact_credential_material_and_keep_the_byte_offset"
+        ],
+        "stdout_sha256": "fb953127bfa725403835fff0fc9d8c8139edb58133296f497613a23dcccdc5d6",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-integration/test/process_classification": {
+        "status": "PASS",
+        "tests": [
+          "frame_classification_and_failure_invariants_cover_each_boundary"
+        ],
+        "stdout_sha256": "b53e2519c8b06173f70c6fac13df9640187d6d3731bff0ed8110f46a99cd26fb",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-integration/test/process_oracle": {
+        "status": "PASS",
+        "tests": [
+          "original_frame_status_codes_payload_and_exit_metadata_match_frozen_oracle"
+        ],
+        "stdout_sha256": "dcb2b62d5c382e4f4abd2901eac4c7c1b0843e3404d98f478616e45a11ebe7e9",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-integration/test/progress_sink": {
+        "status": "PASS",
+        "tests": [
+          "context_rejects_unsafe_fields_without_echoing_values",
+          "tenants_partition_identical_execution_ids_and_failed_writes_preserve_capacity"
+        ],
+        "stdout_sha256": "a65044f25d61c8c35887a49e6af39e85624676989d997cf23899199b36aef287",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-integration/test/wire_boundaries": {
+        "status": "PASS",
+        "tests": [
+          "borrowed_result_values_and_types_reject_deep_or_large_trees_on_small_stack"
+        ],
+        "stdout_sha256": "1169584b5fcaee8b66b1c9ad513d9291fbf73bddd2083314a08da4478340cdc7",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-integration/test/wire_oracle": {
+        "status": "PASS",
+        "tests": [
+          "frozen_wire_contracts_canonical_bytes_rejections_and_approved_result_security"
+        ],
+        "stdout_sha256": "a4e4248d84f21c5c14be74c8b45bfa94fba5c719402b4f04773cd705758fa083",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-integration/test/write_gate": {
+        "status": "PASS",
+        "tests": [
+          "every_declared_binding_and_semantic_identity_rejects_before_policy_or_mutation"
+        ],
+        "stdout_sha256": "e2449373c912b6415b1f53212ec5fc98b8c40b0921cfeaff7c41de347f16e4d9",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-ir/test/oracle_model": {
+        "status": "PASS",
+        "tests": [
+          "codec::codec_keeps_schema_and_credential_checks_on_both_paths",
+          "codec::decode_enforces_each_inclusive_limit",
+          "hash::decode_distinguishes_a_bad_manifest_from_a_bad_semantic_digest"
+        ],
+        "stdout_sha256": "98027c4b6f2d3ec6941813b6922dbe2006ff9eba3da222ba4425f799a23b64f8",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-ir/test/roundtrip_gate": {
+        "status": "PASS",
+        "tests": [
+          "public_decoder_matches_oracle_rejection_boundaries"
+        ],
+        "stdout_sha256": "f54be378d6f4d5f99c95699f0679094efb6b700a934e284c970098972cb0dd18",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-package/test/ed25519_oracle": {
+        "status": "PASS",
+        "tests": [
+          "adapter_errors_and_debug_do_not_disclose_secret_material",
+          "malformed_points_and_all_signature_bit_mutations_fail_without_panics",
+          "signature_envelope_binds_hash_and_key_id_and_never_creates_package_trust"
+        ],
+        "stdout_sha256": "8f368f8a245a34e0f2733330777a9aed8762ae2c36ec9b0af4cbbb052c32a652",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-package/test/package_oracle": {
+        "status": "PASS",
+        "tests": [
+          "manifest_growth_is_bounded_before_archive_allocation"
+        ],
+        "stdout_sha256": "bcaceb2f2ae718e8f07c7fc70985e759c9d06f16c9c1ea9496d33416bde5ec8c",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-package/test/package_security": {
+        "status": "PASS",
+        "tests": [
+          "bounded_package_manifest_signature_fuzz_campaign_has_stable_outcomes_and_no_panic",
+          "forged_directory_counts_and_deep_json_are_bounded_without_authentication",
+          "real_signature_tamper_and_unknown_keys_fail_after_content_admission",
+          "security_rejections_keep_oracle_codes_and_do_not_reach_crypto"
+        ],
+        "stdout_sha256": "5d01eb593602cc90815b118290362a67234f9efd9521014f4c85b8156817ab0f",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-replay/lib/nsl_replay": {
+        "status": "PASS",
+        "tests": [
+          "executor::state_failure_tests::poisoned_executor_state_returns_safe_failures_instead_of_panicking"
+        ],
+        "stdout_sha256": "51c2fd67998a0a84a289e8f9761487b6ea6ab51b1c65b4674fe3b3fd6fbea4ac",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-replay/test/boundaries": {
+        "status": "PASS",
+        "tests": [
+          "bundle_bindings_snapshot_tenants_and_current_permissions_are_rechecked",
+          "classification_downgrade_is_rejected_by_runtime_before_any_result_persistence",
+          "malformed_or_oversized_result_snapshots_are_rejected_without_live_fallback",
+          "oversized_provider_values_and_decimal_expansion_fail_before_store_calls"
+        ],
+        "stdout_sha256": "ad3315e7f514d915ca9bf3984539046f9ab5872c60c0a36069f8c9945c641cc9",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-replay/test/failure_state": {
+        "status": "PASS",
+        "tests": [
+          "first_error_survives_direct_port_completion_and_further_attempts_without_store_access",
+          "in_flight_success_cannot_erase_first_concurrent_failure_or_deadlock_store_callbacks",
+          "successful_call_then_extra_call_is_permanently_failed_and_unconsumed_is_separate"
+        ],
+        "stdout_sha256": "827a1ddcfe5ccaff66f4e072c72109ef94c796146c4a33e379b5364cc82fbe6d",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-replay/test/oracle": {
+        "status": "PASS",
+        "tests": [
+          "frozen_oracle_record_replay_pipeline_and_comparison"
+        ],
+        "stdout_sha256": "76f076aded2b3176af3f709e965f568a7d7dc47560a83493ef98efe26b51ebcd",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-replay/test/r11_gate": {
+        "status": "PASS",
+        "tests": [
+          "r11_recorded_write_replay_audit_hashes_and_no_live_write_gate",
+          "r11_runtime_audit_read_replay_differential_gate"
+        ],
+        "stdout_sha256": "827dc27697ff12097cddf725fbc10f6e8abfd78244d230cecc0b958426b03809",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-replay/test/write_boundaries": {
+        "status": "PASS",
+        "tests": [
+          "current_principal_scope_tenant_integrity_and_dependency_failures_cannot_open_a_session",
+          "every_verification_status_rejects_identity_or_reference_mismatch_before_save_and_session"
+        ],
+        "stdout_sha256": "9b8a8da5c2203aaf928620623aa028c491cc4959e21edb87d18e910e444154b6",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-replay/test/write_oracle": {
+        "status": "PASS",
+        "tests": [
+          "write_replay_lifecycle_hashes_strict_execution_and_approved_bindings_match_frozen_observations"
+        ],
+        "stdout_sha256": "8094196545c8d72de7d4a5aefe5c121d5ddd1dc23b33c04ead47fdbdbc4ecac9",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-runtime/test/approval_gate": {
+        "status": "PASS",
+        "tests": [
+          "r7_exit_gate_matches_oracle_across_native_suspend_wire_store_and_resume"
+        ],
+        "stdout_sha256": "6ea39eb2ceccc7a21de923b23622921fd3dcfce45c39e76ca13386743436286f",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-runtime/test/approval_models": {
+        "status": "PASS",
+        "tests": [
+          "summary_budgets_owned_snapshots_and_number_paths_cover_exact_boundaries"
+        ],
+        "stdout_sha256": "aeea491021486a17ce486604e82d1acc197d138d7e35de6de6f1588155163ddf",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-runtime/test/checkpoints": {
+        "status": "PASS",
+        "tests": [
+          "approved_strict_state_schema_types_credentials_and_depth_exceptions_are_codeless",
+          "bounded_generated_corruptions_never_publish_a_partially_restored_context",
+          "caller_budgets_cover_zero_one_max_minus_one_max_and_max_plus_one",
+          "ordinary_malformed_checkpoints_and_resigned_binding_mismatches_are_rejected"
+        ],
+        "stdout_sha256": "7cda0f6af69e9dcc3c48435255d1835d6752e703c3f4faff7d8eba1c7f8a6379",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-runtime/test/controlled_runtime": {
+        "status": "PASS",
+        "tests": [
+          "guard_storage_and_dedup_boundaries_never_issue_an_unauthorized_or_second_write",
+          "post_provider_failures_preserve_commit_evidence_and_never_emit_or_retry",
+          "timeout_waits_for_cleanup_and_preserves_explicit_commit_or_uncertainty"
+        ],
+        "stdout_sha256": "4ecb6fd6253e4f391be5a014c03e91426ef9744abcfe724b5ada7cc87bf9701d",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-runtime/test/controlled_write_gate": {
+        "status": "PASS",
+        "tests": [
+          "r9_exit_compares_full_execution_faults_and_explicit_approved_differences"
+        ],
+        "stdout_sha256": "a5b4152814a51cd5806521ba21eccd4b0fc9fdcafcc1ca75defea3a5e7b30aa4",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-runtime/test/expression_boundaries": {
+        "status": "PASS",
+        "tests": [
+          "iterative_expression_traversal_works_on_a_small_stack",
+          "unsupported_provider_expressions_do_not_change_state_or_invoke_tools"
+        ],
+        "stdout_sha256": "b6f98a52a9e41738bffc6fa737e637f3c55675b5da858b720a9b6a8a04737ec0",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-runtime/test/guard_oracle": {
+        "status": "PASS",
+        "tests": [
+          "nanosecond_deadlines_ceil_timeouts_counters_and_meter_mutation_match_oracle"
+        ],
+        "stdout_sha256": "753c7799023fad2ba660575ceeefbbcaa8f93ccc13325ecd7c2844ae1cf8e4f5",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-runtime/test/read_boundaries": {
+        "status": "PASS",
+        "tests": [
+          "injected_authorizer_uses_actual_scope_and_current_denial_prevents_all_children",
+          "read_timeout_awaits_cleanup_preserves_measurements_and_has_no_sibling_cancellation_leak"
+        ],
+        "stdout_sha256": "9bf0dff7adf28e73177d73a3b64d723659e247e1783f102a0eeee1b889496596",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-runtime/test/resumes": {
+        "status": "PASS",
+        "tests": [
+          "all_claimed_identity_mismatches_release_even_when_cleanup_acknowledgement_fails",
+          "claim_adapter_contract_enforces_latest_version_and_owner_on_release_and_consume",
+          "claimed_checkpoint_resource_limits_release_without_proof_or_context_construction",
+          "concurrent_workers_and_overlapping_claims_publish_only_one_resumed_context",
+          "dropped_claim_release_and_consume_futures_fail_closed_without_background_cleanup",
+          "malformed_unverified_and_credential_bearing_current_principals_never_claim",
+          "resume_results_state_proof_ttl_and_claim_failures_match_frozen_oracle"
+        ],
+        "stdout_sha256": "580b34633a5da3c2a16b75424a252c510cb8ec2c4e57ca1194fb0ca957fba504",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-runtime/test/runtime_gate": {
+        "status": "PASS",
+        "tests": [
+          "declared_non_read_tools_and_duplicate_admission_symbols_are_rejected_before_provider",
+          "full_engine_worst_case_is_bounded_and_contexts_are_independent"
+        ],
+        "stdout_sha256": "b55e6786bc74f1b4c948ebdc4549329e964c02bf693be842d4c2d21e33d46177",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-runtime/test/snapshot_oracle": {
+        "status": "PASS",
+        "tests": [
+          "snapshot_lifecycle_offsets_hashes_scope_tenant_and_approved_failures_match_oracle"
+        ],
+        "stdout_sha256": "a0ef2dd852a40348a1ce647f503084a50cf7e7992e2abb7fe982d1f9e922ae19",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-runtime/test/statement_boundaries": {
+        "status": "PASS",
+        "tests": [
+          "depth_bound_and_arbitrary_precision_limits_fit_a_small_stack"
+        ],
+        "stdout_sha256": "e85a980dfcdbce3e520f223c62301a1a4a70b0aa6e17f6d06146a3ec15e54c02",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-runtime/test/suspensions": {
+        "status": "PASS",
+        "tests": [
+          "missing_or_mismatched_retry_maps_preserve_both_published_states_and_prior_version"
+        ],
+        "stdout_sha256": "a01b23168db2b7cf3a89ef2b0657ec76440b9a908b96a66ba867a0d0c53cd1db",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-runtime/test/timeout_oracle": {
+        "status": "PASS",
+        "tests": [
+          "frozen_timeout_cleanup_measurement_and_boundary_observations"
+        ],
+        "stdout_sha256": "de5960cd591dc219880aebe43bf0bcb8a4ed6b7b7d775a64b0d45dbcbaebcf51",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-runtime/test/trust_preflight": {
+        "status": "PASS",
+        "tests": [
+          "raw_production_write_and_implicit_development_write_are_denied_before_prefix",
+          "resume_checks_current_trust_before_policy_reservation_storage_or_provider"
+        ],
+        "stdout_sha256": "f73ab208bb20fe53a232a7c2abb77d52144fd460400fd4c2eabfcccc1d5b61e9",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-source/test/parser_boundaries": {
+        "status": "PASS",
+        "tests": [
+          "deep_input_and_flat_operator_chains_do_not_need_a_deep_thread_stack"
+        ],
+        "stdout_sha256": "f1f8523bd61a2c54387685f34083801493298c5398b098c1bdb7f4d64a3c49a7",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-source/test/r4_fuzz": {
+        "status": "PASS",
+        "tests": [
+          "bounded_source_lexer_parser_campaign"
+        ],
+        "stdout_sha256": "965d3fb674e661e5b5a12e2516bbae2565699cb0c55891364c8adec05c4fbccf",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-source/test/r4_source_boundaries": {
+        "status": "PASS",
+        "tests": [
+          "large_utf8_header_trivia_respects_the_byte_window"
+        ],
+        "stdout_sha256": "d8f057914ef60b575b5867b7caa171e76a6c482c739313486c76984e9353a3df",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-trust/lib/nsl_trust": {
+        "status": "PASS",
+        "tests": [
+          "preflight::tests::fixed_oracle_profile_evidence_reasons_messages_and_approved_overflow_match"
+        ],
+        "stdout_sha256": "b3ede4272101d7b421d298ac78cb80e2a863e9645260943403fa3dd4de1a12b6",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-trust/test/trust_oracle": {
+        "status": "PASS",
+        "tests": [
+          "invalid_content_never_reaches_signature_port_and_rejection_never_mints_a_package",
+          "trust_errors_never_retain_credentials_or_backend_details"
+        ],
+        "stdout_sha256": "7ad5c5f1d5353a5be230f1e955fa592c0a041f95f841bcc33bf4f5eaa8c6755b",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-write/test/idempotency": {
+        "status": "PASS",
+        "tests": [
+          "atomic_reservations_race_with_same_or_conflicting_payloads",
+          "dropping_pending_reservation_preserves_context_without_implying_rollback",
+          "fixed_oracle_reservation_state_and_failure_order"
+        ],
+        "stdout_sha256": "e4d047ebb3dd4e082d3d1aa47ece6112074a70a6506410942982db6425da6f6a",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-write/test/post_write_verification": {
+        "status": "PASS",
+        "tests": [
+          "approved_contract_and_zero_tolerance_freshness_differences_preserve_original_oracle",
+          "cancelling_or_dropping_verification_never_reclassifies_or_repeats_the_committed_write"
+        ],
+        "stdout_sha256": "53ce6d60dc06332d50e2267fe7eedc7ea575613b429cd392d64abfa3daaec2ab",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-write/test/snapshot_metadata": {
+        "status": "PASS",
+        "tests": [
+          "deep_native_metadata_is_rejected_on_small_stack_before_builder_or_constructor_can_clone",
+          "metadata_has_independent_exact_depth_node_and_utf8_text_budgets"
+        ],
+        "stdout_sha256": "1cd7fe415048aaa455cae79a5cf8ff5afe030aa0e3283dffc72cc94d684a15e1",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-write/test/write_faults": {
+        "status": "PASS",
+        "tests": [
+          "asynchronous_faults_and_suppression_match_frozen_oracle_without_business_retry",
+          "cancellation_and_deadline_wait_for_cleanup_without_a_second_deadline"
+        ],
+        "stdout_sha256": "72790771b78e97ebc6882e287a3c68fb05c079447bfdaa2253ba541df8ef4646",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-write/test/write_guard": {
+        "status": "PASS",
+        "tests": [
+          "live_contract_scope_principal_and_encoding_are_rechecked_on_every_call"
+        ],
+        "stdout_sha256": "6418b73b943af9b233ffff52f5e28bd481ca9ba52b7506d08fbdc9de12637a75",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-write/test/write_invocation": {
+        "status": "PASS",
+        "tests": [
+          "lazy_invocation_and_dropped_pending_futures_do_not_retry_or_infer_rollback",
+          "one_awaited_provider_call_preserves_outcomes_and_maps_uncertainty_like_oracle"
+        ],
+        "stdout_sha256": "65814e5f49450e78a4da2aaf8713cadd52d7f5b894d5e76369b3cc6a48aa34c8",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-write/test/write_outcomes": {
+        "status": "PASS",
+        "tests": [
+          "dropped_outcome_storage_future_cannot_acknowledge_or_append_to_the_journal",
+          "matching_real_requested_record_is_mandatory_and_foreign_valid_receipts_fail"
+        ],
+        "stdout_sha256": "6581166a2c991da6ceec86837c31ed889711e6b772223f34c87396db03de2b23",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nsl-write/test/write_requested": {
+        "status": "PASS",
+        "tests": [
+          "approved_conflict_and_reused_dispositions_preserve_original_oracle_observations",
+          "persistence_receipt_and_guard_failures_never_reach_provider_spy"
+        ],
+        "stdout_sha256": "4a86b58605938a945df894fb806fa56b3a019e61c010fcbc2e10f8e58f688cf4",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "native_test_functions": 111,
+    "host": {
+      "status": "PASS",
+      "tests": [
+        "test_bridge_harness.BridgeHarnessTests.test_actual_child_protocol_and_cleanup_errors_do_not_publish",
+        "test_bridge_harness.BridgeHarnessTests.test_bounded_stdout_and_stderr_inclusive_edges",
+        "test_bridge_harness.BridgeHarnessTests.test_canonical_json_rejects_duplicate_float_unicode_and_depth",
+        "test_bridge_harness.BridgeHarnessTests.test_crash_stderr_and_spawn_errors_are_safe",
+        "test_bridge_harness.BridgeHarnessTests.test_decode_rejects_binding_credentials_unknown_fields_and_bad_frames",
+        "test_bridge_harness.BridgeHarnessTests.test_early_nonzero_exit_preserves_target_failure_when_input_pipe_closes",
+        "test_bridge_harness.BridgeHarnessTests.test_eight_mib_input_output_edges",
+        "test_bridge_harness.BridgeHarnessTests.test_invalid_deadlines_and_limits_never_spawn",
+        "test_bridge_harness.BridgeHarnessTests.test_real_core_screen_accepts_oracle_and_rejects_credentials",
+        "test_bridge_harness.BridgeHarnessTests.test_timeout_includes_input_and_child_exit_and_never_exposes_early_result"
+      ],
+      "actual_os_child_processes": true
+    },
+    "live_crypto": {
+      "status": "PASS",
+      "cases": 145,
+      "existing_approved_differences": 4,
+      "report_sha256": "2e4d0bfea361fdc2f58ccb4eea3f76baf22deed8f48a713082f8691d689cc825"
+    },
+    "architecture": "PASS",
+    "new_approved_differences": [],
+    "unapproved_differences": 0,
+    "semantic_changes": 0,
+    "effect_assertions": {
+      "live_replay_write_provider_calls": 0,
+      "automatic_write_retries": 0,
+      "evidence": "fingerprinted native port/tripwire assertions; not a process-wide business-call interceptor"
+    },
+    "release_coverage_and_new_fuzz_campaign": "R13-S04"
+  },
+  "old_runtime_720_inputs_unchanged": true,
+  "original_corpora_generators_approvals_and_cargo_lock_unchanged": true,
+  "production_changes": 0,
+  "new_approved_differences": [],
+  "quality": {
+    "rust_toolchain": "1.99.1",
+    "metadata": "PASS",
+    "fmt": "PASS",
+    "clippy": "PASS; --locked --workspace --all-targets --all-features -D warnings",
+    "workspace_tests": 444,
+    "doc_tests": 10,
+    "python_tool_tests": 86,
+    "new_gate_unit_tests": 11,
+    "architecture": "PASS"
+  },
+  "python_quality": {
+    "command": "COVERAGE_FILE=test/.coverage .venv/bin/python tools/run_quality.py",
+    "local_pytest_invocations": 1,
+    "tests": 2391,
+    "failures": 0,
+    "statement_percent": 99.28,
+    "branch_percent": 98.11
+  },
+  "rust_coverage": {
+    "measured_date": "2026-12-09",
+    "toolchain": "nightly-2026-11-15",
+    "fresh_workspace_instrumented_tests": true,
+    "features": "--all-targets --all-features",
+    "scope": "resolved crates/**/src/** including inline units; physical tests excluded as before",
+    "statement_metric": "LLVM executable-line proxy",
+    "statement_covered": 22441,
+    "statement_total": 22759,
+    "statement_percent": 98.6,
+    "branch_covered": 3064,
+    "branch_total": 3146,
+    "branch_percent": 97.39,
+    "new_exclusions": [],
+    "normal_export_exit": 0,
+    "normal_warning_function_instances": 150,
+    "release_target_owner": "R13-S04"
+  },
+  "dependency_review": {
+    "cargo_lock_sha256": "851c8d351ab34bd3327f706c6e461bb1689bc0e91a004cab7ba2b66023010837",
+    "new_dependencies": [],
+    "new_features": []
+  },
+  "scope_notes": [
+    "111 native functions across 58 exact targets; 114 family references, not a unique adversarial input count.",
+    "10 actual OS child boundary tests rerun inside the security gate.",
+    "47 existing Oracle outputs regenerated twice; live 145-case crypto executes separately with its own frozen archive.",
+    "Local preceding reports reused only by complete current artifact/source identity; final CI produces all prerequisites afresh.",
+    "Existing fixed source/package campaigns run; expanded fuzz/release unsafe/coverage qualification remain R13-S04."
+  ],
+  "ci_required_on_final_commit": [
+    "Rust Quality Gate (ubuntu-latest) including R13 Security Worst-Case and Fault full gate",
+    "Rust Quality Gate (windows-latest) including the same gate",
+    "Quality Gate (Python 3.12 / Linux)",
+    "Quality Gate (Python 3.12 / Windows) including wheel verification"
+  ]
+}

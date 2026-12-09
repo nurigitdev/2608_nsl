@@ -1,0 +1,865 @@
+{
+  "schema_version": 1,
+  "slice": "R13-S03",
+  "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+  "families": {
+    "tamper": {
+      "invariant": "Altered NSO/package/checkpoint/Audit/evidence fails closed; invalid content cannot reach crypto/provider or mint trust.",
+      "native": [
+        {
+          "crate": "nsl-ir",
+          "kind": "test",
+          "target": "roundtrip_gate",
+          "test": "public_decoder_matches_oracle_rejection_boundaries"
+        },
+        {
+          "crate": "nsl-ir",
+          "kind": "test",
+          "target": "oracle_model",
+          "test": "hash::decode_distinguishes_a_bad_manifest_from_a_bad_semantic_digest"
+        },
+        {
+          "crate": "nsl-package",
+          "kind": "test",
+          "target": "package_security",
+          "test": "security_rejections_keep_oracle_codes_and_do_not_reach_crypto"
+        },
+        {
+          "crate": "nsl-package",
+          "kind": "test",
+          "target": "package_security",
+          "test": "real_signature_tamper_and_unknown_keys_fail_after_content_admission"
+        },
+        {
+          "crate": "nsl-trust",
+          "kind": "test",
+          "target": "trust_oracle",
+          "test": "invalid_content_never_reaches_signature_port_and_rejection_never_mints_a_package"
+        },
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "checkpoints",
+          "test": "ordinary_malformed_checkpoints_and_resigned_binding_mismatches_are_rejected"
+        },
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "checkpoints",
+          "test": "bounded_generated_corruptions_never_publish_a_partially_restored_context"
+        },
+        {
+          "crate": "nsl-audit",
+          "kind": "lib",
+          "target": "nsl_audit",
+          "test": "event::internal::independent_verification_detects_internal_tamper_and_invalid_model_payload"
+        },
+        {
+          "crate": "nsl-replay",
+          "kind": "test",
+          "target": "write_boundaries",
+          "test": "every_verification_status_rejects_identity_or_reference_mismatch_before_save_and_session"
+        }
+      ],
+      "oracle_outputs": [
+        "compiler:roundtrip",
+        "runtime:package_package_oracle",
+        "runtime:trust_trust_oracle",
+        "runtime:runtime_checkpoints_negative_oracle",
+        "runtime:audit_audit_oracle"
+      ],
+      "host_tests": []
+    },
+    "wrong_trust": {
+      "invariant": "Wrong/unknown/revoked/unsigned trust cannot authorize a production WRITE; admission precedes all business effects.",
+      "native": [
+        {
+          "crate": "nsl-package",
+          "kind": "test",
+          "target": "ed25519_oracle",
+          "test": "malformed_points_and_all_signature_bit_mutations_fail_without_panics"
+        },
+        {
+          "crate": "nsl-package",
+          "kind": "test",
+          "target": "ed25519_oracle",
+          "test": "signature_envelope_binds_hash_and_key_id_and_never_creates_package_trust"
+        },
+        {
+          "crate": "nsl-trust",
+          "kind": "lib",
+          "target": "nsl_trust",
+          "test": "preflight::tests::fixed_oracle_profile_evidence_reasons_messages_and_approved_overflow_match"
+        },
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "trust_preflight",
+          "test": "raw_production_write_and_implicit_development_write_are_denied_before_prefix"
+        },
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "trust_preflight",
+          "test": "resume_checks_current_trust_before_policy_reservation_storage_or_provider"
+        },
+        {
+          "crate": "nsl-cli",
+          "kind": "test",
+          "target": "runner_boundaries",
+          "test": "trust_signature_and_package_failures_never_admit_a_host"
+        },
+        {
+          "crate": "nsl-cli",
+          "kind": "test",
+          "target": "bridge_smoke",
+          "test": "feature_bootstrap_rejects_mode_trust_and_asset_identity_drift"
+        },
+        {
+          "crate": "nsl-compiler",
+          "kind": "test",
+          "target": "write_safety_boundaries",
+          "test": "grammar_requires_static_tool_names_and_explicit_approval_ids"
+        },
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "expression_boundaries",
+          "test": "unsupported_provider_expressions_do_not_change_state_or_invoke_tools"
+        },
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "runtime_gate",
+          "test": "declared_non_read_tools_and_duplicate_admission_symbols_are_rejected_before_provider"
+        }
+      ],
+      "oracle_outputs": [
+        "runtime:package_ed25519_oracle",
+        "runtime:trust_preflight_oracle",
+        "runtime:trust_trust_oracle",
+        "runtime:cli_runner_oracle",
+        "compiler:write_source",
+        "compiler:write_policy"
+      ],
+      "host_tests": []
+    },
+    "cross_tenant": {
+      "invariant": "Current principal/tenant/scope and every artifact, snapshot, progress and evidence binding are rechecked before claim/access/effects.",
+      "native": [
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "snapshot_oracle",
+          "test": "snapshot_lifecycle_offsets_hashes_scope_tenant_and_approved_failures_match_oracle"
+        },
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "resumes",
+          "test": "all_claimed_identity_mismatches_release_even_when_cleanup_acknowledgement_fails"
+        },
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "resumes",
+          "test": "malformed_unverified_and_credential_bearing_current_principals_never_claim"
+        },
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "read_boundaries",
+          "test": "injected_authorizer_uses_actual_scope_and_current_denial_prevents_all_children"
+        },
+        {
+          "crate": "nsl-write",
+          "kind": "test",
+          "target": "write_guard",
+          "test": "live_contract_scope_principal_and_encoding_are_rechecked_on_every_call"
+        },
+        {
+          "crate": "nsl-replay",
+          "kind": "test",
+          "target": "write_boundaries",
+          "test": "current_principal_scope_tenant_integrity_and_dependency_failures_cannot_open_a_session"
+        },
+        {
+          "crate": "nsl-replay",
+          "kind": "test",
+          "target": "boundaries",
+          "test": "bundle_bindings_snapshot_tenants_and_current_permissions_are_rechecked"
+        },
+        {
+          "crate": "nsl-integration",
+          "kind": "test",
+          "target": "progress_sink",
+          "test": "tenants_partition_identical_execution_ids_and_failed_writes_preserve_capacity"
+        },
+        {
+          "crate": "nsl-audit",
+          "kind": "lib",
+          "target": "nsl_audit",
+          "test": "snapshot::internal::reentrant_clock_deletion_and_invalid_host_principal_fail_closed"
+        }
+      ],
+      "oracle_outputs": [
+        "runtime:runtime_read_security_exceptions",
+        "runtime:runtime_resumes_exceptions",
+        "runtime:runtime_resumes_oracle",
+        "runtime:audit_snapshot_oracle",
+        "runtime:replay_write_replay_oracle"
+      ],
+      "host_tests": []
+    },
+    "credential_leakage": {
+      "invariant": "Credentials are rejected/redacted throughout source/NSO/state, public errors, Audit/Replay, Job/Result/progress and signer diagnostics.",
+      "native": [
+        {
+          "crate": "nsl-core",
+          "kind": "test",
+          "target": "core_gate",
+          "test": "credential_rejection_matches_frozen_oracle"
+        },
+        {
+          "crate": "nsl-core",
+          "kind": "test",
+          "target": "core_gate",
+          "test": "credential_screening_is_explicit_and_errors_omit_input"
+        },
+        {
+          "crate": "nsl-core",
+          "kind": "test",
+          "target": "json_decode",
+          "test": "new_json_paths_redact_credential_material_and_keep_the_byte_offset"
+        },
+        {
+          "crate": "nsl-ir",
+          "kind": "test",
+          "target": "oracle_model",
+          "test": "codec::codec_keeps_schema_and_credential_checks_on_both_paths"
+        },
+        {
+          "crate": "nsl-compiler",
+          "kind": "test",
+          "target": "compiler_boundaries",
+          "test": "public_diagnostics_redact_once_while_preserving_original_source_identity"
+        },
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "checkpoints",
+          "test": "approved_strict_state_schema_types_credentials_and_depth_exceptions_are_codeless"
+        },
+        {
+          "crate": "nsl-trust",
+          "kind": "test",
+          "target": "trust_oracle",
+          "test": "trust_errors_never_retain_credentials_or_backend_details"
+        },
+        {
+          "crate": "nsl-audit",
+          "kind": "test",
+          "target": "audit_oracle",
+          "test": "event_bytes_hashes_classification_redaction_and_correlations_match_frozen_oracle"
+        },
+        {
+          "crate": "nsl-integration",
+          "kind": "test",
+          "target": "wire_oracle",
+          "test": "frozen_wire_contracts_canonical_bytes_rejections_and_approved_result_security"
+        },
+        {
+          "crate": "nsl-integration",
+          "kind": "test",
+          "target": "progress_sink",
+          "test": "context_rejects_unsafe_fields_without_echoing_values"
+        },
+        {
+          "crate": "nsl-cli",
+          "kind": "test",
+          "target": "runner_boundaries",
+          "test": "result_is_bound_to_job_and_rejected_credentials_never_publish_payload"
+        },
+        {
+          "crate": "nsl-package",
+          "kind": "test",
+          "target": "ed25519_oracle",
+          "test": "adapter_errors_and_debug_do_not_disclose_secret_material"
+        }
+      ],
+      "oracle_outputs": [
+        "compiler:core",
+        "compiler:redaction",
+        "runtime:runtime_checkpoints_exceptions",
+        "runtime:audit_audit_oracle",
+        "runtime:integration_wire_oracle",
+        "runtime:cli_runner_oracle",
+        "runtime:cli_worker_oracle"
+      ],
+      "host_tests": [
+        "test_decode_rejects_binding_credentials_unknown_fields_and_bad_frames",
+        "test_real_core_screen_accepts_oracle_and_rejects_credentials"
+      ]
+    },
+    "oversize": {
+      "invariant": "Byte/depth/node/member/header/Decimal expansion budgets retain inclusive boundaries and fail before allocation/publication/effects.",
+      "native": [
+        {
+          "crate": "nsl-core",
+          "kind": "test",
+          "target": "json_decode",
+          "test": "large_ancestor_keys_and_many_children_use_bounded_iterative_admission"
+        },
+        {
+          "crate": "nsl-source",
+          "kind": "test",
+          "target": "r4_source_boundaries",
+          "test": "large_utf8_header_trivia_respects_the_byte_window"
+        },
+        {
+          "crate": "nsl-ir",
+          "kind": "test",
+          "target": "oracle_model",
+          "test": "codec::decode_enforces_each_inclusive_limit"
+        },
+        {
+          "crate": "nsl-compiler",
+          "kind": "test",
+          "target": "compiler_boundaries",
+          "test": "output_preflight_rejects_wide_bodies_strings_paths_and_nested_types"
+        },
+        {
+          "crate": "nsl-package",
+          "kind": "test",
+          "target": "package_security",
+          "test": "forged_directory_counts_and_deep_json_are_bounded_without_authentication"
+        },
+        {
+          "crate": "nsl-package",
+          "kind": "test",
+          "target": "package_oracle",
+          "test": "manifest_growth_is_bounded_before_archive_allocation"
+        },
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "checkpoints",
+          "test": "caller_budgets_cover_zero_one_max_minus_one_max_and_max_plus_one"
+        },
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "approval_models",
+          "test": "summary_budgets_owned_snapshots_and_number_paths_cover_exact_boundaries"
+        },
+        {
+          "crate": "nsl-write",
+          "kind": "test",
+          "target": "snapshot_metadata",
+          "test": "metadata_has_independent_exact_depth_node_and_utf8_text_budgets"
+        },
+        {
+          "crate": "nsl-integration",
+          "kind": "test",
+          "target": "wire_boundaries",
+          "test": "borrowed_result_values_and_types_reject_deep_or_large_trees_on_small_stack"
+        },
+        {
+          "crate": "nsl-cli",
+          "kind": "test",
+          "target": "runner_boundaries",
+          "test": "output_eight_mib_boundaries_are_checked_before_the_first_write"
+        },
+        {
+          "crate": "nsl-replay",
+          "kind": "test",
+          "target": "boundaries",
+          "test": "oversized_provider_values_and_decimal_expansion_fail_before_store_calls"
+        },
+        {
+          "crate": "nsl-audit",
+          "kind": "test",
+          "target": "audit_oracle",
+          "test": "inclusive_bytes_depth_nodes_and_integer_boundaries_fail_before_sink_or_state"
+        }
+      ],
+      "oracle_outputs": [
+        "compiler:source",
+        "compiler:bounds_source",
+        "runtime:runtime_checkpoints_exceptions",
+        "runtime:runtime_approval_summary_exceptions",
+        "runtime:write_write_metadata_oracle",
+        "runtime:package_package_oracle",
+        "runtime:integration_wire_oracle"
+      ],
+      "host_tests": [
+        "test_bounded_stdout_and_stderr_inclusive_edges",
+        "test_eight_mib_input_output_edges",
+        "test_canonical_json_rejects_duplicate_float_unicode_and_depth"
+      ]
+    },
+    "resource_exhaustion": {
+      "invariant": "Worst-case nesting/counts/UTF-8/collections are bounded without panic, wrap, stack exhaustion, partial publication or leaked scopes.",
+      "native": [
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "guard_oracle",
+          "test": "nanosecond_deadlines_ceil_timeouts_counters_and_meter_mutation_match_oracle"
+        },
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "runtime_gate",
+          "test": "full_engine_worst_case_is_bounded_and_contexts_are_independent"
+        },
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "statement_boundaries",
+          "test": "depth_bound_and_arbitrary_precision_limits_fit_a_small_stack"
+        },
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "expression_boundaries",
+          "test": "iterative_expression_traversal_works_on_a_small_stack"
+        },
+        {
+          "crate": "nsl-source",
+          "kind": "test",
+          "target": "parser_boundaries",
+          "test": "deep_input_and_flat_operator_chains_do_not_need_a_deep_thread_stack"
+        },
+        {
+          "crate": "nsl-source",
+          "kind": "test",
+          "target": "r4_fuzz",
+          "test": "bounded_source_lexer_parser_campaign"
+        },
+        {
+          "crate": "nsl-compiler",
+          "kind": "test",
+          "target": "r4_include_gate",
+          "test": "default_utf8_budget_counts_root_and_unique_sources_once"
+        },
+        {
+          "crate": "nsl-compiler",
+          "kind": "test",
+          "target": "r4_include_gate",
+          "test": "default_file_limit_counts_unique_sources_and_keeps_repeat_edges"
+        },
+        {
+          "crate": "nsl-compiler",
+          "kind": "test",
+          "target": "include_boundaries",
+          "test": "large_caller_selected_include_depth_does_not_require_a_large_stack"
+        },
+        {
+          "crate": "nsl-compiler",
+          "kind": "test",
+          "target": "bound_boundaries",
+          "test": "deep_ir_and_long_expressions_do_not_require_recursive_analysis"
+        },
+        {
+          "crate": "nsl-write",
+          "kind": "test",
+          "target": "snapshot_metadata",
+          "test": "deep_native_metadata_is_rejected_on_small_stack_before_builder_or_constructor_can_clone"
+        },
+        {
+          "crate": "nsl-package",
+          "kind": "test",
+          "target": "package_security",
+          "test": "bounded_package_manifest_signature_fuzz_campaign_has_stable_outcomes_and_no_panic"
+        }
+      ],
+      "oracle_outputs": [
+        "compiler:lexer",
+        "compiler:parser",
+        "compiler:include",
+        "compiler:bounds_source",
+        "runtime:runtime_guards_oracle",
+        "runtime:runtime_statements_type_exceptions",
+        "runtime:runtime_runtime_admission_exceptions",
+        "runtime:package_package_oracle"
+      ],
+      "host_tests": []
+    },
+    "timeout": {
+      "invariant": "Explicit cancellation and cleanup are awaited; returned outcomes/measurements and primary errors survive, with one lifecycle deadline and no WRITE inference/retry.",
+      "native": [
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "timeout_oracle",
+          "test": "frozen_timeout_cleanup_measurement_and_boundary_observations"
+        },
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "read_boundaries",
+          "test": "read_timeout_awaits_cleanup_preserves_measurements_and_has_no_sibling_cancellation_leak"
+        },
+        {
+          "crate": "nsl-write",
+          "kind": "test",
+          "target": "write_faults",
+          "test": "asynchronous_faults_and_suppression_match_frozen_oracle_without_business_retry"
+        },
+        {
+          "crate": "nsl-write",
+          "kind": "test",
+          "target": "write_faults",
+          "test": "cancellation_and_deadline_wait_for_cleanup_without_a_second_deadline"
+        },
+        {
+          "crate": "nsl-cli",
+          "kind": "test",
+          "target": "process_deadline",
+          "test": "one_deadline_covers_input_output_and_exit_at_exact_boundaries"
+        },
+        {
+          "crate": "nsl-cli",
+          "kind": "test",
+          "target": "process_deadline",
+          "test": "ready_after_budget_and_pending_timer_both_discard_received_payload"
+        },
+        {
+          "crate": "nsl-cli",
+          "kind": "test",
+          "target": "process_deadline",
+          "test": "cleanup_failure_and_partial_progress_do_not_replace_primary_failure"
+        },
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "controlled_runtime",
+          "test": "timeout_waits_for_cleanup_and_preserves_explicit_commit_or_uncertainty"
+        },
+        {
+          "crate": "nsl-write",
+          "kind": "test",
+          "target": "post_write_verification",
+          "test": "cancelling_or_dropping_verification_never_reclassifies_or_repeats_the_committed_write"
+        }
+      ],
+      "oracle_outputs": [
+        "runtime:runtime_timeouts_oracle",
+        "runtime:write_write_faults_oracle",
+        "runtime:runtime_controlled_write_gate_oracle",
+        "runtime:integration_process_oracle"
+      ],
+      "host_tests": [
+        "test_timeout_includes_input_and_child_exit_and_never_exposes_early_result",
+        "test_invalid_deadlines_and_limits_never_spawn"
+      ]
+    },
+    "crash": {
+      "invariant": "Crash/unknown exit/protocol/I/O/poisoned-state failures cannot publish partial results or disclose backend details; primary failure and cleanup evidence remain distinct.",
+      "native": [
+        {
+          "crate": "nsl-integration",
+          "kind": "test",
+          "target": "process_oracle",
+          "test": "original_frame_status_codes_payload_and_exit_metadata_match_frozen_oracle"
+        },
+        {
+          "crate": "nsl-integration",
+          "kind": "test",
+          "target": "process_classification",
+          "test": "frame_classification_and_failure_invariants_cover_each_boundary"
+        },
+        {
+          "crate": "nsl-cli",
+          "kind": "test",
+          "target": "process_deadline",
+          "test": "errors_unknown_exit_and_oversize_never_expose_payload_or_retry"
+        },
+        {
+          "crate": "nsl-cli",
+          "kind": "test",
+          "target": "runner_boundaries",
+          "test": "read_write_and_flush_errors_are_safe_and_no_retry_occurs"
+        },
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "controlled_runtime",
+          "test": "post_provider_failures_preserve_commit_evidence_and_never_emit_or_retry"
+        },
+        {
+          "crate": "nsl-replay",
+          "kind": "lib",
+          "target": "nsl_replay",
+          "test": "executor::state_failure_tests::poisoned_executor_state_returns_safe_failures_instead_of_panicking"
+        },
+        {
+          "crate": "nsl-audit",
+          "kind": "lib",
+          "target": "nsl_audit",
+          "test": "recorder::internal::sequence_digit_carry_and_poisoned_storage_are_safe_and_preserve_state"
+        }
+      ],
+      "oracle_outputs": [
+        "runtime:integration_process_oracle",
+        "runtime:cli_runner_oracle",
+        "runtime:runtime_controlled_runtime_oracle"
+      ],
+      "host_tests": [
+        "test_crash_stderr_and_spawn_errors_are_safe",
+        "test_actual_child_protocol_and_cleanup_errors_do_not_publish",
+        "test_early_nonzero_exit_preserves_target_failure_when_input_pipe_closes"
+      ]
+    },
+    "duplicate_resume": {
+      "invariant": "Atomic claims, versions and ownership allow at most one resumed context; failed/dropped claims release or remain fail-closed without duplicate business execution.",
+      "native": [
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "resumes",
+          "test": "resume_results_state_proof_ttl_and_claim_failures_match_frozen_oracle"
+        },
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "resumes",
+          "test": "concurrent_workers_and_overlapping_claims_publish_only_one_resumed_context"
+        },
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "resumes",
+          "test": "dropped_claim_release_and_consume_futures_fail_closed_without_background_cleanup"
+        },
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "resumes",
+          "test": "claim_adapter_contract_enforces_latest_version_and_owner_on_release_and_consume"
+        },
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "resumes",
+          "test": "claimed_checkpoint_resource_limits_release_without_proof_or_context_construction"
+        },
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "suspensions",
+          "test": "missing_or_mismatched_retry_maps_preserve_both_published_states_and_prior_version"
+        },
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "approval_gate",
+          "test": "r7_exit_gate_matches_oracle_across_native_suspend_wire_store_and_resume"
+        }
+      ],
+      "oracle_outputs": [
+        "runtime:runtime_resumes_oracle",
+        "runtime:runtime_resumes_exceptions",
+        "runtime:runtime_suspensions_exceptions",
+        "runtime:runtime_approval_gate_oracle"
+      ],
+      "host_tests": []
+    },
+    "idempotency_conflict": {
+      "invariant": "Stable business identity and payload binding prevent duplicates/conflicts/reuse/pending reservations from making a new durable handoff or provider call.",
+      "native": [
+        {
+          "crate": "nsl-write",
+          "kind": "test",
+          "target": "idempotency",
+          "test": "fixed_oracle_reservation_state_and_failure_order"
+        },
+        {
+          "crate": "nsl-write",
+          "kind": "test",
+          "target": "idempotency",
+          "test": "atomic_reservations_race_with_same_or_conflicting_payloads"
+        },
+        {
+          "crate": "nsl-write",
+          "kind": "test",
+          "target": "idempotency",
+          "test": "dropping_pending_reservation_preserves_context_without_implying_rollback"
+        },
+        {
+          "crate": "nsl-write",
+          "kind": "test",
+          "target": "write_requested",
+          "test": "approved_conflict_and_reused_dispositions_preserve_original_oracle_observations"
+        },
+        {
+          "crate": "nsl-write",
+          "kind": "test",
+          "target": "write_requested",
+          "test": "persistence_receipt_and_guard_failures_never_reach_provider_spy"
+        },
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "controlled_runtime",
+          "test": "guard_storage_and_dedup_boundaries_never_issue_an_unauthorized_or_second_write"
+        },
+        {
+          "crate": "nsl-integration",
+          "kind": "test",
+          "target": "write_gate",
+          "test": "every_declared_binding_and_semantic_identity_rejects_before_policy_or_mutation"
+        },
+        {
+          "crate": "nsl-cli",
+          "kind": "test",
+          "target": "bridge_smoke",
+          "test": "job_drift_cannot_create_any_mock_write"
+        }
+      ],
+      "oracle_outputs": [
+        "runtime:write_idempotency_keys_oracle",
+        "runtime:write_idempotency_retention_oracle",
+        "runtime:write_idempotency_reservations_oracle",
+        "runtime:write_write_requested_durability_oracle",
+        "runtime:write_write_requested_dispositions_oracle",
+        "runtime:runtime_controlled_write_gate_oracle"
+      ],
+      "host_tests": []
+    },
+    "unknown_commit": {
+      "invariant": "Only genuinely uncertain outcomes become UNKNOWN_COMMIT_STATE/RECONCILIATION_REQUIRED; returned outcomes and durable evidence survive; automatic WRITE retries stay zero.",
+      "native": [
+        {
+          "crate": "nsl-write",
+          "kind": "test",
+          "target": "write_invocation",
+          "test": "one_awaited_provider_call_preserves_outcomes_and_maps_uncertainty_like_oracle"
+        },
+        {
+          "crate": "nsl-write",
+          "kind": "test",
+          "target": "write_invocation",
+          "test": "lazy_invocation_and_dropped_pending_futures_do_not_retry_or_infer_rollback"
+        },
+        {
+          "crate": "nsl-write",
+          "kind": "test",
+          "target": "write_faults",
+          "test": "asynchronous_faults_and_suppression_match_frozen_oracle_without_business_retry"
+        },
+        {
+          "crate": "nsl-write",
+          "kind": "test",
+          "target": "write_outcomes",
+          "test": "matching_real_requested_record_is_mandatory_and_foreign_valid_receipts_fail"
+        },
+        {
+          "crate": "nsl-write",
+          "kind": "test",
+          "target": "write_outcomes",
+          "test": "dropped_outcome_storage_future_cannot_acknowledge_or_append_to_the_journal"
+        },
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "controlled_write_gate",
+          "test": "r9_exit_compares_full_execution_faults_and_explicit_approved_differences"
+        },
+        {
+          "crate": "nsl-runtime",
+          "kind": "test",
+          "target": "controlled_runtime",
+          "test": "post_provider_failures_preserve_commit_evidence_and_never_emit_or_retry"
+        },
+        {
+          "crate": "nsl-write",
+          "kind": "test",
+          "target": "post_write_verification",
+          "test": "approved_contract_and_zero_tolerance_freshness_differences_preserve_original_oracle"
+        }
+      ],
+      "oracle_outputs": [
+        "runtime:write_write_invocation_invocation_oracle",
+        "runtime:write_write_faults_oracle",
+        "runtime:write_write_outcomes_persistence_oracle",
+        "runtime:write_verification_exceptions_oracle",
+        "runtime:runtime_controlled_write_gate_oracle"
+      ],
+      "host_tests": []
+    },
+    "replay_side_effect_attempts": {
+      "invariant": "Replay validates full current identities/arguments/results and consumes only recorded calls; first protocol failure is sticky, incomplete sessions fail, and live WRITE remains zero.",
+      "native": [
+        {
+          "crate": "nsl-replay",
+          "kind": "test",
+          "target": "oracle",
+          "test": "frozen_oracle_record_replay_pipeline_and_comparison"
+        },
+        {
+          "crate": "nsl-replay",
+          "kind": "test",
+          "target": "write_oracle",
+          "test": "write_replay_lifecycle_hashes_strict_execution_and_approved_bindings_match_frozen_observations"
+        },
+        {
+          "crate": "nsl-replay",
+          "kind": "test",
+          "target": "write_boundaries",
+          "test": "every_verification_status_rejects_identity_or_reference_mismatch_before_save_and_session"
+        },
+        {
+          "crate": "nsl-replay",
+          "kind": "test",
+          "target": "boundaries",
+          "test": "malformed_or_oversized_result_snapshots_are_rejected_without_live_fallback"
+        },
+        {
+          "crate": "nsl-replay",
+          "kind": "test",
+          "target": "boundaries",
+          "test": "classification_downgrade_is_rejected_by_runtime_before_any_result_persistence"
+        },
+        {
+          "crate": "nsl-replay",
+          "kind": "test",
+          "target": "failure_state",
+          "test": "first_error_survives_direct_port_completion_and_further_attempts_without_store_access"
+        },
+        {
+          "crate": "nsl-replay",
+          "kind": "test",
+          "target": "failure_state",
+          "test": "in_flight_success_cannot_erase_first_concurrent_failure_or_deadlock_store_callbacks"
+        },
+        {
+          "crate": "nsl-replay",
+          "kind": "test",
+          "target": "failure_state",
+          "test": "successful_call_then_extra_call_is_permanently_failed_and_unconsumed_is_separate"
+        },
+        {
+          "crate": "nsl-replay",
+          "kind": "test",
+          "target": "r11_gate",
+          "test": "r11_recorded_write_replay_audit_hashes_and_no_live_write_gate"
+        },
+        {
+          "crate": "nsl-replay",
+          "kind": "test",
+          "target": "r11_gate",
+          "test": "r11_runtime_audit_read_replay_differential_gate"
+        }
+      ],
+      "oracle_outputs": [
+        "runtime:replay_replay_oracle",
+        "runtime:replay_write_replay_oracle",
+        "runtime:replay_r11_gate_oracle"
+      ],
+      "host_tests": []
+    }
+  },
+  "scope": "Existing native security/worst-case/fault assertions plus real OS host tests and unchanged Oracle observations; no new production behavior or waivers."
+}

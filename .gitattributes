@@ -1,5 +1,6 @@
 # Artifact manifests bind exact UTF-8 source bytes. Keep those bytes stable
 # across Windows and Linux checkouts.
+.github/workflows/nsl-rust-quality.yml text eol=lf
 *.json text eol=lf
 *.ns text eol=lf
 *.nso -text

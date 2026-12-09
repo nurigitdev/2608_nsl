@@ -184,7 +184,9 @@ def input_paths():
         paths.update(base.glob('*dependency*.json'))
     paths.update(p for p in (ROOT/'compatibility/v0_2_1').rglob('*')if p.is_file()and p.suffix in suffixes)
     paths.add(ROOT/'examples/voucher_draft_validation/tools_write.json')
-    paths.update(p for p in (ROOT/'rust/tools').glob('*.py')if p.name not in ('check_runtime.py','test_check_runtime.py'))
+    # Later gate orchestration has its own reviewed snapshot. The exact 720
+    # R13-S02 input identities and every comparison/exception rule stay fixed.
+    paths.update(p for p in (ROOT/'rust/tools').glob('*.py')if p.name not in ('check_runtime.py','test_check_runtime.py','check_security.py','test_check_security.py'))
     return sorted(paths,key=relative)
 
 def corpus_inventory():

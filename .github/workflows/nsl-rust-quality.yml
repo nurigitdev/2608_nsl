@@ -125,5 +125,8 @@ jobs:
       - name: Run the R13 Runtime full corpus gate
         run: python -I -B tools/check_runtime.py --oracle-repository target/r10-s03-oracle --output ../test/r13-s02-runtime-report.json
 
+      - name: Run the R13 Security Worst-Case and Fault full gate
+        run: python -I -B tools/check_security.py --oracle-repository target/r10-s03-oracle --output ../test/r13-s03-security-report.json
+
       # Coverage will use a dedicated pinned instrumentation toolchain when added.
       # The deterministic NSP fuzz target above runs with fixed seeds and budgets.

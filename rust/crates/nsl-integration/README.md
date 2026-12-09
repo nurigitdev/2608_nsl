@@ -1,5 +1,9 @@
 # Integration crate
 
+[R13-S03 Security / Worst-Case / Fault full gate](SECURITY_FULL_GATE.md)
+composes the existing security, bounded resource and fault assertions with
+the frozen Oracle and real OS bridge tests.
+
 Current production API: [R12-S01 wire contracts](WIRE.md). The material below
 preserves the earlier R8-S05 development-only gate evidence.
 
