@@ -1,0 +1,27 @@
+{
+  "slice": "R13-S05",
+  "status": "PASS",
+  "source": {
+    "repository": "https://github.com/nurigitdev/2608_nsl",
+    "commit": "8352c9eefd89d28ca242198fc2d14316a342b5fd",
+    "tree": "dd7653766cf3f7ade750cc3369aa8d91ca55e679"
+  },
+  "target_triple": "x86_64-pc-windows-msvc",
+  "manifest_sha256": "79d83d49d1cba17a59c8fbe51412065efee0e78ef0fca489a8178a09bea74a5b",
+  "binary_sha256": "67735f615be5a4d5b6b4c6cdfcc971c39929900b79e546aa90f71243b760b978",
+  "compatibility_sha256": "b81e93a5987554185d70f1d1b85081b53c83b395adaade8d7400a20fa6f77385",
+  "smoke": {
+    "status": "PASS",
+    "exact_result_bytes": true,
+    "live_write_provider_calls": 0
+  },
+  "bundle_tar_sha256": "a44b93d398b9b6263ba51ad4606ba7beb5745f34d71c86aef8befeaf2469195d",
+  "bundle_members": [
+    "compatibility-manifest.json",
+    "nsl-rs-runner.exe",
+    "runtime-manifest.json",
+    "runtime-manifest.sha256"
+  ],
+  "minimum_abi_smoke": null,
+  "parity_frozen": false
+}

@@ -1,0 +1,306 @@
+{
+  "bundle_artifacts": {
+    "x86_64-pc-windows-msvc": {
+      "artifact_id": 16272330416,
+      "artifact_name": "nsl-rs-runtime-8352c9eefd89d28ca242198fc2d14316a342b5fd-x86_64-pc-windows-msvc",
+      "artifact_zip_sha256": "3eff826bce6c19f0687e9d6e1737cf8d319441eb27a8fed94928a5aa0be2bb12",
+      "binary_sha256": "67735f615be5a4d5b6b4c6cdfcc971c39929900b79e546aa90f71243b760b978",
+      "binary_size": 2419200,
+      "builder_source_bytes_match": true,
+      "bundle_tar_sha256": "a44b93d398b9b6263ba51ad4606ba7beb5745f34d71c86aef8befeaf2469195d",
+      "compatibility_sha256": "b81e93a5987554185d70f1d1b85081b53c83b395adaade8d7400a20fa6f77385",
+      "manifest_sha256": "79d83d49d1cba17a59c8fbe51412065efee0e78ef0fca489a8178a09bea74a5b",
+      "smoke": {
+        "exact_result_bytes": true,
+        "live_write_provider_calls": 0,
+        "status": "PASS"
+      },
+      "source": {
+        "commit": "8352c9eefd89d28ca242198fc2d14316a342b5fd",
+        "repository": "https://github.com/nurigitdev/2608_nsl",
+        "tree": "dd7653766cf3f7ade750cc3369aa8d91ca55e679"
+      },
+      "status": "PASS",
+      "target": "x86_64-pc-windows-msvc",
+      "transport_repack_identical": true
+    },
+    "x86_64-unknown-linux-gnu": {
+      "artifact_id": 16271761014,
+      "artifact_name": "nsl-rs-runtime-8352c9eefd89d28ca242198fc2d14316a342b5fd-x86_64-unknown-linux-gnu",
+      "artifact_zip_sha256": "0459d2984b978335b026791f2580c60cb2a86ce80adefeb1fa98b6f495e00719",
+      "binary_sha256": "3d0b0d229e844ba87671bb5b5ab81ec6c3a543863b0019945901a8d5ad55613f",
+      "binary_size": 3194904,
+      "builder_source_bytes_match": true,
+      "bundle_tar_sha256": "799bdccaf39f61046fa76022c865ebb7d0457287a83feda96047aef2332fc981",
+      "compatibility_sha256": "b81e93a5987554185d70f1d1b85081b53c83b395adaade8d7400a20fa6f77385",
+      "independent_ubuntu_20_04_container_smoke": {
+        "exact_result_bytes": true,
+        "glibc": "2.31",
+        "image": "docker.io/library/ubuntu@sha256:8feb4d8ca5354def3d8fce243717141ce31e2c428701f6682bd2fafe15388214",
+        "live_write_provider_calls": 0,
+        "status": "PASS"
+      },
+      "local_ubuntu_20_04_smoke": {
+        "exact_result_bytes": true,
+        "glibc": "2.31",
+        "status": "PASS"
+      },
+      "manifest_sha256": "dade79fc0c50584872eb96380382840cf3433977f6cf8069e6096a3ad2c12c51",
+      "platform_abi": {
+        "interpreter": "/lib64/ld-linux-x86-64.so.2",
+        "libc": "glibc",
+        "maximum_required": "2.30",
+        "minimum_supported": "2.31",
+        "needed": [
+          "ld-linux-x86-64.so.2",
+          "libc.so.6",
+          "libdl.so.2",
+          "libgcc_s.so.1",
+          "libm.so.6",
+          "libpthread.so.0"
+        ],
+        "os": "linux",
+        "symbol_versions": [
+          "2.2.5",
+          "2.3",
+          "2.3.4",
+          "2.14",
+          "2.16",
+          "2.17",
+          "2.18",
+          "2.25",
+          "2.28",
+          "2.29",
+          "2.30"
+        ]
+      },
+      "smoke": {
+        "exact_result_bytes": true,
+        "live_write_provider_calls": 0,
+        "status": "PASS"
+      },
+      "source": {
+        "commit": "8352c9eefd89d28ca242198fc2d14316a342b5fd",
+        "repository": "https://github.com/nurigitdev/2608_nsl",
+        "tree": "dd7653766cf3f7ade750cc3369aa8d91ca55e679"
+      },
+      "status": "PASS",
+      "target": "x86_64-unknown-linux-gnu",
+      "transport_repack_identical": true
+    }
+  },
+  "bundle_tool_tests": 25,
+  "cargo_lock_sha256": "851c8d351ab34bd3327f706c6e461bb1689bc0e91a004cab7ba2b66023010837",
+  "closed_issues": [
+    {
+      "issue": "CI GNU binary required glibc 2.34; downloaded Ubuntu 20.04 execution failed.",
+      "resolution": "Pinned Ubuntu 20.04 compiler and independent runtime images; ELF symbols/loader/library admission and actual host smoke.",
+      "source": "745bfed88f09e6da681856c84b1374be75950a11"
+    },
+    {
+      "issue": "Config-only image Id assumption failed with Docker containerd store.",
+      "resolution": "Unchanged OCI index/config pins; verified raw index -> unique amd64 manifest -> config chain before normalizing known image-store descriptor IDs.",
+      "source": "cab21f6104d7bc0905b0250faec27d861c7c1494"
+    }
+  ],
+  "differential": {
+    "compiler_outputs": 29,
+    "identical_bytes_and_sha256": true,
+    "independent_archives_each": 2,
+    "new_approved_semantic_differences": [],
+    "runtime_outputs": 84,
+    "security_outputs": 47
+  },
+  "immutable_entry_policy": "Original CI manifest bytes; source commit identifies the actual producer. Evidence-only commits do not relabel or rebuild that source.",
+  "local_python_quality": {
+    "branch_percent": 98.11,
+    "pytest_invocations": 1,
+    "statement_percent": 99.28,
+    "status": "PASS",
+    "tests": 2391
+  },
+  "minimum_abi": {
+    "approved_by_user": true,
+    "glibc": "2.31",
+    "os": "Ubuntu 20.04 userspace"
+  },
+  "native_tests": {
+    "doc": 10,
+    "original_tool_tests": 86,
+    "qualification_executions": 330,
+    "qualification_tool_tests": 26,
+    "workspace": 471
+  },
+  "next_slice_started": false,
+  "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+  "oracle_lock_sha256": "0fa65de90dd3fb1742e51754615cd14bfab371128e92338d985191648d1d37ce",
+  "parity_frozen": false,
+  "python_ci": {
+    "linux": {
+      "branch_percent": 98.08,
+      "statement_percent": 99.27,
+      "tests": 2391
+    },
+    "windows": {
+      "branch_percent": 98.14,
+      "statement_percent": 99.29,
+      "tests": 2391
+    }
+  },
+  "runtime_implementation_version": "0.2.1",
+  "rust_coverage": {
+    "artifact_id": 16272616804,
+    "branch_percent": 98.03,
+    "counts": [
+      22532,
+      22759,
+      3084,
+      3146
+    ],
+    "llvm_warnings": 0,
+    "producer_inputs_match": true,
+    "sha256": "48b590636c8e7e8f6a0efd0f2288ff9669a3a19070e5178aa1e43b478196fa80",
+    "source_commit": "8352c9eefd89d28ca242198fc2d14316a342b5fd",
+    "statement_method": "LLVM executable-line proxy; measured on Linux, portable inputs revalidated on both stable hosts",
+    "statement_percent": 99.0,
+    "status": "PASS"
+  },
+  "rust_release": {
+    "linux": {
+      "branch_percent": 98.03,
+      "counts": [
+        22532,
+        22759,
+        3084,
+        3146
+      ],
+      "coverage_host": "Linux x86_64 ELF; exact portable inputs revalidated on this host",
+      "evidence": {
+        "coverage": "48b590636c8e7e8f6a0efd0f2288ff9669a3a19070e5178aa1e43b478196fa80",
+        "security": "07a2e953ad684ec4b66291750ec35f23001e57676c0e9ddbee387f82735b60d2",
+        "supply": "17a587cd293732fa5fcd04e7e5f9d6d4db3076aaedae3bff4c2d9cc8fcafbd47"
+      },
+      "llvm_warnings": 0,
+      "next_slice_started": false,
+      "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+      "slice": "R13-S04",
+      "statement_percent": 99,
+      "status": "PASS"
+    },
+    "windows": {
+      "branch_percent": 98.03,
+      "counts": [
+        22532,
+        22759,
+        3084,
+        3146
+      ],
+      "coverage_host": "Linux x86_64 ELF; exact portable inputs revalidated on this host",
+      "evidence": {
+        "coverage": "48b590636c8e7e8f6a0efd0f2288ff9669a3a19070e5178aa1e43b478196fa80",
+        "security": "6c16c135f5b5d7dff0c1012766c6191207b698befa279268433accf6812c6ef0",
+        "supply": "790664bbb151b38dbf85f374da06a94a42de296a31834874badff66739f26cf9"
+      },
+      "llvm_warnings": 0,
+      "next_slice_started": false,
+      "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+      "slice": "R13-S04",
+      "statement_percent": 99,
+      "status": "PASS"
+    }
+  },
+  "slice": "R13-S05",
+  "source_commit": "8352c9eefd89d28ca242198fc2d14316a342b5fd",
+  "source_tree": "dd7653766cf3f7ade750cc3369aa8d91ca55e679",
+  "status": "PASS",
+  "workflows": {
+    "bundle": {
+      "conclusion": "success",
+      "id": 48280255367,
+      "jobs": [
+        {
+          "conclusion": "success",
+          "id": 148220611918,
+          "name": "Runtime bundle (x86_64-unknown-linux-gnu)",
+          "status": "completed",
+          "url": "https://github.com/nurigitdev/2608_nsl/actions/runs/48280255367/job/148220611918"
+        },
+        {
+          "conclusion": "success",
+          "id": 148220612249,
+          "name": "Runtime bundle (x86_64-pc-windows-msvc)",
+          "status": "completed",
+          "url": "https://github.com/nurigitdev/2608_nsl/actions/runs/48280255367/job/148220612249"
+        }
+      ],
+      "jobs_url": "https://api.github.com/repos/nurigitdev/2608_nsl/actions/runs/48280255367/jobs",
+      "logs_url": "https://api.github.com/repos/nurigitdev/2608_nsl/actions/runs/48280255367/logs",
+      "name": "NSL Rust Runtime Bundle",
+      "run_number": 3,
+      "status": "completed",
+      "url": "https://github.com/nurigitdev/2608_nsl/actions/runs/48280255367",
+      "workflow_id": 446718128
+    },
+    "python": {
+      "conclusion": "success",
+      "id": 48280347714,
+      "jobs": [
+        {
+          "conclusion": "success",
+          "id": 148220947122,
+          "name": "Quality Gate (Python 3.12 / Windows)",
+          "status": "completed",
+          "url": "https://github.com/nurigitdev/2608_nsl/actions/runs/48280347714/job/148220947122"
+        },
+        {
+          "conclusion": "success",
+          "id": 148220947429,
+          "name": "Quality Gate (Python 3.12 / Linux)",
+          "status": "completed",
+          "url": "https://github.com/nurigitdev/2608_nsl/actions/runs/48280347714/job/148220947429"
+        }
+      ],
+      "jobs_url": "https://api.github.com/repos/nurigitdev/2608_nsl/actions/runs/48280347714/jobs",
+      "logs_url": "https://api.github.com/repos/nurigitdev/2608_nsl/actions/runs/48280347714/logs",
+      "name": "NSL v0.2 Quality and Wheel Gate",
+      "run_number": 109,
+      "status": "completed",
+      "url": "https://github.com/nurigitdev/2608_nsl/actions/runs/48280347714",
+      "workflow_id": 359387167
+    },
+    "rust": {
+      "conclusion": "success",
+      "id": 48280255443,
+      "jobs": [
+        {
+          "conclusion": "success",
+          "id": 148220611257,
+          "name": "Qualified Rust coverage (Linux)",
+          "status": "completed",
+          "url": "https://github.com/nurigitdev/2608_nsl/actions/runs/48280255443/job/148220611257"
+        },
+        {
+          "conclusion": "success",
+          "id": 148225394960,
+          "name": "Rust Quality Gate (ubuntu-latest)",
+          "status": "completed",
+          "url": "https://github.com/nurigitdev/2608_nsl/actions/runs/48280255443/job/148225394960"
+        },
+        {
+          "conclusion": "success",
+          "id": 148225395038,
+          "name": "Rust Quality Gate (windows-latest)",
+          "status": "completed",
+          "url": "https://github.com/nurigitdev/2608_nsl/actions/runs/48280255443/job/148225395038"
+        }
+      ],
+      "jobs_url": "https://api.github.com/repos/nurigitdev/2608_nsl/actions/runs/48280255443/jobs",
+      "logs_url": "https://api.github.com/repos/nurigitdev/2608_nsl/actions/runs/48280255443/logs",
+      "name": "NSL Rust Quality Gate",
+      "run_number": 88,
+      "status": "completed",
+      "url": "https://github.com/nurigitdev/2608_nsl/actions/runs/48280255443",
+      "workflow_id": 417203979
+    }
+  }
+}

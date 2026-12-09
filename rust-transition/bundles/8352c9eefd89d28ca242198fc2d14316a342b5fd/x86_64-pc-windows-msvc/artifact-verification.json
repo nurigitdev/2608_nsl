@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "target": "x86_64-pc-windows-msvc",
+  "source": {
+    "commit": "8352c9eefd89d28ca242198fc2d14316a342b5fd",
+    "repository": "https://github.com/nurigitdev/2608_nsl",
+    "tree": "dd7653766cf3f7ade750cc3369aa8d91ca55e679"
+  },
+  "manifest_sha256": "79d83d49d1cba17a59c8fbe51412065efee0e78ef0fca489a8178a09bea74a5b",
+  "binary_sha256": "67735f615be5a4d5b6b4c6cdfcc971c39929900b79e546aa90f71243b760b978",
+  "binary_size": 2419200,
+  "bundle_tar_sha256": "a44b93d398b9b6263ba51ad4606ba7beb5745f34d71c86aef8befeaf2469195d",
+  "compatibility_sha256": "b81e93a5987554185d70f1d1b85081b53c83b395adaade8d7400a20fa6f77385",
+  "artifact_id": 16272330416,
+  "artifact_name": "nsl-rs-runtime-8352c9eefd89d28ca242198fc2d14316a342b5fd-x86_64-pc-windows-msvc",
+  "artifact_zip_sha256": "3eff826bce6c19f0687e9d6e1737cf8d319441eb27a8fed94928a5aa0be2bb12",
+  "smoke": {
+    "status": "PASS",
+    "exact_result_bytes": true,
+    "live_write_provider_calls": 0
+  },
+  "builder_source_bytes_match": true,
+  "transport_repack_identical": true
+}

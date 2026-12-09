@@ -1,0 +1,33 @@
+{
+  "slice": "R13-S05",
+  "status": "PASS",
+  "source": {
+    "repository": "https://github.com/nurigitdev/2608_nsl",
+    "commit": "8352c9eefd89d28ca242198fc2d14316a342b5fd",
+    "tree": "dd7653766cf3f7ade750cc3369aa8d91ca55e679"
+  },
+  "target_triple": "x86_64-unknown-linux-gnu",
+  "manifest_sha256": "dade79fc0c50584872eb96380382840cf3433977f6cf8069e6096a3ad2c12c51",
+  "binary_sha256": "3d0b0d229e844ba87671bb5b5ab81ec6c3a543863b0019945901a8d5ad55613f",
+  "compatibility_sha256": "b81e93a5987554185d70f1d1b85081b53c83b395adaade8d7400a20fa6f77385",
+  "smoke": {
+    "status": "PASS",
+    "exact_result_bytes": true,
+    "live_write_provider_calls": 0
+  },
+  "bundle_tar_sha256": "799bdccaf39f61046fa76022c865ebb7d0457287a83feda96047aef2332fc981",
+  "bundle_members": [
+    "compatibility-manifest.json",
+    "nsl-rs-runner",
+    "runtime-manifest.json",
+    "runtime-manifest.sha256"
+  ],
+  "minimum_abi_smoke": {
+    "status": "PASS",
+    "image": "docker.io/library/ubuntu@sha256:8feb4d8ca5354def3d8fce243717141ce31e2c428701f6682bd2fafe15388214",
+    "glibc": "2.31",
+    "exact_result_bytes": true,
+    "live_write_provider_calls": 0
+  },
+  "parity_frozen": false
+}
