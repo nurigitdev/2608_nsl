@@ -176,3 +176,7 @@ impl JobHost for DevelopmentMockHost {
             .map_err(|_| RunnerError(RunnerErrorKind::Runtime))
     }
 }
+
+#[cfg(test)]
+#[path = "../tests/internal/private_default_host.rs"]
+mod r13_s04_tests;

@@ -74,3 +74,6 @@ fn obj(fields: impl IntoIterator<Item = (impl Into<String>, ValueData)>) -> Valu
 fn bounded(v: &SnapshotValue, limits: ReplayLimits) -> ReplayResult<()> {
     v.hash(limits.json).map(|_| ()).map_err(Into::into)
 }
+
+#[cfg(test)]
+extern crate self as nsl_replay;

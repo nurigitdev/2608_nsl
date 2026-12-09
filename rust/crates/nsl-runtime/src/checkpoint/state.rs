@@ -878,3 +878,7 @@ fn temporal(s: &str, datetime: bool) -> Option<String> {
         nsl_core::normalize_date(s)
     }
 }
+
+#[cfg(test)]
+#[path = "../../tests/internal/private_checkpoint_state.rs"]
+mod r13_s04_tests;

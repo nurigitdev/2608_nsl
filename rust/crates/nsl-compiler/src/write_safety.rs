@@ -205,3 +205,7 @@ impl<'source> WriteSafetyAnalyzer<'source> {
         }))
     }
 }
+
+#[cfg(test)]
+#[path = "../tests/internal/private_write_diagnostics.rs"]
+mod r13_s04_tests;

@@ -21,7 +21,39 @@ permissions:
   contents: read
 
 jobs:
+  release-coverage:
+    name: Qualified Rust coverage (Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.16'
+      - name: Load native and matching coverage toolchains
+        run: |
+          rustc --version
+          rustup toolchain install nightly-2026-11-15 --profile minimal --component llvm-tools-preview
+          cargo fetch --locked
+          cargo fetch --locked --manifest-path qualification/Cargo.toml
+      - name: Validate collector and failure controls
+        run: python -I -B -m unittest discover -s qualification/tests_py
+      - name: Collect fresh owned profiles and enforce 99 percent / 98 percent
+        run: python -I -B qualification/collect_coverage.py --output target/r13-s04-coverage --target target/r13-s04-instrumented
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r13-s04-qualified-coverage
+          path: rust/target/r13-s04-coverage/report.json
+          if-no-files-found: error
+
   rust-quality:
+    needs: release-coverage
     name: Rust Quality Gate (${{ matrix.os }})
     strategy:
       fail-fast: false
@@ -32,7 +64,7 @@ jobs:
           - os: windows-latest
             python: '3.12.10'
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 35
 
     defaults:
       run:
@@ -61,7 +93,7 @@ jobs:
       - name: Check crate dependency boundaries
         run: |
           python tools/check_architecture.py
-          python -m unittest discover -s tools
+          python -I -B qualification/snapshots.py
 
       - name: Run Clippy
         run: cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
@@ -99,7 +131,7 @@ jobs:
         run: python -m pip install cryptography==46.0.7 cffi==2.1.1 pycparser==3.12 pytest==8.3.5
 
       - name: Run the R13 Compiler full corpus gate
-        run: python -I -B tools/check_compiler.py --oracle-repository target/r10-s03-oracle --output ../test/r13-s01-compiler-report.json
+        run: python -I -B qualification/run_gate.py compiler --r13-s04-test-qualification --oracle-repository target/r10-s03-oracle --output ../test/r13-s01-compiler-report.json
 
       - name: Run the R11 Audit and Replay exit gate
         run: python -I -B tools/check_audit_replay.py --oracle-repository target/r10-s03-oracle --output ../test/r11-s05-exit-report.json
@@ -123,10 +155,29 @@ jobs:
         run: python -I -B tools/check_crypto.py --oracle-repository target/r10-s03-oracle --output ../test/r10-s03-crypto-report.json
 
       - name: Run the R13 Runtime full corpus gate
-        run: python -I -B tools/check_runtime.py --oracle-repository target/r10-s03-oracle --output ../test/r13-s02-runtime-report.json
+        run: python -I -B qualification/run_gate.py runtime --r13-s04-test-qualification --oracle-repository target/r10-s03-oracle --output ../test/r13-s02-runtime-report.json
 
       - name: Run the R13 Security Worst-Case and Fault full gate
-        run: python -I -B tools/check_security.py --oracle-repository target/r10-s03-oracle --output ../test/r13-s03-security-report.json
+        run: python -I -B qualification/run_gate.py security --r13-s04-test-qualification --oracle-repository target/r10-s03-oracle --output ../test/r13-s03-security-report.json
 
-      # Coverage will use a dedicated pinned instrumentation toolchain when added.
-      # The deterministic NSP fuzz target above runs with fixed seeds and budgets.
+      - name: Check qualification formatting and Clippy
+        run: |
+          find qualification/src qualification/tests -name '*.rs' -print0 | xargs -0 rustfmt +1.99.1 --edition 2024 --config skip_children=true --check
+          cargo clippy --locked --manifest-path qualification/Cargo.toml --all-targets --all-features -- -D warnings
+      - name: Run deterministic properties and bounded campaigns
+        run: cargo test --locked --manifest-path qualification/Cargo.toml --all-targets --all-features
+      - name: Check out the reviewed advisory snapshot
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: RustSec/advisory-db
+          ref: 35cac1c5054654c38bccc4e77818412dd03f1f3d
+          path: rust/target/r13-s04-advisories
+          persist-credentials: false
+      - name: Review exact dependencies and unsafe compiler controls
+        run: python -I -B qualification/supply_chain.py --advisory-database target/r13-s04-advisories --output ../test/r13-s04-supply-chain.json
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: r13-s04-qualified-coverage
+          path: rust/target/r13-s04-coverage
+      - name: Admit exact portable coverage and full release evidence
+        run: python -I -B qualification/release_gate.py --coverage target/r13-s04-coverage/report.json --supply ../test/r13-s04-supply-chain.json --security ../test/r13-s03-security-report.json --output ../test/r13-s04-release-report.json

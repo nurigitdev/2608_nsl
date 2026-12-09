@@ -187,3 +187,7 @@ impl PostWriteVerificationPort for Ports {
         })
     }
 }
+
+#[cfg(test)]
+#[path = "../../tests/internal/private_smoke_ports.rs"]
+mod r13_s04_tests;

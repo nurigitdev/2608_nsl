@@ -1,5 +1,6 @@
 # Artifact manifests bind exact UTF-8 source bytes. Keep those bytes stable
 # across Windows and Linux checkouts.
+.gitattributes text eol=lf
 .github/workflows/nsl-rust-quality.yml text eol=lf
 *.json text eol=lf
 *.ns text eol=lf
@@ -160,3 +161,4 @@ rust/crates/**/*.rs text eol=lf
 rust/crates/*/Cargo.toml text eol=lf
 rust/crates/*/tests/fixtures/**/*.py text eol=lf
 rust/tools/*.py text eol=lf
+rust/qualification/** text eol=lf

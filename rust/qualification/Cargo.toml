@@ -1,0 +1,33 @@
+[package]
+name = "nsl-release-qualification"
+version = "0.2.1"
+edition = "2024"
+rust-version = "1.99.1"
+publish = false
+
+# Test-only consumer of the original workspace. This separate workspace keeps
+# the R13-S01/S02/S03 source snapshots and production Cargo.lock immutable.
+[workspace]
+resolver = "3"
+
+[dependencies]
+nsl-core = { path = "../crates/nsl-core" }
+nsl-source = { path = "../crates/nsl-source" }
+nsl-ir = { path = "../crates/nsl-ir" }
+nsl-contract = { path = "../crates/nsl-contract" }
+nsl-compiler = { path = "../crates/nsl-compiler" }
+nsl-runtime = { path = "../crates/nsl-runtime" }
+nsl-write = { path = "../crates/nsl-write" }
+nsl-package = { path = "../crates/nsl-package" }
+nsl-trust = { path = "../crates/nsl-trust" }
+nsl-audit = { path = "../crates/nsl-audit" }
+nsl-replay = { path = "../crates/nsl-replay" }
+nsl-integration = { path = "../crates/nsl-integration" }
+nsl-cli = { path = "../crates/nsl-cli", features = ["bridge-smoke"] }
+sha2 = { version = "=0.11.1", default-features = false }
+num-bigint = { version = "=0.4.8", default-features = false, features = ["std"] }
+zip = { version = "=9.9.0", default-features = false }
+tokio = { version = "=1.54.1", default-features = false, features = ["rt", "sync", "time", "test-util"] }
+
+[lints.rust]
+unsafe_code = "forbid"

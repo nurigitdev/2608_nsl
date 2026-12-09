@@ -15,3 +15,9 @@ pub use host::{AssetSource, DevelopmentMockHost};
 pub use process::*;
 pub use protocol::{JobHost, RunnerError, RunnerErrorKind, runner_limits, serve_one};
 pub use worker::*;
+
+#[cfg(test)]
+extern crate self as nsl_cli;
+#[cfg(all(test, feature = "bridge-smoke"))]
+#[path = "../tests/bridge_smoke.rs"]
+mod r13_s04_public_smoke;

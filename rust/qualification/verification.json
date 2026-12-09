@@ -1,0 +1,68 @@
+{
+  "slice": "R13-S04",
+  "status": "LOCAL_PASS_CI_PENDING",
+  "base_commit": "9a894049c55c2b00bd62e850a200207604c45cd5",
+  "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+  "production_function_bodies_and_original_test_bodies_preserved": true,
+  "original_snapshots_preserved": 6,
+  "qualified_snapshots": "snapshots/addendum.json",
+  "measurement_contract": "COVERAGE_CONTRACT.md",
+  "measurement": {
+    "report": "rust/target/r13-s04-isolated-coverage-13/report.json",
+    "sha256": "4aa5da3520f981b30f42e1655f5e2d11ac6d92ef7f5bfb9b1513f020f7778f9e",
+    "counts": [
+      22532,
+      22759,
+      3084,
+      3146
+    ],
+    "statement_percent": 99.0,
+    "branch_percent": 98.03,
+    "llvm_warnings": 0,
+    "status": "PASS"
+  },
+  "tests": {
+    "workspace": 471,
+    "qualification_executions": 330,
+    "doc": 10,
+    "existing_tools": 86,
+    "new_tool_protocol": 21
+  },
+  "python_quality": {
+    "local_pytest_invocations": 1,
+    "tests": 2391,
+    "statement_percent": 99.28,
+    "branch_percent": 98.11,
+    "status": "PASS"
+  },
+  "oracle_regeneration": {
+    "compiler_outputs": 29,
+    "runtime_outputs": 84,
+    "security_outputs": 47,
+    "independent_archives_each": 2,
+    "identical_bytes_and_sha256": true,
+    "new_approved_differences": [],
+    "crypto_cases": 145,
+    "existing_crypto_differences": 4
+  },
+  "supply": {
+    "external_packages": 55,
+    "new_external_packages": [],
+    "advisory_commit": "35cac1c5054654c38bccc4e77818412dd03f1f3d",
+    "relevant_advisories": 25,
+    "unsafe_controls": 4,
+    "status": "PASS"
+  },
+  "local_release_evidence": {
+    "coverage": "4aa5da3520f981b30f42e1655f5e2d11ac6d92ef7f5bfb9b1513f020f7778f9e",
+    "supply": "1396175eaecd3fdee731abe681348568b47637853066e7214ab0a3f06d9ecf7c",
+    "security": "def212fe99d57ca0761774c616cd2858b034c929a235794012f8b5c7693d4f25"
+  },
+  "ci": "PENDING",
+  "next_slice_started": false,
+  "windows_checkout_normalization": {
+    "core_autocrlf": true,
+    "files": 768,
+    "status": "PASS"
+  }
+}

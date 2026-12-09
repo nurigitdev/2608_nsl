@@ -398,3 +398,7 @@ mod state_failure_tests {
         assert!(std::error::Error::source(&e).is_none());
     }
 }
+
+#[cfg(test)]
+#[path = "../tests/internal/private_executor.rs"]
+mod r13_s04_tests;

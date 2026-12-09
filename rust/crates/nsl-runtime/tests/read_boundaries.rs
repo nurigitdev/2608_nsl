@@ -460,3 +460,45 @@ fn read_timeout_awaits_cleanup_preserves_measurements_and_has_no_sibling_cancell
         }
     });
 }
+
+#[cfg(test)]
+mod r13_s04_tests {
+    use super::*;
+    #[test]
+    fn read_metadata_predicates_share_one_clock_and_precede_all_provider_effects() {
+        let runtime = tool_support::runtime();
+        for setup in [
+            "valid",
+            "declared_write",
+            "write",
+            "scope",
+            "custom",
+            "transaction",
+        ] {
+            let mut fields = fields(setup);
+            fields[0] = "1-1";
+            let catalog = catalog(&fields);
+            let provider = Provider::new(&fields);
+            let auth = Auth::default();
+            let mut context = ExecutionContext::with_clock(
+                skill(&fields),
+                request("read"),
+                support::Clock::default(),
+            );
+            let result = runtime.block_on(
+                ReadEvaluator::new(&catalog, &provider, &auth, 100)
+                    .evaluate(&mut context, &expression_support::parse(fields[1])),
+            );
+            if setup == "valid" {
+                assert!(result.is_ok());
+                assert_eq!(provider.requests.lock().unwrap().len(), 1);
+            } else {
+                assert!(
+                    matches!(&result, Err(ReadExecutionError::Tool(ToolCallError::Execution(error))) if error.code == "TOOL_CONTRACT_MISMATCH"),
+                    "{setup}: {result:?}"
+                );
+                assert!(provider.requests.lock().unwrap().is_empty());
+            }
+        }
+    }
+}

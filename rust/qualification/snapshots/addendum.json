@@ -1,0 +1,144 @@
+{
+  "slice": "R13-S04",
+  "base_commit": "9a894049c55c2b00bd62e850a200207604c45cd5",
+  "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+  "originals": {
+    "rust/crates/nsl-runtime/full-corpus-zip-portable-baseline.json": "e26ac0461192ed4ac67f1514c4202d79093ca4c5ca54be6e72820e97a8d6cf38",
+    "rust/crates/nsl-runtime/full-corpus-portable-baseline.json": "8ce5821605ec99b0669f29efabd2dac077ce9a266f0f8b1b8683d52a775b4da6",
+    "rust/crates/nsl-runtime/full-corpus-baseline.json": "05f9299ce8860809e04db7dd336fe03b1c5569db948d7d97fe269c13f4d71064",
+    "rust/crates/nsl-runtime/full-corpus-cpython312-ci-baseline.json": "0caea4d88487345e2cc2c8bb6cd59b1ce543d6b3e5461ce7cfbd9a38c46438c8",
+    "rust/crates/nsl-compiler/full-corpus-baseline.json": "f0d145b25a7b95fe95be932f35dd70d35ecdb49ab49c85320ab81d13e33b9d49",
+    "rust/crates/nsl-integration/security-full-baseline.json": "649e341d5cdeda9893ba0b6d035649f409821cb632048f80e8b265818ad3d85c"
+  },
+  "append_only_tests": {
+    "rust/crates/nsl-audit/src/snapshot.rs": {
+      "base_bytes": 11999,
+      "base_sha256": "92b73f70b599beecdb960ed87591ac538a927bba4ac8ae9ba956ba66069abb1f",
+      "sha256": "4fe98b255469e14b9d1c8d53030964eef8a67d734cc2ce7d580c6d596bf0ecbf",
+      "addition_sha256": "37df89833a26dd22f228a0e4c557ccab4110ca38ddf41697e31a7375ac5d458c"
+    },
+    "rust/crates/nsl-audit/tests/internal/event.rs": {
+      "base_bytes": 1198,
+      "base_sha256": "4d4c51867a1155ad5c0a2dd22b39a526728add71b75c780cf11eb2a625baa129",
+      "sha256": "528d5f154e2f6d78f84a98c84d5dcd52c11832770bdccbab4ca7063d64fc65ff",
+      "addition_sha256": "f9da8cd2ab20de0337ef4607e655a5ba0a62a0a64999d15907c53e160d023856"
+    },
+    "rust/crates/nsl-cli/src/bridge_smoke/mod.rs": {
+      "base_bytes": 12660,
+      "base_sha256": "db75237ac2251d318e68287b50462ca6f765b4a33ce213b58b1b417a7eeb7337",
+      "sha256": "41444838548644724bdc0a86e58cbba0c7838a9acbc1947f6a3249360a2b7ee2",
+      "addition_sha256": "6f3bddf0bf16206f8a6710b4fb4f6da26dd51da96dd5875e88ea948ea73e1e03"
+    },
+    "rust/crates/nsl-cli/src/bridge_smoke/ports.rs": {
+      "base_bytes": 6381,
+      "base_sha256": "045bdb2a24a84451e239d22c0fd823a060825e796a16602a4e543c75e10dc3f4",
+      "sha256": "638351f128f5d6faf191486214b45f8bdd9bcae9b4aa48eb3cdf77d99c2bec75",
+      "addition_sha256": "f8dc3efbf7f3b309954c6d1daa62640113d835b48bfdb07b75bad9c521278417"
+    },
+    "rust/crates/nsl-cli/src/host.rs": {
+      "base_bytes": 6401,
+      "base_sha256": "e2ed55d00fb4409a42c87c6efbd47541c13c7c8a2f74aaa2e8810a2a872072f7",
+      "sha256": "554bd53f3bcd5e5851ad5d82e858cd94f9501d92b9f134755aa4ca8f76cb67bd",
+      "addition_sha256": "96e4d4a983884d1b15d16e924cb8177c9df8a682662fd0dfe1065a163d0ca508"
+    },
+    "rust/crates/nsl-cli/src/lib.rs": {
+      "base_bytes": 528,
+      "base_sha256": "d104968780775016306748e0fb3a6d0603c1a5ae5cbd72c701c236f8f224e9df",
+      "sha256": "f0db5c869eff8d3233ea7b77776f5971e8f6a95626b98717ad02abb259f496fc",
+      "addition_sha256": "c0ccf03820d314a297642165c24b876e7353dad7c087213c5f589520d921e10b"
+    },
+    "rust/crates/nsl-compiler/src/write_safety.rs": {
+      "base_bytes": 7496,
+      "base_sha256": "92452a22820eef5194e922af7f821d8e58873d56ceadf6613b008b700f533272",
+      "sha256": "e7acb7784d3759807a84edbc0de755f0f288fbc1bb0df8ce4626390e5884e99c",
+      "addition_sha256": "6aeaa1cf4ea0e4b6a0427ab2c5db319578abcc660a1a0d78e3946d8750f04dda"
+    },
+    "rust/crates/nsl-ir/src/codec/decode.rs": {
+      "base_bytes": 15115,
+      "base_sha256": "1d0716f19da3756e4cd5ae480fc42005e70d449fa8a5432156c85084fbc46c04",
+      "sha256": "4a6f03b1b9507e45fb3cf55c0372c1c2e47bde340a9bc5078bc65a6c09774cd4",
+      "addition_sha256": "d2b0ff9983faf85aa03ff1fc9c223d9c92cc97bbbcbfedfc4681a54fa0478b23"
+    },
+    "rust/crates/nsl-replay/src/executor.rs": {
+      "base_bytes": 14883,
+      "base_sha256": "788b1b7f01456b34d2f6af96b17135107d72e37dc44ae41809562903ab9dd183",
+      "sha256": "f75180a71335c5d3bcd3a49648aec0b3f68b825971a5ffda64ce8e0c90c82af1",
+      "addition_sha256": "d9dc88cd2453dfb2c55d52e75eaad2def185d5c8900c711708118756ba8892e5"
+    },
+    "rust/crates/nsl-replay/src/lib.rs": {
+      "base_bytes": 1815,
+      "base_sha256": "1bb0970908b35acf2fe377545fa817bca5de9a95365626c706d2666831b134a5",
+      "sha256": "496f095d339ec5cb576e6899b6539d4034a77670a337dde01b9fe4abd66a1437",
+      "addition_sha256": "51f357c6ab94533035b9ae36cdae8f3d0636a7369983c60c27863c79a913bd9b"
+    },
+    "rust/crates/nsl-runtime/src/approval/model.rs": {
+      "base_bytes": 12177,
+      "base_sha256": "7fbfa6fc9dc17f41ec8fc5ef5125d248743cbeedf4697dfe2ade742d626b4f1e",
+      "sha256": "38ae9f5d5f8c396547c25acad4b211cce6b004d119771bf6f33797584941f363",
+      "addition_sha256": "3cd39f45f04d01d9f3f9f934dc66d318fd7b436a751b19920df153fdf4e473f9"
+    },
+    "rust/crates/nsl-runtime/src/checkpoint/state.rs": {
+      "base_bytes": 31459,
+      "base_sha256": "4355dbda3d187ff6c050ccc44c1b4e91b60ab9b1a2989351075890e6028a8983",
+      "sha256": "9f7f64925540f06779d09780113b2d26047bfb3e1f97fea9fbad5741611147d6",
+      "addition_sha256": "d2b6678662345b3ce939e875703f802c762cb20ef309108798cd48f8e8e25f17"
+    },
+    "rust/crates/nsl-runtime/src/engine/controlled/flow.rs": {
+      "base_bytes": 16021,
+      "base_sha256": "5b4829cde687b71c708292cea0dc00f05d9e26b1ed53a4dbed1fc000fccd6342",
+      "sha256": "f285ca933aeb7b442533eebc5327dbbeb7f81d1cf356a59f23f3023ebec55f5f",
+      "addition_sha256": "13816fa44100f577a64a47086f678024fed80d9d52a0ccbc355d363fbbcd4991"
+    },
+    "rust/crates/nsl-runtime/src/lib.rs": {
+      "base_bytes": 834,
+      "base_sha256": "992a5e12fe6c97c7b373a9c2f3e8ddc7dd4b27969d0931781b649ac0586b5e90",
+      "sha256": "24a36c6022a5b53cecc323f360805e3e3f6d228e40a97575c454b8c86146f039",
+      "addition_sha256": "b7a3a0393302e10452b4b6605bf77104ba9e2bd71cecd0952e1d8ae78578e8b2"
+    },
+    "rust/crates/nsl-runtime/tests/expression_boundaries.rs": {
+      "base_bytes": 14928,
+      "base_sha256": "c3d92d4cf766bb8641149544d5d937fe478c9906aae57ae3dfdae356539fefd8",
+      "sha256": "d91b225b3a137d6cb09d838802fdb1bee296ebed3f6040ba71530f4b5f267c1b",
+      "addition_sha256": "54e1b5843c318e8d26a865273294e8936d45cdff994b1a168450cc907fd7b113"
+    },
+    "rust/crates/nsl-runtime/tests/read_boundaries.rs": {
+      "base_bytes": 19150,
+      "base_sha256": "cf672ad1c2caed6fc75461869ed27a332d2261b1c20d4543f219b6e87d75d7ff",
+      "sha256": "3be46102f4522f29a46d02d3bd2c717d1a3b0c74f68831372b80b46fb71b9d42",
+      "addition_sha256": "c0a26e6651d2157444f8fce79db13f783c01fa2bd0e6ba31509e4d39a358be34"
+    }
+  },
+  "wiring": {
+    ".gitattributes": {
+      "base_sha256": "fb45f1782b7e17146d22c0312ad7c9d077c3b69143fd6adf5dd9fe9bc4c87f9d",
+      "sha256": "3c3606d75c3d2d7f66f03dc99d2fa241b847dd54183a9390ed4b634576aa1406"
+    },
+    ".github/workflows/nsl-rust-quality.yml": {
+      "base_sha256": "02ccafba1f88b04c2a70cbe02d6995967d75b12e1a5380621ba53ff1dcd6cabf",
+      "sha256": "1ecfe18d32df8304e8a157f340d8d579eb93c6bd0b927770cfb92fcad545de83"
+    },
+    "rust/tools/check_runtime.py": {
+      "base_sha256": "5ee89a0da86f5eb5db165e995b51a83fc52de11e7692fe7abd3716e3b7fbf835",
+      "sha256": "fdcdc7723b6ee6ed98b66959baecf1db09fa59c3f874504d414f5c52510aea71"
+    }
+  },
+  "added_test_files": {
+    "rust/crates/nsl-runtime/tests/internal/private_approval_model.rs": "364d6ac4f7dfc71b2e9ab14739571be646ec677584132085c13447ce1447ea8e",
+    "rust/crates/nsl-runtime/tests/internal/private_controlled_flow.rs": "099aea42d89fc196f6443d70d93af4d8201d6fb15b5ba32e33e008428d53966b",
+    "rust/crates/nsl-runtime/tests/internal/private_checkpoint_state.rs": "764f4906cb66642e3b02ef9511f6533158b68129c941da99a03053dd9900460a",
+    "rust/crates/nsl-runtime/tests/internal/private_expression_reads.rs": "bc1db28a3b043c52774e0f2b5a90c0a2c5b7ef9cea3baaa64b380c1a6aefcb3d",
+    "rust/crates/nsl-compiler/tests/internal/private_write_diagnostics.rs": "06b6074a42e90faef5ce2449e87e961cfe13b47911ab793ad77f9f1523a7374e",
+    "rust/crates/nsl-ir/tests/internal/private_decode.rs": "a9e48da359fc672fbcc9aaa8e594f3438c84a5c992fcb975ef45d57ada466d6b",
+    "rust/crates/nsl-cli/tests/internal/private_smoke_host.rs": "05501a21876a173a017150148d0750b8cf0093ccdcee366bc46d8719c8737d53",
+    "rust/crates/nsl-cli/tests/internal/private_default_host.rs": "3e9a5a2189cf8c8263e8a8da1dbc06a5d549f3fcc68b81b0acc0aa5535e644cc",
+    "rust/crates/nsl-cli/tests/internal/private_smoke_ports.rs": "828f7185b347433cb579b546ad4aecce30631194dda2c9984671655f989436f3",
+    "rust/crates/nsl-replay/tests/internal/private_executor.rs": "87075e786cd506ca05cd046619677a1da5bd0d1dfec61e71a00b6f60c6a41af2",
+    "rust/crates/nsl-audit/tests/internal/private_snapshot_race.rs": "1c1e788725de51c22c702be85945357ac49523727d85cfc87264d1181c038bf7"
+  },
+  "qualified": {
+    "rust/qualification/snapshots/security.json": "f9f68cabf5ce2ca3b9b1cdd17e2c1327f4ee80cb08484e360612ae8b115d3684",
+    "rust/qualification/snapshots/compiler.json": "65234c68fb0023c075a141d12674241cb29790809394a1da0aac4f9b38a0b446",
+    "rust/qualification/snapshots/runtime.json": "6b56e1646dc2486c7f7223dfb83589064f62367277c5fbb10c8e2fc631c5f7bf"
+  },
+  "policy": "Original corpora, generators, comparison rules, old source prefix and old test bodies unchanged; reviewed test modules and explicit qualification wiring only"
+}

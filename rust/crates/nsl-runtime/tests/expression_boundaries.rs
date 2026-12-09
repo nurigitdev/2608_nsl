@@ -407,3 +407,7 @@ fn core_money_aggregation_has_typed_zero_ordered_failures_and_safe_errors() {
     assert_eq!(error.detail_code, "EXPRESSION_TYPE_MISMATCH");
     assert_eq!(error.node_id, "divide");
 }
+
+#[cfg(test)]
+#[path = "internal/private_expression_reads.rs"]
+mod r13_s04_tests;

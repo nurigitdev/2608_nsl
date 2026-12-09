@@ -17,6 +17,8 @@ HISTORICAL_MANIFEST=ROOT/'rust/crates/nsl-runtime/full-corpus-baseline.json'
 PREVIOUS_MANIFEST=ROOT/'rust/crates/nsl-runtime/full-corpus-cpython312-ci-baseline.json'
 PORTABLE_MANIFEST=ROOT/'rust/crates/nsl-runtime/full-corpus-portable-baseline.json'
 MANIFEST=ROOT/'rust/crates/nsl-runtime/full-corpus-zip-portable-baseline.json'
+COMPILER_MANIFESTS=(ROOT/'rust/crates/nsl-compiler/full-corpus-baseline.json',)
+TEST_QUALIFICATION_PREFIXES={}
 ENVIRONMENT_EVIDENCE=ROOT/'rust/crates/nsl-runtime/checkpoint-base64-environments.json'
 PATH_EVIDENCE=ROOT/'rust/crates/nsl-write/golden-path-environments.json'
 ZIP_EVIDENCE=ROOT/'rust/crates/nsl-package/synthetic-zip-environments.json'
@@ -279,6 +281,12 @@ def validate_environment_observations():
     """No rewriting or general waiver: the two full tables differ in one field."""
     historical=load_manifest(HISTORICAL_MANIFEST.read_bytes())
     current={relative(p):digest(p.read_bytes())for p in input_paths()}
+    # Explicit R13-S04 qualification proves the old production/test prefix;
+    # current manifest validation still hashes each complete current file.
+    for path,entry in TEST_QUALIFICATION_PREFIXES.items():
+        raw=(ROOT/path).read_bytes()
+        if digest(raw)!=entry['sha256']or digest(raw[:entry['base_bytes']])!=entry['base_sha256']:raise GateFailure('unreviewed test prefix change')
+        current[path]=entry['base_sha256']
     changed={p for p,h in historical['files'].items()if current.get(p)!=h}
     if changed!={'rust/crates/nsl-runtime/src/checkpoint/wire.rs','rust/crates/nsl-runtime/tests/checkpoints.rs'}:raise GateFailure('unreviewed historical input change')
     evidence=load_manifest(ENVIRONMENT_EVIDENCE.read_bytes())
@@ -364,7 +372,7 @@ def prerequisite_reports(directory):
         if name in CORPUS_REPORTS:
             path,count=CORPUS_REPORTS[name]
             if type(v.get('case_count'))is not int or v.get('case_count')!=count or v.get('corpus_sha256')!=digest((ROOT/path).read_bytes()):raise GateFailure('prerequisite case identity changed: '+name)
-        if name=='compiler'and(v.get('manifest_sha256')!=digest((ROOT/'rust/crates/nsl-compiler/full-corpus-baseline.json').read_bytes())or v.get('unapproved_differences')!=0 or v.get('regenerated_outputs')!=29):raise GateFailure('Compiler prerequisite changed')
+        if name=='compiler'and(v.get('manifest_sha256')not in {digest(p.read_bytes())for p in COMPILER_MANIFESTS}or v.get('unapproved_differences')!=0 or v.get('regenerated_outputs')!=29):raise GateFailure('Compiler prerequisite changed')
         if name=='bridge'and(v.get('r12_exit')!='PASS'or v.get('controlled_write_mock_calls')!=1 or v.get('live_write_calls')!=0 or v.get('automatic_write_retries')!=0 or v.get('oracle_result_byte_matches')!=7 or v.get('corpus_sha256')!=digest((ROOT/'rust/crates/nsl-cli/tests/fixtures/bridge/oracle.json').read_bytes())):raise GateFailure('unsafe process bridge evidence')
         if name=='bridge'and any(type(v.get(k))is not int for k in ('controlled_write_mock_calls','live_write_calls','automatic_write_retries','oracle_result_byte_matches')):raise GateFailure('invalid process bridge counters')
         if name=='audit_replay'and(type(v.get('live_write_provider_calls'))is not int or v.get('live_write_provider_calls')!=0 or not isinstance(v.get('criteria'),dict)or set(v['criteria'])!=AUDIT_CRITERIA or any(x!='PASS'for x in v['criteria'].values())):raise GateFailure('invalid Audit/Replay evidence')

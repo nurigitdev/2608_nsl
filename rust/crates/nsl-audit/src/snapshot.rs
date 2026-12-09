@@ -359,3 +359,7 @@ fn blank(s: &str) -> bool {
 #[cfg(test)]
 #[path = "../tests/internal/snapshot.rs"]
 mod internal;
+
+#[cfg(test)]
+#[path = "../tests/internal/private_snapshot_race.rs"]
+mod r13_s04_tests;

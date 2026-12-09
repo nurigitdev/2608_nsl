@@ -340,3 +340,7 @@ impl ApprovalEvidence {
         ValueData::Object(fields.into_iter().map(|(k, v)| (k.into(), v)).collect())
     }
 }
+
+#[cfg(test)]
+#[path = "../../tests/internal/private_approval_model.rs"]
+mod r13_s04_tests;

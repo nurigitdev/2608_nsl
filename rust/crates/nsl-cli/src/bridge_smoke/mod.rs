@@ -330,3 +330,7 @@ impl JobHost for ControlledMockHost {
             .block_on(self.run(job))
     }
 }
+
+#[cfg(test)]
+#[path = "../../tests/internal/private_smoke_host.rs"]
+mod r13_s04_tests;

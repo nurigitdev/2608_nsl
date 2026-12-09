@@ -354,3 +354,7 @@ impl RuntimeEngine<'_> {
         Ok(())
     }
 }
+
+#[cfg(test)]
+#[path = "../../../tests/internal/private_controlled_flow.rs"]
+mod r13_s04_tests;

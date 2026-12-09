@@ -412,3 +412,7 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+#[path = "../../tests/internal/private_decode.rs"]
+mod r13_s04_tests;
