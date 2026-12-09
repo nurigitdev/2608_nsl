@@ -1,6 +1,6 @@
 # R13-S04 internal test qualification decision
 
-**Approved by the user; implementation in progress.** The current qualification
+**Approved by the user and implemented.** The current qualification
 contract is recorded in [TEST_QUALIFICATION.md](TEST_QUALIFICATION.md). The
 measurements below preserve the evidence presented before that approval.
 
@@ -67,5 +67,5 @@ part of the recommendation.
 
 At the time of the proposal, no implementation/source snapshot/CI change had
 been made. Approved test-only suffixes and explicit CI qualification wiring are
-now being implemented; the original snapshots remain unchanged. R13-S05 has
+have been implemented; the original snapshots remain unchanged. R13-S05 has
 not started.

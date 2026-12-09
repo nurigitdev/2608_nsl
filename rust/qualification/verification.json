@@ -1,6 +1,6 @@
 {
   "slice": "R13-S04",
-  "status": "LOCAL_PASS_CI_PENDING",
+  "status": "LOCAL_PASS",
   "base_commit": "9a894049c55c2b00bd62e850a200207604c45cd5",
   "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
   "production_function_bodies_and_original_test_bodies_preserved": true,
@@ -58,7 +58,11 @@
     "supply": "1396175eaecd3fdee731abe681348568b47637853066e7214ab0a3f06d9ecf7c",
     "security": "def212fe99d57ca0761774c616cd2858b034c929a235794012f8b5c7693d4f25"
   },
-  "ci": "PENDING",
+  "ci": {
+    "rust_workflow": "https://github.com/nurigitdev/2608_nsl/actions/workflows/nsl-rust-quality.yml",
+    "python_workflow": "https://github.com/nurigitdev/2608_nsl/actions/workflows/nsl-quality.yml",
+    "evidence": "GitHub Actions results for the evaluated commit; local CI receipt is test/r13-s04-ci.json"
+  },
   "next_slice_started": false,
   "windows_checkout_normalization": {
     "core_autocrlf": true,

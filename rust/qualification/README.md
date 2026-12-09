@@ -1,6 +1,8 @@
 # R13-S04 release qualification work
 
-Local R13-S04 release admission is **PASS**; remote CI verification is pending.
+Local R13-S04 release admission is **PASS**. Remote evidence is recorded per
+evaluated commit in the [Rust workflow](https://github.com/nurigitdev/2608_nsl/actions/workflows/nsl-rust-quality.yml)
+and [Python workflow](https://github.com/nurigitdev/2608_nsl/actions/workflows/nsl-quality.yml).
 See [TEST_QUALIFICATION.md](TEST_QUALIFICATION.md) for explicit qualification and
 original-byte preservation checks. R13-S05 has not started.
 
