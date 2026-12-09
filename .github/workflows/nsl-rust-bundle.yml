@@ -1,0 +1,61 @@
+name: NSL Rust Runtime Bundle
+
+on:
+  push:
+    branches: [transition/nsl-rust-v0.2.1, master]
+    paths: ['rust/**', 'compatibility/**', '.github/workflows/nsl-rust-bundle.yml']
+  pull_request:
+    paths: ['rust/**', 'compatibility/**', '.github/workflows/nsl-rust-bundle.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    name: Runtime bundle (${{ matrix.target }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            python: '3.12.16'
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            python: '3.12.10'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install existing corpus validator dependencies
+        run: python -m pip install -r requirements-dev.txt -r tools/rust_transition/requirements.txt
+      - name: Check bundle contracts and failure boundaries
+        run: python -I -B -m unittest discover -s rust/distribution/tests -v
+      - name: Load pinned native Rust and frozen dependencies
+        working-directory: rust
+        run: |
+          rustc --version
+          cargo fetch --locked
+      - name: Build immutable release bundle and execute its READ smoke
+        run: >-
+          python -I -B rust/distribution/build_bundle.py build
+          --commit ${{ github.sha }} --target ${{ matrix.target }}
+          --output dist/${{ matrix.target }}/nsl-rs-runtime-bundle
+          --archive dist/${{ matrix.target }}/runtime-bundle.tar
+          --report dist/${{ matrix.target }}/bundle-report.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nsl-rs-runtime-${{ github.sha }}-${{ matrix.target }}
+          path: |
+            dist/${{ matrix.target }}/runtime-bundle.tar
+            dist/${{ matrix.target }}/bundle-report.json
+          if-no-files-found: error
