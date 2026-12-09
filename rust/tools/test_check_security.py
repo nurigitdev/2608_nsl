@@ -148,7 +148,7 @@ class SecurityGateTests(unittest.TestCase):
             def build(rows):
                 with patch.object(g.subprocess,'check_output',side_effect=[json.dumps(metadata).encode(),b'\n'.join(json.dumps(r).encode()for r in rows)]):
                     return g.build_binaries(selected)
-            self.assertEqual(build([row]),{'nsl-owned/test/cases':exe})
+            self.assertEqual(build([row]),{'nsl-owned/test/cases':exe.resolve()})
             outside=Path(t)/'outside';outside.write_bytes(b'not executed')
             for rows in ([],[row,row],[dict(row,executable=str(outside))],[dict(row,profile=dict(test=False))],[dict(row,package_id='dependency')]):
                 with self.assertRaises(g.GateFailure):build(rows)
@@ -160,7 +160,7 @@ class SecurityGateTests(unittest.TestCase):
         with patch.object(g,'build_binaries',return_value={'nsl-owned/test/cases':Path('/fake')}),patch.object(g.subprocess,'check_output',return_value=b'a: test\nb: test\n'):
             with patch.object(g.subprocess,'run',return_value=SimpleNamespace(returncode=0,stdout=good,stderr=b'')) as run:
                 self.assertEqual(len(g.native_tests(value,m)),1)
-                self.assertEqual(run.call_args.args[0],['/fake','--exact','a','--color','never','--test-threads','1'])
+                self.assertEqual(run.call_args.args[0],[str(Path('/fake')),'--exact','a','--color','never','--test-threads','1'])
                 self.assertEqual(run.call_args.kwargs['cwd'],g.ROOT/'rust/crates/nsl-owned')
             for result in (SimpleNamespace(returncode=1,stdout=good,stderr=b''),SimpleNamespace(returncode=0,stdout=b'',stderr=b'')):
                 with patch.object(g.subprocess,'run',return_value=result),self.assertRaises(g.GateFailure):g.native_tests(value,m)
