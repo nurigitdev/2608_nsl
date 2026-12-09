@@ -177,7 +177,7 @@
         "host_test_references": 0
       }
     },
-    "manifest_sha256": "802e24a6861e69418770c99692a6a5a38cbd34f476b69cb9b889b8d206fb8906",
+    "manifest_sha256": "649e341d5cdeda9893ba0b6d035649f409821cb632048f80e8b265818ad3d85c",
     "registry_sha256": "7273b9ef91a833c0f0ee5b3c9647274e0b3cf93cecb1ba639332bdcea14f5764",
     "cargo_lock_sha256": "851c8d351ab34bd3327f706c6e461bb1689bc0e91a004cab7ba2b66023010837",
     "input_files": 727,
@@ -436,7 +436,7 @@
           "event_bytes_hashes_classification_redaction_and_correlations_match_frozen_oracle",
           "inclusive_bytes_depth_nodes_and_integer_boundaries_fail_before_sink_or_state"
         ],
-        "stdout_sha256": "776a591bbbb8476ba3565313e706a62a3804ad78d1167d49473bffebeb744686",
+        "stdout_sha256": "bb58684d6a13aa0f1ffdb5444c3bf61758bfd15c76d9c7cfcd51daa1dc756f8e",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "nsl-cli/test/bridge_smoke": {
@@ -467,7 +467,7 @@
           "result_is_bound_to_job_and_rejected_credentials_never_publish_payload",
           "trust_signature_and_package_failures_never_admit_a_host"
         ],
-        "stdout_sha256": "27d29ba1f5a556b40af455a030363d4f9a7402c8acdc23dd026470680f1f6581",
+        "stdout_sha256": "efbf22f1a159eb26a720d95bf5f34f96f524795823bbde318ddd250c6a92923c",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "nsl-compiler/test/bound_boundaries": {
@@ -501,7 +501,7 @@
           "default_file_limit_counts_unique_sources_and_keeps_repeat_edges",
           "default_utf8_budget_counts_root_and_unique_sources_once"
         ],
-        "stdout_sha256": "21a6208a286ea325bebe20ff8542df967e50c5294b22e67a897c4bedde96c483",
+        "stdout_sha256": "6ae5aed1b772953cb658c42e1ae7c0c8b8863c95b185838bef21ae590bd8521d",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "nsl-compiler/test/write_safety_boundaries": {
@@ -568,7 +568,7 @@
         "tests": [
           "frozen_wire_contracts_canonical_bytes_rejections_and_approved_result_security"
         ],
-        "stdout_sha256": "a4e4248d84f21c5c14be74c8b45bfa94fba5c719402b4f04773cd705758fa083",
+        "stdout_sha256": "bc140604ecb7da841c102f5e97708229b83673484bd103d64b51fe523e0baab3",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "nsl-integration/test/write_gate": {
@@ -604,7 +604,7 @@
           "malformed_points_and_all_signature_bit_mutations_fail_without_panics",
           "signature_envelope_binds_hash_and_key_id_and_never_creates_package_trust"
         ],
-        "stdout_sha256": "8f368f8a245a34e0f2733330777a9aed8762ae2c36ec9b0af4cbbb052c32a652",
+        "stdout_sha256": "24854e90c6d8c057fc51ddc7888a5ee9b4cffe05eabbd99b73136fc5911f006d",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "nsl-package/test/package_oracle": {
@@ -623,7 +623,7 @@
           "real_signature_tamper_and_unknown_keys_fail_after_content_admission",
           "security_rejections_keep_oracle_codes_and_do_not_reach_crypto"
         ],
-        "stdout_sha256": "5d01eb593602cc90815b118290362a67234f9efd9521014f4c85b8156817ab0f",
+        "stdout_sha256": "b59070ecc5abb3be945481cb4c86201c23fc26fb1d3d138d34228053789ffdc5",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "nsl-replay/lib/nsl_replay": {
@@ -669,7 +669,7 @@
           "r11_recorded_write_replay_audit_hashes_and_no_live_write_gate",
           "r11_runtime_audit_read_replay_differential_gate"
         ],
-        "stdout_sha256": "827dc27697ff12097cddf725fbc10f6e8abfd78244d230cecc0b958426b03809",
+        "stdout_sha256": "83b32a76f91586b115d4da702f6b9aa4b1f95fa5b8b324bfa5c09afb108d5ffb",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "nsl-replay/test/write_boundaries": {
@@ -713,7 +713,7 @@
           "caller_budgets_cover_zero_one_max_minus_one_max_and_max_plus_one",
           "ordinary_malformed_checkpoints_and_resigned_binding_mismatches_are_rejected"
         ],
-        "stdout_sha256": "7cda0f6af69e9dcc3c48435255d1835d6752e703c3f4faff7d8eba1c7f8a6379",
+        "stdout_sha256": "7ee2467b1fbff1161a24c1bcc37167abb32a11c20a7360b72eda3e33e1c188c5",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "nsl-runtime/test/controlled_runtime": {
@@ -731,7 +731,7 @@
         "tests": [
           "r9_exit_compares_full_execution_faults_and_explicit_approved_differences"
         ],
-        "stdout_sha256": "a5b4152814a51cd5806521ba21eccd4b0fc9fdcafcc1ca75defea3a5e7b30aa4",
+        "stdout_sha256": "5678421d686487a43567267944b534386c4ff20521e72061038c647317d17eb7",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "nsl-runtime/test/expression_boundaries": {
@@ -821,7 +821,7 @@
           "raw_production_write_and_implicit_development_write_are_denied_before_prefix",
           "resume_checks_current_trust_before_policy_reservation_storage_or_provider"
         ],
-        "stdout_sha256": "f73ab208bb20fe53a232a7c2abb77d52144fd460400fd4c2eabfcccc1d5b61e9",
+        "stdout_sha256": "d6c879263a82fb4820708aeba820c0a0217d3b42c1e3846863bc4340b4da90a2",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "nsl-source/test/parser_boundaries": {
@@ -837,7 +837,7 @@
         "tests": [
           "bounded_source_lexer_parser_campaign"
         ],
-        "stdout_sha256": "965d3fb674e661e5b5a12e2516bbae2565699cb0c55891364c8adec05c4fbccf",
+        "stdout_sha256": "993e1ec93c8caba2a8b346144f343473addcb1649263f36b21f40e27599f1f92",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "nsl-source/test/r4_source_boundaries": {
@@ -853,7 +853,7 @@
         "tests": [
           "preflight::tests::fixed_oracle_profile_evidence_reasons_messages_and_approved_overflow_match"
         ],
-        "stdout_sha256": "b3ede4272101d7b421d298ac78cb80e2a863e9645260943403fa3dd4de1a12b6",
+        "stdout_sha256": "29ce6d09841a8c5bb9da3417ae55c8a95675ea48b08c20a7a98f12519bd2b911",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "nsl-trust/test/trust_oracle": {
@@ -1030,5 +1030,15 @@
     "Rust Quality Gate (windows-latest) including the same gate",
     "Quality Gate (Python 3.12 / Linux)",
     "Quality Gate (Python 3.12 / Windows) including wheel verification"
-  ]
+  ],
+  "ci_portability_correction": {
+    "initial_commit": "348577531c3c54a51b143c8cc332b4fb198b77fe",
+    "initial_rust_run": "https://github.com/nurigitdev/2608_nsl/actions/runs/48205900951",
+    "initial_linux_security_gate": "PASS",
+    "initial_windows_failure": "Two new tooling unit assertions assumed POSIX separators and unexpanded Windows temporary directory short names.",
+    "fix_commit": "ce22c65627853a0b8d8c9a72d51b2c4d82c34d83",
+    "changes": "Compare resolved artifact paths and host-native executable path spelling; no gate, Oracle, corpus, or production behavior change.",
+    "post_fix_tool_tests": 86,
+    "post_fix_security_gate": "PASS; 111 native functions, 10 host tests, 145 live crypto cases and 47 outputs regenerated twice."
+  }
 }

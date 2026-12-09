@@ -725,7 +725,7 @@
     "rust/tools/test_check_process.py": "2ea6a0ecbcacdcbb18c0c11c626524e13903b8d4db7ca50f24df61fcadf471dd",
     "rust/tools/test_check_runner.py": "9b48640e3ed5a14ceb84be9799393c0ed2fb0f1f37391883b15ef842aafbf695",
     "rust/tools/test_check_runtime.py": "5ce605e5562f09f9f5eb7cab8798d77a1233ee0c526fb258332dd1aefdee27cd",
-    "rust/tools/test_check_security.py": "500c02446e9cd6289ee55c7e39c2fba4bc10367991057dab83252aac85003d30",
+    "rust/tools/test_check_security.py": "89bd75321974f9d09b439a9d0597aac868b7d412f1d1db312ab7d32b33d41334",
     "rust/tools/test_check_wire.py": "1091a492ad6dbb337419aa5c8e9a1bc1da00fef6c48306418973cb3437800a07",
     "rust/tools/test_check_worker.py": "b9d7cf09696f378c9fbe0ce7208b6b5d0ed4c76197ba5f5805e4c0e9857e0af5",
     "rust/tools/test_collect_write_goldens.py": "0d6a6f90a89d603a39b16079c469430c43ff10d3688995e81561dd34525b36a5",
