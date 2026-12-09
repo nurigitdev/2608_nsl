@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import subprocess
 import sys
@@ -50,10 +50,15 @@ def lock_inventory(path):
 def advisory_review(database,packages):
     head=subprocess.check_output(['git','-C',str(database),'rev-parse','HEAD'],text=True).strip()
     if head!=ADVISORY_COMMIT:raise ReviewFailure("advisory snapshot changed")
+    # Read the pinned tree and blobs, never checkout bytes. Windows may convert
+    # LF to CRLF; dirty, missing or untracked files must not change the review.
+    listing=subprocess.check_output(['git','-C',str(database),'ls-tree','-r','-z','--name-only',ADVISORY_COMMIT,'--','crates/'])
+    paths=sorted(PurePosixPath(p.decode('utf-8')) for p in listing.split(b'\0') if p)
     records=[]
     for name,locked in sorted(packages):
-        for path in sorted((database/'crates'/name).glob('RUSTSEC-*.md')):
-            raw=path.read_bytes();text=raw.decode()
+        for path in paths:
+            if path.parent!=PurePosixPath('crates',name) or not path.match('RUSTSEC-*.md'):continue
+            raw=subprocess.check_output(['git','-C',str(database),'cat-file','blob',ADVISORY_COMMIT+':'+path.as_posix()]);text=raw.decode('utf-8')
             if not text.startswith('```toml\n'):raise ReviewFailure("invalid advisory envelope")
             value=tomllib.loads(text.split('```toml\n',1)[1].split('```',1)[0]);advisory=value['advisory']
             if advisory['package']!=name or advisory['id']!=path.stem:raise ReviewFailure("advisory identity mismatch")

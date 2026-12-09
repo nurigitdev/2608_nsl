@@ -26,7 +26,7 @@
     "qualification_executions": 330,
     "doc": 10,
     "existing_tools": 86,
-    "new_tool_protocol": 21
+    "new_tool_protocol": 26
   },
   "python_quality": {
     "local_pytest_invocations": 1,
@@ -51,11 +51,25 @@
     "advisory_commit": "35cac1c5054654c38bccc4e77818412dd03f1f3d",
     "relevant_advisories": 25,
     "unsafe_controls": 4,
-    "status": "PASS"
+    "status": "PASS",
+    "git_blob_review": {
+      "status": "PASS",
+      "fixed_commit": "35cac1c5054654c38bccc4e77818412dd03f1f3d",
+      "lf_crlf_records_and_sha256_identical": true,
+      "previous_linux_records_preserved": true,
+      "records": 25,
+      "git_backed_regression_tests_added": 5,
+      "regression_report_sha256": "163368409f8767dd055c3270b586f9d8bbf1e9151f0991af3bd381b24f6b5a2a",
+      "release_report": "test/r13-s04-release-report-git-blob.json",
+      "release_report_sha256": "847041593d7389dc4eb46d6cb3e584abb51e2f1da05343419d38b6337b728b05",
+      "superseded_rust_run": 48260920931,
+      "superseded_run_failure": "Windows advisory checkout CRLF envelope",
+      "native_coverage_producer_inputs_unchanged": true
+    }
   },
   "local_release_evidence": {
     "coverage": "4aa5da3520f981b30f42e1655f5e2d11ac6d92ef7f5bfb9b1513f020f7778f9e",
-    "supply": "1396175eaecd3fdee731abe681348568b47637853066e7214ab0a3f06d9ecf7c",
+    "supply": "a62a7a099c2109073c615164ac82cf479e18e2b470de34cc559ba207c22a5669",
     "security": "def212fe99d57ca0761774c616cd2858b034c929a235794012f8b5c7693d4f25"
   },
   "ci": {

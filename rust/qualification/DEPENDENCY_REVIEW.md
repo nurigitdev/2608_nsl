@@ -24,6 +24,23 @@ versions satisfy the recorded patched/unaffected ranges. Unsupported range
 syntax fails closed; the checker does not claim general-purpose Cargo SemVer
 support beyond its explicitly tested supported syntax.
 
+The advisory inventory comes from `git ls-tree` at that exact commit, and each
+record is read with `git cat-file blob <commit>:<path>`. The recorded SHA-256 is
+over the committed upstream bytes. Checkout newline conversion, staged edits,
+deleted files and untracked files cannot change the reviewed inventory or hashes.
+The current HEAD must still match the pin; malformed committed envelopes,
+package/record identity mismatches and Git lookup failures remain errors.
+
+This follows the approved Windows CI correction: run `48260920931` passed its
+native, Oracle, security and bounded campaign gates, then rejected a CRLF checkout
+with `invalid advisory envelope`. A `core.autocrlf=true` checkout of the same
+RustSec pin reproduced that error while the committed LF blob passed. The fix
+reads the original Git bytes rather than rewriting or normalizing upstream data.
+Five added Git-backed regression tests cover LF/CRLF equality, dirty/staged/
+missing/untracked files, malformed committed records, direct-path selection and
+Git failures; the existing affected-version and wrong-pin test also checks a
+changed real HEAD. All six original tool tests remain represented.
+
 The architecture guard runs against the production graph, and the qualification
 consumer's own unsafe lint is `forbid`. Four actual Rust 1.99.1 compiler controls
 verify safe code succeeds while an unsafe function, unsafe block and attempted
