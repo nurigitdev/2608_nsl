@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "target_triple": "x86_64-unknown-linux-gnu",
+  "minimum_glibc": "2.31",
+  "build_image": {
+    "reference": "docker.io/library/buildpack-deps@sha256:2de32588f72f63229c83e3f08529cc15db231b2d95412ab4c30ad49d7cd99591",
+    "image_id": "sha256:c7f9f4291dee0554fd9250ace2aa69b0fdb23746d675a9fe7ac6ca4dfddded97",
+    "os": "Ubuntu 20.04.6 LTS",
+    "architecture": "amd64",
+    "glibc": "2.31",
+    "gcc": "9.4.0",
+    "linker": "GNU ld (GNU Binutils for Ubuntu) 2.34",
+    "packages_sha256": "6da1b51e8102502ec3108b4564d191290e9d168df204f9394e1dcf46755d8279"
+  },
+  "smoke_image": {
+    "reference": "docker.io/library/ubuntu@sha256:8feb4d8ca5354def3d8fce243717141ce31e2c428701f6682bd2fafe15388214",
+    "image_id": "sha256:b7bab04fd9aa0c771e5720bf0cc7cbf993fd6946645983d9096126e5af45d713",
+    "os": "Ubuntu 20.04.6 LTS",
+    "architecture": "amd64",
+    "glibc": "2.31"
+  }
+}

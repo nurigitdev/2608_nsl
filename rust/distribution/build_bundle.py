@@ -6,6 +6,7 @@ import hashlib
 import io
 import json
 import os
+import platform
 from pathlib import Path
 import re
 import shutil
@@ -14,6 +15,9 @@ import sys
 import tarfile
 import tempfile
 import tomllib
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import linux_abi
 
 ROOT = Path(__file__).resolve().parents[2]
 REPOSITORY = "https://github.com/nurigitdev/2608_nsl"
@@ -76,7 +80,7 @@ def source_identity(repository, commit):
     return dict(repository=REPOSITORY, commit=commit, tree=tree)
 
 
-def payload(binary, corpus, source, compiler, cargo, lock, oracle_lock, epoch, full_corpora):
+def payload(binary, corpus, source, compiler, cargo, lock, oracle_lock, epoch, full_corpora, abi, build_environment):
     target = compiler["host"]
     if target not in TARGETS or compiler.get("release") != TOOLCHAIN:
         raise BundleError("unsupported compiler or native target")
@@ -88,10 +92,12 @@ def payload(binary, corpus, source, compiler, cargo, lock, oracle_lock, epoch, f
     manifest = dict(format="NEX-NSL-RUST-RUNTIME-BUNDLE", schema_version="1.0", source=source,
         rust_toolchain=dict(channel=TOOLCHAIN, rustc=compiler, cargo=cargo), target_triple=target,
         cargo_lock_sha256=sha(lock), binary=dict(filename=TARGETS[target], sha256=sha(binary), size_bytes=len(binary)),
-        runtime=RUNTIME, build=dict(profile="release", default_features=False, features=[], locked=True,
+        runtime=RUNTIME, platform_abi=abi, build_environment=build_environment,
+        build=dict(profile="release", default_features=False, features=[], locked=True,
             offline=True, source_date_epoch=epoch, source="git archive", incremental=False,
             path_remapping=["<source>=/nsl-source", "<cargo-home>=/nsl-cargo"],
-            builder_sha256=sha(Path(__file__).read_bytes())),
+            builder_sha256=sha(Path(__file__).read_bytes()),
+            support_sha256={p.name: sha(p.read_bytes()) for p in (Path(linux_abi.__file__), linux_abi.POLICY, linux_abi.DIRECTORY / "linux-build-packages.tsv")}),
         compatibility=dict(filename="compatibility-manifest.json", corpus_version=c["corpus_version"],
             sha256=sha(corpus), oracle_commit=ORACLE, oracle_lock_sha256=sha(oracle_lock), full_corpus_manifests=full_corpora))
     raw = canonical(manifest)
@@ -135,6 +141,10 @@ def inspect(bundle, expected_manifest_sha256):
             or m["build"]["locked"] is not True or m["build"]["offline"] is not True or m["build"]["incremental"] is not False
             or m["build"]["source"] != "git archive" or type(m["build"]["source_date_epoch"]) is not int):
         raise BundleError("non-default release profile")
+    if target == linux_abi.TARGET:
+        linux_abi.validate_claims(m["platform_abi"], m["build_environment"])
+    elif m["platform_abi"] != dict(os="windows", environment="msvc") or m["build_environment"].get("kind") != "native" or m["build_environment"].get("os") != "Windows":
+        raise BundleError("Windows build environment identity mismatch")
     expected_checksum = (sha(raw) + "  runtime-manifest.json\n").encode("ascii")
     if read_regular(bundle / "runtime-manifest.sha256", 256) != expected_checksum:
         raise BundleError("manifest checksum mismatch")
@@ -208,6 +218,8 @@ def build(repository, commit, target, destination, archive):
     if target not in TARGETS or compiler.get("host") != target or compiler.get("release") != TOOLCHAIN:
         raise BundleError("only supported native pinned-toolchain builds are admitted")
     cargo = command(["cargo", "+" + TOOLCHAIN, "--version"]).decode().strip()
+    build_environment = (linux_abi.prepare() if target == linux_abi.TARGET else
+        dict(kind="native", os=platform.system(), release=platform.release(), version=platform.version()))
     epoch = int(git(repository, "show", "-s", "--format=%ct", commit).decode().strip())
     with tempfile.TemporaryDirectory(prefix="nsl-r13-s05-source-") as temporary:
         source = Path(temporary) / "source"
@@ -232,12 +244,22 @@ def build(repository, commit, target, destination, archive):
             CARGO_ENCODED_RUSTFLAGS=f"--remap-path-prefix={source}=/nsl-source\x1f--remap-path-prefix={cargo_home}=/nsl-cargo")
         args = ["cargo", "+" + TOOLCHAIN, "build", "--locked", "--offline", "--release", "--no-default-features",
                 "--target", target, "--manifest-path", str(source / "rust/Cargo.toml"), "-p", "nsl-cli", "--bin", "nsl-rs-runner"]
-        subprocess.run(args, cwd=source / "rust", env=environment, check=True, timeout=900)
+        if target == linux_abi.TARGET:
+            sysroot = Path(command(["rustc", "+" + TOOLCHAIN, "--print", "sysroot"]).decode().strip())
+            linux_abi.compile_runner(build_environment, source, Path(environment["CARGO_TARGET_DIR"]), cargo_home, sysroot, epoch)
+        else:
+            subprocess.run(args, cwd=source / "rust", env=environment, check=True, timeout=900)
         binary = Path(environment["CARGO_TARGET_DIR"]) / target / "release" / TARGETS[target]
         result = smoke(binary, source)
+        if target == linux_abi.TARGET:
+            abi = linux_abi.analyze(build_environment, binary)
+            minimum_smoke = linux_abi.smoke(build_environment, binary, source)
+        else:
+            abi = dict(os="windows", environment="msvc")
+            minimum_smoke = None
         full = {name: sha((source / ("rust/qualification/snapshots/" + name + ".json")).read_bytes()) for name in ("compiler", "runtime", "security")}
         members = payload(read_regular(binary, MAX_BINARY), (source / "compatibility/v0_2_1/manifest.json").read_bytes(),
-            identity, compiler, cargo, (source / "rust/Cargo.lock").read_bytes(), lock, epoch, full)
+            identity, compiler, cargo, (source / "rust/Cargo.lock").read_bytes(), lock, epoch, full, abi, build_environment)
         publish(destination, members)
         # Verify and execute the actual copied artifact as well as its producer.
         result = smoke(destination / TARGETS[target], source)
@@ -247,10 +269,12 @@ def build(repository, commit, target, destination, archive):
             tar.extractall(extracted, filter="data")
         inspect(extracted / "nsl-rs-runtime-bundle", sha(members["runtime-manifest.json"]))
         smoke(extracted / "nsl-rs-runtime-bundle" / TARGETS[target], source)
+        if target == linux_abi.TARGET:
+            minimum_smoke = linux_abi.smoke(build_environment, extracted / "nsl-rs-runtime-bundle" / TARGETS[target], source)
     return dict(slice="R13-S05", status="PASS", source=identity, target_triple=target,
         manifest_sha256=sha(members["runtime-manifest.json"]), binary_sha256=sha(members[TARGETS[target]]),
         compatibility_sha256=sha(members["compatibility-manifest.json"]), smoke=result,
-        bundle_tar_sha256=transport_sha, bundle_members=sorted(members), parity_frozen=False)
+        bundle_tar_sha256=transport_sha, bundle_members=sorted(members), minimum_abi_smoke=minimum_smoke, parity_frozen=False)
 
 
 def main():

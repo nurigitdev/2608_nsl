@@ -45,7 +45,10 @@ jobs:
         run: |
           rustc --version
           cargo fetch --locked
-      - name: Build immutable release bundle and execute its READ smoke
+      - name: Check Docker for the pinned Ubuntu 20.04 build and smoke boundary
+        if: runner.os == 'Linux'
+        run: docker version --format '{{.Server.Version}}'
+      - name: Build immutable bundle and execute native and minimum ABI READ smoke
         run: >-
           python -I -B rust/distribution/build_bundle.py build
           --commit ${{ github.sha }} --target ${{ matrix.target }}

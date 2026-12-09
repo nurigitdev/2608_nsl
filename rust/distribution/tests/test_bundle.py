@@ -13,13 +13,22 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import build_bundle as b
 
+def linux_fixture():
+    p = b.linux_abi.policy()
+    environment = dict(kind="pinned-oci", os="Ubuntu 20.04.6 LTS", policy_sha256=b.sha(b.linux_abi.POLICY.read_bytes()),
+        build_image=p["build_image"], smoke_image=p["smoke_image"])
+    abi = dict(os="linux", libc="glibc", minimum_supported="2.31", maximum_required="2.31",
+        symbol_versions=["2.2.5", "2.31"], needed=["libc.so.6"], interpreter="/lib64/ld-linux-x86-64.so.2")
+    return abi, environment
+
 
 class BundleProtocol(unittest.TestCase):
     def members(self, target="x86_64-unknown-linux-gnu", binary=b"synthetic binary"):
         corpus = b.canonical(dict(schema_version="1.0", corpus_version="1.1.0", oracle_commit=b.ORACLE, cases=[]))
+        abi, environment = linux_fixture() if target == b.linux_abi.TARGET else (dict(os="windows", environment="msvc"), dict(kind="native", os="Windows"))
         return b.payload(binary, corpus, dict(repository=b.REPOSITORY, commit="1" * 40, tree="2" * 40),
             dict(host=target, release=b.TOOLCHAIN), "cargo 1.99.1", b"locked", b"oracle lock", 315532800,
-            dict(compiler="3" * 64, runtime="4" * 64, security="5" * 64))
+            dict(compiler="3" * 64, runtime="4" * 64, security="5" * 64), abi, environment)
 
     def rewrite(self, root, mutate):
         m = b.parse((root / "runtime-manifest.json").read_bytes())
@@ -191,6 +200,7 @@ class BundleProtocol(unittest.TestCase):
         commit = b.git(b.ROOT, "rev-parse", "HEAD").decode().strip()
         target = "x86_64-unknown-linux-gnu"
         def compiler(args, **kwargs):
+            if args[0] == "rustc" and "--print" in args: return b'/synthetic/sysroot\n'
             if args[0] == "rustc": return b'rustc 1.99.1\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\n'
             if args[0] == "cargo": return b'cargo 1.99.1\n'
             return real_command(args, **kwargs)
@@ -200,12 +210,17 @@ class BundleProtocol(unittest.TestCase):
                 binary = Path(kwargs["env"]["CARGO_TARGET_DIR"]) / target / "release/nsl-rs-runner"
                 binary.parent.mkdir(parents=True); binary.write_bytes(b"synthetic compiled runner")
             return subprocess.CompletedProcess(args, 0)
+        def compile_runner(environment, source, build, cargo_home, sysroot, epoch):
+            binary = build / target / "release/nsl-rs-runner"
+            binary.parent.mkdir(parents=True); binary.write_bytes(b"synthetic compiled runner")
+        abi, environment = linux_fixture()
         with tempfile.TemporaryDirectory() as t:
             root = Path(t)
-            with patch.object(b, "command", side_effect=compiler), patch.object(b.subprocess, "run", side_effect=process), patch.object(b, "smoke", return_value=dict(status="PASS")) as smoke:
+            with patch.object(b, "command", side_effect=compiler), patch.object(b.subprocess, "run", side_effect=process), patch.object(b, "smoke", return_value=dict(status="PASS")) as smoke, patch.object(b.linux_abi, "prepare", return_value=environment), patch.object(b.linux_abi, "compile_runner", side_effect=compile_runner), patch.object(b.linux_abi, "analyze", return_value=abi), patch.object(b.linux_abi, "smoke", return_value=dict(status="PASS")) as minimum:
                 report = b.build(b.ROOT, commit, target, root / "bundle", root / "transport.tar")
             self.assertEqual(report["status"], "PASS")
             self.assertEqual(smoke.call_count, 3)
+            self.assertEqual(minimum.call_count, 2)
             self.assertEqual(report["bundle_tar_sha256"], b.sha((root / "transport.tar").read_bytes()))
             b.inspect(root / "bundle", report["manifest_sha256"])
 
