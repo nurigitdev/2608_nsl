@@ -10,11 +10,11 @@ Rust Core: `8352c9eefd89d28ca242198fc2d14316a342b5fd`.
 일반 Runtime 경로의 재현과 모의 의존성/하위 컴포넌트의 재현을 구분한다.
 Python 언어 자체의 결함으로 일반화하지 않는다.
 
-## 1. 현재 Python 수정 상태와 근거의 범위
+## 1. 초기 Python 조사와 후속 수정 상태
 
 이 절의 소스 비교는 위 초기 기준 commit 3100ccf에 대한 조사 기록이다.
 후속 유지보수 브랜치에서는 [PYH-S02](python_hardening_s02_write_preparation.md)가
-P07의 예약 분기·실행 경계를 수정했으며 현재 로컬 검증 완료/CI 대기다.
+P07의 예약 분기·실행 경계를 수정하고 로컬·Linux/Windows CI를 완료했다.
 초기 조사에서 미패치로 분류한 원본 관측과 후속 수정 상태를 구분한다.
 
 - Oracle 이후 현재 `nsl/` 소스의 변경은 `nsl/runtime.py` 한 파일이다.
@@ -22,8 +22,9 @@ P07의 예약 분기·실행 경계를 수정했으며 현재 로컬 검증 완�
 - 해당 보안 패치는 `c24a97546617f37fba2a4f27276b229fe5538db0`이며
   [패치 설명](read_contract_metadata_patch.md)과
   [Python 회귀 시험](../../tests/test_read_contract_security.py)에 남아 있다.
-- 따라서 **P01은 현재 Python 소스에서 수정**, 나머지는 아래에 적힌 원본
-  동작을 바꾸는 추가 Python 수정이 이 소스 이력에 없다. Rust에서 거부한다고
+- 따라서 **초기 기준 소스에서는 P01만 수정**된 상태였다. P07의 후속 S02
+  수정은 위 완료 기록을 따르며, 나머지 원본 관측을 바꾸는 추가 Python
+  수정 완료는 주장하지 않는다. Rust에서 거부한다고
   Python까지 수정된 것으로 판정하지 않는다.
 - 이 판단은 저장소 소스 기준이다. 설치된 wheel·의존성 버전·실제 배포 환경의
   노출 여부는 별도 확인 대상이다. 이 문서에서 운영 접속이나 재현 실행은 하지 않았다.
@@ -52,7 +53,8 @@ P07의 예약 분기·실행 경계를 수정했으며 현재 로컬 검증 완�
 | **P15 — process timeout이 전체 생명주기를 제한하지 않음** / R12-S03 | poll만 제한하고 recv_bytes/join에 남은 deadline 미적용. 1,500ms 제한에서 약 3,222ms 뒤 COMPLETED 재현 | 응답 후 자식 종료 지연 등으로 제한 초과 실행/대기 가능. Rust는 입력·출력·자식 종료에 하나의 deadline 적용, 초과 결과 공개 차단 | 고정 Oracle 독립 archive 2회, 종료 지연 synthetic thread. cleanup 별도 보존, commit 추론/재시도 없음. [기록](../../rust/crates/nsl-integration/PROCESS.md), [시험](../../rust/crates/nsl-cli/tests/process_deadline.rs) |
 | **P16 — Worker·Result·progress identity 연결 검증 부족** / R12-S04 | resolver의 semantic hash만 대조해 다른 Skill ID/버전을 실행할 수 있음. Result identity 대조와 sink의 동일 execution 내 Skill identity 고정도 부족 | 요청과 다른 작업의 실행·결과·진행 기록 혼합 가능 경계. Rust는 실행 전 Skill, terminal/반환 전 Result, 저장 전 progress의 identity 대조 | 잘못된/custom resolver와 모의 Runtime/sink 관측. 내장 exact resolver의 정상 조회 우회를 주장하지 않음. [기록](../../rust/crates/nsl-cli/WORKER.md), [시험](../../rust/crates/nsl-cli/tests/worker_boundaries.rs) |
 
-P01 외의 항목은 이 검토에서 Python 수정 완료로 판정하지 않는다. 특히
+초기 조사 이후 P07은 위 S02 근거로 수정 완료했다. P01/P07 외의 항목은
+Python 수정 완료로 판정하지 않는다. 특히
 P05/P06/P16은 주입 의존성이 잘못된 데이터를 반환하는 상황의 방어 경계다.
 업무 환경에서의 공격 가능성·도달 가능성·영향도는 각각의 신뢰 모델로 평가해야 한다.
 

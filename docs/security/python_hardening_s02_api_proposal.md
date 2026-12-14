@@ -1,7 +1,7 @@
 # PYH-S02 — 예약 분기와 공개 WRITE API 결정안
 
 작성일: 2026-12-14. 기준 소스: `962684d7a3f62e4d0f2f8e747cc290ac7c3e0c78`.
-상태: **A_APPROVED / 구현·검증 진행 중**.
+상태: **A_APPROVED / PYH-S02 COMPLETE**.
 2026-12-14 사용자가 “A: 명시적 준비 결과·CREATED 전용 실행”을 선택했다.
 아래는 승인된 API 범위와 수정 전 재현 기록이며 운영 배포 승인이 아니다.
 
@@ -135,9 +135,9 @@ CREATED 및 request 전체 바인딩을 재검증한다. 예약 생략 fallback�
 - tenant/business/node/tool/계약/key/payload/승인·intent/metadata 불일치 거부.
 - 실제 mock 동시 예약 0/1/다수, 같은/다른 payload, 반복 실행과 ACK 손실,
   저장 수락 전/후 오류를 구분. 메모리 mock을 운영 exactly-once 증거로 사용하지 않음.
-- 명시적 CURRENT/REUSED 분기와 정상 승인 WRITE·commit/verification/EMIT 회귀.
+- 명시적 CREATED/REUSED 분기와 정상 승인 WRITE·commit/verification/EMIT 회귀.
 - 원래 Oracle·parity lock 보존, 권위 있는 Python 품질 게이트와 Linux/Windows CI.
 
-A안의 구현·검증 결과는 별도 S02 완료 기록으로 연결한다. 위 표는 수정 전
+A안의 구현·검증 결과는 [S02 완료 기록](python_hardening_s02_write_preparation.md)에 있다. 위 표는 수정 전
 Oracle/현행 관측이며 새 기대값으로 덮어쓰지 않는다. S03 이후에는 착수하지
 않으며 운영 보류와 운영 접속·보호된 설정 참조 해석·설정 변경 금지를 유지한다.

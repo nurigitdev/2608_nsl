@@ -1,7 +1,7 @@
 # PYH-S02 — 예약 분기와 CREATED 전용 WRITE 실행
 
 작성일: 2026-12-14. 검증 ID: TEST-PYH-02.
-상태: **LOCAL_VERIFIED / CI_PENDING**.
+상태: **COMPLETE** — 로컬·Linux/Windows CI 및 원격 artifact 확인.
 기준 parent: `962684d7a3f62e4d0f2f8e747cc290ac7c3e0c78`.
 [D02 A안](python_hardening_s02_api_proposal.md)을 사용자가 승인한 범위만 구현한다.
 PYH-S03 이후, 새 version·dependency·운영 배포는 포함하지 않는다.
@@ -148,11 +148,42 @@ Slice·상태·SRS fingerprint는 보존했고 v0.1 CONDITIONAL도 유지했다.
 performance, traceability/readiness, v0.1/v0.2 certification gate도 통과했다.
 Windows/Linux CI는 이 구현을 commit한 정확한 SHA에서 별도로 확인한다.
 
+## 6. 원격 CI·artifact 근거
+
+구현 commit `544156b5733ef354b9cc9ca902422de0bfbd77a6`에 대해
+[CI 49221002139](https://github.com/nurigitdev/2608_nsl/actions/runs/49221002139)
+attempt 1의 두 job이 모두 성공했다. 각 환경에서 2,458개 시험이 통과했다.
+
+| 환경 | statement | branch |
+| --- | --- | --- |
+| 로컬 Python 3.12.3 / Linux | 99.29% | 98.11% |
+| CI Python 3.12.16 / Linux | 99.28% | 98.09% |
+| CI Python 3.12.10 / Windows | 99.30% | 98.14% |
+
+Windows wheel build/install도 성공했다. artifact 16720019084의 다운로드 ZIP
+SHA-256은 advertised digest와 일치한다:
+`de69850de32f430d883267e6af35a2b160a5a2e4d40d703728d49942f522f9d2`.
+
+CI 검증 wheel SHA-256:
+`ce96347396591c5c6577c77e9c94ca4835a7d5893bdaeaea0638c7201c77242e`.
+이것은 기존 workflow가 만든 0.2.1 qualification artifact이며 새 유지보수
+릴리스나 기존 Platform admission을 대체하지 않는다. 설치·외부 배포는 없다.
+
+Windows wheel의 Python 소스 65개는 CRLF이며 Git blob의 LF 바이트와 직접
+동일하지 않다. 각 파일은 원래 Git blob의 Windows CRLF 표현과 정확히 일치한다.
+S01 wheel의 대조 파일에도 같은 차이가 있다. 실제 wheel/file SHA-256과 이
+대응 관계를 구분해 기록했으며 artifact 정규화나 checkout 설정 변경은 없다.
+
+[기계 판독 근거](python_hardening_s02_verification.json)에 구현 source와
+검증 입력, 유지한 Oracle 관측/새 결과, 세 로컬 시도, 원격 job/step·로그·
+artifact inventory의 해시를 기록했다. 후속 완료 근거 commit은 문서/JSON만
+변경하며 구현·test·ledger를 재변경하지 않는다.
+
 원본 `3100ccf`의 별도 깨끗한 checkout에서 기존 Rust parity freeze 검사는
 PASS다. 이는 원래 동결 근거의 보존 확인이며 새 native coverage나 live GitHub
 artifact 재검증은 아니다.
 
-## 6. 보존·남은 범위
+## 7. 보존·남은 범위
 
 Oracle 28a949e·Core 8352c9e·parity lock·원본 코퍼스/스냅샷·dependency·version을
 유지한다. 새 API의 Platform 적용/설치·운영 전환·기존 증거 변경은 하지 않는다.
