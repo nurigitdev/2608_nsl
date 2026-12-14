@@ -1,0 +1,1318 @@
+{
+  "ci": {
+    "artifact": {
+      "advertised_digest": "sha256:99fdeb02d20df0879aa2a69ec3d1b37a7262fa1799e307b3261381c5c05256e8",
+      "digest_verified": true,
+      "download_sha256": "99fdeb02d20df0879aa2a69ec3d1b37a7262fa1799e307b3261381c5c05256e8",
+      "files_sha256": {
+        "nsl-v0.2-release-evidence-3100ccf58ff70658e3bc08f4670af2f9895ad8ae/dist/nex_skill_language-0.2.1-py3-none-any.whl": "4bcf1e2042effd4d00054e5b5bdb6bb09f40908be8a6c9a6c293470b3b4760cd",
+        "nsl-v0.2-release-evidence-3100ccf58ff70658e3bc08f4670af2f9895ad8ae/dist/nex_skill_language-0.2.1-py3-none-any.whl.sha256": "b60a10c6a31c71fe431a05ee4b628410364f3bff8a7622348c07b9c078c127c5",
+        "nsl-v0.2-release-evidence-3100ccf58ff70658e3bc08f4670af2f9895ad8ae/test/architecture_certification.json": "56233e5dc04e74636dc44a57df67444d7affdef3d3dbff55599c96df87255553",
+        "nsl-v0.2-release-evidence-3100ccf58ff70658e3bc08f4670af2f9895ad8ae/test/ci-freeze-evidence.txt": "34f971f0ccca6cc102d5c20618f9ea6ce2eb908c3fc7bd6a8c5f50d0c4ad38d1",
+        "nsl-v0.2-release-evidence-3100ccf58ff70658e3bc08f4670af2f9895ad8ae/test/coverage.json": "8a28b08558b34eed20b3ba49d05ac4171ea445bbb5c8df08845e49b475ee552b",
+        "nsl-v0.2-release-evidence-3100ccf58ff70658e3bc08f4670af2f9895ad8ae/test/coverage.xml": "8a8bfa353066080c0f70a438bf8a5e7e9fd9707a89ec9faf708a8035c2d32f14",
+        "nsl-v0.2-release-evidence-3100ccf58ff70658e3bc08f4670af2f9895ad8ae/test/performance_acceptance.json": "78d664f986e9ddf81224bc17e2a866bb0305dc8716391ee023073c78e2189703",
+        "nsl-v0.2-release-evidence-3100ccf58ff70658e3bc08f4670af2f9895ad8ae/test/srs_certification.json": "f3a4b442d7d230c48acceb43fa2f81c052def734b7cd28858101071d2cb9aedd",
+        "nsl-v0.2-release-evidence-3100ccf58ff70658e3bc08f4670af2f9895ad8ae/test/v0_2_certification.json": "6a17d475c54f0c47878a0ab3c50c04c435d0c538ac5344175ac9b4093b32b7a4"
+      },
+      "id": 16708112947,
+      "name": "nsl-v0.2-release-evidence-3100ccf58ff70658e3bc08f4670af2f9895ad8ae"
+    },
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "head_sha": "3100ccf58ff70658e3bc08f4670af2f9895ad8ae",
+    "jobs": [
+      {
+        "branch_percent": "98.14",
+        "conclusion": "success",
+        "id": 151324858364,
+        "name": "Quality Gate (Python 3.12 / Windows)",
+        "passed": 2391,
+        "python": "3.12.10",
+        "raw_log_sha256": "89e460b8f0c41ebf773914243d584ef6b99096537cc2bd4c60ff49e446c52488",
+        "statement_percent": "99.29",
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job"
+          },
+          {
+            "conclusion": "success",
+            "name": "Checkout repository"
+          },
+          {
+            "conclusion": "success",
+            "name": "Set up Python 3.12"
+          },
+          {
+            "conclusion": "success",
+            "name": "Create project virtual environment"
+          },
+          {
+            "conclusion": "success",
+            "name": "Install development dependencies"
+          },
+          {
+            "conclusion": "success",
+            "name": "Verify NeX Platform cryptography baseline"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run authoritative NSL quality gate"
+          },
+          {
+            "conclusion": "success",
+            "name": "Build and verify NSL v0.2 wheel"
+          },
+          {
+            "conclusion": "success",
+            "name": "Record CI verification evidence"
+          },
+          {
+            "conclusion": "success",
+            "name": "Publish verification summary"
+          },
+          {
+            "conclusion": "success",
+            "name": "Upload quality-gate evidence"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Set up Python 3.12"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Checkout repository"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job"
+          }
+        ]
+      },
+      {
+        "branch_percent": "98.08",
+        "conclusion": "success",
+        "id": 151324858665,
+        "name": "Quality Gate (Python 3.12 / Linux)",
+        "passed": 2391,
+        "python": "3.12.16",
+        "raw_log_sha256": "0575911e3eab98f603d9b8ac1e46fd897779972c6c259ef74020abf648119203",
+        "statement_percent": "99.27",
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job"
+          },
+          {
+            "conclusion": "success",
+            "name": "Checkout repository"
+          },
+          {
+            "conclusion": "success",
+            "name": "Set up Python 3.12"
+          },
+          {
+            "conclusion": "success",
+            "name": "Create project virtual environment"
+          },
+          {
+            "conclusion": "success",
+            "name": "Install development dependencies"
+          },
+          {
+            "conclusion": "success",
+            "name": "Verify NeX Platform cryptography baseline"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run authoritative NSL quality gate"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Set up Python 3.12"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Checkout repository"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job"
+          }
+        ]
+      }
+    ],
+    "repository": "nurigitdev/2608_nsl",
+    "run_attempt": 1,
+    "run_id": 49190686321,
+    "status": "completed",
+    "url": "https://github.com/nurigitdev/2608_nsl/actions/runs/49190686321",
+    "wheel": {
+      "installed_in_platform": false,
+      "name": "nex_skill_language-0.2.1-py3-none-any.whl",
+      "role": "baseline CI verification only; not a new maintenance release or Platform admission",
+      "sha256": "4bcf1e2042effd4d00054e5b5bdb6bb09f40908be8a6c9a6c293470b3b4760cd"
+    },
+    "workflow": ".github/workflows/nsl-quality.yml"
+  },
+  "decisions": {
+    "D01": "existing Python error-code/public projection baseline preserved; new mappings require per-slice review",
+    "D02": "reserved for S02/S08 before public API changes",
+    "D03": "no policy expansion adopted",
+    "D04": "reserved for S05; cryptography 46.0.7 unchanged",
+    "D05": "version 0.2.1 unchanged; new maintenance release identity reserved for S19"
+  },
+  "environment": {
+    "libc": [
+      "glibc",
+      "2.31"
+    ],
+    "machine": "x86_64",
+    "packages": {
+      "build": "1.2.2.post1",
+      "cryptography": "46.0.7",
+      "pytest": "8.3.5",
+      "pytest-cov": "6.0.0",
+      "setuptools": "75.8.2",
+      "wheel": "0.45.1"
+    },
+    "platform": "linux",
+    "python": "3.12.3 (main, Sep 23 2026, 12:10:39) [GCC 9.4.0]",
+    "python_ssl": "OpenSSL 1.1.1f  31 Mar 2020"
+  },
+  "following_slices_implemented": false,
+  "frozen_verification": {
+    "checkout_commit": "3100ccf58ff70658e3bc08f4670af2f9895ad8ae",
+    "command": "python -I -B rust-transition/parity/check_lock.py",
+    "log_sha256": "78f39a5a7b1be26ed4559140716e32fbca9c615c8323923ad940f162198c1124",
+    "new_rust_coverage_collection": false,
+    "result": {
+      "artifacts_verified": false,
+      "candidate": "FROZEN",
+      "coverage": {
+        "artifact_id": 16344556265,
+        "artifact_zip_sha256": "e0698c2ce3ea19075efbf855abb9a5e6d6f3dfd5fcdf05f2fc5288b485ed4895",
+        "branch_percent": 98.03,
+        "counts": [
+          22532,
+          22759,
+          3084,
+          3146
+        ],
+        "llvm_warnings": 0,
+        "method": "LLVM executable-line proxy on Linux; exact portable inputs checked on both stable hosts",
+        "producer_inputs_match": true,
+        "sha256": "8ef834cb81844f2f53d12b4f6a9441d2917f3d44400c296dd36cb2125e557c1e",
+        "statement_percent": 99.0,
+        "status": "PASS"
+      },
+      "gates": 16,
+      "live_github": false,
+      "oracle": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+      "production_primary": false,
+      "rust_source": "8352c9eefd89d28ca242198fc2d14316a342b5fd",
+      "slice": "R13-S06",
+      "status": "PASS"
+    }
+  },
+  "local_quality": {
+    "branch_percent": "98.11",
+    "branches": 3704,
+    "command": "COVERAGE_FILE=\"$PWD/test/.coverage\" .venv/bin/python tools/run_quality.py",
+    "covered_branches": 3634,
+    "covered_statements": 10937,
+    "exit_code": 0,
+    "failures": 0,
+    "invocations": 1,
+    "log_sha256": "c3207433326457af8af0645ba1bfcd5ce46ea6daf39a671d3db3b9b9d682a39e",
+    "passed": 2391,
+    "report_sha256": {
+      "architecture_certification.json": "b9f9550e7d075ee2a4a24c0c40ec3d83c1ad1383f9117fac0d3488876121ec3a",
+      "coverage.json": "7d6aa9cd1268148f6ab6cb05fbbae8be89655021d966e3593282f8a89a6f6591",
+      "coverage.xml": "778c12a02920c5a389159edd1e651881443e16fc016dee3419e408ec6a4b053c",
+      "performance_acceptance.json": "b8cdebd98445af5d96ff26472e43a8005320a34ea55fd2b075ac5623b0aa55b4",
+      "srs_certification.json": "9bc3cb6f32bb1a75c106ac279e6911e5b53ba808ff766e62f29dfce88a0514a3",
+      "v0_2_certification.json": "7b9e198f00edb3c88ea3567a4597c82664f46177db4442d07d9ab5045a98e076"
+    },
+    "statement_percent": "99.28",
+    "statements": 11016,
+    "v01_certification": {
+      "baseline_id": "NSL-V0.1-SRS-RB1",
+      "gap_requirement_ids": [
+        "NSL-SEC-013",
+        "NSL-AE-004",
+        "NSL-AE-008"
+      ],
+      "negative_acceptance_count": 10,
+      "requirement_count": 325,
+      "requirements_sha256": "1aa65b838f6f3a54b3e76f0b73e3e0efa1fac0558ea1d2c05c03542433bbac77",
+      "status": "CONDITIONAL",
+      "status_counts": {
+        "IMPLEMENTED": 322,
+        "PARTIAL": 2,
+        "PLANNED": 1
+      }
+    },
+    "v02_status": "CERTIFIED"
+  },
+  "p01": {
+    "live_provider_calls": 0,
+    "normal_control_test_files": [
+      "tests/test_read_contract_security.py",
+      "tests/test_v0_2_voucher_validation.py",
+      "tests/test_v0_2_controlled_runtime.py",
+      "tests/test_v0_2_write_execution.py"
+    ],
+    "observations": {
+      "current": [
+        {
+          "actual_capability": "WRITE",
+          "actual_scope": "test:write",
+          "approvals": 0,
+          "declared_capability": "READ",
+          "declared_scope": "test:read",
+          "error": {
+            "code": "NSL-E8001",
+            "message": "tool contract metadata mismatch: TEST.CREATE"
+          },
+          "ir_version": "1.0",
+          "nso_admitted": true,
+          "principal_has_actual_write_scope": false,
+          "provider_calls": 0,
+          "reference_oracle": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+          "resources_tool_calls": 0,
+          "runtime_status": "FAILED",
+          "source_runtime_sha256": "a740fde0bc7a8c1877656ca0a1e130e0e350ecc1ccc3a56e6206271745928d76"
+        },
+        {
+          "actual_capability": "WRITE",
+          "actual_scope": "test:write",
+          "approvals": 0,
+          "declared_capability": "READ",
+          "declared_scope": "test:read",
+          "error": {
+            "code": "NSL-E8001",
+            "message": "tool contract metadata mismatch: TEST.CREATE"
+          },
+          "ir_version": "1.1",
+          "nso_admitted": true,
+          "principal_has_actual_write_scope": false,
+          "provider_calls": 0,
+          "reference_oracle": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+          "resources_tool_calls": 0,
+          "runtime_status": "FAILED",
+          "source_runtime_sha256": "a740fde0bc7a8c1877656ca0a1e130e0e350ecc1ccc3a56e6206271745928d76"
+        }
+      ],
+      "oracle": [
+        {
+          "actual_capability": "WRITE",
+          "actual_scope": "test:write",
+          "approvals": 0,
+          "declared_capability": "READ",
+          "declared_scope": "test:read",
+          "error": null,
+          "ir_version": "1.0",
+          "nso_admitted": true,
+          "principal_has_actual_write_scope": false,
+          "provider_calls": 1,
+          "reference_oracle": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+          "resources_tool_calls": 1,
+          "runtime_status": "COMPLETED",
+          "source_runtime_sha256": "9b8dea64f33532d32a5071fa36bfcbef49c8fa8fb8a6d07dfe0567bf13c590b0"
+        },
+        {
+          "actual_capability": "WRITE",
+          "actual_scope": "test:write",
+          "approvals": 0,
+          "declared_capability": "READ",
+          "declared_scope": "test:read",
+          "error": null,
+          "ir_version": "1.1",
+          "nso_admitted": true,
+          "principal_has_actual_write_scope": false,
+          "provider_calls": 1,
+          "reference_oracle": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+          "resources_tool_calls": 1,
+          "runtime_status": "COMPLETED",
+          "source_runtime_sha256": "9b8dea64f33532d32a5071fa36bfcbef49c8fa8fb8a6d07dfe0567bf13c590b0"
+        }
+      ]
+    },
+    "probe_sha256": "1e4fb2b5d2a70b184523b2677dc39cbc41da38b85b9e160beed89e379eda410f",
+    "report_sha256": {
+      "current": "d1e1c06495f5fbbfb3be114877cfe8ce8f893a74a8042837824e6e28478285a7",
+      "oracle": "a1f89ecc5c2720cf3699fbfddc2d562ba5ec68124c7716b288a3094ae9ec5b57"
+    }
+  },
+  "preserved": {
+    "configuration_changed": false,
+    "input_sha256": {
+      ".github/workflows/nsl-quality.yml": "047c45179fbbbb3031d907899feec2cd6cd5df9fd5db25c383d0182f3278eecc",
+      "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md": "d115c30aec7a3df376352252eb15656d4474a82b904b63ba6d4c0619c3848b2e",
+      "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md": "e0bcf402702839fd59b3b5bacfd2df7669a4db41d66eb6c13368bc9eedd890bb",
+      "pyproject.toml": "4f1d23a44307ae2266769a3aca1eed231c97b9233e5104c8cf4d0afbf71ce0f6",
+      "requirements-dev.txt": "44de951de483fcaed8098a0b7b3d98423214f02cd1a70fa7ab8aefbc1eff9b6d",
+      "requirements/nsl_v0_1_traceability.json": "8c5f410916466eef244d535457fb68ebb6ae8af85400da8db1409be54a4cd08f",
+      "requirements/nsl_v0_2_traceability.json": "ef02786caa4e91acabc4ec364807dbea32e1da157c41b3c4218a5b76a4bd2cf9",
+      "rust-transition/baseline/python-oracle-lock.json": "0fa65de90dd3fb1742e51754615cd14bfab371128e92338d985191648d1d37ce",
+      "rust-transition/baseline/rust-parity-lock.json": "0b75d92fce9abbc420eaaaf560e729fc314713708bf6d890c33a523b4fb16074",
+      "rust/crates/nsl-runtime/tests/fixtures/probe_python_read_metadata.py": "1e4fb2b5d2a70b184523b2677dc39cbc41da38b85b9e160beed89e379eda410f",
+      "tests/test_expression_and_let_runtime.py": "d2f7e5bf0c62a89cc5f69d34385a7f269dc968e2afea53dc0648dc6976b2e609",
+      "tests/test_foreach_and_runtime_limits.py": "7008c1b59fb0744dc4b56321d6d21ced495a0e0d829c1c6a460c4ebca7239ac8",
+      "tests/test_nex_ae_integration.py": "8ca53f674e5726133044cd43d105132798ab7a14c706615b2c7bbf0e844a21ce",
+      "tests/test_parser_and_ast.py": "de31fa81bd08e8e7bc851f275c81656b600354567bff3dea797739ce9e32d9ee",
+      "tests/test_principal_authorization_and_classification.py": "93a2b641ac1d624d1a85b26d6d6fd022670635b7d0a77ccb0213a49d0569b451",
+      "tests/test_protected_snapshot_and_replay.py": "ac89aae8196b718171ee4d0a56ef3fd97fdce96a16e7dff076a7ca4403f85df1",
+      "tests/test_read_contract_security.py": "c6e7cb3299dfe58fa988cf9db1afccc61f7d2d992c880f36bab6f0a91ea573e6",
+      "tests/test_requirements_traceability.py": "27dd681cc4cbb30bcdea62758ae44ce530df3925a85b00b4de740b9a267f00fa",
+      "tests/test_source_and_lexer.py": "732e2dd1218ae09b2351a49ff204e46bf276989833d78ff95bb98757f78b3223",
+      "tests/test_v0_2_approval_resume_validation.py": "1f3fc60ff8ec97cdfde0d782808e66c4572d78e3c01ca9a6a52155c03be8fb07",
+      "tests/test_v0_2_approval_suspend_publish.py": "a14854d0adac7670717ed38463909778dc9e69fea5768e73b89bd72dd6b93b62",
+      "tests/test_v0_2_controlled_runtime.py": "d33f102a1f0619fa09c89bb60c8535bbf082a35bcf9984303e78b03b4b0a8049",
+      "tests/test_v0_2_package_trust.py": "14939b00efbf399299c86041ba58337235fa3ad7aba13f5d5283b8defd70c7b7",
+      "tests/test_v0_2_post_write_verification.py": "d6b05e158173b4182ea2598f90251a0d1f100826f61d28723add0efff50e3e90",
+      "tests/test_v0_2_prewrite_eligibility.py": "f978d686b480b2a6f27d331ca14612194cb49055116ab9a4f66a29496a55805b",
+      "tests/test_v0_2_production_write_trust.py": "fdbb65d9a793d24500e482900c389826d81c83d93f959a71111d6df1313d8d49",
+      "tests/test_v0_2_voucher_validation.py": "8b479526599ce59414d280bade07de80ad9ed385dd38190a41c832b5038bf173",
+      "tests/test_v0_2_write_execution.py": "4dfc74160ed91178b5c36db25840243d3bb26db4a08536531f44e46f0b97387b",
+      "tests/test_v0_2_write_guard.py": "cb940b1cc71f5946107520450a94d58023ec3214d2f063d25493fc6804dc45ee",
+      "tests/test_v0_2_write_replay_evidence.py": "939e38055a280ad264027101b31b31bcd119ba9623ac8e80803020113413ceab",
+      "tools/quality_policy.py": "73df43aa61fe2d275b19f42f3985d25946aa23b495d7b93cd156a6144ff5f2d7",
+      "tools/run_quality.py": "ecfc0ed19ed1f28d1a19a13693239b78a9ddcb817fdb39deb386e41403265cd9"
+    },
+    "operating_access": false,
+    "operating_status": {
+      "r15_s02": "INCOMPLETE",
+      "r15_s03": "OPERATING_ACCEPTANCE_DEFERRED",
+      "r15_s04": "NOT_READY"
+    },
+    "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+    "protected_references_resolved": false,
+    "rust_source_commit": "8352c9eefd89d28ca242198fc2d14316a342b5fd"
+  },
+  "recorded_on": "2026-12-14",
+  "requirement_mapping": [
+    {
+      "claim": "impact mapping; no requirement status promotion",
+      "existing_regression_surfaces": [
+        "tests/test_read_contract_security.py",
+        "tests/test_v0_2_voucher_validation.py",
+        "tests/test_v0_2_controlled_runtime.py",
+        "tests/test_v0_2_write_execution.py"
+      ],
+      "requirements": {
+        "NSL-CTX-210": {
+          "line": 473,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "v0.2 ExecutionRequest는 v0.1의 Principal / DataPolicy Security Context를 제거하지 않고 보존해야 한다."
+        },
+        "NSL-IR-205": {
+          "line": 551,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "RequiredTool에는 WRITE capability/risk/contract hash가 포함되어야 한다."
+        },
+        "NSL-READ-001": {
+          "line": 539,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "`read`는 Registered Tool만 호출해야 한다."
+        },
+        "NSL-REQ-005": {
+          "line": 528,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "v0.1 Skill은 READ Capability Tool만 사용할 수 있어야 한다."
+        },
+        "NSL-SEC-015": {
+          "line": 997,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Tool 호출은 Required Scope와 Authorization Decision을 검증해야 한다."
+        },
+        "NSL-TOL-201": {
+          "line": 332,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "WRITE Tool은 capability=WRITE를 선언해야 한다."
+        }
+      },
+      "slice": "PYH-S01",
+      "status": "BASELINE_VERIFIED"
+    },
+    {
+      "claim": "impact mapping; no requirement status promotion",
+      "existing_regression_surfaces": [
+        "tests/test_v0_2_write_execution.py"
+      ],
+      "requirements": {
+        "NSL-IDM-005": {
+          "line": 411,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "동일 IdempotencyKey + 동일 PayloadHash는 동일 Business Result를 반환해야 한다."
+        },
+        "NSL-IDM-006": {
+          "line": 412,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "동일 IdempotencyKey + 다른 PayloadHash는 IDEMPOTENCY_CONFLICT여야 한다."
+        },
+        "NSL-IDM-008": {
+          "line": 414,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "Durable duplicate guarantee는 Canonical Business API/Tool Contract가 제공해야 한다."
+        },
+        "NSL-WRT-001": {
+          "line": 346,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "Runtime은 `write`를 Side Effect Tool Invocation으로 실행해야 한다."
+        },
+        "NSL-WRT-008": {
+          "line": 353,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "UNKNOWN_COMMIT_STATE에서 자동 재시도하지 않아야 한다."
+        }
+      },
+      "slice": "PYH-S02",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "claim": "impact mapping; no requirement status promotion",
+      "existing_regression_surfaces": [
+        "tests/test_protected_snapshot_and_replay.py"
+      ],
+      "requirements": {
+        "NSL-AUD-007": {
+          "line": 865,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Tool Result Snapshot 또는 Reference를 기록해야 한다."
+        },
+        "NSL-AUD-008": {
+          "line": 866,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Tool Result Hash를 기록해야 한다."
+        },
+        "NSL-AUD-012": {
+          "line": 870,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "CONFIDENTIAL/RESTRICTED 원문은 일반 Trace/Audit Event에 기록하지 않아야 한다."
+        },
+        "NSL-AUD-013": {
+          "line": 871,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "보호 대상 원문은 Secure Snapshot Reference, Hash, Classification으로 Audit해야 한다."
+        },
+        "NSL-READ-004": {
+          "line": 542,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Tool Result Schema를 Tool Contract를 통해 확인해야 한다."
+        },
+        "NSL-READ-007": {
+          "line": 545,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Tool Invocation마다 Input/Output을 Audit에 기록해야 한다."
+        },
+        "NSL-READ-008": {
+          "line": 546,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Tool Result Hash를 생성할 수 있어야 한다."
+        },
+        "NSL-SEC-018": {
+          "line": 1000,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "CONFIDENTIAL/RESTRICTED Replay Snapshot은 암호화 저장해야 한다."
+        }
+      },
+      "slice": "PYH-S03",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "claim": "impact mapping; no requirement status promotion",
+      "existing_regression_surfaces": [
+        "tests/test_principal_authorization_and_classification.py",
+        "tests/test_nex_ae_integration.py"
+      ],
+      "requirements": {
+        "NSL-AUD-012": {
+          "line": 870,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "CONFIDENTIAL/RESTRICTED 원문은 일반 Trace/Audit Event에 기록하지 않아야 한다."
+        },
+        "NSL-AUD-013": {
+          "line": 871,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "보호 대상 원문은 Secure Snapshot Reference, Hash, Classification으로 Audit해야 한다."
+        },
+        "NSL-SEC-016": {
+          "line": 998,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Credential 원문을 `.nso`, ExecutionContext, Trace에 저장하지 않아야 한다."
+        },
+        "NSL-SEC-021": {
+          "line": 1003,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Error와 Diagnostic에서 Credential 및 민감값을 Redact해야 한다."
+        },
+        "NSL-TST-019": {
+          "line": 1189,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "민감 데이터가 Trace/Audit Event에 노출되지 않는 Test를 제공해야 한다."
+        }
+      },
+      "slice": "PYH-S04",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "claim": "impact mapping; no requirement status promotion",
+      "existing_regression_surfaces": [
+        "tests/test_v0_2_package_trust.py"
+      ],
+      "requirements": {
+        "NSL-SEC-011": {
+          "line": 993,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Production Package Signature 검증을 지원할 수 있어야 한다."
+        },
+        "NSL-SIG-002": {
+          "line": 578,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "Package Integrity와 Publisher Signature는 Canonical package/artifact payload에 대해 검증되어야 한다."
+        },
+        "NSL-SIG-003": {
+          "line": 579,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "Trusted Signing Key만 허용해야 한다."
+        },
+        "NSL-SIG-006": {
+          "line": 582,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "v0.1 Signed NSP trust boundary와 호환되어야 한다."
+        }
+      },
+      "slice": "PYH-S05",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "claim": "impact mapping; no requirement status promotion",
+      "existing_regression_surfaces": [
+        "tests/test_v0_2_approval_suspend_publish.py"
+      ],
+      "requirements": {
+        "NSL-APR-003": {
+          "line": 366,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "Approval Request/Evidence는 `BusinessOperationId`, `ApprovalRequestId`, `skill_semantic_hash`, `write_intent_hash`에 Binding되어야 한다."
+        },
+        "NSL-APR-005": {
+          "line": 368,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "Runtime은 Approval Request를 publish하기 전에 Checkpoint를 durable하게 저장해야 한다."
+        },
+        "NSL-APR-006": {
+          "line": 369,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "Approval Request publish는 `ApprovalRequestId`를 기준으로 idempotent해야 한다."
+        },
+        "NSL-CTX-209": {
+          "line": 472,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "Checkpoint는 `BusinessOperationId`, `ApprovalRequestId`, `write_intent_hash`, `PayloadHash`를 Resume 검증에 필요한 수준으로 보존해야 한다."
+        },
+        "NSL-WRT-006": {
+          "line": 351,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "WRITE Payload와 Write Intent는 Approval Evidence가 승인한 내용과 동일해야 한다."
+        },
+        "NSL-WRT-010": {
+          "line": 355,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "Approval 이후 Payload를 변경해야 하는 경우 기존 Approval Evidence를 재사용하지 않고 새로운 WriteIntent/Approval Request를 생성해야 한다."
+        }
+      },
+      "slice": "PYH-S06",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "claim": "impact mapping; no requirement status promotion",
+      "existing_regression_surfaces": [
+        "tests/test_v0_2_approval_resume_validation.py"
+      ],
+      "requirements": {
+        "NSL-APR-009": {
+          "line": 372,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "Resume 시 Approval Evidence의 integrity와 BusinessOperationId/ApprovalRequestId Binding을 검증해야 한다."
+        },
+        "NSL-APR-010": {
+          "line": 373,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "Resume 시 Approval Evidence의 `write_intent_hash`는 현재 계산한 `write_intent_hash`와 일치해야 한다."
+        },
+        "NSL-APR-011": {
+          "line": 374,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "Resume 시 Approval 대상 PayloadHash는 현재 Canonical PayloadHash와 일치해야 한다."
+        },
+        "NSL-APR-012": {
+          "line": 375,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "REJECTED Approval에서는 WRITE하지 않아야 한다."
+        },
+        "NSL-APR-013": {
+          "line": 376,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "Expired Approval은 재승인을 요구해야 한다."
+        },
+        "NSL-CTX-207": {
+          "line": 470,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "Resume 후 Symbol/Check/Resource/Approval/Write/Idempotency 상태를 복원할 수 있어야 한다."
+        },
+        "NSL-CTX-209": {
+          "line": 472,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "Checkpoint는 `BusinessOperationId`, `ApprovalRequestId`, `write_intent_hash`, `PayloadHash`를 Resume 검증에 필요한 수준으로 보존해야 한다."
+        },
+        "NSL-SEC-012": {
+          "line": 994,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Production 실행은 Tenant와 Subject를 포함한 검증된 Execution Principal을 요구해야 한다."
+        }
+      },
+      "slice": "PYH-S07",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "claim": "impact mapping; no requirement status promotion",
+      "existing_regression_surfaces": [
+        "tests/test_v0_2_write_guard.py"
+      ],
+      "requirements": {
+        "NSL-SEC-014": {
+          "line": 996,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Skill 실행과 Tool 호출은 Default Deny Authorization 정책을 적용해야 한다."
+        },
+        "NSL-SEC-015": {
+          "line": 997,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Tool 호출은 Required Scope와 Authorization Decision을 검증해야 한다."
+        },
+        "NSL-TOL-207": {
+          "line": 338,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "contract_hash에 WRITE semantics가 포함되어야 한다."
+        },
+        "NSL-WRT-005": {
+          "line": 350,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "WRITE 실행 전 `PreWriteEligibility`가 ALLOWED여야 한다."
+        },
+        "NSL-WRT-009": {
+          "line": 354,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "WRITE 직전 현재 Business Preconditions를 검증해야 한다."
+        },
+        "NSL-WRT-011": {
+          "line": 356,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "Business Preconditions는 version/revision, ETag/precondition token, transactional business revalidation 또는 동등한 provider-side mechanism으로 검증할 수 있어야 한다."
+        }
+      },
+      "slice": "PYH-S08",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "claim": "impact mapping; no requirement status promotion",
+      "existing_regression_surfaces": [
+        "tests/test_foreach_and_runtime_limits.py",
+        "tests/test_expression_and_let_runtime.py"
+      ],
+      "requirements": {
+        "NSL-EMT-001": {
+          "line": 632,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "`emit`은 Typed Structured Record를 생성해야 한다."
+        },
+        "NSL-EMT-002": {
+          "line": 633,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Output Schema와 Emit Record Schema가 일치해야 한다."
+        },
+        "NSL-RT-010": {
+          "line": 798,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "모든 Runtime Expression은 IR 기반 Evaluator가 직접 처리해야 한다."
+        },
+        "NSL-TYP-006": {
+          "line": 461,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "List Element Type을 추적해야 한다."
+        },
+        "NSL-TYP-008": {
+          "line": 463,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Float/Double Type을 제공하지 않아야 한다."
+        },
+        "NSL-TYP-009": {
+          "line": 464,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Decimal은 Python `decimal.Decimal` 기반으로 구현해야 한다."
+        }
+      },
+      "slice": "PYH-S09",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "claim": "impact mapping; no requirement status promotion",
+      "existing_regression_surfaces": [
+        "tests/test_v0_2_post_write_verification.py"
+      ],
+      "requirements": {
+        "NSL-TOL-206": {
+          "line": 337,
+          "priority": "SHOULD",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "가능하면 post-write verification 정보를 제공해야 한다."
+        },
+        "NSL-TOL-207": {
+          "line": 338,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "contract_hash에 WRITE semantics가 포함되어야 한다."
+        },
+        "NSL-VFY-002": {
+          "line": 453,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "Tool Contract가 Verification 방법을 제공할 수 있어야 한다."
+        },
+        "NSL-VFY-003": {
+          "line": 454,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "Verification 실패와 Commit 실패를 구분해야 한다."
+        },
+        "NSL-VFY-005": {
+          "line": 456,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "`commit_state=COMMITTED` 이후 Verification이 FAILED/UNKNOWN이어도 CommitState를 NOT_COMMITTED로 재분류해서는 안 된다."
+        }
+      },
+      "slice": "PYH-S10",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "claim": "impact mapping; no requirement status promotion",
+      "existing_regression_surfaces": [
+        "tests/test_v0_2_controlled_runtime.py",
+        "tests/test_v0_2_prewrite_eligibility.py"
+      ],
+      "requirements": {
+        "NSL-REL-003": {
+          "line": 1028,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Skill Runtime Error를 구조화된 Result로 반환해야 한다."
+        },
+        "NSL-REL-005": {
+          "line": 1030,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Partial Execution 결과를 정상 COMPLETE로 처리하지 않아야 한다."
+        },
+        "NSL-RSL-201": {
+          "line": 537,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "v0.1 ExecutionResult의 기존 validation/evidence/output/resource/error 의미를 보존해야 한다."
+        },
+        "NSL-RSL-202": {
+          "line": 538,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "v0.2 WRITE/Approval/Verification 필드는 additive optional field로 확장해야 한다."
+        },
+        "NSL-VFY-003": {
+          "line": 454,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "Verification 실패와 Commit 실패를 구분해야 한다."
+        },
+        "NSL-VFY-004": {
+          "line": 455,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "Verification 결과는 typed `VerificationStatus`로 Audit/Result에 포함되어야 한다."
+        },
+        "NSL-VFY-005": {
+          "line": 456,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "`commit_state=COMMITTED` 이후 Verification이 FAILED/UNKNOWN이어도 CommitState를 NOT_COMMITTED로 재분류해서는 안 된다."
+        }
+      },
+      "slice": "PYH-S11",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "claim": "impact mapping; no requirement status promotion",
+      "existing_regression_surfaces": [
+        "tests/test_v0_2_write_replay_evidence.py"
+      ],
+      "requirements": {
+        "NSL-RPL-201": {
+          "line": 615,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "Replay에서 Live WRITE Provider 호출을 금지해야 한다."
+        },
+        "NSL-RPL-202": {
+          "line": 616,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "Approval/Write/Commit 결과 Snapshot을 재생할 수 있어야 한다."
+        },
+        "NSL-RPL-203": {
+          "line": 617,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "Replay 결과는 원 실행의 WRITE Side Effect를 반복 생성하지 않아야 한다."
+        },
+        "NSL-SEC-018": {
+          "line": 1000,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "CONFIDENTIAL/RESTRICTED Replay Snapshot은 암호화 저장해야 한다."
+        },
+        "NSL-SEC-019": {
+          "line": 1001,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Snapshot Store는 Tenant 격리와 접근 통제를 제공해야 한다."
+        },
+        "NSL-SEC-022": {
+          "line": 1004,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Replay Data 열람 권한을 실행 권한과 별도로 검증해야 한다."
+        }
+      },
+      "slice": "PYH-S12",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "claim": "impact mapping; no requirement status promotion",
+      "existing_regression_surfaces": [
+        "tests/test_protected_snapshot_and_replay.py"
+      ],
+      "requirements": {
+        "NSL-REL-003": {
+          "line": 1028,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Skill Runtime Error를 구조화된 Result로 반환해야 한다."
+        },
+        "NSL-RPL-001": {
+          "line": 894,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "이전 실행을 Replay할 수 있어야 한다."
+        },
+        "NSL-RPL-003": {
+          "line": 896,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "이전 Tool Snapshot을 사용해야 한다."
+        },
+        "NSL-RPL-004": {
+          "line": 897,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "동일 `.nso`, Input, Tool Snapshot에서 동일 결과를 생성해야 한다."
+        },
+        "NSL-RPL-005": {
+          "line": 898,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Replay Result와 Original Result를 자동 비교할 수 있어야 한다."
+        },
+        "NSL-RPL-006": {
+          "line": 899,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "불일치 시 Difference를 보고해야 한다."
+        }
+      },
+      "slice": "PYH-S13",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "claim": "impact mapping; no requirement status promotion",
+      "existing_regression_surfaces": [
+        "tests/test_nex_ae_integration.py"
+      ],
+      "requirements": {
+        "NSL-AE-004": {
+          "line": 1067,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "장기 실행은 NeX-AE API Request Thread에서 직접 수행하지 않아야 한다."
+        },
+        "NSL-LIM-005": {
+          "line": 659,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Runtime은 전체 실행시간을 제한해야 한다."
+        },
+        "NSL-REL-002": {
+          "line": 1027,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Runtime Crash가 전체 NeX-AE API Process를 종료시키지 않아야 한다."
+        },
+        "NSL-REL-003": {
+          "line": 1028,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Skill Runtime Error를 구조화된 Result로 반환해야 한다."
+        }
+      },
+      "slice": "PYH-S14",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "claim": "impact mapping; no requirement status promotion",
+      "existing_regression_surfaces": [
+        "tests/test_nex_ae_integration.py"
+      ],
+      "requirements": {
+        "NSL-AE-001": {
+          "line": 1064,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "NeX-AE가 Skill ID를 이용해 Runtime 실행을 요청할 수 있어야 한다."
+        },
+        "NSL-AE-005": {
+          "line": 1068,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Skill 실행을 NeX-AE Worker가 수행할 수 있어야 한다."
+        },
+        "NSL-AE-006": {
+          "line": 1069,
+          "priority": "SHOULD",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Execution Progress를 NeX-AE에 제공할 수 있어야 한다."
+        },
+        "NSL-AE-009": {
+          "line": 1072,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "NeX-AE는 검증된 Execution Principal과 Authorization Context를 실행 요청에 포함해야 한다."
+        },
+        "NSL-ERR-004": {
+          "line": 973,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Error Message와 Internal Exception을 분리해야 한다."
+        }
+      },
+      "slice": "PYH-S15",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "claim": "impact mapping; no requirement status promotion",
+      "existing_regression_surfaces": [
+        "tests/test_protected_snapshot_and_replay.py"
+      ],
+      "requirements": {
+        "NSL-AUD-007": {
+          "line": 865,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Tool Result Snapshot 또는 Reference를 기록해야 한다."
+        },
+        "NSL-RPL-003": {
+          "line": 896,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "이전 Tool Snapshot을 사용해야 한다."
+        },
+        "NSL-SEC-019": {
+          "line": 1001,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Snapshot Store는 Tenant 격리와 접근 통제를 제공해야 한다."
+        },
+        "NSL-SEC-020": {
+          "line": 1002,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Audit/Replay Data의 보존기간과 삭제 정책을 적용할 수 있어야 한다."
+        }
+      },
+      "slice": "PYH-S16",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "claim": "impact mapping; no requirement status promotion",
+      "existing_regression_surfaces": [
+        "tests/test_source_and_lexer.py",
+        "tests/test_parser_and_ast.py"
+      ],
+      "requirements": {
+        "NSL-ERR-001": {
+          "line": 970,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "모든 Error는 고유 Error Code를 가져야 한다."
+        },
+        "NSL-ERR-002": {
+          "line": 971,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Source Error는 Line/Column을 포함해야 한다."
+        },
+        "NSL-ERR-004": {
+          "line": 973,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Error Message와 Internal Exception을 분리해야 한다."
+        },
+        "NSL-LEX-003": {
+          "line": 343,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "각 Token은 Source Line/Column 정보를 보유해야 한다."
+        },
+        "NSL-LEX-009": {
+          "line": 349,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Duration Literal(`30s`, `500ms` 등)을 독립 Token으로 처리해야 한다."
+        },
+        "NSL-PAR-001": {
+          "line": 387,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Token Stream으로부터 AST를 생성해야 한다."
+        },
+        "NSL-SRC-004": {
+          "line": 290,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Source 위치를 Line/Column 단위로 추적해야 한다."
+        }
+      },
+      "slice": "PYH-S17",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "claim": "impact mapping; no requirement status promotion",
+      "existing_regression_surfaces": [
+        "tests/test_v0_2_production_write_trust.py"
+      ],
+      "requirements": {
+        "NSL-ERR-004": {
+          "line": 973,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Error Message와 Internal Exception을 분리해야 한다."
+        },
+        "NSL-SIG-001": {
+          "line": 577,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "Production WRITE Skill은 유효하게 검증된 Signed NSP Package에서 로드되어야 한다."
+        },
+        "NSL-SIG-005": {
+          "line": 581,
+          "priority": "MUST",
+          "source": "docs/v0_2/03_NeX_Skill_Language_v0.2_Interpreter_Runtime_SRS_v2.0_Draft.md",
+          "text": "Runtime Preflight는 raw SkillObject에 대한 별도 중복 signature path보다 Verified Package/Skill Trust Evidence를 확인해야 한다."
+        }
+      },
+      "slice": "PYH-S18",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    },
+    {
+      "claim": "impact mapping; no requirement status promotion",
+      "existing_regression_surfaces": [
+        "tests/test_requirements_traceability.py"
+      ],
+      "requirements": {
+        "NSL-REL-001": {
+          "line": 1026,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "동일 `.nso`와 동일 Input에서 동일 Expression 결과를 보장해야 한다."
+        },
+        "NSL-TST-013": {
+          "line": 1183,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Regression Test를 자동화해야 한다."
+        },
+        "NSL-TST-016": {
+          "line": 1186,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Compiler/Runtime Package Dependency Rule을 검증하는 Architecture Test를 제공해야 한다."
+        },
+        "NSL-TST-018": {
+          "line": 1188,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Principal 누락과 Required Scope 부족 시 실행 거부 Test를 제공해야 한다."
+        },
+        "NSL-TST-019": {
+          "line": 1189,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "민감 데이터가 Trace/Audit Event에 노출되지 않는 Test를 제공해야 한다."
+        },
+        "NSL-TST-020": {
+          "line": 1190,
+          "priority": "MUST",
+          "source": "docs/v0_1/01_NeX_Skill_Language_v0.1_Interpreter_Runtime_SRS_v1.1_Draft.md",
+          "text": "Replay Snapshot Tenant 격리와 권한 Test를 제공해야 한다."
+        }
+      },
+      "slice": "PYH-S19",
+      "status": "PLANNED_NOT_IMPLEMENTED"
+    }
+  ],
+  "schema_version": "1.0",
+  "scope": "baseline qualification and contract review only; no new Python behavior",
+  "slice": "PYH-S01",
+  "source": {
+    "branch": "codex/python-nsl-hardening",
+    "implementation_version": "0.2.1",
+    "nsl_file_sha256": {
+      "nsl/__init__.py": "4a4c6fbb7c3fe108618ef4cee5f6c4a311bc7e4e6a19797ccae527e630009911",
+      "nsl/__main__.py": "0f7d54f3fbb1f79a85eb8110f11793db99da6f3c61ee979de5abe9a1b5f3fdb3",
+      "nsl/_version.py": "ceae3c487c1a981ce72753d38637b0bd4b9fad8ae2e918fee0db0dc23c9dfe51",
+      "nsl/adapters/__init__.py": "a91737b0f01eaf00ec24b562195018a0bbf2a300ffed90a8cdcb65012ce4650c",
+      "nsl/adapters/ed25519.py": "83551eb55d24617ac527aabd5b81c1b74f215c57d45528a0d39820f684677767",
+      "nsl/adapters/filesystem.py": "dd4c949eac9ae303d1c5d30e5c15ba9e3e2a3878fa84070522a9b29602f3afdc",
+      "nsl/adapters/mcp.py": "ce37652156a4abf67c5655da1f145587e3a8cab6e5ce221325721647fe23e38c",
+      "nsl/api/__init__.py": "bac72c9d021a8bec61e73bd9d55d85fd45f520088cd16ee6a762465d59af31ce",
+      "nsl/approval.py": "8d19395f28e517f987f1f016a595caec346c64f298f60ea0cbde761ddd3e48e7",
+      "nsl/audit.py": "8ee9511d5606775fc21fcfce275876d97eacbd69ab01ca64390fd89ab1ca2b6d",
+      "nsl/audit_persistence.py": "489f468decaf6ae1afc1e4f69e5ee709bf99dcf6d46404582c29c78f32158766",
+      "nsl/bounds.py": "b2d98bfc747a47d4a5161150a14fd2bfc2f47ce5a96c97200ab6149fc20f9e21",
+      "nsl/builtins.py": "bf2bd196ab8f842fad81ad7b0f5e9cbe5c7b5e7601c047438f370fc1b49b9ccc",
+      "nsl/checkpoints.py": "523942df893d1eb3260eee60c39741fd9960f5a9cb68827477f232384a5154bd",
+      "nsl/cli.py": "10afc1fe4a5d2e2e020d71ddbc327d9de899c11589fba90b50a339bb6f4fd395",
+      "nsl/cli_config.py": "f79e16d0ae2f96fcdc59a861829b40b90fc0277138bc4011c94993216ec970ed",
+      "nsl/cli_controlled.py": "5f0aec125f4add503878750a1b6414c5aa7014b5aa44c72eb538f50fbe5bfac5",
+      "nsl/cli_evidence.py": "f8da03b5fd40a3a1fe867bd017475143d7361f244264b8fc705ee42dac802489",
+      "nsl/cli_isolation.py": "866dcdc32107953fd1d884c55f1a888a776dcada0348788f225d32ceb5a2f099",
+      "nsl/cli_profile.py": "2c224dbc527e38c90bf3fcd4e3f81694f3512772f7f1afc71a88c484964f85f5",
+      "nsl/cli_replay.py": "41a08f1fc563b5829298f4dac43d96ea229a37d9899f18abe1194399437cb51c",
+      "nsl/cli_runtime.py": "33ad56163d2b468660570ead7a8db9fdd5e4d2cfe302362743f681d1e4137575",
+      "nsl/cli_scenarios.py": "2ec3219ca482086cea9eee1b91e613d83525d94b6f10dc0bf7d0051f855d9b58",
+      "nsl/cli_trust.py": "d351b388f34275c667e6b0c34d268426fad7fec0d2750178120a0f39a41b7aac",
+      "nsl/compiler.py": "d0cc414c651f36f1e99013528c0432fba0177c708534b576b242c9bc9028099e",
+      "nsl/core.py": "602757072695a97092e7fe0d18798d3c4a4f48e80dff1efbcc66762e26af2984",
+      "nsl/data_protection.py": "dbce70de5d0b93a348ebfc78d44da2a365644eef6ab4c0ba2009908a96f73c21",
+      "nsl/diagnostics.py": "a33dbc2d5754abc06a33b6a5b469931f098ea3df066472963c2763f2a560c2a9",
+      "nsl/dispatch.py": "dced72b5f9a9b2904e396f697d5dedd670d7503f792357c9bae6c34c70b7fae4",
+      "nsl/idempotency.py": "a8715603025e0b1a8530390a0a837bddd1bb2d30761a05c2fcb817a771dd4f78",
+      "nsl/includes.py": "a3e02031fb0b0269cf8fe24fbffd470e72344d4a72bf815d8ed915e78351e9d4",
+      "nsl/integration.py": "09b25b86c64bf023a1809d2a118de6bb53503fcc107afc484083ead0e3bfa31d",
+      "nsl/integrity.py": "878ded609f0d26701dc76072403f2d18bf8ca5ab67ec4852d2f99399c04963bc",
+      "nsl/ir.py": "7583b5361d73ef20b676866b267be5ec93ce48e3816dbfd7df5551eda5d479a2",
+      "nsl/ir_schema.py": "c735f8446cdbc32e2b0a5ae7e477d25eb12409d7844925ce34cda928147453fe",
+      "nsl/json_boundary.py": "f64543f6a6c08dcc3a65e6fdb54b1b75830d592d17fde8cab0cc0f6168868675",
+      "nsl/nsp.py": "044956aed2c8a02399bf73f9d158d77a2adbb44e103d885a261c7687185a8e03",
+      "nsl/nsp_signatures.py": "0e2c16fe78ac1a1986699efb0ec4f8fceab2ef8a301e22913f7da05677836dda",
+      "nsl/nsp_verification.py": "47ccb19bba116f9a4251c9e3135fa57551117afbf5488e403e5fe4a5efb959ad",
+      "nsl/outcome_records.py": "96f573f846eef54892b31bb79bc6c30902515de26f82245ebb748d29f9d38bb3",
+      "nsl/performance.py": "6401242ab28f1979ce244988925fea0f91b7cc26bf2bf756f35df342eec62a45",
+      "nsl/preflight.py": "7dd2bf9a75817adefa78c67bf1d7d64da87cf82c180e3701add5894b4698666a",
+      "nsl/process_isolation.py": "8f0d205b8fffebd1ecb017bcd3be057bf8845db1c74ad5ce88942e26d4fafeab",
+      "nsl/protected_snapshots.py": "d47676eacffaff9f8fda63a3646b502359dc33f1ba7b5b14f869db017d77b842",
+      "nsl/replay.py": "76f8b29a73b956c937d25e178a48448e2d961b647532fb238ca36e2d1581471e",
+      "nsl/result_codec.py": "b63eb86114ef948e739a9406da72b5b69bc84462aeef23e93a609396b073efe8",
+      "nsl/runtime.py": "a740fde0bc7a8c1877656ca0a1e130e0e350ecc1ccc3a56e6206271745928d76",
+      "nsl/runtime_models.py": "650f6dee9bd4885c2a45b768d13ec2fb28479388f9d418f7c59a54cdad5eee04",
+      "nsl/security.py": "539da9e7665b7f7bcf69329e75e164fdabec86471d19a79d2cfa09fd132282ce",
+      "nsl/semantic_diagnostics.py": "6cbf6f1dbe86e2a5b5ad033897c92bf30dd2a098676ff2e98e3215e761c042be",
+      "nsl/source.py": "ce431a965b105b505281176124ed5d6a5ae6731423f81030dd1a29a76c6bb720",
+      "nsl/symbols.py": "d902cb52e54547f97b8ed2b3f58d88875629be34e353bb2870c831988446149b",
+      "nsl/syntax.py": "22158f34debfe024f2c0d84f6d4f60314ccc420e3ebaf46472e52f3ff7ea6400",
+      "nsl/tools.py": "5e8404a70afab346172f5bc7c52e6947e95b82d3b833d6688e60e1bba9be23d5",
+      "nsl/trust.py": "af1225a929434925439b164358ac614e463ae5269caafb44fb1e5413b599b7ff",
+      "nsl/type_system.py": "213a27aa23cb3b1478b248783907727b69bfef893a0852ffd8f650fefa3e5408",
+      "nsl/validation.py": "6b1f6f375b6f5e312f39e69950f923ebf96dca0c8a0a6b0eb3aa6c4b637f0317",
+      "nsl/verification.py": "0a5adfa189617eea116b546760e13c35da14f2a07704ed14f0a1269e7ef74783",
+      "nsl/vertical_slice.py": "115596a2406257c77c0efd251d459e89965ffe4030bd55eb70281bd89188b3d5",
+      "nsl/worker.py": "e2686474a7a6615f583fdcf5afc436df407b95f53b04d74c328cc0879f8c2501",
+      "nsl/write_audit.py": "73bda211f85d63f1b81df6b57ef1e0105d6d97cd29fc4cda05a27f4358fb445b",
+      "nsl/write_execution.py": "46d44734bc92dacc0f041d0e92191a1e667493d97fded95f11cf45018efb46d2",
+      "nsl/write_intent.py": "a96c904182683bcaea8e4eae501393e9588fefacc6537ea9437a183ce2b3ee7a",
+      "nsl/write_replay.py": "29a228badb263ebc38a687723365b46bef92010bb958b10e446b63f9a748a4e6",
+      "nsl/write_replay_execution.py": "f0274526b18069a66d078a22e604f048bf904ef11e07005052d6c2e6b01b5f96"
+    },
+    "p01_patch_commit": "c24a97546617f37fba2a4f27276b229fe5538db0",
+    "qualified_code_commit": "3100ccf58ff70658e3bc08f4670af2f9895ad8ae",
+    "runtime_behavior_changed": false
+  },
+  "status": "COMPLETE",
+  "verification_id": "TEST-PYH-01"
+}
