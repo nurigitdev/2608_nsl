@@ -16,16 +16,16 @@ Python 언어 자체의 결함으로 일반화하지 않는다.
 후속 유지보수 브랜치에서는 [PYH-S02](python_hardening_s02_write_preparation.md)가
 P07의 예약 분기·실행 경계를 수정하고 로컬·Linux/Windows CI를 완료했다.
 P12는 [PYH-S03](python_hardening_s03_read_recording.md)에서 기록 전 실제 계약
-검증을 구현했으며 로컬 검증 완료/CI 대기다.
+검증을 구현하고 로컬·Linux/Windows CI를 완료했다.
 초기 조사에서 미패치로 분류한 원본 관측과 후속 수정 상태를 구분한다.
 
-- Oracle 이후 현재 `nsl/` 소스의 변경은 `nsl/runtime.py` 한 파일이다.
-  `git diff 28a949e HEAD -- nsl`은 READ 계약 권한 바인딩의 33줄 추가·3줄 삭제다.
+- Oracle 이후 초기 기준 `3100ccf`까지의 `nsl/` 소스 변경은 `nsl/runtime.py` 한 파일이다.
+  `git diff 28a949e 3100ccf -- nsl`은 READ 계약 권한 바인딩의 33줄 추가·3줄 삭제다.
 - 해당 보안 패치는 `c24a97546617f37fba2a4f27276b229fe5538db0`이며
   [패치 설명](read_contract_metadata_patch.md)과
   [Python 회귀 시험](../../tests/test_read_contract_security.py)에 남아 있다.
-- 따라서 **초기 기준 소스에서는 P01만 수정**된 상태였다. P07의 후속 S02
-  수정은 위 완료 기록을 따르며, 나머지 원본 관측을 바꾸는 추가 Python
+- 따라서 **초기 기준 소스에서는 P01만 수정**된 상태였다. P07의 후속 S02와
+  P12의 후속 S03 수정은 위 완료 기록을 따르며, 그 외 원본 관측을 바꾸는 추가 Python
   수정 완료는 주장하지 않는다. Rust에서 거부한다고
   Python까지 수정된 것으로 판정하지 않는다.
 - 이 판단은 저장소 소스 기준이다. 설치된 wheel·의존성 버전·실제 배포 환경의
