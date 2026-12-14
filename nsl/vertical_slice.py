@@ -183,7 +183,7 @@ async def run_vertical_slice(
 
     snapshots = InMemorySnapshotStore()
     mock = build_mock_executor(catalog)
-    recording = RecordingToolExecutor(mock, snapshots, policy)
+    recording = RecordingToolExecutor(mock, snapshots, policy, catalog=catalog)
     live_audit = InMemoryAuditSink()
     live = await engine.execute(skill, request, recording, live_audit, snapshots)
 

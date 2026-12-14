@@ -67,7 +67,7 @@ async def execute_skill(
     audit = InMemoryAuditSink()
     snapshots = InMemorySnapshotStore()
     mock = MockToolExecutor(catalog, {} if handlers is None else handlers)
-    recording = RecordingToolExecutor(mock, snapshots, policy)
+    recording = RecordingToolExecutor(mock, snapshots, policy, catalog=catalog)
     measurements = InMemoryToolMeasurementSink()
     engine = RuntimeEngine(
         catalog,

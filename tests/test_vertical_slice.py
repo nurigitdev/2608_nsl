@@ -166,7 +166,7 @@ class RuntimeTests(unittest.IsolatedAsyncioTestCase):
     async def test_confidential_values_are_redacted_from_audit(self) -> None:
         snapshots = InMemorySnapshotStore()
         mock = build_mock_executor(self.catalog)
-        recording = RecordingToolExecutor(mock, snapshots, self.policy)
+        recording = RecordingToolExecutor(mock, snapshots, self.policy, catalog=self.catalog)
         audit = InMemoryAuditSink()
         result = await self.engine.execute(
             self.skill, self.request(), recording, audit
@@ -206,7 +206,7 @@ class RuntimeTests(unittest.IsolatedAsyncioTestCase):
         principal = build_principal()
         snapshots = InMemorySnapshotStore()
         mock = build_mock_executor(self.catalog)
-        recording = RecordingToolExecutor(mock, snapshots, self.policy)
+        recording = RecordingToolExecutor(mock, snapshots, self.policy, catalog=self.catalog)
         request = self.request(principal)
         original = await self.engine.execute(
             self.skill, request, recording, InMemoryAuditSink()
@@ -227,7 +227,7 @@ class RuntimeTests(unittest.IsolatedAsyncioTestCase):
         principal = build_principal()
         snapshots = InMemorySnapshotStore()
         mock = build_mock_executor(self.catalog)
-        recording = RecordingToolExecutor(mock, snapshots, self.policy)
+        recording = RecordingToolExecutor(mock, snapshots, self.policy, catalog=self.catalog)
         request = self.request(principal)
         original = await self.engine.execute(
             self.skill, request, recording, InMemoryAuditSink()

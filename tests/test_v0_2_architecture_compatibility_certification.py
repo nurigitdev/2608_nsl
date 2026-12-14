@@ -176,7 +176,10 @@ def test_slice_0068_v01_source_ir_context_result_and_replay_remain_compatible() 
     snapshots = InMemorySnapshotStore()
     runtime = RuntimeEngine(catalog)
     recorder = RecordingToolExecutor(
-        build_mock_executor(catalog), snapshots, policy
+        build_mock_executor(catalog),
+        snapshots,
+        policy,
+        catalog=catalog,
     )
     original = asyncio.run(
         runtime.execute(

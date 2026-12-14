@@ -183,7 +183,10 @@ async def start_controlled_run(
     audit = InMemoryAuditSink()
     snapshots = InMemorySnapshotStore()
     tools = RecordingToolExecutor(
-        MockToolExecutor(catalog, handlers), snapshots, request.data_policy
+        MockToolExecutor(catalog, handlers),
+        snapshots,
+        request.data_policy,
+        catalog=catalog,
     )
     engine = RuntimeEngine(catalog, environment=environment)
     prefix = await engine.execute_controlled_prefix(
@@ -269,7 +272,10 @@ async def resume_controlled_run(
     context = CheckpointCoordinator().restore(checkpoint, skill, request)
     snapshots = InMemorySnapshotStore()
     tools = RecordingToolExecutor(
-        MockToolExecutor(catalog, handlers), snapshots, request.data_policy
+        MockToolExecutor(catalog, handlers),
+        snapshots,
+        request.data_policy,
+        catalog=catalog,
     )
     engine = RuntimeEngine(catalog, environment=environment)
     intent = await engine.prepare_controlled_write_intent(context, tools)

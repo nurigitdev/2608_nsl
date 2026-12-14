@@ -15,6 +15,8 @@ Python 언어 자체의 결함으로 일반화하지 않는다.
 이 절의 소스 비교는 위 초기 기준 commit 3100ccf에 대한 조사 기록이다.
 후속 유지보수 브랜치에서는 [PYH-S02](python_hardening_s02_write_preparation.md)가
 P07의 예약 분기·실행 경계를 수정하고 로컬·Linux/Windows CI를 완료했다.
+P12는 [PYH-S03](python_hardening_s03_read_recording.md)에서 기록 전 실제 계약
+검증을 구현했으며 로컬 검증 완료/CI 대기다.
 초기 조사에서 미패치로 분류한 원본 관측과 후속 수정 상태를 구분한다.
 
 - Oracle 이후 현재 `nsl/` 소스의 변경은 `nsl/runtime.py` 한 파일이다.

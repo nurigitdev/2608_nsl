@@ -10,7 +10,7 @@ from .audit import (
     SnapshotStore,
     value_hash,
 )
-from .core import DataClassification
+from .core import DataClassification, ToolCapability
 from .ir import SkillObject
 from .runtime_models import (
     ExecutionRequest,
@@ -22,7 +22,11 @@ from .runtime_models import (
 from .security import DataHandlingPolicy, ExecutionPrincipal
 from .tools import (
     ToolCallRequest,
+    ToolContract,
+    ToolContractValidator,
+    ToolExecutionError,
     ToolExecutionPort,
+    ToolRegistry,
     ToolResultEnvelope,
 )
 
@@ -107,14 +111,37 @@ class RecordingToolExecutor:
         delegate: ToolExecutionPort,
         snapshots: SnapshotStore,
         policy: DataHandlingPolicy,
+        *,
+        catalog: ToolRegistry,
     ) -> None:
+        if not callable(getattr(catalog, "resolve", None)):
+            raise TypeError("catalog must provide resolve()")
         self.delegate = delegate
         self.snapshots = snapshots
         self.policy = policy
+        self._catalog = catalog
+        self._validator = ToolContractValidator()
         self.calls: list[RecordedToolCall] = []
 
     async def execute(self, request: ToolCallRequest) -> ToolResultEnvelope:
+        if not isinstance(request, ToolCallRequest):
+            raise TypeError("request must be a ToolCallRequest")
+        contract = self._catalog.resolve(request.tool_id, request.tool_version)
+        if (
+            not isinstance(contract, ToolContract)
+            or contract.tool_id != request.tool_id
+            or contract.version != request.tool_version
+            or contract.capability is not ToolCapability.READ
+        ):
+            raise ToolExecutionError(
+                "TOOL_CONTRACT_MISMATCH", "recording requires the actual READ contract"
+            )
+        self._validator.validate_request(request, contract)
+        argument_hash = _argument_hash(request)
         result = await self.delegate.execute(request)
+        result = self._validator.validate_result_structure(result, request)
+        self._validator.validate_result(result, contract)
+        self._validator.validate_result_hash(result)
         result_ref = self.snapshots.put(
             tenant_id=request.principal.tenant_id,
             value=result,
@@ -133,7 +160,7 @@ class RecordingToolExecutor:
             RecordedToolCall(
                 tool_id=request.tool_id,
                 tool_version=request.tool_version,
-                argument_hash=_argument_hash(request),
+                argument_hash=argument_hash,
                 result_ref=result_ref,
             )
         )

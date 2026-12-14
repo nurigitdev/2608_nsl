@@ -89,7 +89,7 @@ def recorded_replay():
     policy = DataHandlingPolicy()
     snapshots = InMemorySnapshotStore()
     provider = build_mock_executor(catalog)
-    recorder = RecordingToolExecutor(provider, snapshots, policy)
+    recorder = RecordingToolExecutor(provider, snapshots, policy, catalog=catalog)
     request = ExecutionRequest(
         execution_id="exec-original",
         inputs={"year": 2026},
@@ -114,6 +114,7 @@ def recorded_replay():
         snapshots,
     )
     return {
+        "catalog": catalog,
         "skill": skill,
         "runtime": runtime,
         "principal": principal,
@@ -809,9 +810,10 @@ def test_replay_bundle_creation_validates_and_derives_original_identity(
 ) -> None:
     fixture = recorded_replay
     recorder = RecordingToolExecutor(
-        fixture["provider"],
-        fixture["snapshots"],
-        fixture["policy"],
+        fixture['provider'],
+        fixture['snapshots'],
+        fixture['policy'],
+        catalog=fixture['catalog'],
     )
     derived = create_replay_bundle(
         fixture["skill"],
@@ -848,9 +850,10 @@ def test_replay_bundle_creation_validates_and_derives_original_identity(
             InMemorySnapshotStore(),
         )
     mismatched_policy_recorder = RecordingToolExecutor(
-        fixture["provider"],
-        fixture["snapshots"],
+        fixture['provider'],
+        fixture['snapshots'],
         DataHandlingPolicy(snapshot_retention_days=1),
+        catalog=fixture['catalog'],
     )
     with pytest.raises(ValueError, match="data policies"):
         create_replay_bundle(
@@ -874,7 +877,10 @@ def test_replay_bundle_uses_declared_classification_and_minimizes_data() -> None
     policy = DataHandlingPolicy()
     snapshots = ProtectedSnapshotStore(VaultProtector())
     recorder = RecordingToolExecutor(
-        build_mock_executor(catalog), snapshots, policy
+        build_mock_executor(catalog),
+        snapshots,
+        policy,
+        catalog=catalog,
     )
     request = ExecutionRequest(
         execution_id="exec-minimized",
@@ -920,7 +926,7 @@ def test_protected_snapshot_replay_is_encrypted_isolated_and_deterministic() -> 
     protector = VaultProtector()
     snapshots = ProtectedSnapshotStore(protector, clock)
     provider = build_mock_executor(catalog)
-    recorder = RecordingToolExecutor(provider, snapshots, policy)
+    recorder = RecordingToolExecutor(provider, snapshots, policy, catalog=catalog)
     request = ExecutionRequest(
         execution_id="exec-protected-live",
         inputs={"year": 2026},
