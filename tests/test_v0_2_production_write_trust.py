@@ -70,6 +70,7 @@ from nsl.validation import (
 from nsl.vertical_slice import build_principal
 from nsl.write_execution import (
     TrustedCommitAwareWriteExecutor,
+    PreparedWriteCall,
     TrustedWriteExecutionCoordinator,
     WriteAttemptRecord,
     WriteCallRequest,
@@ -206,7 +207,7 @@ def _context(skill=None, *, tenant_id: str = "tenant-a") -> ExecutionContext:
     )
 
 
-def _request(context: ExecutionContext) -> WriteCallRequest:
+def _prepared(context: ExecutionContext) -> PreparedWriteCall:
     statement = context.skill.body[1]
     assert isinstance(statement, LetStatement)
     assert isinstance(statement.value, WriteExpression)
@@ -263,7 +264,11 @@ def _request(context: ExecutionContext) -> WriteCallRequest:
         approval_request_id=ApprovalRequestId("approval-request-0056"),
         invocation_id="invoke-0056",
         business_preconditions=precondition,
-    )
+    ).require_created()
+
+
+def _request(context: ExecutionContext) -> WriteCallRequest:
+    return _prepared(context).request
 
 
 class _EvidencePort:
@@ -309,7 +314,7 @@ def _execute(
             artifact=artifact,
             profile=profile,
             trust_checked_at=now,
-            request=_request(selected_context),
+            prepared=_prepared(selected_context),
             decision=WriteGuardDecision(PreWriteEligibility.ALLOWED),
             context=selected_context,
             requested_at=NOW,
@@ -419,7 +424,7 @@ def test_sig_001_invalid_production_trust_fails_before_all_side_effects(
                 artifact=artifact,
                 profile=profile,
                 trust_checked_at=now,
-                request=_request(context),
+                prepared=_prepared(context),
                 decision=WriteGuardDecision(PreWriteEligibility.ALLOWED),
                 context=context,
                 requested_at=NOW,
@@ -742,7 +747,7 @@ def test_trusted_write_coordinator_rejects_invalid_dependencies_and_context() ->
                 artifact=artifact,
                 profile=_profile(artifact),
                 trust_checked_at=NOW,
-                request=object(),  # type: ignore[arg-type]
+                prepared=_prepared(_context(artifact.skill)),
                 decision=WriteGuardDecision(PreWriteEligibility.ALLOWED),
                 context=object(),  # type: ignore[arg-type]
                 requested_at=NOW,
@@ -808,7 +813,7 @@ def test_trusted_commit_boundary_maps_unconfirmed_provider_results_to_unknown(
             artifact=artifact,
             profile=_profile(artifact),
             trust_checked_at=NOW,
-            request=request,
+            prepared=_prepared(context),
             decision=WriteGuardDecision(PreWriteEligibility.ALLOWED),
             context=context,
             requested_at=NOW,

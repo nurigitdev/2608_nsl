@@ -3,7 +3,9 @@ from __future__ import annotations
 import asyncio
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from enum import StrEnum
 from hashlib import sha256
+from threading import Lock
 from types import MappingProxyType
 from typing import Generic, Mapping, Protocol, TypeAlias, TypeVar
 
@@ -19,7 +21,11 @@ from .core import (
     ValueEnvelope,
 )
 from .data_protection import ensure_no_credential_material
-from .idempotency import IdempotencyReservation
+from .idempotency import (
+    IdempotencyConflictError,
+    IdempotencyDisposition,
+    IdempotencyReservation,
+)
 from .ir import canonical_json
 from .preflight import (
     ExecutionTrustProfile,
@@ -213,6 +219,96 @@ class WriteCallRequest:
         ensure_no_credential_material(self.trace_refs, "WriteCallRequest.trace_refs")
 
 
+@dataclass(frozen=True, slots=True, init=False, eq=False, repr=False)
+class PreparedWriteCall:
+    """One local CREATED handoff; durable reservation authority remains external."""
+
+    request: WriteCallRequest
+    _lock: object
+    _consumed: bool
+
+    def __init__(self) -> None:
+        raise TypeError("PreparedWriteCall must be obtained from the request builder")
+
+    @classmethod
+    def _from_builder(cls, request: WriteCallRequest) -> PreparedWriteCall:
+        prepared = object.__new__(cls)
+        object.__setattr__(prepared, "request", request)
+        object.__setattr__(prepared, "_lock", Lock())
+        object.__setattr__(prepared, "_consumed", False)
+        return prepared
+
+    def _consume(self) -> None:
+        with self._lock:
+            if self._consumed:
+                raise WriteExecutionError("prepared WRITE has already been consumed")
+            object.__setattr__(self, "_consumed", True)
+
+    def __copy__(self) -> PreparedWriteCall:
+        return self
+
+    def __deepcopy__(self, memo: object) -> PreparedWriteCall:
+        return self
+
+    def __reduce_ex__(self, protocol: int) -> object:
+        raise TypeError("prepared WRITE cannot be serialized")
+
+    def __repr__(self) -> str:
+        return "<PreparedWriteCall>"
+
+
+class WritePreparationKind(StrEnum):
+    CREATED = "CREATED"
+    REUSED = "REUSED"
+    PENDING = "PENDING"
+
+
+@dataclass(frozen=True, slots=True, init=False, eq=False, repr=False)
+class WriteCallPreparation:
+    """Validated branch before any new WRITE evidence or provider invocation."""
+
+    kind: WritePreparationKind
+    reservation: IdempotencyReservation
+    prepared: PreparedWriteCall | None
+
+    def __init__(self) -> None:
+        raise TypeError("WriteCallPreparation must be obtained from the request builder")
+
+    @classmethod
+    def _from_builder(
+        cls, request: WriteCallRequest, reservation: IdempotencyReservation,
+    ) -> WriteCallPreparation:
+        result = object.__new__(cls)
+        if reservation.disposition is IdempotencyDisposition.CREATED:
+            kind = WritePreparationKind.CREATED
+            prepared = PreparedWriteCall._from_builder(request)
+        else:
+            kind = (
+                WritePreparationKind.PENDING
+                if reservation.business_result_ref is None
+                else WritePreparationKind.REUSED
+            )
+            prepared = None
+        object.__setattr__(result, "kind", kind)
+        object.__setattr__(result, "reservation", reservation)
+        object.__setattr__(result, "prepared", prepared)
+        return result
+
+    def require_created(self) -> PreparedWriteCall:
+        if self.prepared is None:
+            raise WriteExecutionError("reservation does not permit a new WRITE")
+        return self.prepared
+
+    def __repr__(self) -> str:
+        return f"<WriteCallPreparation {self.kind.value}>"
+
+
+def _prepared_request(prepared: PreparedWriteCall) -> WriteCallRequest:
+    if type(prepared) is not PreparedWriteCall:
+        raise TypeError("prepared must be a PreparedWriteCall from a CREATED reservation")
+    return prepared.request
+
+
 class WriteCallRequestBuilder:
     __slots__ = ()
 
@@ -227,7 +323,7 @@ class WriteCallRequestBuilder:
         invocation_id: str,
         business_preconditions: BusinessPreconditionEvidence,
         trace_refs: tuple[str, ...] = (),
-    ) -> WriteCallRequest:
+    ) -> WriteCallPreparation:
         if not isinstance(intent, WriteIntent):
             raise TypeError("intent must be a WriteIntent")
         if not isinstance(context, ExecutionContext):
@@ -268,7 +364,7 @@ class WriteCallRequestBuilder:
             contract_evidence,
         ):
             raise WriteExecutionError("business precondition binding mismatch")
-        return WriteCallRequest(
+        request = WriteCallRequest(
             tenant_id=intent.tenant_id,
             execution_id=context.identity.execution_id,
             business_operation_id=intent.business_operation_id,
@@ -286,6 +382,9 @@ class WriteCallRequestBuilder:
             business_preconditions=business_preconditions,
             trace_refs=trace_refs,
         )
+        if reservation.disposition is IdempotencyDisposition.CONFLICT:
+            raise IdempotencyConflictError("idempotency reservation conflicts with the WRITE")
+        return WriteCallPreparation._from_builder(request, reservation)
 
     @staticmethod
     def _precondition_matches(
@@ -440,13 +539,12 @@ class WriteExecutionCoordinator(Generic[_OutcomeT]):
     async def execute(
         self,
         *,
-        request: WriteCallRequest,
+        prepared: PreparedWriteCall,
         decision: WriteGuardDecision,
         context: ExecutionContext,
         requested_at: datetime,
     ) -> _OutcomeT:
-        if not isinstance(request, WriteCallRequest):
-            raise TypeError("request must be a WriteCallRequest")
+        request = _prepared_request(prepared)
         if not isinstance(decision, WriteGuardDecision):
             raise TypeError("decision must be a WriteGuardDecision")
         if not isinstance(context, ExecutionContext):
@@ -460,6 +558,7 @@ class WriteExecutionCoordinator(Generic[_OutcomeT]):
             raise WriteExecutionError("WRITE execution business operation mismatch")
 
         record = WriteAttemptRecord.from_request(request, requested_at)
+        prepared._consume()
         receipt = await self._evidence_port.record_requested(record)
         if not isinstance(receipt, WriteRequestedReceipt):
             raise WriteEvidenceError(
@@ -508,11 +607,12 @@ class TrustedWriteExecutionCoordinator(Generic[_OutcomeT]):
         artifact: VerifiedSkillArtifact,
         profile: ExecutionTrustProfile,
         trust_checked_at: datetime,
-        request: WriteCallRequest,
+        prepared: PreparedWriteCall,
         decision: WriteGuardDecision,
         context: ExecutionContext,
         requested_at: datetime,
     ) -> _OutcomeT:
+        _prepared_request(prepared)
         if not isinstance(context, ExecutionContext):
             raise TypeError("context must be an ExecutionContext")
         evidence = self._preflight.validate(
@@ -531,7 +631,7 @@ class TrustedWriteExecutionCoordinator(Generic[_OutcomeT]):
                 "trusted Skill does not match the execution context",
             )
         return await self._delegate.execute(
-            request=request,
+            prepared=prepared,
             decision=decision,
             context=context,
             requested_at=requested_at,
@@ -956,19 +1056,20 @@ class CommitAwareWriteExecutor:
     async def execute(
         self,
         *,
-        request: WriteCallRequest,
+        prepared: PreparedWriteCall,
         decision: WriteGuardDecision,
         context: ExecutionContext,
         requested_at: datetime,
         recorded_at: datetime,
     ) -> WriteCommitDecision:
+        request = _prepared_request(prepared)
         requested_record_hash = WriteAttemptRecord.from_request(
             request,
             requested_at,
         ).record_hash
         try:
             raw_outcome = await self._invocation.execute(
-                request=request,
+                prepared=prepared,
                 decision=decision,
                 context=context,
                 requested_at=requested_at,
@@ -1032,12 +1133,13 @@ class TrustedCommitAwareWriteExecutor:
         artifact: VerifiedSkillArtifact,
         profile: ExecutionTrustProfile,
         trust_checked_at: datetime,
-        request: WriteCallRequest,
+        prepared: PreparedWriteCall,
         decision: WriteGuardDecision,
         context: ExecutionContext,
         requested_at: datetime,
         recorded_at: datetime,
     ) -> WriteCommitDecision:
+        request = _prepared_request(prepared)
         requested_record_hash = WriteAttemptRecord.from_request(
             request,
             requested_at,
@@ -1047,7 +1149,7 @@ class TrustedCommitAwareWriteExecutor:
                 artifact=artifact,
                 profile=profile,
                 trust_checked_at=trust_checked_at,
-                request=request,
+                prepared=prepared,
                 decision=decision,
                 context=context,
                 requested_at=requested_at,

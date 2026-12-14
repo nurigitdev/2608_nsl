@@ -114,12 +114,14 @@ from ..worker import (
 )
 from ..write_execution import (
     CommitAwareWriteExecutor,
+    PreparedWriteCall,
     ProviderInvocationUncertainError,
     TrustedCommitAwareWriteExecutor,
     TrustedWriteExecutionCoordinator,
     WriteAttemptRecord,
     WriteCallRequest,
     WriteCallRequestBuilder,
+    WriteCallPreparation,
     WriteCommitDecision,
     WriteCommitUnknown,
     WriteCommitted,
@@ -139,6 +141,7 @@ from ..write_execution import (
     WriteOutcomeRecord,
     WriteResultEnvelope,
     WriteRequestedReceipt,
+    WritePreparationKind,
 )
 from ..write_intent import (
     ApprovalIdentityEvidence,
@@ -251,6 +254,9 @@ __all__ = [
     "WriteAttemptRecord",
     "WriteCallRequest",
     "WriteCallRequestBuilder",
+    "WriteCallPreparation",
+    "WritePreparationKind",
+    "PreparedWriteCall",
     "WriteCommitDecision",
     "WriteCommitUnknown",
     "WriteCommitted",

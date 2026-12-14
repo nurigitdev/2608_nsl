@@ -104,6 +104,9 @@ ALLOWED_EXTERNAL_MODULES = {
     "typing",
     "zipfile",
 }
+# PYH-S02: only a local, synchronous flag transition uses this stdlib lock;
+# no thread creation, background work or I/O is introduced or globally allowed.
+REVIEWED_MODULE_IMPORTS = {"write_execution.py": {"threading"}}
 AST_NODE_NAMES = {
     "AstApprove",
     "AstBinary",
@@ -647,6 +650,9 @@ def test_sec_003_arbitrary_module_import_is_forbidden() -> None:
             module
             for module in absolute_imports(path)
             if module.split(".", 1)[0] not in ALLOWED_EXTERNAL_MODULES
+            and module not in REVIEWED_MODULE_IMPORTS.get(
+                path.relative_to(NSL).as_posix(), set()
+            )
         )
         calls = direct_function_calls(path)
         if "__import__" in calls:

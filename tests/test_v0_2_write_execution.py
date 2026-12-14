@@ -48,6 +48,7 @@ from nsl.validation import (
 from nsl.vertical_slice import build_principal, build_tool_catalog
 from nsl.write_execution import (
     CommitAwareWriteExecutor,
+    PreparedWriteCall,
     ProviderInvocationUncertainError,
     WriteAttemptRecord,
     WriteCallRequest,
@@ -278,7 +279,35 @@ def _request(
             precondition or _precondition(selected_intent, selected_contract)
         ),
         trace_refs=trace_refs,
+    ).require_created().request
+
+
+def _prepared_for(request: WriteCallRequest) -> PreparedWriteCall:
+    """Rebuild a valid fixture through the public builder, never mint a token directly."""
+    intent = replace(
+        _intent(tenant_id=request.tenant_id,
+                business_operation_id=request.business_operation_id,
+                node_id=request.node_id, tool_id=request.tool_id),
+        tool_ref=request.tool_ref, approval_id=request.approval_id,
+        canonical_arguments=request.arguments, payload_hash=request.payload_hash,
+        write_intent_hash=request.write_intent_hash,
     )
+    contract = replace(_contract_evidence(), tool_id=request.tool_id,
+                       contract_hash=request.contract_hash)
+    prepared = WriteCallRequestBuilder().build(
+        intent=intent,
+        context=_context(tenant_id=request.tenant_id,
+                         business_operation_id=request.business_operation_id,
+                         execution_id=request.execution_id),
+        contract_evidence=contract,
+        reservation=_reservation(intent, contract, idempotency_key=request.idempotency_key),
+        approval_request_id=request.approval_request_id,
+        invocation_id=request.invocation_id,
+        business_preconditions=request.business_preconditions,
+        trace_refs=request.trace_refs,
+    ).require_created()
+    assert prepared.request == request
+    return prepared
 
 
 class _EvidencePort:
@@ -341,7 +370,7 @@ def _execute(
 ):
     return asyncio.run(
         coordinator.execute(
-            request=request or _request(context=context),
+            prepared=_prepared_for(request or _request(context=context)),
             decision=decision or WriteGuardDecision(PreWriteEligibility.ALLOWED),
             context=context or _context(),
             requested_at=requested_at,
@@ -448,19 +477,25 @@ def test_non_allowed_guard_prevents_persistence_and_provider_call(eligibility) -
     assert events == []
 
 
-def test_acknowledgement_loss_retry_reuses_critical_request_identity() -> None:
+def test_consumed_preparation_cannot_repeat_the_same_write() -> None:
     events: list[str] = []
     evidence_port = _EvidencePort(events)
     request = _request()
+    prepared = _prepared_for(request)
     coordinator = WriteExecutionCoordinator(_WritePort(events), evidence_port)
 
-    _execute(coordinator, request=request)
-    _execute(coordinator, request=request)
+    arguments = dict(
+        prepared=prepared, context=_context(), requested_at=NOW,
+        decision=WriteGuardDecision(PreWriteEligibility.ALLOWED),
+    )
+    asyncio.run(coordinator.execute(**arguments))
+    with pytest.raises(WriteExecutionError, match="already been consumed"):
+        asyncio.run(coordinator.execute(**arguments))
 
-    assert len(evidence_port.records) == 2
-    assert evidence_port.records[0] == evidence_port.records[1]
+    assert events == ["WRITE_REQUESTED", "PROVIDER_WRITE"]
+    assert len(evidence_port.records) == 1
     assert evidence_port.records[0].record_hash == (
-        evidence_port.records[1].record_hash
+        WriteAttemptRecord.from_request(request, NOW).record_hash
     )
 
 
@@ -669,12 +704,12 @@ def test_builder_and_coordinator_reject_wrong_types() -> None:
 
     coordinator = WriteExecutionCoordinator(_WritePort([]), _EvidencePort([]))
     execute_values = {
-        "request": _request(),
+        "prepared": _prepared_for(_request()),
         "decision": WriteGuardDecision(PreWriteEligibility.ALLOWED),
         "context": _context(),
         "requested_at": NOW,
     }
-    for field in ("request", "decision", "context"):
+    for field in ("prepared", "decision", "context"):
         malformed = dict(execute_values)
         malformed[field] = object()
         with pytest.raises(TypeError, match=field):
@@ -794,7 +829,7 @@ def _commit_aware_execute(
     )
     decision = asyncio.run(
         executor.execute(
-            request=request,
+            prepared=_prepared_for(request),
             decision=WriteGuardDecision(PreWriteEligibility.ALLOWED),
             context=context,
             requested_at=NOW,
@@ -820,7 +855,7 @@ def test_wrt_007_cmt_001_committed_result_preserves_commit_state() -> None:
 
     decision = asyncio.run(
         executor.execute(
-            request=request,
+            prepared=_prepared_for(request),
             decision=WriteGuardDecision(PreWriteEligibility.ALLOWED),
             context=context,
             requested_at=NOW,
@@ -855,7 +890,7 @@ def test_wrt_007_cmt_001_confirmed_rejection_is_not_committed() -> None:
 
     decision = asyncio.run(
         executor.execute(
-            request=request,
+            prepared=_prepared_for(request),
             decision=WriteGuardDecision(PreWriteEligibility.ALLOWED),
             context=context,
             requested_at=NOW,
@@ -885,7 +920,7 @@ def test_cmt_002_003_unknown_is_not_failure_and_requires_reconciliation() -> Non
 
     decision = asyncio.run(
         executor.execute(
-            request=request,
+            prepared=_prepared_for(request),
             decision=WriteGuardDecision(PreWriteEligibility.ALLOWED),
             context=context,
             requested_at=NOW,
@@ -948,7 +983,7 @@ def test_pre_provider_persistence_failure_is_not_commit_unknown() -> None:
     with pytest.raises(OSError, match="durable storage unavailable"):
         asyncio.run(
             executor.execute(
-                request=request,
+                prepared=_prepared_for(request),
                 decision=WriteGuardDecision(PreWriteEligibility.ALLOWED),
                 context=context,
                 requested_at=NOW,
@@ -986,7 +1021,7 @@ def test_cmt_004_unknown_commit_preserves_key_and_blocks_new_key_retry() -> None
 
     decision = asyncio.run(
         executor.execute(
-            request=request,
+            prepared=_prepared_for(request),
             decision=WriteGuardDecision(PreWriteEligibility.ALLOWED),
             context=context,
             requested_at=NOW,
@@ -1024,7 +1059,7 @@ def test_outcome_persistence_failure_prevents_journal_mutation(mode, error) -> N
     with pytest.raises(error):
         asyncio.run(
             executor.execute(
-                request=request,
+                prepared=_prepared_for(request),
                 decision=WriteGuardDecision(PreWriteEligibility.ALLOWED),
                 context=context,
                 requested_at=NOW,

@@ -1,8 +1,8 @@
 # Python NSL 개선 구현 계획 v1.0
 
 작성일: 2026-12-14. 계획 ID: PYH-PLAN-01.
-상태: **PYH-S01 COMPLETE / PYH-S02~S19 PROPOSED·미착수**.
-S01은 baseline 검증·계약 검토만 수행했으며 Python 동작은 아직 변경하지 않았다.
+상태: **PYH-S01 COMPLETE / PYH-S02 LOCAL_VERIFIED·CI_PENDING / PYH-S03~S19 PROPOSED**.
+S02는 승인된 A안의 Python 예약 분기·실행 API를 구현했다. 후속 Slice는 미착수다.
 기준 소스: `3100ccf58ff70658e3bc08f4670af2f9895ad8ae`.
 
 ## 1. 목적과 이번 산출물
@@ -267,4 +267,8 @@ Platform 배포 완료, Python 운영 경로 제거를 뜻하지 않는다.
 **PYH-S01은 완료**했으며 근거는
 [S01 baseline·계약 기록](python_hardening_s01_baseline.md)과
 [기계 판독 기록](python_hardening_s01_baseline.json)에 있다.
-다음 구현 대상은 **PYH-S02 하나**다. S02~S19 동작 변경은 아직 수행하지 않았다.
+**PYH-S02**의 로컬 구현·검증 기록은
+[예약 분기·API 이전 기록](python_hardening_s02_write_preparation.md)에 있다.
+S03~S19 동작 변경은 아직 수행하지 않았다.
+S02의 수정 전 재현과 승인된 공개 API 범위는
+[D02 결정안](python_hardening_s02_api_proposal.md)에 있다.

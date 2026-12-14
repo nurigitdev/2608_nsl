@@ -348,7 +348,7 @@ async def _run_project_e2e():
         ),
         now=NOW,
     )
-    call_request = WriteCallRequestBuilder().build(
+    preparation = WriteCallRequestBuilder().build(
         intent=intent,
         context=context,
         contract_evidence=contract_evidence,
@@ -357,7 +357,8 @@ async def _run_project_e2e():
         invocation_id="write-invocation-0065",
         business_preconditions=precondition,
         trace_refs=("trace-project:0065",),
-    )
+    ).require_created()
+    call_request = preparation.request
 
     write_events: list[str] = []
     write_evidence = _WriteEvidencePort(write_events, "0065")
@@ -373,7 +374,7 @@ async def _run_project_e2e():
         artifact=artifact,
         profile=profile,
         trust_checked_at=NOW,
-        request=call_request,
+        prepared=preparation,
         decision=decision,
         context=context,
         requested_at=NOW,
