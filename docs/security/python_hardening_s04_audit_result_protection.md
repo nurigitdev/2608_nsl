@@ -1,8 +1,10 @@
 # PYH-S04 — Audit metadata와 공개 Result 보호
 
 작성일: 2026-12-15. 검증 ID: TEST-PYH-04.
-상태: **LOCAL_VERIFIED / CI_PENDING**.
+상태: **COMPLETE — 로컬·Linux/Windows CI 검증 완료**.
 기준 parent: `6250db5449a60ad9bdfe03087c4bbe4e5a16b420`.
+검증된 구현: `70b3e5455f07c928c2ad7f979c57f2ce337fe4dc`.
+최종 근거: [기계 판독 검증 기록](python_hardening_s04_verification.json).
 [개선 계획](python_hardening_implementation_plan_v1_0.md)의 P11만 수행한다.
 PYH-S05 이후·version/dependency·운영 접속/배포는 포함하지 않는다.
 
@@ -128,9 +130,36 @@ NSL-AUD-012/013, NSL-TST-019에 TEST-PYH-04와 실제 selector를 연결했다.
 로컬 측정은 statement **99.29%** (11,048/11,127), branch **98.12%**
 (3,660/3,730)다. architecture·performance·traceability/readiness·v0.1/v0.2
 certification을 통과했다. 승인한 로컬 실행은 세 번째이며 raw 로그 3개는 모두
-보존한다. Linux/Windows CI 결과는 정확한 구현 commit에서 확인한다.
+보존한다. source/test 변경에 따른 미해결 실패는 없다.
 
-## 5. 보존과 다음 범위
+## 5. Linux·Windows CI와 아티팩트
+
+[CI run 49528833963](https://github.com/nurigitdev/2608_nsl/actions/runs/49528833963)의
+head는 위 구현 commit과 같다. 두 host의 품질 게이트와 Windows wheel
+build/install 검증이 모두 성공했다. 각 환경에서 **3,303 passed / 0 failed**다.
+
+| 환경 | CPython | Statement | Branch |
+| --- | --- | --- | --- |
+| 로컬 Linux | 3.12.3 | 99.29% | 98.12% |
+| Linux CI | 3.12.16 | 99.28% | 98.10% |
+| Windows CI | 3.12.10 | 99.30% | 98.15% |
+
+- 검증 artifact ID: `16872387683`.
+- 원본 다운로드 ZIP SHA-256:
+  `1144857fb661a3e332aed32378cde9ee9b097c75ca1f2f57dab2ca3637854c2c`.
+  GitHub advertised digest와 같고 별도 추출 파일도 ZIP 내부 바이트와 일치한다.
+- CI wheel `nex_skill_language-0.2.1-py3-none-any.whl` SHA-256:
+  `ef363fcf3487b832474e85a50cbcde59772669e95657a04f8f2fc2ca1f6bd69d`.
+  65개 nsl 파일을 해당 commit의 Git blob 또는 기존 Windows LF→CRLF checkout
+  projection과 대조했다. 원본 artifact는 변경하지 않았으며 Git blob과의 raw
+  byte 동일성을 주장하지 않는다. 기존 S01~S03과 같은 빌드 표현이다.
+
+`reports/pyh-s04/`의 원본 로그·관측·artifact와 로컬 보고서 SHA-256, 정확한
+job/step 결과와 소스·시험·검증 입력은 위 기계 판독 기록에 연결했다.
+CI wheel은 qualification 산출물이며 새 maintenance release·Platform 설치·
+기존 admission 교체를 뜻하지 않는다.
+
+## 6. 보존과 다음 범위
 
 원본 3100ccf의 깨끗한 checkout에서 기존 parity lock 검사는 PASS이며 16개 gate
 동결 근거를 확인했다. 새 native 실행/coverage 수집이나 원격 Rust artifact
