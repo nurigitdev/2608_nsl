@@ -25,7 +25,7 @@ from nsl._version import __version__
 
 DISTRIBUTION_NAME = "nex-skill-language"
 NORMALIZED_NAME = "nex_skill_language"
-EXPECTED_DEPENDENCY = "cryptography>=46.0.7,<47.0.0"
+EXPECTED_DEPENDENCIES = ("cryptography>=46.0.7,<47.0.0", "PyNaCl==1.6.2")
 EXPECTED_PYTHON = ">=3.12"
 EXPECTED_TAG = "py3-none-any"
 REPRODUCIBLE_BUILD_EPOCH = "315532800"
@@ -207,7 +207,7 @@ def _validate_metadata(metadata, expected_version: str) -> None:
         raise WheelReleaseError("wheel Python requirement must be >=3.12")
     dependencies = metadata.get_all("Requires-Dist", [])
     normalized = {_normalize_requirement(item) for item in dependencies}
-    if normalized != {_normalize_requirement(EXPECTED_DEPENDENCY)}:
+    if normalized != {_normalize_requirement(item) for item in EXPECTED_DEPENDENCIES}:
         raise WheelReleaseError("wheel runtime dependency set is not the approved release set")
 
 

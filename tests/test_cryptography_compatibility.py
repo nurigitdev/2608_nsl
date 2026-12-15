@@ -21,9 +21,11 @@ def test_slice_0071_dependency_contract_matches_nex_platform_baseline() -> None:
         encoding="utf-8"
     ).splitlines()
 
-    assert project["project"]["dependencies"] == [APPROVED_RUNTIME_DEPENDENCY]
+    assert project["project"]["dependencies"] == [APPROVED_RUNTIME_DEPENDENCY, "PyNaCl==1.6.2"]
     assert f"cryptography=={NEX_PLATFORM_CRYPTOGRAPHY_VERSION}" in development_requirements
     assert version("cryptography") == NEX_PLATFORM_CRYPTOGRAPHY_VERSION
+    assert "PyNaCl==1.6.2" in development_requirements
+    assert version("PyNaCl") == "1.6.2"
 
 
 def test_slice_0071_ed25519_round_trip_on_nex_platform_baseline() -> None:

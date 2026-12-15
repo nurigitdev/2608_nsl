@@ -1,6 +1,7 @@
 pytest==8.3.5
 pytest-cov==6.0.0
 cryptography==46.0.7
+PyNaCl==1.6.2
 build==1.2.2.post1
 setuptools==75.8.2
 wheel==0.45.1

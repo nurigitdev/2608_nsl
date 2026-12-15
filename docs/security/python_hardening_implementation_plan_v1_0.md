@@ -1,8 +1,8 @@
 # Python NSL 개선 구현 계획 v1.0
 
 작성일: 2026-12-14. 계획 ID: PYH-PLAN-01.
-상태: **PYH-S01~S04 COMPLETE / PYH-S05~S19 PROPOSED**.
-S04는 사용자 승인에 따라 Audit metadata·공통 Result 공개 검사를 구현했다.
+상태: **PYH-S01~S04 COMPLETE / PYH-S05 LOCAL_VERIFIED·CI_PENDING / PYH-S06~S19 PROPOSED**.
+S05는 승인된 PyNaCl 1.6.2·prime-order 검증을 구현하고 로컬 게이트를 완료했다.
 기준 소스: `3100ccf58ff70658e3bc08f4670af2f9895ad8ae`.
 
 ## 1. 목적과 이번 산출물
@@ -269,7 +269,7 @@ Platform 배포 완료, Python 운영 경로 제거를 뜻하지 않는다.
 [기계 판독 기록](python_hardening_s01_baseline.json)에 있다.
 **PYH-S02**의 로컬·Linux/Windows CI 완료 기록은
 [예약 분기·API 이전 기록](python_hardening_s02_write_preparation.md)에 있다.
-S05~S19 동작 변경은 아직 수행하지 않았다. S04의 수정 전 관측과 사용자 승인
+S06~S19 동작 변경은 아직 수행하지 않았다. S04의 수정 전 관측과 사용자 승인
 결정은 [보호 경계 결정안](python_hardening_s04_boundary_proposal.md)에 있다.
 S02의 수정 전 재현과 승인된 공개 API 범위는
 [D02 결정안](python_hardening_s02_api_proposal.md)에 있다.
@@ -280,4 +280,7 @@ CI와 Oracle 차등 근거는 [READ 기록 개선](python_hardening_s03_read_rec
 **PYH-S04도 완료**했으며 로컬·Linux/Windows CI와 Oracle 차등 근거는
 [Audit·Result 보호 기록](python_hardening_s04_audit_result_protection.md)과
 [기계 판독 기록](python_hardening_s04_verification.json)에 있다.
-다음 Slice는 PYH-S05이며 아직 착수하지 않았다.
+PYH-S05의 D04-A는 사용자 승인 후 구현했다. 수정 전 재현·선택한 의존성·정책은
+[strict Ed25519 결정안](python_hardening_s05_strict_ed25519_proposal.md)에 있다.
+로컬 검증 근거는 [strict Ed25519 기록](python_hardening_s05_strict_ed25519.md)에 있다.
+다음 Slice는 PYH-S06이며 아직 착수하지 않았다.

@@ -106,7 +106,11 @@ ALLOWED_EXTERNAL_MODULES = {
 }
 # PYH-S02: only a local, synchronous flag transition uses this stdlib lock;
 # no thread creation, background work or I/O is introduced or globally allowed.
-REVIEWED_MODULE_IMPORTS = {"write_execution.py": {"threading"}}
+REVIEWED_MODULE_IMPORTS = {
+    "write_execution.py": {"threading"},
+    # PYH-S05: only the reviewed Ed25519 adapter may import the native verifier.
+    "adapters/ed25519.py": {"nacl.bindings", "nacl.signing"},
+}
 AST_NODE_NAMES = {
     "AstApprove",
     "AstBinary",
@@ -360,7 +364,7 @@ def test_arc_007_nsl_is_an_independent_python_package() -> None:
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     assert project["project"]["requires-python"] == ">=3.12"
     assert project["project"].get("dependencies", []) == [
-        "cryptography>=46.0.7,<47.0.0"
+        "cryptography>=46.0.7,<47.0.0", "PyNaCl==1.6.2"
     ]
     assert not violations, f"NSL depends on NeX-AE or web frameworks: {violations}"
 
@@ -679,7 +683,11 @@ def test_sec_011_cryptography_is_isolated_to_ed25519_adapter() -> None:
     dependencies = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))[
         "project"
     ]["dependencies"]
-    assert dependencies == ["cryptography>=46.0.7,<47.0.0"]
+    assert dependencies == ["cryptography>=46.0.7,<47.0.0", "PyNaCl==1.6.2"]
+    assert not {
+        str(path.relative_to(NSL)) for path in NSL.rglob("*.py")
+        if path != adapter and any(m.split(".", 1)[0] == "nacl" for m in absolute_imports(path))
+    }
 
 
 def test_sec_004_runtime_has_no_arbitrary_filesystem_access() -> None:

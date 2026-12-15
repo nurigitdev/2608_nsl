@@ -35,6 +35,7 @@ def _wheel(
     *,
     metadata_version: str = RELEASE_VERSION,
     dependency: str = "cryptography<47.0.0,>=46.0.7",
+    pynacl_dependency: str | None = "PyNaCl==1.6.2",
     extra: tuple[tuple[str, bytes], ...] = (),
     omit: str | None = None,
     tamper_record_for: str | None = None,
@@ -44,7 +45,9 @@ def _wheel(
         "Name: nex-skill-language\n"
         f"Version: {metadata_version}\n"
         "Requires-Python: >=3.12\n"
-        f"Requires-Dist: {dependency}\n\n"
+        f"Requires-Dist: {dependency}\n"
+        + (f"Requires-Dist: {pynacl_dependency}\n" if pynacl_dependency else "")
+        + "\n"
     ).encode("utf-8")
     contents = {
         "nsl/__init__.py": b"",
@@ -114,7 +117,7 @@ def test_valid_release_wheel_has_approved_identity_and_integrity(tmp_path: Path)
     assert inspection.python_requirement == ">=3.12"
     assert inspection.tags == ("py3-none-any",)
     assert inspection.console_scripts == ("nsl=nsl.cli:main",)
-    assert inspection.runtime_dependencies == ("cryptography<47.0.0,>=46.0.7",)
+    assert inspection.runtime_dependencies == ("cryptography<47.0.0,>=46.0.7", "PyNaCl==1.6.2")
     assert len(inspection.sha256) == 64
 
 

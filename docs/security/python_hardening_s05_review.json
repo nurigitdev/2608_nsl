@@ -1,0 +1,237 @@
+{
+  "approval": {
+    "historical_review_values_preserved": true,
+    "id": "D04-A-PYH-S05",
+    "source": "explicit user selected PyNaCl addition and prime-order verification"
+  },
+  "baseline": {
+    "dependency_changes": false,
+    "maintenance_parent": "2a1f4260453509d316b0bc5d2d6b9c2695f4048e",
+    "observations": 125,
+    "oracle": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+    "oracle_and_prechange_equal_original": true,
+    "sha256": "bc9f0a51a5d395d342e08704a2d6bee86b8caab6e5dc001ba3633af8d90699ba",
+    "source_changes": false,
+    "weak_key_cases": [
+      {
+        "message_hex": "",
+        "name": "approved-weak-identity-0",
+        "oracle": [
+          "ok",
+          true
+        ]
+      },
+      {
+        "message_hex": "4e53502d5349474e41545552452d5631007b22616c676f726974686d223a2245643235353139222c226b65795f6964223a227075626c69736865722e70726f64756374696f6e2d31222c227061636b6167655f736861323536223a227368613235363a30303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030227d",
+        "name": "approved-weak-identity-1",
+        "oracle": [
+          "ok",
+          true
+        ]
+      },
+      {
+        "message_hex": "4e53502d5349474e41545552452d5631007b22616c676f726974686d223a2245643235353139222c226b65795f6964223a227075626c69736865722e70726f64756374696f6e2d31222c227061636b6167655f736861323536223a227368613235363a30303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030227d6368616e676564",
+        "name": "approved-weak-identity-2",
+        "oracle": [
+          "ok",
+          true
+        ]
+      }
+    ]
+  },
+  "candidate": {
+    "additional_policy": "prime-order subgroup rejection is an explicit proposed maintenance rule, not an assumed equality with frozen Dalek strict",
+    "advisory_lookup": {
+      "ecosystem": "PyPI",
+      "package": "PyNaCl",
+      "returned_ids": [],
+      "scope": "package/version query only; not a native dependency security certification",
+      "version": "1.6.2"
+    },
+    "artifacts": [
+      {
+        "metadata_sha256": "143914f93191bef3bff7ba953dea6a38fb05f7f9e38e2a2e6ae31bd14ba81709",
+        "name": "pynacl-1.6.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "pypi_digest_verified": true,
+        "sha256": "22de65bb9010a725b0dac248f353bb072969c94fa8d6b1f34b87d7953cf7bbe4",
+        "size_bytes": 1399174
+      },
+      {
+        "metadata_sha256": "143914f93191bef3bff7ba953dea6a38fb05f7f9e38e2a2e6ae31bd14ba81709",
+        "name": "pynacl-1.6.2-cp38-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+        "pypi_digest_verified": true,
+        "sha256": "8a66d6fb6ae7661c58995f9c6435bda2b1e68b54b598a6a10247bfcdadac996c",
+        "size_bytes": 1437614
+      },
+      {
+        "metadata_sha256": "143914f93191bef3bff7ba953dea6a38fb05f7f9e38e2a2e6ae31bd14ba81709",
+        "name": "pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl",
+        "pypi_digest_verified": true,
+        "sha256": "c8a231e36ec2cab018c4ad4358c386e36eede0319a0c41fed24f840b1dac59f6",
+        "size_bytes": 1402859
+      },
+      {
+        "metadata_sha256": "e4761a7bcc1975a303c4e4487100cd912386eb2e65e3e5a88e283645dce767d9",
+        "name": "pynacl-1.6.2-cp38-abi3-win_amd64.whl",
+        "pypi_digest_verified": true,
+        "sha256": "62985f233210dee6548c223301b6c25440852e13d59a8b81490203c3227c5ba0",
+        "size_bytes": 239754
+      },
+      {
+        "name": "pynacl-1.6.2.tar.gz",
+        "pypi_digest_verified": true,
+        "selected_source_files_sha256": {
+          "pynacl-1.6.2/src/libsodium/ChangeLog": "8c4b5642dcd4f61c665dbf6a37e4658487238cc23ca3659eae578aa638049e55",
+          "pynacl-1.6.2/src/libsodium/configure.ac": "38e2c329b36150cecd7e3a3521720224e62d04cd9993445b48b7fc8831bd98ff",
+          "pynacl-1.6.2/src/libsodium/src/libsodium/crypto_core/ed25519/core_ed25519.c": "799dfef3e6ba0a63f36438dedede34a162594aa6ddd616543698a6a3d2fcfed8",
+          "pynacl-1.6.2/src/libsodium/src/libsodium/crypto_core/ed25519/ref10/ed25519_ref10.c": "4622ef47f5d58390382e97d23e57a75c4e7edb8d4a7912aff788c009bd256395",
+          "pynacl-1.6.2/src/nacl/bindings/crypto_core.py": "9301f155177261208b46d9287b50ddf3bbc53b0e62ceaf16ba6c339691b06b91",
+          "pynacl-1.6.2/src/nacl/signing.py": "d96e50f4d33cd7bd00aefbf5fbd066a3e6591cec5a15275bb3351f1cd188f61d"
+        },
+        "sha256": "018494d6d696ae03c7e656e5e74cdfd8ea1326962cc401bcf018f1ed8436811c",
+        "size_bytes": 3511692
+      }
+    ],
+    "constructor_policy": "proposed preservation of existing raw 32-byte registry admission; validity enforced during verify",
+    "name": "PyNaCl",
+    "native_execution": "NOT_RUN",
+    "role": "proposed mandatory verification backend; existing cryptography signer retained",
+    "selected_release_metadata": {
+      "artifacts": [
+        {
+          "digests": {
+            "blake2b_256": "7f81d60984052df5c97b1d24365bc1e30024379b42c4edcd79d2436b1b9806f2",
+            "md5": "94382b8b26de8a2e4b638f08760e3987",
+            "sha256": "22de65bb9010a725b0dac248f353bb072969c94fa8d6b1f34b87d7953cf7bbe4"
+          },
+          "filename": "pynacl-1.6.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/7f/81/d60984052df5c97b1d24365bc1e30024379b42c4edcd79d2436b1b9806f2/pynacl-1.6.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "yanked": false
+        },
+        {
+          "digests": {
+            "blake2b_256": "3ed0f301f83ac8dbe53442c5a43f6a39016f94f754d7a9815a875b65e218a307",
+            "md5": "f916b347b81520cba6964210304bd158",
+            "sha256": "8a66d6fb6ae7661c58995f9c6435bda2b1e68b54b598a6a10247bfcdadac996c"
+          },
+          "filename": "pynacl-1.6.2-cp38-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/3e/d0/f301f83ac8dbe53442c5a43f6a39016f94f754d7a9815a875b65e218a307/pynacl-1.6.2-cp38-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+          "yanked": false
+        },
+        {
+          "digests": {
+            "blake2b_256": "c9a8b917096b1accc9acd878819a49d3d84875731a41eb665f6ebc826b1af99e",
+            "md5": "42bf80030877ce488fb2af574a121762",
+            "sha256": "c8a231e36ec2cab018c4ad4358c386e36eede0319a0c41fed24f840b1dac59f6"
+          },
+          "filename": "pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl",
+          "url": "https://files.pythonhosted.org/packages/c9/a8/b917096b1accc9acd878819a49d3d84875731a41eb665f6ebc826b1af99e/pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl",
+          "yanked": false
+        },
+        {
+          "digests": {
+            "blake2b_256": "41ad334600e8cacc7d86587fe5f565480fde569dfb487389c8e1be56ac21d8ac",
+            "md5": "e55d38a924ddcd2867bb19314cfde769",
+            "sha256": "62985f233210dee6548c223301b6c25440852e13d59a8b81490203c3227c5ba0"
+          },
+          "filename": "pynacl-1.6.2-cp38-abi3-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/41/ad/334600e8cacc7d86587fe5f565480fde569dfb487389c8e1be56ac21d8ac/pynacl-1.6.2-cp38-abi3-win_amd64.whl",
+          "yanked": false
+        },
+        {
+          "digests": {
+            "blake2b_256": "d99a4019b524b03a13438637b11538c82781a5eda427394380381af8f04f467a",
+            "md5": "4443a25f6c2f27fa47962a75b1ecb968",
+            "sha256": "018494d6d696ae03c7e656e5e74cdfd8ea1326962cc401bcf018f1ed8436811c"
+          },
+          "filename": "pynacl-1.6.2.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/d9/9a/4019b524b03a13438637b11538c82781a5eda427394380381af8f04f467a/pynacl-1.6.2.tar.gz",
+          "yanked": false
+        }
+      ],
+      "license": "Apache-2.0",
+      "name": "PyNaCl",
+      "requires_dist": [
+        "cffi>=1.4.1; platform_python_implementation != \"PyPy\" and python_version < \"3.9\"",
+        "cffi>=2.0.0; platform_python_implementation != \"PyPy\" and python_version >= \"3.9\"",
+        "pytest>=7.4.0; extra == \"tests\"",
+        "pytest-cov>=2.10.1; extra == \"tests\"",
+        "pytest-xdist>=3.5.0; extra == \"tests\"",
+        "hypothesis>=3.27.0; extra == \"tests\"",
+        "sphinx<7; extra == \"docs\"",
+        "sphinx_rtd_theme; extra == \"docs\""
+      ],
+      "requires_python": ">=3.8",
+      "version": "1.6.2"
+    },
+    "source_and_artifact_review": "PRELIMINARY_ONLY",
+    "validation": "native canonical non-small-order prime-subgroup checks for A and R, then VerifyKey.verify; no permissive fallback",
+    "version": "1.6.2"
+  },
+  "environment": {
+    "cffi": "2.1.1",
+    "cryptography": "46.0.7",
+    "openssl": "OpenSSL 3.5.6 7 Apr 2026",
+    "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+    "pycparser": "3.12",
+    "pynacl_installed": false,
+    "python": "3.12.3 (main, Sep 23 2026, 12:10:39) [GCC 9.4.0]"
+  },
+  "local_evidence_sha256": {
+    "baseline-comparison.json": "b514eccd4ab6122da237d49ffa966b0df55280ec3f23734b551e283825796d45",
+    "candidate-artifact-review.json": "ce24c445e499b1bbc68d346f1b83b129303dce2f7ab720756ac4a7c714727bd4",
+    "candidate-release-metadata.json": "b197d4fc490e8d30c3ed0eb0b69ed61925f2955b39ee85f3b110ef9a5ba87929",
+    "oracle-ed25519.tsv": "bc9f0a51a5d395d342e08704a2d6bee86b8caab6e5dc001ba3633af8d90699ba",
+    "prechange-ed25519.tsv": "bc9f0a51a5d395d342e08704a2d6bee86b8caab6e5dc001ba3633af8d90699ba",
+    "pynacl-1.6.2-osv.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "pynacl-1.6.2-pypi.json": "a0f8d5d1795869eaf0dfad7e00896b9902dd691cb0b64b792aaeae14649934c0"
+  },
+  "preserved": {
+    "all_65_nsl_file_hashes_equal_s04": true,
+    "operating_hold_decision": {
+      "path": "dist/r14-s02-platform/docs/slices/r15_development_isolated_acceptance_and_operating_hold.json",
+      "sha256": "9107cb1461a2cef370e64f078e01df526f86db187cc06fd8d00100b2af42af61"
+    },
+    "operating_status": {
+      "r15_s02": "INCOMPLETE",
+      "r15_s03": "OPERATING_ACCEPTANCE_DEFERRED",
+      "r15_s04": "NOT_READY"
+    },
+    "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+    "oracle_lock_sha256": "0fa65de90dd3fb1742e51754615cd14bfab371128e92338d985191648d1d37ce",
+    "rust_parity_lock_sha256": "0b75d92fce9abbc420eaaaf560e729fc314713708bf6d890c33a523b4fb16074",
+    "s04_verification_inputs_equal": true
+  },
+  "primary_sources": [
+    "https://cryptography.io/en/46.0.7/hazmat/primitives/asymmetric/ed25519/",
+    "https://doc.libsodium.org/advanced/point-arithmetic",
+    "https://pynacl.readthedocs.io/en/latest/changelog/",
+    "https://pypi.org/project/PyNaCl/1.6.2/",
+    "https://github.com/pyca/pynacl/blob/1.6.2/src/nacl/bindings/crypto_core.py",
+    "https://github.com/pyca/pynacl/blob/1.6.2/src/nacl/signing.py",
+    "https://docs.rs/ed25519-dalek/3.0.0/src/ed25519_dalek/verifying.rs.html"
+  ],
+  "record_type": "PRESERVED_REVIEW_AT_SOURCE_PARENT",
+  "recorded_on": "2026-12-15",
+  "schema_version": "1.0",
+  "scope": {
+    "configuration_changed": false,
+    "following_slice_started": false,
+    "operating_access": false,
+    "project_dependency_changes": false,
+    "protected_references_resolved": false,
+    "requirements_changes": false,
+    "source_changes": false
+  },
+  "slice": "PYH-S05",
+  "source_parent": "2a1f4260453509d316b0bc5d2d6b9c2695f4048e",
+  "status": "APPROVED_PREIMPLEMENTATION_BASELINE",
+  "verification": {
+    "candidate_runtime_qualification": "PENDING_APPROVAL",
+    "coverage": "NOT_MEASURED_FOR_S05",
+    "linux_ci": "NOT_RUN_FOR_S05",
+    "quality_invocations": 0,
+    "windows_ci": "NOT_RUN_FOR_S05"
+  },
+  "verification_id": "TEST-PYH-05"
+}

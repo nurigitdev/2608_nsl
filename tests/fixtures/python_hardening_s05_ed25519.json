@@ -1,0 +1,17 @@
+{
+  "base_point_hex": "5866666666666666666666666666666666666666666666666666666666666666",
+  "derivation": "public native libsodium add/scalar APIs, known scalars a=r=1; no production curve arithmetic",
+  "mixed_order_point_hex": "9599999999999999999999999999999999999999999999999999999999999999",
+  "mixed_order_signature": {
+    "approved_maintenance_accepts": false,
+    "current_openssl_accepts": true,
+    "message_hex": "5059482d5330352073796e746865746963206d697865642d6f726465722041202f30",
+    "public_key_hex": "9599999999999999999999999999999999999999999999999999999999999999",
+    "raw_pynacl_accepts": true,
+    "signature_hex": "58666666666666666666666666666666666666666666666666666666666666661f3b36baa39d2688dfef81d3639c35320411d68a2873667d9ba3eb4aab6b0e02"
+  },
+  "order_two_point_hex": "ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+  "schema_version": "1.0",
+  "slice": "PYH-S05",
+  "synthetic": true
+}

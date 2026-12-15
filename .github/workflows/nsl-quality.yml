@@ -55,6 +55,10 @@ jobs:
         shell: pwsh
         run: .\.venv\Scripts\python.exe tools\run_quality.py
 
+      - name: Record strict Ed25519 backend evidence
+        shell: pwsh
+        run: .\.venv\Scripts\python.exe -c "import json; from pathlib import Path; r=json.loads(Path('test/crypto_backend_qualification.json').read_text()); assert r['status']=='PASS'; print('PYH_S05_BACKEND_EVIDENCE='+json.dumps(r, sort_keys=True))"
+
       - name: Build and verify NSL v0.2 wheel
         id: wheel
         shell: pwsh
@@ -106,6 +110,7 @@ jobs:
           name: nsl-v0.2-release-evidence-${{ github.sha }}
           path: |
             test/coverage.json
+            test/crypto_backend_qualification.json
             test/coverage.xml
             test/architecture_certification.json
             test/performance_acceptance.json
@@ -150,3 +155,6 @@ jobs:
 
       - name: Run authoritative NSL quality gate
         run: ./.venv/bin/python tools/run_quality.py
+
+      - name: Record strict Ed25519 backend evidence
+        run: ./.venv/bin/python -c "import json; from pathlib import Path; r=json.loads(Path('test/crypto_backend_qualification.json').read_text()); assert r['status']=='PASS'; print('PYH_S05_BACKEND_EVIDENCE='+json.dumps(r, sort_keys=True))"

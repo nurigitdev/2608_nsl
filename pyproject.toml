@@ -10,6 +10,7 @@ readme = { file = "README.md", content-type = "text/markdown" }
 requires-python = ">=3.12"
 dependencies = [
     "cryptography>=46.0.7,<47.0.0",
+    "PyNaCl==1.6.2",
 ]
 
 [project.urls]

@@ -19,6 +19,8 @@ P12는 [PYH-S03](python_hardening_s03_read_recording.md)에서 기록 전 실제
 검증을 구현하고 로컬·Linux/Windows CI를 완료했다.
 P11은 [PYH-S04](python_hardening_s04_audit_result_protection.md)에서 Audit metadata와
 공통 Result 직렬화 검사를 구현하고 로컬·Linux/Windows CI를 완료했다.
+P10은 [PYH-S05](python_hardening_s05_strict_ed25519.md)에서 승인된 native point·서명
+검증을 구현했으며 로컬 검증 완료/CI 대기다.
 초기 조사에서 미패치로 분류한 원본 관측과 후속 수정 상태를 구분한다.
 
 - Oracle 이후 초기 기준 `3100ccf`까지의 `nsl/` 소스 변경은 `nsl/runtime.py` 한 파일이다.

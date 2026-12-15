@@ -829,7 +829,7 @@ def test_sec_011_ed25519_unsupported_platform_errors_are_normalized() -> None:
             Ed25519PackageSigner("key-1", bytes(range(1, 33)))
 
     with patch(
-        "nsl.adapters.ed25519.Ed25519PublicKey.from_public_bytes",
+        "nsl.adapters.ed25519.VerifyKey",
         side_effect=UnsupportedAlgorithm("unsupported"),
     ):
         with pytest.raises(ValueError, match="invalid Ed25519 public key"):
