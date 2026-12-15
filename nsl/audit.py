@@ -11,13 +11,43 @@ from .core import (
     classification_allows,
     encode_value,
 )
-from .data_protection import redact_data, redact_text
+from .data_protection import (
+    REDACTED,
+    CredentialMaterialError,
+    ensure_no_credential_material,
+    redact_data,
+    redact_text,
+)
 from .ir import canonical_json
 from .security import DataHandlingPolicy, ExecutionPrincipal
 
 
 AUDIT_SCHEMA_VERSION = "1.1"
 RUNTIME_VERSION = "0.1.0"
+
+
+def _check_audit_metadata(data: dict[str, Any]) -> None:
+    for name in (
+        "schema_version", "execution_id", "event_type", "skill_id", "skill_version",
+        "semantic_hash", "runtime_version", "tenant_id", "subject_id",
+        "auth_context_ref", "previous_event_hash", "event_hash",
+        "snapshot_ref", "snapshot_hash",
+    ):
+        value = data.get(name)
+        if not isinstance(value, str):
+            ensure_no_credential_material(value, f"Audit metadata.{name}")
+            continue
+        # Complete masks are existing safe projections. Core redaction is not
+        # idempotent around ']'; an absent stand-in distinguishes partial masks
+        # without changing the identity or the global credential rules.
+        stand_in = "NSL_MASKED_REFERENCE"
+        while stand_in in value:
+            stand_in += "_"
+        normalized = value.replace(REDACTED, stand_in)
+        if redact_text(normalized).replace(REDACTED, stand_in) != normalized:
+            raise CredentialMaterialError(
+                f"credential material is forbidden in Audit metadata at $.{name}"
+            )
 
 
 @dataclass(frozen=True, slots=True)
@@ -81,6 +111,7 @@ class AuditEvent:
             "payload": payload,
             "previous_event_hash": previous_event_hash,
         }
+        _check_audit_metadata(hash_data)
         return cls(
             schema_version=AUDIT_SCHEMA_VERSION,
             execution_id=execution_id,
@@ -179,10 +210,12 @@ class AuditEvent:
         return event
 
     def to_data(self) -> dict[str, Any]:
-        return {
+        data = {
             **self._hash_data(),
             "event_hash": self.event_hash,
         }
+        _check_audit_metadata(data)
+        return data
 
     def verify(self) -> None:
         if self.schema_version != AUDIT_SCHEMA_VERSION:
@@ -193,7 +226,9 @@ class AuditEvent:
             or self.retention_days <= 0
         ):
             raise ValueError("audit event retention_days must be positive")
-        if self.event_hash != value_hash(self._hash_data()):
+        hash_data = self._hash_data()
+        _check_audit_metadata({**hash_data, "event_hash": self.event_hash})
+        if self.event_hash != value_hash(hash_data):
             raise ValueError("audit event hash mismatch")
 
     def _hash_data(self) -> dict[str, Any]:
@@ -291,6 +326,24 @@ class AuditRecorder:
         secure_snapshot_ref: SnapshotRef | None = None,
         redacted_metadata: dict[str, Any] | None = None,
     ) -> None:
+        _check_audit_metadata({
+            "execution_id": self.execution_id,
+            "event_type": event_type,
+            "skill_id": self.skill_id,
+            "skill_version": self.skill_version,
+            "semantic_hash": self.semantic_hash,
+            "runtime_version": self.runtime_version,
+            "tenant_id": self.tenant_id,
+            "subject_id": self.subject_id,
+            "auth_context_ref": self.auth_context_ref,
+            "previous_event_hash": self.previous_event_hash,
+            "snapshot_ref": (
+                None if secure_snapshot_ref is None else secure_snapshot_ref.snapshot_id
+            ),
+            "snapshot_hash": (
+                None if secure_snapshot_ref is None else secure_snapshot_ref.value_hash
+            ),
+        })
         next_sequence = self.sequence + 1
         if classification_allows(
             classification, self.policy.max_trace_classification

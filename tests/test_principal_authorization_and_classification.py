@@ -384,7 +384,11 @@ def test_sec_021_tool_failure_redacts_credentials_and_classified_values() -> Non
         RuntimeEngine(catalog).execute(skill, request, SensitiveFailureExecutor(), audit)
     )
 
-    exposed = result.to_json() + repr(audit.events)
+    # PYH-S04 retains Runtime's redaction, while the public Result serializer
+    # applies the unchanged Core screen (including assignment-shaped masks).
+    with pytest.raises(CredentialMaterialError) as serialization_error:
+        result.to_json()
+    exposed = str(serialization_error.value) + repr(audit.events)
     for secret in ("PARENT-001", "raw-code", "raw-token"):
         assert secret not in exposed
     assert result.error is not None

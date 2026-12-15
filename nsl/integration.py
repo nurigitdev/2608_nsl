@@ -252,11 +252,16 @@ class RuntimeResultEnvelope:
             )
 
     def to_data(self) -> dict[str, Any]:
-        return {
-            "format": NEX_RUNTIME_RESULT_FORMAT,
-            "schema_version": NEX_RUNTIME_RESULT_SCHEMA_VERSION,
-            "runtime_result": self.runtime_result.to_data(),
-        }
+        try:
+            data = {
+                "format": NEX_RUNTIME_RESULT_FORMAT,
+                "schema_version": NEX_RUNTIME_RESULT_SCHEMA_VERSION,
+                "runtime_result": self.runtime_result.to_data(),
+            }
+            ensure_no_credential_material(data, "runtime result envelope")
+        except CredentialMaterialError as error:
+            raise IntegrationContractError(str(error)) from error
+        return data
 
     def to_json(self) -> str:
         return self.to_bytes().decode("utf-8")

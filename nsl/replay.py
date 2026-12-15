@@ -224,6 +224,8 @@ def create_replay_bundle(
 
     inputs = project_declared_inputs(skill, request.inputs)
     runtime_context = project_declared_context(skill, request.runtime_context)
+    # Validate the public result projection before staging any bundle snapshots.
+    original_result_data = original_result.semantic_view()
     inputs_ref = snapshots.put(
         request.principal.tenant_id,
         inputs,
@@ -238,7 +240,7 @@ def create_replay_bundle(
     )
     original_result_ref = snapshots.put(
         request.principal.tenant_id,
-        original_result.semantic_view(),
+        original_result_data,
         highest_declared_classification(
             (*skill.inputs, *skill.contexts, *skill.outputs)
         ),

@@ -4,6 +4,7 @@ import json
 from typing import TYPE_CHECKING, Any
 
 from .core import encode_value
+from .data_protection import ensure_no_credential_material
 
 if TYPE_CHECKING:
     from .runtime_models import ExecutionResult
@@ -104,6 +105,15 @@ def execution_result_to_data(result: ExecutionResult) -> dict[str, Any]:
     if any(value is not None for value in extensions.values()):
         data["schema_version"] = RESULT_V02_SCHEMA_VERSION
         data.update(extensions)
+    # Wire field names are values in a {name, value} entry. Screen their actual
+    # association as well as the complete result before any public projection.
+    for i, record in enumerate(data["outputs"]):
+        for j, field in enumerate(record["fields"]):
+            ensure_no_credential_material(
+                {field["name"]: field["value"]},
+                f"Runtime Result.outputs[{i}].fields[{j}]",
+            )
+    ensure_no_credential_material(data, "Runtime Result")
     return data
 
 
