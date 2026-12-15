@@ -20,7 +20,7 @@ P12는 [PYH-S03](python_hardening_s03_read_recording.md)에서 기록 전 실제
 P11은 [PYH-S04](python_hardening_s04_audit_result_protection.md)에서 Audit metadata와
 공통 Result 직렬화 검사를 구현하고 로컬·Linux/Windows CI를 완료했다.
 P10은 [PYH-S05](python_hardening_s05_strict_ed25519.md)에서 승인된 native point·서명
-검증을 구현했으며 로컬 검증 완료/CI 대기다.
+검증을 구현하고 로컬·Linux/Windows CI를 완료했다.
 초기 조사에서 미패치로 분류한 원본 관측과 후속 수정 상태를 구분한다.
 
 - Oracle 이후 초기 기준 `3100ccf`까지의 `nsl/` 소스 변경은 `nsl/runtime.py` 한 파일이다.
@@ -29,7 +29,7 @@ P10은 [PYH-S05](python_hardening_s05_strict_ed25519.md)에서 승인된 native 
   [패치 설명](read_contract_metadata_patch.md)과
   [Python 회귀 시험](../../tests/test_read_contract_security.py)에 남아 있다.
 - 따라서 **초기 기준 소스에서는 P01만 수정**된 상태였다. P07의 후속 S02,
-  P12의 후속 S03, P11의 후속 S04 수정은 위 완료 기록을 따르며, 그 외 원본 관측을 바꾸는 추가 Python
+  P12의 후속 S03, P11의 후속 S04, P10의 후속 S05 수정은 위 완료 기록을 따르며, 그 외 원본 관측을 바꾸는 추가 Python
   수정 완료는 주장하지 않는다. Rust에서 거부한다고
   Python까지 수정된 것으로 판정하지 않는다.
 - 이 판단은 저장소 소스 기준이다. 설치된 wheel·의존성 버전·실제 배포 환경의

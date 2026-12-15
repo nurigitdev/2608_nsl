@@ -1,8 +1,8 @@
 # Python NSL 개선 구현 계획 v1.0
 
 작성일: 2026-12-14. 계획 ID: PYH-PLAN-01.
-상태: **PYH-S01~S04 COMPLETE / PYH-S05 LOCAL_VERIFIED·CI_PENDING / PYH-S06~S19 PROPOSED**.
-S05는 승인된 PyNaCl 1.6.2·prime-order 검증을 구현하고 로컬 게이트를 완료했다.
+상태: **PYH-S01~S05 COMPLETE / PYH-S06~S19 PROPOSED**.
+S05는 승인된 PyNaCl 1.6.2·prime-order 검증과 로컬·Linux/Windows CI를 완료했다.
 기준 소스: `3100ccf58ff70658e3bc08f4670af2f9895ad8ae`.
 
 ## 1. 목적과 이번 산출물
@@ -282,5 +282,6 @@ CI와 Oracle 차등 근거는 [READ 기록 개선](python_hardening_s03_read_rec
 [기계 판독 기록](python_hardening_s04_verification.json)에 있다.
 PYH-S05의 D04-A는 사용자 승인 후 구현했다. 수정 전 재현·선택한 의존성·정책은
 [strict Ed25519 결정안](python_hardening_s05_strict_ed25519_proposal.md)에 있다.
-로컬 검증 근거는 [strict Ed25519 기록](python_hardening_s05_strict_ed25519.md)에 있다.
+**PYH-S05도 완료**했으며 근거는 [strict Ed25519 기록](python_hardening_s05_strict_ed25519.md)과
+[기계 판독 기록](python_hardening_s05_verification.json)에 있다.
 다음 Slice는 PYH-S06이며 아직 착수하지 않았다.

@@ -1,8 +1,10 @@
 # PYH-S05 — native strict Ed25519 검증
 
 작성일: 2026-12-15. 검증 ID: TEST-PYH-05.
-상태: **LOCAL_VERIFIED / CI_PENDING**.
+상태: **COMPLETE — 로컬·Linux/Windows CI 검증 완료**.
 기준 parent: `2a1f4260453509d316b0bc5d2d6b9c2695f4048e`.
+검증된 구현: `4ad1a151a22bed4d4826366050331dab52388319`.
+최종 근거: [기계 판독 검증 기록](python_hardening_s05_verification.json).
 [개선 계획](python_hardening_implementation_plan_v1_0.md)의 P10만 수행한다.
 PYH-S06 이후·새 NSL version·운영 접속/설치·기존 admission 교체는 포함하지 않는다.
 
@@ -124,10 +126,49 @@ COVERAGE_FILE="$PWD/test/.coverage" .venv/bin/python tools/run_quality.py
 
 **3,989 passed**, statement **99.29%** (11,054/11,133), branch **98.13%**
 (3,664/3,734). architecture·performance·traceability/readiness·v0.1/v0.2 certification
-gate도 통과했다. 로컬 native qualification과 pip check도 통과했다. Linux/Windows
-CI는 정확한 구현 commit에서 확인한다.
+gate도 통과했다. 로컬 native qualification과 pip check도 통과했다.
 
-## 6. 보존과 다음 범위
+## 6. Linux·Windows CI와 아티팩트
+
+[CI run 49538583008](https://github.com/nurigitdev/2608_nsl/actions/runs/49538583008)의
+head는 위 구현 commit과 같다. 두 host의 품질 게이트·native qualification,
+Windows NSL wheel build/inspection이 모두 성공했다. 각 환경에서
+**3,989 passed / 0 failed**다.
+
+| 환경 | CPython | Statement | Branch |
+| --- | --- | --- | --- |
+| 로컬 Linux | 3.12.3 | 99.29% | 98.13% |
+| Linux CI | 3.12.16 | 99.28% | 98.10% |
+| Windows CI | 3.12.10 | 99.30% | 98.15% |
+
+실제 검증된 PyNaCl wheel은 로컬 glibc 2.31에서 manylinux_2_26/2_28,
+Linux CI에서 manylinux_2_34, Windows에서 win_amd64다. 각각 승인된 전체 payload와
+실제 import한 native 파일이 일치한다. 로컬·Linux·Windows 모두 PyNaCl 1.6.2,
+cryptography 46.0.7, cffi 2.1.1, pycparser 3.12다.
+
+정상 point 허용·identity 거부·mixed-order CVE 회귀를 각 host의 실제 native API로
+확인했다. 두 CI job 로그의 qualification과 Windows artifact의 보고서는 일치한다.
+manifest/policy fixture producer hash도 두 host에서 해당 Git blob과 같다.
+
+- 검증 artifact ID: `16879586239`.
+- 원본 다운로드 ZIP SHA-256:
+  `b1cc1efcfcb31f2cadaa8b2ba8fda2de38bd5b985feb9d6c67e63aaba25a0676`.
+  advertised digest와 같고 별도 추출 파일도 ZIP 내부 바이트와 일치한다.
+- CI NSL wheel SHA-256:
+  `27542a1af0e5a59fa1fa7b8bad6825de874f13cc810b47ef9bb9f7546d1f8b0f`.
+- 로컬 NSL wheel SHA-256:
+  `45d6f07131665568ad87ff39c1540af01af00c842615f1889e8d8608fcafb0c7`.
+
+NSL wheel의 65개 파일을 해당 commit의 Git blob 또는 기존 Windows LF→CRLF
+checkout projection과 대조했다. raw Git bytes 동일성이나 로컬/Windows wheel
+동일성을 주장하지 않는다. artifact를 변경하거나 EOL 설정을 바꾸지 않았다.
+기존 cryptography 범위와 정확한 PyNaCl 요구사항이 wheel metadata에도 포함된다.
+
+원본 로그·관측·artifact·설치/로컬 smoke 근거는 `reports/pyh-s05/`에 보존하고,
+그 SHA-256과 정확한 source/test/manifest·job/step은 위 기계 판독 기록에 연결했다.
+CI NSL wheel의 Platform 설치·기존 승인 artifact 교체·새 유지보수 release는 없다.
+
+## 7. 보존과 다음 범위
 
 원본 3100ccf의 깨끗한 checkout에서 기존 parity freeze 검사는 PASS, 16개 gate
 동결 근거를 확인했다. 이번 Python coverage를 새 Rust coverage로 표현하지 않는다.
