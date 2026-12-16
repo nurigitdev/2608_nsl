@@ -1,7 +1,7 @@
 # Python NSL 개선 구현 계획 v1.0
 
 작성일: 2026-12-14. 계획 ID: PYH-PLAN-01.
-상태: **PYH-S01~S07 COMPLETE / PYH-S08~S19 PROPOSED**.
+상태: **PYH-S01~S08 COMPLETE / PYH-S09~S19 PROPOSED**.
 S05는 승인된 PyNaCl 1.6.2·prime-order 검증과 로컬·Linux/Windows CI를 완료했다.
 기준 소스: `3100ccf58ff70658e3bc08f4670af2f9895ad8ae`.
 
@@ -269,7 +269,7 @@ Platform 배포 완료, Python 운영 경로 제거를 뜻하지 않는다.
 [기계 판독 기록](python_hardening_s01_baseline.json)에 있다.
 **PYH-S02**의 로컬·Linux/Windows CI 완료 기록은
 [예약 분기·API 이전 기록](python_hardening_s02_write_preparation.md)에 있다.
-S08~S19 동작 변경은 아직 수행하지 않았다. S04의 수정 전 관측과 사용자 승인
+S09~S19 동작 변경은 아직 수행하지 않았다. S04의 수정 전 관측과 사용자 승인
 결정은 [보호 경계 결정안](python_hardening_s04_boundary_proposal.md)에 있다.
 S02의 수정 전 재현과 승인된 공개 API 범위는
 [D02 결정안](python_hardening_s02_api_proposal.md)에 있다.
@@ -290,8 +290,10 @@ PYH-S05의 D04-A는 사용자 승인 후 구현했다. 수정 전 재현·선택
 **PYH-S07도 완료**했으며 로컬·Linux/Windows CI, 원본 120개 보존과 10개 명시적 차이의
 근거는 [resume 경계 기록](python_hardening_s07_resume_boundary.md)과
 [기계 판독 기록](python_hardening_s07_verification.json)에 있다.
-**PYH-S08은 D02 A안 승인 후 구현·검증 중**이다. 승인한 공개 API·host 이전안은
-[Guard API 결정안](python_hardening_s08_guard_api_proposal.md)에 있으며, 당시
-[검토 기록](python_hardening_s08_review.json)을 보존한다.
-진행 범위는 [WRITE Guard 기록](python_hardening_s08_write_guard.md)에 있다.
-PYH-S09 이후는 아직 착수하지 않았다.
+**PYH-S08도 D02 A안으로 완료**했다. 승인 당시 API·host 이전안과 관측은
+[Guard API 결정안](python_hardening_s08_guard_api_proposal.md)과
+[수정 전 검토](python_hardening_s08_review.json)로 보존한다.
+로컬·Linux/Windows CI, 비교 범위·명시적 차이, 정상 record hash 보존과 host 순서의 근거는
+[WRITE Guard 기록](python_hardening_s08_write_guard.md)과
+[기계 판독 기록](python_hardening_s08_verification.json)에 있다.
+다음 Slice는 PYH-S09이며 아직 착수하지 않았다.

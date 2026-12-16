@@ -1,8 +1,10 @@
 # PYH-S08 — 현재 WRITE 계약·Skill·권한 바인딩
 
 작성일: 2026-12-16. 검증 ID: TEST-PYH-08.
-상태: **LOCAL VERIFIED / CI PENDING**.
+상태: **COMPLETE — 로컬·Linux/Windows CI 검증 완료**.
 기준 parent: `dd399a22654b42fdd1abe91b3fade17e0a4bb83e`.
+검증된 구현: `beefd4cc6ec66f870b1b1187c981b0bc4894a203`.
+최종 근거: [기계 판독 검증 기록](python_hardening_s08_verification.json).
 사용자가 [D02 A안](python_hardening_s08_guard_api_proposal.md)의 필수 canonical view·현재 정책
 경계를 승인했다. [수정 전 검토](python_hardening_s08_review.json)는 당시 기록으로 보존한다.
 [개선 계획](python_hardening_implementation_plan_v1_0.md)의 P06만 수행한다.
@@ -126,12 +128,36 @@ NSL-SEC-014/015, NSL-TOL-207, NSL-WRT-005/009/011에 TEST-PYH-08과 실제 selec
 **342개**다. Python statement **99.30%** (11,141/11,220), branch **98.15%**
 (3,710/3,780)이며 architecture·performance·traceability/readiness·v0.1/v0.2
 certification도 통과했다. v0.1 CONDITIONAL과 v0.2 CERTIFIED를 유지한다.
-정확한 구현 SHA의 Linux/Windows CI와 wheel 근거는 검증 완료 후 고정한다.
+정확한 구현 SHA를 검증한
+[CI run 49734502113](https://github.com/nurigitdev/2608_nsl/actions/runs/49734502113)의
+attempt 1에서 두 job이 성공했다. 두 host 모두 **4,699 passed / 0 failed**다.
+
+| 환경 | CPython | Statement | Branch |
+| --- | --- | --- | --- |
+| 로컬 Linux | 3.12.3 | 99.30% | 98.15% |
+| Linux CI | 3.12.16 | 99.29% | 98.12% |
+| Windows CI | 3.12.10 | 99.30% | 98.17% |
+
+Windows wheel build/inspection과 유지된 S05 native backend qualification도 성공했다.
+아티팩트 `16970410102`의 다운로드 ZIP SHA-256은
+`7c1209323584d5560b4f080f6a1b1af2e41c1690e2b068dfaf4425d0666aeafd`이며 advertised digest와 같다.
+별도 추출 파일은 ZIP 내부 원본 바이트와 모두 일치한다.
+
+CI wheel SHA-256은
+`a32eeb35675f921015d41e51df289542eef71d5ab670b5d7eaf301f55ac52efa`다.
+65개 NSL 파일을 정확한 Git blob 또는 정확한 LF→CRLF Windows checkout 바이트와
+대조했다. 원시 wheel 바이트를 변경하지 않았고 Git blob과의 raw identity를 일괄
+주장하지 않는다. 두 runtime 의존성 선언·CI workflow·개발 의존성·NSL version은
+기존과 같다. 이 wheel은 CI qualification 산출물이며 유지보수 릴리스/Platform 설치가 아니다.
+품질 설정·임계치·제외 정책은 바꾸지 않았다. 새 Protocol 선언에는 기존 자동 제외 규칙을 사용한다.
 
 ## 6. 고정 기준과 운영 보류
 
-clean `3100ccf` 분리 checkout의 parity 검사는 frozen 입력 보존용이다. 새 Rust native
+clean `3100ccf` 분리 checkout의 parity 검사 **16개 gate PASS**를 확인했다.
+`live_github=false`, `artifacts_verified=false`인 frozen 입력 보존 검사다. 새 Rust native
 interop/커버리지·운영 acceptance를 대신하지 않는다. Oracle·parity lock·기존 Platform
 artifact/admission을 보존한다.
 R15-S02 INCOMPLETE, R15-S03 OPERATING_ACCEPTANCE_DEFERRED, R15-S04 NOT_READY를 유지한다.
 운영 접속·보호된 설정 참조 해석·설정 변경·Platform 설치는 수행하지 않는다.
+
+다음 Slice는 PYH-S09이며 이번에는 착수하지 않았다.

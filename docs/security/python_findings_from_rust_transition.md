@@ -27,6 +27,9 @@ P04는 [PYH-S06](python_hardening_s06_approval_retry.md)에서 같은 요청 ID�
 P05는 [PYH-S07](python_hardening_s07_resume_boundary.md)에서 claim 전 현재 principal과
 claim 직후 execution/business/version 검증을 구현하고 로컬·Linux/Windows CI를
 완료했다. 불일치 claim은 원래 key로 release하며 최초 오류와 정리 오류를 보존한다.
+P06은 [PYH-S08](python_hardening_s08_write_guard.md)에서 승인된 필수 current-contract
+canonical view와 현재 principal·scope·Skill 선언 대조, 정책 조회 전 admission을
+구현하고 로컬·Linux/Windows CI를 완료했다. 정상 record hash와 S02 예약 분기를 보존한다.
 초기 조사에서 미패치로 분류한 원본 관측과 후속 수정 상태를 구분한다.
 
 - Oracle 이후 초기 기준 `3100ccf`까지의 `nsl/` 소스 변경은 `nsl/runtime.py` 한 파일이다.
@@ -35,7 +38,8 @@ claim 직후 execution/business/version 검증을 구현하고 로컬·Linux/Win
   [패치 설명](read_contract_metadata_patch.md)과
   [Python 회귀 시험](../../tests/test_read_contract_security.py)에 남아 있다.
 - 따라서 **초기 기준 소스에서는 P01만 수정**된 상태였다. P07의 후속 S02,
-  P12의 후속 S03, P11의 후속 S04, P10의 후속 S05, P04의 후속 S06, P05의 후속 S07 수정은
+  P12의 후속 S03, P11의 후속 S04, P10의 후속 S05, P04의 후속 S06, P05의 후속 S07,
+  P06의 후속 S08 수정은
   위 완료 기록을 따르며, 그 외 원본 관측을 바꾸는 추가 Python
   수정 완료는 주장하지 않는다. Rust에서 거부한다고
   Python까지 수정된 것으로 판정하지 않는다.
