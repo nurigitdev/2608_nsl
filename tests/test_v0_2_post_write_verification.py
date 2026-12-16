@@ -42,7 +42,10 @@ from nsl.verification import (
     VerificationResult,
 )
 from nsl.vertical_slice import build_principal, build_tool_catalog
+from nsl.validation import BusinessPreconditionEvidence, BusinessPreconditionMechanism
+from nsl.write_intent import compute_payload_hash
 from nsl.write_execution import (
+    WriteCallRequest,
     WriteCommitUnknown,
     WriteOutcomeIdentity,
     WriteResultEnvelope,
@@ -50,6 +53,10 @@ from nsl.write_execution import (
 
 
 NOW = datetime(2026, 10, 20, 5, 0, tzinfo=UTC)
+
+
+def _arguments():
+    return {"detail": ValueEnvelope.complete("KTX", STRING)}
 
 
 def _identity(**changes: object) -> WriteOutcomeIdentity:
@@ -60,7 +67,7 @@ def _identity(**changes: object) -> WriteOutcomeIdentity:
         "node_id": "write0001",
         "tool_id": "FINANCE.CREATE_DRAFT",
         "idempotency_key": IdempotencyKey("idem:sha256:" + "d" * 64),
-        "payload_hash": PayloadHash("sha256:" + "e" * 64),
+        "payload_hash": compute_payload_hash(_arguments()),
         "approval_request_id": ApprovalRequestId("approval-request-0057"),
         "write_intent_hash": "sha256:" + "f" * 64,
     }
@@ -124,6 +131,43 @@ def _contract(
             approval_required=True,
             preconditions_supported=True,
             verification=verification,
+        ),
+    )
+
+
+def _original_request(contract: ToolContract | None = None) -> WriteCallRequest:
+    """Valid request retained by the synthetic host, independent of a result."""
+    selected = contract or _contract(verification=_verification_hint())
+    identity = _identity()
+    return WriteCallRequest(
+        tenant_id=identity.tenant_id,
+        execution_id="exec-0057",
+        business_operation_id=identity.business_operation_id,
+        invocation_id=identity.invocation_id,
+        node_id=identity.node_id,
+        tool_ref="write_tool",
+        tool_id=identity.tool_id,
+        contract_hash=selected.contract_hash,
+        arguments=_arguments(),
+        idempotency_key=identity.idempotency_key,
+        payload_hash=identity.payload_hash,
+        approval_id="APPROVE_DRAFT",
+        approval_request_id=identity.approval_request_id,
+        write_intent_hash=identity.write_intent_hash,
+        business_preconditions=BusinessPreconditionEvidence(
+            evidence_id="precondition-0057",
+            tenant_id=identity.tenant_id,
+            business_operation_id=identity.business_operation_id,
+            write_node_id=identity.node_id,
+            tool_id=identity.tool_id,
+            contract_hash=selected.contract_hash,
+            payload_hash=identity.payload_hash,
+            write_intent_hash=identity.write_intent_hash,
+            mechanism=BusinessPreconditionMechanism.ETAG,
+            evidence_ref="etag:opaque:0057",
+            observed_at=NOW - timedelta(seconds=1),
+            expires_at=NOW + timedelta(seconds=1),
+            provider_atomic_enforcement=True,
         ),
     )
 
@@ -216,12 +260,15 @@ def _verify(
     port=None,
 ) -> VerificationResult:
     selected_result = result or _committed()
+    selected_contract = contract or _contract(verification=_verification_hint())
+    original_request = _original_request(selected_contract)
     return asyncio.run(
         PostWriteVerifier().verify(
             selected_result,
-            contract or _contract(verification=_verification_hint()),
+            selected_contract,
             context or _context(selected_result.identity),
             port or _ReadPort(),
+            original_request=original_request,
         )
     )
 
@@ -331,6 +378,7 @@ def test_verification_requires_a_read_only_port_only_when_method_is_declared() -
                 _contract(verification=_verification_hint()),
                 _context(committed.identity),
                 object(),  # type: ignore[arg-type]
+                original_request=_original_request(),
             )
         )
 
@@ -390,6 +438,7 @@ def test_verification_rejects_invalid_commit_contract_and_context_bindings(
                 contract,
                 context,
                 None,
+                original_request=_original_request(contract if isinstance(contract, ToolContract) else None),
             )
         )
 
@@ -526,5 +575,6 @@ def test_noncommitted_outcome_cannot_enter_post_write_verifier() -> None:
                 _contract(verification=_verification_hint()),
                 _context(),
                 _ReadPort(),
+                original_request=_original_request(),
             )
         )

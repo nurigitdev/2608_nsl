@@ -1,0 +1,453 @@
+{
+  "oracle": {
+    "baseline": {
+      "exceptions": {
+        "oracle_equal_original": true,
+        "rows": 5,
+        "sha256": "3331f09b9c3beacba1164f84408c5f25eabc69e02572acf97350c5ea976bee3e"
+      },
+      "hashes": {
+        "oracle_equal_original": true,
+        "prechange_equal_original": true,
+        "rows": 27,
+        "sha256": "68ff6470b206042f7bc58bcc0c2619c8b322e3124ad428c32d029653a091de7b"
+      },
+      "models": {
+        "oracle_equal_original": true,
+        "prechange_equal_original": true,
+        "rows": 229,
+        "sha256": "4bebbdc4b9c758980fc874b9d992d4b57d3b9ae4676355cb82f94ef868b218e9"
+      },
+      "normal": {
+        "oracle_equal_original": true,
+        "rows": 28,
+        "sha256": "f9daa95b90d92e9864bddd4220ef7296907c81bd54acf8b70869919f9b469559"
+      }
+    },
+    "commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+    "component_probe": [
+      {
+        "case": "contract-removed",
+        "delta_us": 0,
+        "journal_unchanged": true,
+        "matched": true,
+        "original_contract_hash": "sha256:8dc318c01b3ddc2fb0983cb110568d4da1444a82385bc20910e0fe75d5fb4ea6",
+        "read_requests": [],
+        "result": {
+          "commit_state": "COMMITTED",
+          "evidence_ref": null,
+          "observed_at": null,
+          "reason_code": null,
+          "status": "NOT_REQUESTED"
+        },
+        "selected_contract_hash": "sha256:c47cd4ac9f1ad56d2f385960e0d4627e0e3a451f36546dce822bc1d885608568",
+        "write_provider_calls": 0
+      },
+      {
+        "case": "contract-redirected",
+        "delta_us": 0,
+        "journal_unchanged": true,
+        "matched": true,
+        "original_contract_hash": "sha256:8dc318c01b3ddc2fb0983cb110568d4da1444a82385bc20910e0fe75d5fb4ea6",
+        "read_requests": [
+          {
+            "request_hash": "sha256:34265a647b603927ede215a46049c966872342d081168e3ca73c66b925b0d758",
+            "tool_id": "FINANCE.GET_OTHER"
+          }
+        ],
+        "result": {
+          "commit_state": "COMMITTED",
+          "evidence_ref": "verification:review-only",
+          "observed_at": "2026-10-20T05:00:00+00:00",
+          "reason_code": null,
+          "status": "VERIFIED"
+        },
+        "selected_contract_hash": "sha256:54ad1a3bc3f9015cbc6fc9cc83e03b63f23cb6226e3a9e7236c9ff8b4859ed9a",
+        "write_provider_calls": 0
+      },
+      {
+        "case": "contract-timeout",
+        "delta_us": 0,
+        "journal_unchanged": true,
+        "matched": true,
+        "original_contract_hash": "sha256:8dc318c01b3ddc2fb0983cb110568d4da1444a82385bc20910e0fe75d5fb4ea6",
+        "read_requests": [
+          {
+            "request_hash": "sha256:14f5ed8e9bca025554b275e5577a8041aaef51c3702a8a7a0eabaa28b887db7b",
+            "tool_id": "FINANCE.GET_DRAFT"
+          }
+        ],
+        "result": {
+          "commit_state": "COMMITTED",
+          "evidence_ref": "verification:review-only",
+          "observed_at": "2026-10-20T05:00:00+00:00",
+          "reason_code": null,
+          "status": "VERIFIED"
+        },
+        "selected_contract_hash": "sha256:be0083669fe93a833befcb61152a77f3fccb24dfad266da09c71a364eb1dfa6a",
+        "write_provider_calls": 0
+      },
+      {
+        "case": "time-boundary",
+        "delta_us": -1,
+        "journal_unchanged": true,
+        "matched": true,
+        "original_contract_hash": "sha256:8dc318c01b3ddc2fb0983cb110568d4da1444a82385bc20910e0fe75d5fb4ea6",
+        "read_requests": [
+          {
+            "request_hash": "sha256:14f5ed8e9bca025554b275e5577a8041aaef51c3702a8a7a0eabaa28b887db7b",
+            "tool_id": "FINANCE.GET_DRAFT"
+          }
+        ],
+        "result": {
+          "commit_state": "COMMITTED",
+          "evidence_ref": "verification:review-only",
+          "observed_at": "2026-10-20T04:59:59.999999+00:00",
+          "reason_code": null,
+          "status": "VERIFIED"
+        },
+        "selected_contract_hash": "sha256:8dc318c01b3ddc2fb0983cb110568d4da1444a82385bc20910e0fe75d5fb4ea6",
+        "write_provider_calls": 0
+      },
+      {
+        "case": "time-boundary",
+        "delta_us": -1,
+        "journal_unchanged": true,
+        "matched": false,
+        "original_contract_hash": "sha256:8dc318c01b3ddc2fb0983cb110568d4da1444a82385bc20910e0fe75d5fb4ea6",
+        "read_requests": [
+          {
+            "request_hash": "sha256:14f5ed8e9bca025554b275e5577a8041aaef51c3702a8a7a0eabaa28b887db7b",
+            "tool_id": "FINANCE.GET_DRAFT"
+          }
+        ],
+        "result": {
+          "commit_state": "COMMITTED",
+          "evidence_ref": "verification:review-only",
+          "observed_at": "2026-10-20T04:59:59.999999+00:00",
+          "reason_code": "PROVIDER_STATE_MISMATCH",
+          "status": "FAILED"
+        },
+        "selected_contract_hash": "sha256:8dc318c01b3ddc2fb0983cb110568d4da1444a82385bc20910e0fe75d5fb4ea6",
+        "write_provider_calls": 0
+      },
+      {
+        "case": "time-boundary",
+        "delta_us": 0,
+        "journal_unchanged": true,
+        "matched": true,
+        "original_contract_hash": "sha256:8dc318c01b3ddc2fb0983cb110568d4da1444a82385bc20910e0fe75d5fb4ea6",
+        "read_requests": [
+          {
+            "request_hash": "sha256:14f5ed8e9bca025554b275e5577a8041aaef51c3702a8a7a0eabaa28b887db7b",
+            "tool_id": "FINANCE.GET_DRAFT"
+          }
+        ],
+        "result": {
+          "commit_state": "COMMITTED",
+          "evidence_ref": "verification:review-only",
+          "observed_at": "2026-10-20T05:00:00+00:00",
+          "reason_code": null,
+          "status": "VERIFIED"
+        },
+        "selected_contract_hash": "sha256:8dc318c01b3ddc2fb0983cb110568d4da1444a82385bc20910e0fe75d5fb4ea6",
+        "write_provider_calls": 0
+      },
+      {
+        "case": "time-boundary",
+        "delta_us": 0,
+        "journal_unchanged": true,
+        "matched": false,
+        "original_contract_hash": "sha256:8dc318c01b3ddc2fb0983cb110568d4da1444a82385bc20910e0fe75d5fb4ea6",
+        "read_requests": [
+          {
+            "request_hash": "sha256:14f5ed8e9bca025554b275e5577a8041aaef51c3702a8a7a0eabaa28b887db7b",
+            "tool_id": "FINANCE.GET_DRAFT"
+          }
+        ],
+        "result": {
+          "commit_state": "COMMITTED",
+          "evidence_ref": "verification:review-only",
+          "observed_at": "2026-10-20T05:00:00+00:00",
+          "reason_code": "PROVIDER_STATE_MISMATCH",
+          "status": "FAILED"
+        },
+        "selected_contract_hash": "sha256:8dc318c01b3ddc2fb0983cb110568d4da1444a82385bc20910e0fe75d5fb4ea6",
+        "write_provider_calls": 0
+      },
+      {
+        "case": "time-boundary",
+        "delta_us": 1,
+        "journal_unchanged": true,
+        "matched": true,
+        "original_contract_hash": "sha256:8dc318c01b3ddc2fb0983cb110568d4da1444a82385bc20910e0fe75d5fb4ea6",
+        "read_requests": [
+          {
+            "request_hash": "sha256:14f5ed8e9bca025554b275e5577a8041aaef51c3702a8a7a0eabaa28b887db7b",
+            "tool_id": "FINANCE.GET_DRAFT"
+          }
+        ],
+        "result": {
+          "commit_state": "COMMITTED",
+          "evidence_ref": "verification:review-only",
+          "observed_at": "2026-10-20T05:00:00.000001+00:00",
+          "reason_code": null,
+          "status": "VERIFIED"
+        },
+        "selected_contract_hash": "sha256:8dc318c01b3ddc2fb0983cb110568d4da1444a82385bc20910e0fe75d5fb4ea6",
+        "write_provider_calls": 0
+      },
+      {
+        "case": "time-boundary",
+        "delta_us": 1,
+        "journal_unchanged": true,
+        "matched": false,
+        "original_contract_hash": "sha256:8dc318c01b3ddc2fb0983cb110568d4da1444a82385bc20910e0fe75d5fb4ea6",
+        "read_requests": [
+          {
+            "request_hash": "sha256:14f5ed8e9bca025554b275e5577a8041aaef51c3702a8a7a0eabaa28b887db7b",
+            "tool_id": "FINANCE.GET_DRAFT"
+          }
+        ],
+        "result": {
+          "commit_state": "COMMITTED",
+          "evidence_ref": "verification:review-only",
+          "observed_at": "2026-10-20T05:00:00.000001+00:00",
+          "reason_code": "PROVIDER_STATE_MISMATCH",
+          "status": "FAILED"
+        },
+        "selected_contract_hash": "sha256:8dc318c01b3ddc2fb0983cb110568d4da1444a82385bc20910e0fe75d5fb4ea6",
+        "write_provider_calls": 0
+      },
+      {
+        "case": "wrong-hash-stale",
+        "delta_us": -1,
+        "journal_unchanged": true,
+        "matched": true,
+        "original_contract_hash": "sha256:8dc318c01b3ddc2fb0983cb110568d4da1444a82385bc20910e0fe75d5fb4ea6",
+        "read_requests": [
+          {
+            "request_hash": "sha256:14f5ed8e9bca025554b275e5577a8041aaef51c3702a8a7a0eabaa28b887db7b",
+            "tool_id": "FINANCE.GET_DRAFT"
+          }
+        ],
+        "result": {
+          "commit_state": "COMMITTED",
+          "evidence_ref": null,
+          "observed_at": null,
+          "reason_code": "VERIFICATION_BINDING_MISMATCH",
+          "status": "UNKNOWN"
+        },
+        "selected_contract_hash": "sha256:8dc318c01b3ddc2fb0983cb110568d4da1444a82385bc20910e0fe75d5fb4ea6",
+        "write_provider_calls": 0
+      }
+    ],
+    "component_probe_results_equal_oracle": true,
+    "current_models_and_hashes_rows_equal_original": 256,
+    "evidence_sha256": {
+      "baseline.json": "da347e8dbc87fbaf4ede97f157475fccd153b576b8b4916317a45951bc361ceb",
+      "baseline.log": "65e089a0e869af50c1ac829858a8697b6faf5694d17157a7495f0c5d6d2aa512",
+      "oracle-review-probe.json": "db5b2892befa5178788cb24aa19758c6a05fa2c17edfbc204d319c9d675a7f9e",
+      "oracle-verification-exceptions.tsv": "3331f09b9c3beacba1164f84408c5f25eabc69e02572acf97350c5ea976bee3e",
+      "oracle-verification-hashes.tsv": "68ff6470b206042f7bc58bcc0c2619c8b322e3124ad428c32d029653a091de7b",
+      "oracle-verification-models.tsv": "4bebbdc4b9c758980fc874b9d992d4b57d3b9ae4676355cb82f94ef868b218e9",
+      "oracle-verification-normal.tsv": "f9daa95b90d92e9864bddd4220ef7296907c81bd54acf8b70869919f9b469559",
+      "prechange-review-probe.json": "db5b2892befa5178788cb24aa19758c6a05fa2c17edfbc204d319c9d675a7f9e",
+      "prechange-verification-hashes.tsv": "68ff6470b206042f7bc58bcc0c2619c8b322e3124ad428c32d029653a091de7b",
+      "prechange-verification-models.tsv": "4bebbdc4b9c758980fc874b9d992d4b57d3b9ae4676355cb82f94ef868b218e9"
+    },
+    "normal_and_exceptions_regenerated_on_current_source": false,
+    "original_fixture_observations": 289,
+    "original_generator_and_tsv_preserved": true,
+    "reason": "original coordinator fixture uses pre-PYH-S02 execution API; no implicit fallback or generator patch",
+    "separate_component_probe_rows": 10
+  },
+  "production_nsl_file_sha256": {
+    "nsl/__init__.py": "4a4c6fbb7c3fe108618ef4cee5f6c4a311bc7e4e6a19797ccae527e630009911",
+    "nsl/__main__.py": "0f7d54f3fbb1f79a85eb8110f11793db99da6f3c61ee979de5abe9a1b5f3fdb3",
+    "nsl/_version.py": "ceae3c487c1a981ce72753d38637b0bd4b9fad8ae2e918fee0db0dc23c9dfe51",
+    "nsl/adapters/__init__.py": "a91737b0f01eaf00ec24b562195018a0bbf2a300ffed90a8cdcb65012ce4650c",
+    "nsl/adapters/ed25519.py": "47b5d959bd56e1a91b97959d8325331310aea81821f03e9c718bfc7e425c6308",
+    "nsl/adapters/filesystem.py": "dd4c949eac9ae303d1c5d30e5c15ba9e3e2a3878fa84070522a9b29602f3afdc",
+    "nsl/adapters/mcp.py": "ce37652156a4abf67c5655da1f145587e3a8cab6e5ce221325721647fe23e38c",
+    "nsl/api/__init__.py": "f25af047c389d8e5f5c1b15d8fc4223c4ab8354199873526d748f3ee875cffa9",
+    "nsl/approval.py": "4511fa30bb98a3d82068c884519238cbe771a3fd9d89719fc64b6495380c0520",
+    "nsl/audit.py": "a1787356c8313540b30e6b5ccfdf9283b7f0b6b582dda38bec568c8578a464d7",
+    "nsl/audit_persistence.py": "489f468decaf6ae1afc1e4f69e5ee709bf99dcf6d46404582c29c78f32158766",
+    "nsl/bounds.py": "b2d98bfc747a47d4a5161150a14fd2bfc2f47ce5a96c97200ab6149fc20f9e21",
+    "nsl/builtins.py": "bf2bd196ab8f842fad81ad7b0f5e9cbe5c7b5e7601c047438f370fc1b49b9ccc",
+    "nsl/checkpoints.py": "523942df893d1eb3260eee60c39741fd9960f5a9cb68827477f232384a5154bd",
+    "nsl/cli.py": "10afc1fe4a5d2e2e020d71ddbc327d9de899c11589fba90b50a339bb6f4fd395",
+    "nsl/cli_config.py": "f79e16d0ae2f96fcdc59a861829b40b90fc0277138bc4011c94993216ec970ed",
+    "nsl/cli_controlled.py": "b009dde4ddbb0b8ce4a56b1d2fbdfe690da1df53e3b03b5db52f704251b48078",
+    "nsl/cli_evidence.py": "f8da03b5fd40a3a1fe867bd017475143d7361f244264b8fc705ee42dac802489",
+    "nsl/cli_isolation.py": "866dcdc32107953fd1d884c55f1a888a776dcada0348788f225d32ceb5a2f099",
+    "nsl/cli_profile.py": "2c224dbc527e38c90bf3fcd4e3f81694f3512772f7f1afc71a88c484964f85f5",
+    "nsl/cli_replay.py": "41a08f1fc563b5829298f4dac43d96ea229a37d9899f18abe1194399437cb51c",
+    "nsl/cli_runtime.py": "8087c0d495cc73a9b1bd2ef0454f1c97190b3fa00909e9ba30a855544825812c",
+    "nsl/cli_scenarios.py": "2ec3219ca482086cea9eee1b91e613d83525d94b6f10dc0bf7d0051f855d9b58",
+    "nsl/cli_trust.py": "d351b388f34275c667e6b0c34d268426fad7fec0d2750178120a0f39a41b7aac",
+    "nsl/compiler.py": "d0cc414c651f36f1e99013528c0432fba0177c708534b576b242c9bc9028099e",
+    "nsl/core.py": "26dfb150b59577361f89658313582571af622f8a6b8fea74b5083794cfdb5ca3",
+    "nsl/data_protection.py": "dbce70de5d0b93a348ebfc78d44da2a365644eef6ab4c0ba2009908a96f73c21",
+    "nsl/diagnostics.py": "a33dbc2d5754abc06a33b6a5b469931f098ea3df066472963c2763f2a560c2a9",
+    "nsl/dispatch.py": "dced72b5f9a9b2904e396f697d5dedd670d7503f792357c9bae6c34c70b7fae4",
+    "nsl/idempotency.py": "a8715603025e0b1a8530390a0a837bddd1bb2d30761a05c2fcb817a771dd4f78",
+    "nsl/includes.py": "a3e02031fb0b0269cf8fe24fbffd470e72344d4a72bf815d8ed915e78351e9d4",
+    "nsl/integration.py": "39d5bad48ffd5747ab89a1f47ee3c41fe50a630a11aaf0f6aeec5d61cee51d4b",
+    "nsl/integrity.py": "878ded609f0d26701dc76072403f2d18bf8ca5ab67ec4852d2f99399c04963bc",
+    "nsl/ir.py": "7583b5361d73ef20b676866b267be5ec93ce48e3816dbfd7df5551eda5d479a2",
+    "nsl/ir_schema.py": "c735f8446cdbc32e2b0a5ae7e477d25eb12409d7844925ce34cda928147453fe",
+    "nsl/json_boundary.py": "f64543f6a6c08dcc3a65e6fdb54b1b75830d592d17fde8cab0cc0f6168868675",
+    "nsl/nsp.py": "044956aed2c8a02399bf73f9d158d77a2adbb44e103d885a261c7687185a8e03",
+    "nsl/nsp_signatures.py": "0e2c16fe78ac1a1986699efb0ec4f8fceab2ef8a301e22913f7da05677836dda",
+    "nsl/nsp_verification.py": "47ccb19bba116f9a4251c9e3135fa57551117afbf5488e403e5fe4a5efb959ad",
+    "nsl/outcome_records.py": "96f573f846eef54892b31bb79bc6c30902515de26f82245ebb748d29f9d38bb3",
+    "nsl/performance.py": "6401242ab28f1979ce244988925fea0f91b7cc26bf2bf756f35df342eec62a45",
+    "nsl/preflight.py": "7dd2bf9a75817adefa78c67bf1d7d64da87cf82c180e3701add5894b4698666a",
+    "nsl/process_isolation.py": "8f0d205b8fffebd1ecb017bcd3be057bf8845db1c74ad5ce88942e26d4fafeab",
+    "nsl/protected_snapshots.py": "d47676eacffaff9f8fda63a3646b502359dc33f1ba7b5b14f869db017d77b842",
+    "nsl/replay.py": "29ce18822a74cc293d955fab737baafda0b1e22b3997f22e69b0ad61c9f3fc0f",
+    "nsl/result_codec.py": "1d21cd713a0591e4e42acdf4f92649b8219df4317a09acd04057e1e8072a1177",
+    "nsl/runtime.py": "1653858d3920731831c0ae6ac867142a90b4503af391671ccb0da108d23a73a9",
+    "nsl/runtime_models.py": "650f6dee9bd4885c2a45b768d13ec2fb28479388f9d418f7c59a54cdad5eee04",
+    "nsl/security.py": "539da9e7665b7f7bcf69329e75e164fdabec86471d19a79d2cfa09fd132282ce",
+    "nsl/semantic_diagnostics.py": "6cbf6f1dbe86e2a5b5ad033897c92bf30dd2a098676ff2e98e3215e761c042be",
+    "nsl/source.py": "ce431a965b105b505281176124ed5d6a5ae6731423f81030dd1a29a76c6bb720",
+    "nsl/symbols.py": "d902cb52e54547f97b8ed2b3f58d88875629be34e353bb2870c831988446149b",
+    "nsl/syntax.py": "22158f34debfe024f2c0d84f6d4f60314ccc420e3ebaf46472e52f3ff7ea6400",
+    "nsl/tools.py": "032bec8b8bd75273147daa3edbeeabca7f3974f060b68770049264b522d0d8fe",
+    "nsl/trust.py": "af1225a929434925439b164358ac614e463ae5269caafb44fb1e5413b599b7ff",
+    "nsl/type_system.py": "213a27aa23cb3b1478b248783907727b69bfef893a0852ffd8f650fefa3e5408",
+    "nsl/validation.py": "483f152f89c0e5604bd0cae9c7aed585afc53555520dea04cdefbe118388b604",
+    "nsl/verification.py": "0a5adfa189617eea116b546760e13c35da14f2a07704ed14f0a1269e7ef74783",
+    "nsl/vertical_slice.py": "0a3539401c85c724fef3aad9d2e0dc817e88a7c07a46ace7dda40907cc063f2d",
+    "nsl/worker.py": "e2686474a7a6615f583fdcf5afc436df407b95f53b04d74c328cc0879f8c2501",
+    "nsl/write_audit.py": "73bda211f85d63f1b81df6b57ef1e0105d6d97cd29fc4cda05a27f4358fb445b",
+    "nsl/write_execution.py": "377b5a956579ed3ac7c9c57b3d03c7d9756264a8332d4307c4377434ea8946b9",
+    "nsl/write_intent.py": "a96c904182683bcaea8e4eae501393e9588fefacc6537ea9437a183ce2b3ee7a",
+    "nsl/write_replay.py": "29a228badb263ebc38a687723365b46bef92010bb958b10e446b63f9a748a4e6",
+    "nsl/write_replay_execution.py": "f0274526b18069a66d078a22e604f048bf904ef11e07005052d6c2e6b01b5f96"
+  },
+  "proposal": {
+    "admission": [
+      "input model types",
+      "original request/result identity and context execution identity",
+      "current canonical WRITE contract hash vs original request contract hash",
+      "existing tenant/business/idempotency checks"
+    ],
+    "alternative": "B: mandatory original WriteAttemptRecord from trusted host",
+    "before_not_requested_and_read": true,
+    "errors": "reuse TypeError and VerificationError with safe fixed field paths; no new NSL diagnostic codes",
+    "legacy_unverified_fallback": false,
+    "new_receipt_or_storage_contract": false,
+    "normal_wire_and_hash_unchanged_intent": true,
+    "preserved_positional_arguments": [
+      "result",
+      "contract",
+      "context",
+      "port"
+    ],
+    "recommended": "A: mandatory keyword-only original_request: WriteCallRequest",
+    "response_binding_error_precedes_stale": true,
+    "stale_result": "COMMITTED / UNKNOWN / VERIFICATION_OBSERVATION_STALE; evidence_ref and observed_at cleared",
+    "time_tolerance_microseconds": 0,
+    "user_decision_received": false
+  },
+  "python": "3.12.3 (main, Sep 23 2026, 12:10:39) [GCC 9.4.0]",
+  "recorded_on": "2026-12-17",
+  "review_input_sha256": {
+    "dist/r14-s02-platform/docs/slices/r15_development_isolated_acceptance_and_operating_hold.json": "9107cb1461a2cef370e64f078e01df526f86db187cc06fd8d00100b2af42af61",
+    "nsl/runtime_models.py": "650f6dee9bd4885c2a45b768d13ec2fb28479388f9d418f7c59a54cdad5eee04",
+    "nsl/verification.py": "0a5adfa189617eea116b546760e13c35da14f2a07704ed14f0a1269e7ef74783",
+    "nsl/write_execution.py": "377b5a956579ed3ac7c9c57b3d03c7d9756264a8332d4307c4377434ea8946b9",
+    "rust-transition/baseline/python-oracle-lock.json": "0fa65de90dd3fb1742e51754615cd14bfab371128e92338d985191648d1d37ce",
+    "rust-transition/baseline/rust-parity-lock.json": "0b75d92fce9abbc420eaaaf560e729fc314713708bf6d890c33a523b4fb16074",
+    "rust/Cargo.lock": "851c8d351ab34bd3327f706c6e461bb1689bc0e91a004cab7ba2b66023010837",
+    "rust/crates/nsl-write/src/verification/mod.rs": "19fe069e1fd9a5c7d475cfff79c9bb8c9ea47cc50fe7b9be823cf6e77bbdbec1",
+    "rust/crates/nsl-write/tests/fixtures/generate_verification.py": "60f52ba827f699c4a3f5af3a75afc450201d91f0ce7305f7a42dd0287f6104bd",
+    "rust/crates/nsl-write/tests/fixtures/verification-exceptions-oracle.tsv": "3331f09b9c3beacba1164f84408c5f25eabc69e02572acf97350c5ea976bee3e",
+    "rust/crates/nsl-write/tests/fixtures/verification-hashes-oracle.tsv": "68ff6470b206042f7bc58bcc0c2619c8b322e3124ad428c32d029653a091de7b",
+    "rust/crates/nsl-write/tests/fixtures/verification-models-oracle.tsv": "4bebbdc4b9c758980fc874b9d992d4b57d3b9ae4676355cb82f94ef868b218e9",
+    "rust/crates/nsl-write/tests/fixtures/verification-normal-oracle.tsv": "f9daa95b90d92e9864bddd4220ef7296907c81bd54acf8b70869919f9b469559",
+    "rust/crates/nsl-write/tests/post_write_verification.rs": "f04130d2d0243dca5bafa3014a3022839f423f80ddc4967f4da4fc88f27a4be8",
+    "tests/test_architecture.py": "f37add44a6d46cf9c44103b4eb4a18567dcb90d422eb9cd3186d6a9b605d0fb5",
+    "tests/test_v0_2_controlled_runtime.py": "936e6f1b35e6498462746cedc97f1c8368d95e6ea942a0c1bc0f189c68d93ce8",
+    "tests/test_v0_2_post_write_verification.py": "d6b05e158173b4182ea2598f90251a0d1f100826f61d28723add0efff50e3e90",
+    "tests/test_v0_2_project_e2e.py": "4a43285bf051ae7da3c3e13d7c31423a35964734475c6ff4e66bb96e8816b5b3",
+    "tools/rust_transition/platform_write_cases.py": "8ba48e54690b224d1c01e627dd3a1e50ecaa25069573f3b87be9afcf50f17f3c"
+  },
+  "schema_version": "1.0",
+  "scope": {
+    "ci_dispatched": false,
+    "ci_workflow_changed": false,
+    "commit_or_push_performed": false,
+    "dependency_changed": false,
+    "existing_tests_changed": false,
+    "full_quality_run": false,
+    "new_coverage_measurement": false,
+    "new_native_rust_coverage_collection": false,
+    "next_slice_started": false,
+    "nsl_version_changed": false,
+    "operating_access": false,
+    "operating_configuration_changed": false,
+    "operating_hold_decision": {
+      "path": "dist/r14-s02-platform/docs/slices/r15_development_isolated_acceptance_and_operating_hold.json",
+      "sha256": "9107cb1461a2cef370e64f078e01df526f86db187cc06fd8d00100b2af42af61"
+    },
+    "operating_status": {
+      "r15_s02": "INCOMPLETE",
+      "r15_s03": "OPERATING_ACCEPTANCE_DEFERRED",
+      "r15_s04": "NOT_READY"
+    },
+    "platform_installed": false,
+    "production_source_changed": false,
+    "protected_references_resolved": false,
+    "runtime_wire_or_hash_format_changed": false,
+    "slice_complete": false
+  },
+  "slice": "PYH-S10",
+  "source_commit": "c3f34290653f44eec2ce24ebca19ff4425e38be3",
+  "status": "API_DECISION_REQUIRED",
+  "structure": {
+    "architecture_rule_relaxation_required": false,
+    "existing_attempt_record_has_contract_hash": true,
+    "existing_request_has_contract_hash": true,
+    "implicit_journal_lookup_proposed": false,
+    "original_contract_hash_in_context_idempotency_state": false,
+    "original_contract_hash_in_outcome_identity": false,
+    "original_contract_hash_in_result": false,
+    "public_constructor_or_method_change_required": true,
+    "verify_call_sites": [
+      {
+        "line": 220,
+        "path": "tests/test_v0_2_post_write_verification.py"
+      },
+      {
+        "line": 329,
+        "path": "tests/test_v0_2_post_write_verification.py"
+      },
+      {
+        "line": 388,
+        "path": "tests/test_v0_2_post_write_verification.py"
+      },
+      {
+        "line": 524,
+        "path": "tests/test_v0_2_post_write_verification.py"
+      },
+      {
+        "line": 960,
+        "path": "tests/test_v0_2_controlled_runtime.py"
+      },
+      {
+        "line": 394,
+        "path": "tests/test_v0_2_project_e2e.py"
+      },
+      {
+        "line": 181,
+        "path": "tools/rust_transition/platform_write_cases.py"
+      }
+    ]
+  },
+  "verification_id": "TEST-PYH-10"
+}

@@ -10,7 +10,7 @@ from .data_protection import ensure_no_credential_material
 from .ir import canonical_json
 from .runtime_models import ExecutionContext, VerificationSummary
 from .tools import PostWriteVerification, ToolContract
-from .write_execution import WriteOutcomeIdentity, WriteResultEnvelope
+from .write_execution import WriteCallRequest, WriteOutcomeIdentity, WriteResultEnvelope
 
 
 class VerificationError(RuntimeError):
@@ -213,8 +213,10 @@ class PostWriteVerifier:
         contract: ToolContract,
         context: ExecutionContext,
         port: PostWriteVerificationPort | None,
+        *,
+        original_request: WriteCallRequest,
     ) -> VerificationResult:
-        self._validate_inputs(result, contract, context)
+        self._validate_inputs(result, contract, context, original_request)
         verification = contract.write_semantics.verification
         if verification is None or verification.tool_id is None:
             return VerificationResult(
@@ -262,6 +264,12 @@ class PostWriteVerifier:
                 request,
                 "VERIFICATION_BINDING_MISMATCH",
             )
+        if observation.observed_at < result.committed_at:
+            return self._unknown(
+                result,
+                request,
+                "VERIFICATION_OBSERVATION_STALE",
+            )
         if observation.matched:
             return VerificationResult(
                 identity=result.identity,
@@ -289,6 +297,7 @@ class PostWriteVerifier:
         result: WriteResultEnvelope,
         contract: ToolContract,
         context: ExecutionContext,
+        original_request: WriteCallRequest,
     ) -> None:
         if not isinstance(result, WriteResultEnvelope):
             raise TypeError("result must be a committed WriteResultEnvelope")
@@ -296,6 +305,16 @@ class PostWriteVerifier:
             raise TypeError("contract must be a ToolContract")
         if not isinstance(context, ExecutionContext):
             raise TypeError("context must be an ExecutionContext")
+        if not isinstance(original_request, WriteCallRequest):
+            raise TypeError("original_request must be a WriteCallRequest")
+        if WriteOutcomeIdentity.from_request(original_request) != result.identity:
+            raise VerificationError(
+                "original_request.identity does not match committed WRITE identity"
+            )
+        if original_request.execution_id != context.identity.execution_id:
+            raise VerificationError(
+                "original_request.execution_id does not match verification context"
+            )
         if (
             contract.capability is not ToolCapability.WRITE
             or contract.write_semantics is None
@@ -303,6 +322,10 @@ class PostWriteVerifier:
         ):
             raise VerificationError(
                 "verification requires the exact canonical WRITE contract"
+            )
+        if contract.contract_hash != original_request.contract_hash:
+            raise VerificationError(
+                "original_request.contract_hash does not match canonical WRITE contract"
             )
         if (
             context.tenant_id != result.identity.tenant_id

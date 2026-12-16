@@ -665,8 +665,14 @@ class _OutcomePort:
 
 
 class _VerificationPort:
-    def __init__(self, marker: str = "0063") -> None:
+    def __init__(
+        self,
+        marker: str = "0063",
+        *,
+        observed_at: datetime = NOW + timedelta(seconds=3),
+    ) -> None:
         self.marker = marker
+        self.observed_at = observed_at
         self.calls = 0
 
     async def read(
@@ -679,7 +685,7 @@ class _VerificationPort:
             business_reference=request.business_reference,
             matched=True,
             evidence_ref=f"verification:{self.marker}",
-            observed_at=NOW + timedelta(seconds=3),
+            observed_at=self.observed_at,
         )
 
 
@@ -962,6 +968,7 @@ async def _run_voucher_e2e():
         write_contract,
         context,
         verification_port,
+        original_request=call_request,
     )
     result = await engine.complete_controlled_execution(
         context=context,

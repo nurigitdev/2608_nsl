@@ -390,12 +390,15 @@ async def _run_project_e2e():
     )
     assert isinstance(commit.outcome, WriteCommitted)
 
-    verification_port = _VerificationPort("0065")
+    verification_port = _VerificationPort(
+        "0065", observed_at=NOW + timedelta(seconds=3)
+    )
     verification = await PostWriteVerifier().verify(
         commit.outcome.result,
         write_contract,
         context,
         verification_port,
+        original_request=call_request,
     )
     result = await engine.complete_controlled_execution(
         context=context,
