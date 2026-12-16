@@ -284,4 +284,5 @@ PYH-S05의 D04-A는 사용자 승인 후 구현했다. 수정 전 재현·선택
 [strict Ed25519 결정안](python_hardening_s05_strict_ed25519_proposal.md)에 있다.
 **PYH-S05도 완료**했으며 근거는 [strict Ed25519 기록](python_hardening_s05_strict_ed25519.md)과
 [기계 판독 기록](python_hardening_s05_verification.json)에 있다.
-다음 Slice는 PYH-S06이며 아직 착수하지 않았다.
+**PYH-S06은 구현·검증 중**이며 [승인 재시도 기록](python_hardening_s06_approval_retry.md)에
+범위와 Oracle 차이를 남겼다. PYH-S07 이후는 아직 착수하지 않았다.

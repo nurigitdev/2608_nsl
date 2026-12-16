@@ -317,6 +317,7 @@ class ApprovalSuspensionCoordinator:
             ctx,
             pre_write_evidence,
         )
+        self._validate_retry(ctx, request)
         self._stage_suspend(ctx, request)
 
         checkpoint = self._checkpoints.capture(ctx)
@@ -396,7 +397,7 @@ class ApprovalSuspensionCoordinator:
                 raise ValueError(f"ApprovalRequest.{name} binding mismatch")
 
     @staticmethod
-    def _stage_suspend(
+    def _validate_retry(
         ctx: ExecutionContext,
         request: ApprovalRequest,
     ) -> None:
@@ -412,6 +413,23 @@ class ApprovalSuspensionCoordinator:
             raise ValueError(
                 "write node is already bound to another ApprovalRequestId"
             )
+        if prior_request_id is not None:
+            for name, incoming in (
+                ("payload_hashes_by_write_node", request.payload_hash),
+                ("write_intent_hashes_by_write_node", request.write_intent_hash),
+            ):
+                previous = getattr(ctx.checkpoint, name).get(request.write_node_id)
+                if previous != incoming:
+                    raise ValueError(
+                        f"$.checkpoint.{name}: approval retry requires "
+                        "the original payload and intent bindings"
+                    )
+
+    @staticmethod
+    def _stage_suspend(
+        ctx: ExecutionContext,
+        request: ApprovalRequest,
+    ) -> None:
         ctx.approvals.records[request.approval_id] = ApprovalStatus.PENDING
         ctx.checkpoint.suspended_at_node_id = request.write_node_id
         ctx.checkpoint.approval_request_published = False
