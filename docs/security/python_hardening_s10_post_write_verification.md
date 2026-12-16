@@ -1,8 +1,10 @@
 # PYH-S10 — 원래 WRITE 계약·식별자와 사후 관측 시각 바인딩
 
 작성일: 2026-12-17. 검증 ID: TEST-PYH-10.
-상태: **LOCAL_VERIFIED — Linux/Windows CI 미검증**.
+상태: **COMPLETE — 로컬·Linux/Windows CI 검증 완료**.
 기준 parent: `c3f34290653f44eec2ce24ebca19ff4425e38be3`.
+검증된 구현: `ade5eb4ee5f98f91a5b575b5a89921c61c9de90a`.
+최종 근거: [기계 판독 검증 기록](python_hardening_s10_verification.json).
 사용자가 [API 결정안 A](python_hardening_s10_api_proposal.md)의 필수
 `original_request: WriteCallRequest`를 승인했다.
 [수정 전 검토](python_hardening_s10_review.json)와 결정안은 승인 전 기록으로 보존한다.
@@ -108,10 +110,27 @@ READ port에 observed_at을 명시하도록 하고 Project의 실제 모의 comm
 전달했다. 원래 stale 음성 사례와 오류 우선순위 시험은 유지했다. 실패 실행도 보존한다.
 
 두 번째 전체 실행은 6,002 passed / 0 failed다. 새 경계 시험 356개를 추가했다.
-로컬 statement 99.30%·branch 98.21%다. 정확한 구현 SHA의 Linux/Windows CI와
-wheel 근거를 확인한 뒤 완료로 판정한다.
+로컬 statement 99.30%·branch 98.21%다. 같은 구현 SHA의 Linux/Windows CI와
+Windows wheel 검증도 통과했다.
 커버리지 기준 99%/98%·분모·제외 정책·CI workflow·dependency·버전 0.2.1을 유지한다.
 새 유지보수 버전 후보와 release 판단은 S19에 남긴다. CI wheel은 Platform에 설치하지 않는다.
+
+| 환경 | 통과 테스트 | Statement | Branch |
+| --- | ---: | ---: | ---: |
+| 로컬 CPython 3.12.3 | 6,002 | 99.30% | 98.21% |
+| Linux CPython 3.12.16 | 6,002 | 99.29% | 98.18% |
+| Windows CPython 3.12.10 | 6,002 | 99.31% | 98.23% |
+
+[Linux/Windows CI](https://github.com/nurigitdev/2608_nsl/actions/runs/49927386798)의 두 job 모두 success다.
+architecture CERTIFIED·performance PASSED·v0.2 CERTIFIED이며 v0.1은 기존
+2 PARTIAL·1 PLANNED를 남긴 CONDITIONAL이다. S05 native crypto qualification도
+각 환경의 승인 wheel·native 파일 hash와 일치했다.
+
+Windows CI의 `nex_skill_language-0.2.1-py3-none-any.whl` SHA-256:
+`74993608d5c989a91263ffec84419857d65ee313fdbadf119e64719f2e4e5e22`.
+artifact ZIP의 advertised digest와 다운로드 SHA-256이 같고 해제 파일 전체도 원본
+ZIP과 대조했다. wheel의 65개 NSL 파일을 구현 Git blob 또는 정확한 LF→CRLF
+checkout projection으로 확인했다. 원시 bytes가 전부 Git과 같다는 주장은 하지 않는다.
 
 ## 6. 동결·운영 보류
 
