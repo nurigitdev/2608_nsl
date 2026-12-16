@@ -287,4 +287,5 @@ PYH-S05의 D04-A는 사용자 승인 후 구현했다. 수정 전 재현·선택
 **PYH-S06도 완료**했으며 로컬·Linux/Windows CI, 원본 81개 보존과 8개 명시적 차이의
 근거는 [승인 재시도 기록](python_hardening_s06_approval_retry.md)과
 [기계 판독 기록](python_hardening_s06_verification.json)에 있다.
-다음 Slice는 PYH-S07이며 아직 착수하지 않았다.
+**PYH-S07은 구현·검증 중**이며 [resume 경계 기록](python_hardening_s07_resume_boundary.md)에
+범위와 Oracle 차이를 남겼다. PYH-S08 이후는 아직 착수하지 않았다.

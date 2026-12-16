@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 from types import MappingProxyType
 from typing import Any, Mapping, Protocol, runtime_checkable
 
-from .checkpoints import CheckpointCoordinator, ExecutionCheckpoint
+from .checkpoints import CheckpointCoordinator, CheckpointError, ExecutionCheckpoint
 from .core import (
     ApprovalDecision,
     ApprovalEvidenceValidation,
@@ -748,6 +748,7 @@ class ApprovalResumeCoordinator:
         _sha256(current_payload_hash, "current_payload_hash")
         _required_text(claim_id, "claim_id")
         self._validate_token_request(token, request)
+        request.security_context.principal.validate(require_verified=True)
 
         checkpoint = await checkpoint_port.claim(
             token.execution_id,
@@ -755,6 +756,7 @@ class ApprovalResumeCoordinator:
             claim_id,
         )
         try:
+            self._validate_claimed_checkpoint(checkpoint, token)
             context = self._checkpoints.restore(
                 checkpoint,
                 skill,
@@ -778,12 +780,15 @@ class ApprovalResumeCoordinator:
                     current_write_intent_hash,
                     current_payload_hash,
                 )
-        except Exception:
-            await checkpoint_port.release(
-                token.execution_id,
-                token.checkpoint_version,
-                claim_id,
-            )
+        except Exception as error:
+            try:
+                await checkpoint_port.release(
+                    token.execution_id,
+                    token.checkpoint_version,
+                    claim_id,
+                )
+            except Exception as cleanup_error:
+                raise error from cleanup_error
             raise
 
         if validation.validation in {
@@ -856,6 +861,29 @@ class ApprovalResumeCoordinator:
             raise ValueError(
                 "ResumeToken.business_operation_id binding mismatch"
             )
+
+    @staticmethod
+    def _validate_claimed_checkpoint(
+        checkpoint: ExecutionCheckpoint,
+        token: ResumeToken,
+    ) -> None:
+        if not isinstance(checkpoint, ExecutionCheckpoint):
+            raise CheckpointError("$.checkpoint: expected an ExecutionCheckpoint")
+        for name, matches in (
+            ("execution_id", checkpoint.execution_id == token.execution_id),
+            (
+                "business_operation_id",
+                checkpoint.business_operation_id == token.business_operation_id,
+            ),
+            (
+                "checkpoint_version",
+                isinstance(checkpoint.checkpoint_version, int)
+                and not isinstance(checkpoint.checkpoint_version, bool)
+                and checkpoint.checkpoint_version == token.checkpoint_version,
+            ),
+        ):
+            if not matches:
+                raise CheckpointError(f"$.{name}: checkpoint binding mismatch")
 
     @staticmethod
     def _bindings(
