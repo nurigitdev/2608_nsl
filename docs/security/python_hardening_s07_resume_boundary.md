@@ -1,8 +1,10 @@
 # PYH-S07 — Resume principal·claim 바인딩 검증
 
 작성일: 2026-12-16. 검증 ID: TEST-PYH-07.
-상태: **LOCAL VERIFIED / CI PENDING**.
+상태: **COMPLETE — 로컬·Linux/Windows CI 검증 완료**.
 기준 parent: `97d685e419b1e46adfd03e7e7c7cf6e0a5a489f3`.
+검증된 구현: `e978b0302c80c24525dc9606197f3e5799712559`.
+최종 근거: [기계 판독 검증 기록](python_hardening_s07_verification.json).
 [개선 계획](python_hardening_implementation_plan_v1_0.md)의 P05만 수행한다.
 PYH-S08 이후·새 버전 배포·Platform 설치·운영 접속은 포함하지 않는다.
 
@@ -54,7 +56,8 @@ alias를 허용하지 않는다. 메시지는 `$.checkpoint` 또는 `$.execution
 release 예외가 최상위 오류를 덮었다. 새 wrapper/ExceptionGroup·결과 필드·오류 코드를
 추가하지 않는다. 직접 component 호출자는 예외 체인으로 정리 실패를 관측할 수 있다.
 CheckpointError/AuthorizationError는 기존 RuntimeError 계열이고 CLI resume의
-기존 CLIExecutionError 변환을 유지한다. 공개 응답에 raw traceback/정리 원문을
+기존 CLIExecutionError 변환을 유지한다. 최초 오류가 OSError이면 기존 CLI I/O 오류
+변환을 따른다. cleanup 오류로 최초 오류의 분류를 교체하지 않는다. 공개 응답에 raw traceback/정리 원문을
 새로 추가하지 않는다.
 
 release 호출이 실패한 사실만으로 해제를 성공으로 판정하거나 다시 시도하지 않는다.
@@ -111,12 +114,35 @@ selector를 연결한다. 기존 status·구현 Slice·SRS fingerprint와 v0.1 C
 권위 있는 `.venv/bin/python tools/run_quality.py`를 한 번 실행해 **4,357 passed / 0 failed**를
 확인했다. statement **99.29%** (11,074/11,153), branch **98.13%** (3,676/3,746)다.
 architecture·performance·traceability/readiness·v0.1/v0.2 certification을 통과했다.
-v0.1 CONDITIONAL과 v0.2 CERTIFIED를 유지한다. 정확한 코드 SHA의 Linux·Windows
-CI 및 wheel/source 근거는 실행 완료 후 별도 기계 판독 기록으로 고정한다.
+v0.1 CONDITIONAL과 v0.2 CERTIFIED를 유지한다. 정확한 코드 SHA를 검증한
+[CI run 49688560058](https://github.com/nurigitdev/2608_nsl/actions/runs/49688560058)의
+attempt 1에서 두 job이 성공했다. 각 host에서도 **4,357 passed / 0 failed**다.
+
+| 환경 | CPython | Statement | Branch |
+| --- | --- | --- | --- |
+| 로컬 Linux | 3.12.3 | 99.29% | 98.13% |
+| Linux CI | 3.12.16 | 99.28% | 98.10% |
+| Windows CI | 3.12.10 | 99.30% | 98.16% |
+
+Windows wheel build/inspection과 유지된 S05 native backend qualification도 성공했다.
+아티팩트 `16949786334`의 다운로드 ZIP SHA-256은
+`9d3bd007e52e70fec59305c397d3461e66517cc2b8c680e1f909fe1fd514c448`이며 advertised digest와 같다.
+별도 추출 파일은 ZIP 내부 원본 바이트와 모두 일치한다.
+
+CI wheel SHA-256은
+`0c17eb0a7b32c7ed332168cfbebf010ff27a0c127809b7743cf089326c32b12e`다.
+65개 NSL 파일을 정확한 Git blob 또는 정확한 LF→CRLF Windows checkout 바이트와
+대조했다. 원시 wheel 바이트를 변경하지 않았으며 Git blob과의 raw identity를 일괄
+주장하지 않는다. 두 runtime 의존성 선언은 기존과 같다. 이 wheel은 CI qualification
+산출물이며 유지보수 버전 릴리스나 Platform 설치가 아니다. CI workflow·개발 의존성·
+NSL version은 이번 Slice에서 변경하지 않았다.
 
 Oracle lock·parity lock은 보존한다. parity 검사는 `3100ccf`의 clean 분리 checkout에서
-수행하며 frozen 입력 보존 검사다. 새 native interop·Rust 커버리지 수집·운영
+수행해 **16개 gate PASS**를 확인했다. `live_github=false`,
+`artifacts_verified=false`인 frozen 입력 보존 검사다. 새 native interop·Rust 커버리지 수집·운영
 acceptance를 대신하지 않는다.
 
 R15-S02 INCOMPLETE, R15-S03 OPERATING_ACCEPTANCE_DEFERRED, R15-S04 NOT_READY를 유지한다.
 운영 접속·보호된 설정 참조 해석·설정 변경·Platform 가상환경 설치는 수행하지 않는다.
+
+다음 Slice는 PYH-S08이며 이번에는 착수하지 않았다.
