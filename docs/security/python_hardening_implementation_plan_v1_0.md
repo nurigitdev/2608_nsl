@@ -290,4 +290,8 @@ PYH-S05의 D04-A는 사용자 승인 후 구현했다. 수정 전 재현·선택
 **PYH-S07도 완료**했으며 로컬·Linux/Windows CI, 원본 120개 보존과 10개 명시적 차이의
 근거는 [resume 경계 기록](python_hardening_s07_resume_boundary.md)과
 [기계 판독 기록](python_hardening_s07_verification.json)에 있다.
-다음 Slice는 PYH-S08이며 아직 착수하지 않았다.
+**PYH-S08은 D02 A안 승인 후 구현·검증 중**이다. 승인한 공개 API·host 이전안은
+[Guard API 결정안](python_hardening_s08_guard_api_proposal.md)에 있으며, 당시
+[검토 기록](python_hardening_s08_review.json)을 보존한다.
+진행 범위는 [WRITE Guard 기록](python_hardening_s08_write_guard.md)에 있다.
+PYH-S09 이후는 아직 착수하지 않았다.

@@ -33,6 +33,7 @@ from nsl.core import (
     DataClassification,
     ExecutionStatus,
     IdempotencyKey,
+    PreWriteEligibility,
     RiskLevel,
     ValueEnvelope,
     VerificationStatus,
@@ -332,22 +333,29 @@ async def _run_project_e2e():
         "now": NOW,
         "required_until": NOW + timedelta(days=7),
     }
-    reservation = await idempotency.reserve(**reserve_arguments)
-    retry_reservation = await idempotency.reserve(**reserve_arguments)
-
     contract_evidence = _contract_evidence(write_contract)
     precondition = _business_precondition(intent, write_contract)
-    decision = WriteGuard().evaluate(
+    class CurrentPolicy:
+        def authorize_write(self, policy_request):
+            return _policy_decision(intent, context, contract_evidence)
+
+    decision = WriteGuard().authorize(
         WriteGuardRequest(
             intent=intent,
+            current_contract=write_contract,
             context=context,
             contract_evidence=contract_evidence,
             execution_evidence=_execution_evidence(context),
-            policy_decision=_policy_decision(intent, context, contract_evidence),
+            policy_decision=None,
             business_preconditions=precondition,
         ),
+        CurrentPolicy(),
         now=NOW,
     )
+    assert decision.eligibility is PreWriteEligibility.ALLOWED
+    reservation = await idempotency.reserve(**reserve_arguments)
+    retry_reservation = await idempotency.reserve(**reserve_arguments)
+
     preparation = WriteCallRequestBuilder().build(
         intent=intent,
         context=context,

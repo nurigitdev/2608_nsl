@@ -1,8 +1,9 @@
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from enum import StrEnum
+from hashlib import sha256
 from typing import Protocol, runtime_checkable
 
 from .core import (
@@ -19,7 +20,7 @@ from .core import (
     ValueEnvelope,
 )
 from .data_protection import ensure_no_credential_material
-from .ir import CheckStatement
+from .ir import CheckStatement, SkillObject, canonical_json
 from .runtime_models import (
     CheckResult,
     ExecutionContext,
@@ -421,6 +422,13 @@ class RiskAcceptancePolicy:
         return cls(frozenset({RiskLevel.R3}))
 
 
+@runtime_checkable
+class CurrentWriteContract(Protocol):
+    """Pure canonical view of the actual contract resolved by the trusted host."""
+
+    def to_canonical_data(self) -> dict[str, object]: ...
+
+
 @dataclass(frozen=True, slots=True)
 class WriteGuardRequest:
     intent: WriteIntent
@@ -429,12 +437,17 @@ class WriteGuardRequest:
     execution_evidence: PreWriteEvidence
     policy_decision: PolicyDecision | None
     business_preconditions: BusinessPreconditionEvidence | None
+    current_contract: CurrentWriteContract = field(kw_only=True)
 
     def __post_init__(self) -> None:
         if not isinstance(self.intent, WriteIntent):
             raise TypeError("intent must be a WriteIntent")
         if not isinstance(self.context, ExecutionContext):
             raise TypeError("context must be an ExecutionContext")
+        if not isinstance(self.current_contract, CurrentWriteContract) or not callable(
+            self.current_contract.to_canonical_data
+        ):
+            raise TypeError("current_contract must provide a canonical contract view")
         if not isinstance(self.contract_evidence, WriteContractEvidence):
             raise TypeError(
                 "contract_evidence must be WriteContractEvidence"
@@ -503,9 +516,56 @@ class WriteGuard:
         if not isinstance(request, WriteGuardRequest):
             raise TypeError("request must be a WriteGuardRequest")
         current = _write_guard_utc(now, "now")
+        blocked = self._admit(request)
+        if blocked is not None:
+            return blocked
+        return self._evaluate_policy(request, request.policy_decision, current)
+
+    def authorize(
+        self,
+        request: WriteGuardRequest,
+        policy_port: RuntimePolicyPort,
+        *,
+        now: datetime,
+    ) -> WriteGuardDecision:
+        if not isinstance(request, WriteGuardRequest):
+            raise TypeError("request must be a WriteGuardRequest")
+        if not isinstance(policy_port, RuntimePolicyPort):
+            raise TypeError("policy_port must implement RuntimePolicyPort")
+        current = _write_guard_utc(now, "now")
+        blocked = self._admit(request)
+        if blocked is not None:
+            return blocked
+        expected = write_policy_request(
+            request.intent, request.context, request.contract_evidence
+        )
+        try:
+            policy = policy_port.authorize_write(expected)
+        except Exception as error:
+            raise WriteEligibilityError(
+                "$.policy_decision: current policy authorization failed"
+            ) from error
+        if not isinstance(policy, PolicyDecision):
+            raise TypeError("policy_port must return PolicyDecision")
+        # A synchronous host dependency can revoke/change the context during the
+        # call. Recheck admission before accepting its returned decision.
+        blocked = self._admit(request)
+        if blocked is not None:
+            return blocked
+        if not policy.matches(expected):
+            return self._blocked("POLICY_BINDING_MISMATCH")
+        return self._evaluate_policy(request, policy, current)
+
+    def _admit(self, request: WriteGuardRequest) -> WriteGuardDecision | None:
         intent = request.intent
         context = request.context
         contract = request.contract_evidence
+        principal = context.security_context.principal
+        principal.validate(require_verified=True)
+        if context.security_context != context.request.security_context:
+            raise ValueError("$.context.security_context: request binding mismatch")
+        if context.identity != context.request.identity:
+            raise ValueError("$.context.identity: request binding mismatch")
         if context.tenant_id != intent.tenant_id:
             return self._blocked("WRITE_TENANT_BINDING_MISMATCH")
         if context.identity.business_operation_id != intent.business_operation_id:
@@ -516,11 +576,63 @@ class WriteGuard:
             or not contract.preconditions_supported
         ):
             return self._blocked("WRITE_CONTRACT_INVALID")
+        try:
+            data = request.current_contract.to_canonical_data()
+            if not isinstance(data, dict):
+                raise TypeError("expected canonical contract object")
+            ensure_no_credential_material(data, "$.current_contract")
+            current_hash = "sha256:" + sha256(canonical_json(data)).hexdigest()
+        except Exception as error:
+            raise WriteEligibilityError(
+                "$.current_contract: canonical encoding failed"
+            ) from error
+        semantics = data.get("write_semantics")
+        preconditions = semantics.get("preconditions") if isinstance(semantics, dict) else None
+        if (
+            data.get("tool_id") != intent.tool_id
+            or data.get("capability") != ToolCapability.WRITE
+            or data.get("risk_level") != contract.risk_level
+            or current_hash != contract.contract_hash
+            or not isinstance(preconditions, dict)
+            or preconditions.get("supported") is not True
+        ):
+            return self._blocked("WRITE_CONTRACT_INVALID")
+        scope = data.get("required_scope")
+        if not isinstance(scope, str) or not scope.strip() or scope not in principal.scopes:
+            return self._blocked("WRITE_SCOPE_DENIED")
         if contract.risk_level not in self._risk_policy.accepted_levels:
             return self._blocked("RISK_NOT_ACCEPTED")
+        skill = context.skill
+        if not isinstance(skill, SkillObject):
+            raise TypeError("context.skill must be a SkillObject")
+        if (
+            skill.semantic_hash != intent.skill_semantic_hash
+            or skill.with_computed_hash().semantic_hash != skill.semantic_hash
+        ):
+            return self._blocked("WRITE_SKILL_BINDING_MISMATCH")
+        declared = tuple(t for t in skill.required_tools if t.tool_ref == intent.tool_ref)
+        if len(declared) != 1:
+            return self._blocked("WRITE_DECLARED_CONTRACT_MISMATCH")
+        tool = declared[0]
+        if (
+            tool.tool_id != intent.tool_id
+            or tool.version != data.get("version")
+            or tool.contract_hash != current_hash
+            or tool.capability is not ToolCapability.WRITE
+            or tool.risk_level != contract.risk_level
+            or tool.required_scope != scope
+        ):
+            return self._blocked("WRITE_DECLARED_CONTRACT_MISMATCH")
+        return None
 
+    def _evaluate_policy(
+        self,
+        request: WriteGuardRequest,
+        policy: PolicyDecision | None,
+        current: datetime,
+    ) -> WriteGuardDecision:
+        intent, context, contract = request.intent, request.context, request.contract_evidence
         expected_policy = write_policy_request(intent, context, contract)
-        policy = request.policy_decision
         if policy is None:
             return self._blocked("POLICY_EVIDENCE_MISSING")
         if not policy.matches(expected_policy):

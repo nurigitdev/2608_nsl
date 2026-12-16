@@ -87,6 +87,7 @@ from ..trust import (
 from ..validation import (
     BusinessPreconditionEvidence,
     BusinessPreconditionMechanism,
+    CurrentWriteContract,
     PolicyDecision,
     PolicyEffect,
     RiskAcceptancePolicy,
@@ -270,6 +271,7 @@ __all__ = [
     "WriteGuard",
     "WriteGuardDecision",
     "WriteGuardRequest",
+    "CurrentWriteContract",
     "WriteIntent",
     "WriteIntentBuilder",
     "WriteIntentError",

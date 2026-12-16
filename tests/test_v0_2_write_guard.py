@@ -27,6 +27,7 @@ from nsl.tools import (
     IdempotencySemantics,
     OperationKind,
     ToolContract,
+    ToolContractCatalog,
     WriteSemantics,
 )
 from nsl.validation import (
@@ -69,12 +70,13 @@ def _intent(
         )
     }
     payload_hash = compute_payload_hash(arguments)
-    semantic_hash = "sha256:" + "a" * 64
+    skill = _skill(_contract())
+    semantic_hash = skill.semantic_hash
     return WriteIntent(
         tenant_id=tenant_id,
         business_operation_id=BusinessOperationId(business_operation_id),
         node_id=node_id,
-        tool_ref="write_tool",
+        tool_ref=next(t.tool_ref for t in skill.required_tools if t.capability is ToolCapability.WRITE),
         tool_id=tool_id,
         approval_id="APPROVE_DRAFT",
         skill_semantic_hash=semantic_hash,
@@ -94,28 +96,16 @@ def _context(
     tenant_id: str = "tenant-a",
     business_operation_id: str = "business-0052",
 ) -> ExecutionContext:
-    skill = NslCompiler(build_tool_catalog()).compile(
-        '''language NSL "0.1";
-skill TEST.WRITE_GUARD_CONTEXT {
-    version "1.0.0";
-    risk READ_ONLY;
-    limits {
-        tool_calls 1;
-        loop_iterations 1;
-        emitted_rows 1;
-        collection_size 1;
-    }
-    output { result: String; }
-}
-'''
-    ).skill
+    skill = _skill(_contract())
+    principal = build_principal(tenant_id=tenant_id)
+    principal = replace(principal, scopes=principal.scopes | frozenset({'finance:draft:write'}))
     return ExecutionContext(
         skill,
         ExecutionRequest(
             execution_id="exec-0052",
             inputs={},
             runtime_context={},
-            principal=build_principal(tenant_id=tenant_id),
+            principal=principal,
             data_policy=DataHandlingPolicy(),
             business_operation_id=BusinessOperationId(business_operation_id),
         ),
@@ -153,6 +143,28 @@ def _contract(
         ),
     )
 
+
+
+def _skill(contract):
+    """Maintenance fixtures use a compiled WRITE Skill, not the old READ-only shell."""
+    payload = ToolContract(
+        tool_id="PAYLOAD.GET", version="1.0.0", capability=ToolCapability.READ,
+        input_types=(), output_type=domain("DraftPayload"), required_scope="payload:read",
+        output_classification=DataClassification.INTERNAL,
+    )
+    return NslCompiler(ToolContractCatalog((payload, contract))).compile(f'''language NSL "0.2";
+skill TEST.WRITE_GUARD_CONTEXT {{
+    version "1.0.0";
+    risk WRITE;
+    requires {{ tool PAYLOAD.GET version "1.0.0"; tool {contract.tool_id} version "{contract.version}"; }}
+    limits {{ tool_calls 2; loop_iterations 1; emitted_rows 1; collection_size 1; }}
+    output {{ result: Bool; }}
+    let detail = read PAYLOAD.GET();
+    approve APPROVE_DRAFT {{ message "Create the draft?"; }}
+    let draft = write {contract.tool_id}(detail = detail) approved_by APPROVE_DRAFT;
+    emit {{ result: true; }}
+}}
+''').skill
 
 def _execution_evidence(**changes: object) -> PreWriteEvidence:
     values: dict[str, object] = {
@@ -251,6 +263,17 @@ def _request(
     selected_intent = intent or _intent()
     selected_context = context or _context()
     selected_contract = contract or _contract()
+    if selected_contract.capability is ToolCapability.WRITE and selected_contract.write_semantics.preconditions_supported:
+        skill = _skill(selected_contract)
+        selected_context = ExecutionContext(skill, selected_context.request)
+        selected_intent = replace(
+            selected_intent, skill_semantic_hash=skill.semantic_hash,
+            tool_ref=next(t.tool_ref for t in skill.required_tools if t.capability is ToolCapability.WRITE),
+            write_intent_hash=compute_write_intent_hash(
+                skill_semantic_hash=skill.semantic_hash, write_node_id=selected_intent.node_id,
+                tool_id=selected_intent.tool_id, payload_hash=selected_intent.payload_hash,
+            ),
+        )
     selected_policy = (
         _policy(selected_intent, selected_context, selected_contract)
         if type(policy) is object
@@ -264,6 +287,7 @@ def _request(
     return WriteGuardRequest(
         intent=selected_intent,
         context=selected_context,
+        current_contract=selected_contract,
         contract_evidence=_contract_evidence(selected_contract),
         execution_evidence=evidence or _execution_evidence(),
         policy_decision=selected_policy,  # type: ignore[arg-type]
