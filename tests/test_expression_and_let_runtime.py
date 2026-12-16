@@ -9,7 +9,7 @@ import pytest
 
 from nsl.audit import InMemoryAuditSink
 from nsl.compiler import NslCompiler
-from nsl.core import INT, STRING, ExecutionStatus, ValueEnvelope, list_type, record_type
+from nsl.core import DECIMAL, INT, STRING, ExecutionStatus, ValueEnvelope, list_type, record_type
 from nsl.diagnostics import DiagnosticCode
 from nsl.ir import (
     BinaryExpr,
@@ -250,7 +250,7 @@ def test_let_004_expression_results_preserve_their_declared_types() -> None:
             "DIV",
             LiteralExpr("expr-dividend", 1, INT),
             LiteralExpr("expr-divisor", 0, INT),
-            INT,
+            DECIMAL,
         ),
         FieldExpr(
             "expr-missing-field",
@@ -278,8 +278,10 @@ def test_let_005_expression_errors_follow_the_strict_failure_policy(
 
     with pytest.raises(ExpressionEvaluationError) as captured:
         asyncio.run(engine._evaluate(context, expression, tools))
-    assert captured.value.node_id == expression.node_id
-    assert captured.value.detail_code == "EXPRESSION_EVALUATION_ERROR"
+    expected_node = expression.node_id if isinstance(expression, BinaryExpr) else expression.source.node_id
+    expected_detail = "EXPRESSION_EVALUATION_ERROR" if isinstance(expression, BinaryExpr) else "EXPRESSION_TYPE_MISMATCH"
+    assert captured.value.node_id == expected_node
+    assert captured.value.detail_code == expected_detail
 
     statement = LetStatement("stmt-failing-let", "s-failing-let", expression)
     invalid_skill = replace(context.skill, body=(statement,)).with_computed_hash()
@@ -295,8 +297,8 @@ def test_let_005_expression_errors_follow_the_strict_failure_policy(
     assert result.status is ExecutionStatus.FAILED
     assert result.error is not None
     assert result.error.code == DiagnosticCode.RUNTIME_EVALUATION
-    assert result.error.node_id == expression.node_id
-    assert result.error.detail_code == "EXPRESSION_EVALUATION_ERROR"
+    assert result.error.node_id == expected_node
+    assert result.error.detail_code == expected_detail
 
 
 def test_let_005_read_provider_errors_keep_the_unexpected_error_boundary() -> None:

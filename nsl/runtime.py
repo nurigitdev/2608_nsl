@@ -34,6 +34,7 @@ from .core import (
     classification_allows,
     encode_value,
     highest_classification,
+    value_conforms_to_type,
 )
 from .diagnostics import DiagnosticCode
 from .data_protection import collect_sensitive_text, redact_text
@@ -567,6 +568,7 @@ class RuntimeEngine:
         try:
             ctx.resource_guard.check_deadline()
             self._preflight(skill, allow_controlled=allow_controlled)
+            self._bind_inputs_and_contexts(ctx)
             declared_inputs = project_declared_inputs(skill, request.inputs)
             input_classification = highest_declared_classification(skill.inputs)
             if declared_inputs != dict(request.inputs):
@@ -628,7 +630,6 @@ class RuntimeEngine:
                     },
                 },
             )
-            self._bind_inputs_and_contexts(ctx)
             measured_tools = MeasuringToolExecutor(
                 tools,
                 self.runtime_clock,
@@ -921,9 +922,9 @@ class RuntimeEngine:
             if spec.required and spec.name not in request.inputs:
                 raise RuntimeContractError(f"missing required input: {spec.name}")
             value = request.inputs[spec.name]
-            self._validate_runtime_type(value, spec.type_info, spec.name)
-            if isinstance(value, list):
+            if spec.type_info.kind == "list" and isinstance(value, list):
                 observe_collection(len(value))
+            self._validate_runtime_type(value, spec.type_info, spec.name)
             inputs.append((spec, value))
         contexts: list[tuple[Any, Any]] = []
         for spec in skill.contexts:
@@ -935,9 +936,9 @@ class RuntimeEngine:
                     raise RuntimeContractError(
                         f"missing runtime context path: {'.'.join(spec.path)}"
                     ) from error
-            self._validate_runtime_type(value, spec.type_info, spec.name)
-            if isinstance(value, list):
+            if spec.type_info.kind == "list" and isinstance(value, list):
                 observe_collection(len(value))
+            self._validate_runtime_type(value, spec.type_info, spec.name)
             contexts.append((spec, value))
         return tuple(inputs), tuple(contexts)
 
@@ -947,27 +948,7 @@ class RuntimeEngine:
             raise LimitExceeded("collection size limit exceeded")
 
     def _validate_runtime_type(self, value: Any, type_info: TypeRef, name: str) -> None:
-        valid = True
-        if type_info.name in {"Year", "Int"}:
-            valid = isinstance(value, int) and not isinstance(value, bool)
-        elif type_info.kind == "domain" or type_info.name == "String":
-            valid = isinstance(value, str)
-        elif type_info.name == "Bool":
-            valid = isinstance(value, bool)
-        elif type_info == DECIMAL:
-            valid = isinstance(value, Decimal)
-        elif type_info == DATE:
-            valid = type(value) is date
-        elif type_info == DATETIME:
-            valid = isinstance(value, datetime)
-        elif type_info.kind == "money":
-            valid = (
-                isinstance(value, Money)
-                and value.currency == type_info.currency
-            )
-        elif type_info.kind == "enum":
-            valid = isinstance(value, str) and value in type_info.enum_values
-        if not valid:
+        if not value_conforms_to_type(value, type_info):
             raise RuntimeContractError(f"runtime type mismatch for {name}")
 
     async def _execute_block(
@@ -1132,6 +1113,13 @@ class RuntimeEngine:
         collection = await self._evaluate(
             ctx, statement.collection, tools, services
         )
+        if (
+            collection.type_info.kind != "list"
+            or not value_conforms_to_type(collection.value, collection.type_info)
+        ):
+            raise ExpressionEvaluationError(
+                statement.node_id, "EXPRESSION_TYPE_MISMATCH", "expression type mismatch"
+            )
         values = collection.value
         if len(values) > statement.max_iterations:
             raise LimitExceeded(
@@ -1218,6 +1206,10 @@ class RuntimeEngine:
         ctx.resource_guard.check_deadline()
         if isinstance(result.value, list):
             ctx.resource_guard.check_collection(len(result.value))
+        if not value_conforms_to_type(result.value, expression.type_info):
+            raise ExpressionEvaluationError(
+                expression.node_id, "EXPRESSION_TYPE_MISMATCH", "expression type mismatch"
+            )
         return result
 
     async def _evaluate_ir(
@@ -1291,6 +1283,15 @@ class RuntimeEngine:
             right = await self._evaluate(
                 ctx, expression.right, tools, services
             )
+            if (
+                expression.operator == "DIV"
+                and type(left.value) is int
+                and type(right.value) is int
+                and expression.type_info != DECIMAL
+            ):
+                raise ExpressionEvaluationError(
+                    expression.node_id, "EXPRESSION_TYPE_MISMATCH", "expression type mismatch"
+                )
             operations = {
                 "ADD": lambda: left.value + right.value,
                 "SUB": lambda: left.value - right.value,

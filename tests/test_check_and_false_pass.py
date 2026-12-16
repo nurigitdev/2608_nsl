@@ -91,7 +91,9 @@ def test_val_001_forged_truthy_bool_value_cannot_pass_at_runtime() -> None:
     assert result.status is ExecutionStatus.FAILED
     assert result.checks == ()
     assert result.error is not None
-    assert result.error.message == "CHECK predicate is not Bool"
+    assert result.error.message == "expression type mismatch at forged-truthy-bool"
+    assert result.error.node_id == "forged-truthy-bool"
+    assert result.error.detail_code == "EXPRESSION_TYPE_MISMATCH"
 
 
 def test_val_002_complete_true_predicate_becomes_pass() -> None:

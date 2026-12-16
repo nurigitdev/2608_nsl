@@ -233,7 +233,10 @@ def test_emt_002_runtime_rejects_forged_emit_schema(mutation: str) -> None:
     assert result.outputs == ()
     assert result.error is not None
     if mutation in {"value", "enum_value"}:
-        assert result.error.message.startswith("runtime type mismatch for output")
+        node_id = "forged-value" if mutation == "value" else "forged-enum"
+        assert result.error.message == f"expression type mismatch at {node_id}"
+        assert result.error.node_id == node_id
+        assert result.error.detail_code == "EXPRESSION_TYPE_MISMATCH"
     else:
         assert "output schema" in result.error.message
 

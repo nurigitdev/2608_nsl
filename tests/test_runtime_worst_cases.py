@@ -370,7 +370,7 @@ def test_check_rejects_non_boolean_runtime_ir(runtime_fixture) -> None:
         asyncio.run(engine._execute_block(context, (statement,), tools))
 
 
-def test_validate_runtime_type_bool_string_domain_and_unchecked_record(
+def test_validate_runtime_type_bool_string_domain_and_recursive_record(
     runtime_fixture,
 ) -> None:
     _, _, engine, _, _ = runtime_fixture
@@ -378,7 +378,8 @@ def test_validate_runtime_type_bool_string_domain_and_unchecked_record(
     engine._validate_runtime_type(Decimal("0.1"), DECIMAL, "decimal")
     engine._validate_runtime_type("text", STRING, "string")
     engine._validate_runtime_type("TEAM", domain("TeamId"), "team")
-    engine._validate_runtime_type({}, PARENT_PROJECT, "record")
+    with pytest.raises(RuntimeError, match="runtime type mismatch"):
+        engine._validate_runtime_type({}, PARENT_PROJECT, "record")
     with pytest.raises(RuntimeError, match="runtime type mismatch"):
         engine._validate_runtime_type(1, BOOL, "bool")
     with pytest.raises(RuntimeError, match="runtime type mismatch"):

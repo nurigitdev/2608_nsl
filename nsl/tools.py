@@ -18,6 +18,7 @@ from .core import (
     TypeRef,
     ValueEnvelope,
     encode_value,
+    value_conforms_to_type,
 )
 from .ir import canonical_json
 from .security import ExecutionPrincipal
@@ -412,49 +413,6 @@ class ToolResultEnvelope:
 
 def tool_result_hash(value: Any) -> str:
     return "sha256:" + sha256(canonical_json(encode_value(value))).hexdigest()
-
-
-def value_conforms_to_type(value: Any, type_info: TypeRef) -> bool:
-    if type_info.kind == "primitive":
-        expected = {
-            "Bool": bool,
-            "Date": date,
-            "DateTime": datetime,
-            "Decimal": Decimal,
-            "Int": int,
-            "String": str,
-            "Year": int,
-        }.get(type_info.name)
-        if expected is None:
-            return False
-        if type_info.name == "Date":
-            return type(value) is date
-        if type_info.name in {"Int", "Year"}:
-            return type(value) is int
-        return isinstance(value, expected)
-    if type_info.kind == "domain":
-        return isinstance(value, str)
-    if type_info.kind == "money":
-        return isinstance(value, Money) and value.currency == type_info.currency
-    if type_info.kind == "list":
-        return (
-            isinstance(value, list)
-            and type_info.item is not None
-            and all(value_conforms_to_type(item, type_info.item) for item in value)
-        )
-    if type_info.kind == "record":
-        expected_fields = dict(type_info.fields)
-        return (
-            isinstance(value, Mapping)
-            and set(value) == set(expected_fields)
-            and all(
-                value_conforms_to_type(value[name], field_type)
-                for name, field_type in expected_fields.items()
-            )
-        )
-    if type_info.kind == "enum":
-        return isinstance(value, str) and value in type_info.enum_values
-    return False
 
 
 class ToolContractValidator:

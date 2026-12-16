@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 from enum import StrEnum
-from typing import Any, Iterable, NewType
+from typing import Any, Iterable, Mapping, NewType
 
 
 class Presence(StrEnum):
@@ -311,6 +311,72 @@ class ValueEnvelope:
             classification=classification,
             provenance_refs=provenance_refs,
         )
+
+
+def value_conforms_to_type(value: Any, type_info: TypeRef) -> bool:
+    """Check closed NSL values without recursive calls or a new depth policy."""
+    frames = [(iter(((value, type_info),)), None)]
+    active: set[tuple[int, int]] = set()
+    while frames:
+        children, identity = frames[-1]
+        try:
+            item, declared = next(children)
+        except StopIteration:
+            frames.pop()
+            if identity is not None:
+                active.remove(identity)
+            continue
+        if not isinstance(declared, TypeRef):
+            return False
+        if declared.kind == "primitive":
+            expected = {
+                "Bool": bool, "Date": date, "DateTime": datetime,
+                "Decimal": Decimal, "Int": int, "String": str, "Year": int,
+            }.get(declared.name)
+            if expected is None:
+                return False
+            if declared.name in {"Bool", "Date", "Int", "Year"}:
+                valid = type(item) is expected
+            elif declared.name == "Decimal":
+                valid = isinstance(item, Decimal) and Decimal.is_finite(item)
+            else:
+                valid = isinstance(item, expected)
+        elif declared.kind == "domain":
+            valid = isinstance(item, str)
+        elif declared.kind == "enum":
+            valid = isinstance(item, str) and item in declared.enum_values
+        elif declared.kind == "money":
+            valid = (
+                isinstance(item, Money)
+                and item.currency == declared.currency
+                and isinstance(item.amount, Decimal)
+                and Decimal.is_finite(item.amount)
+            )
+        elif declared.kind in {"list", "record"}:
+            if declared.kind == "list":
+                if not isinstance(item, list) or not isinstance(declared.item, TypeRef):
+                    return False
+                pairs = map(lambda child, expected=declared.item: (child, expected), item)
+            else:
+                expected_fields = dict(declared.fields)
+                if (
+                    not isinstance(item, Mapping)
+                    or len(expected_fields) != len(declared.fields)
+                    or set(item) != set(expected_fields)
+                ):
+                    return False
+                pairs = zip(map(item.__getitem__, expected_fields), expected_fields.values())
+            identity = (id(item), id(declared))
+            if identity in active:
+                return False
+            active.add(identity)
+            frames.append((iter(pairs), identity))
+            continue
+        else:
+            return False
+        if not valid:
+            return False
+    return True
 
 
 def encode_value(value: Any) -> Any:
