@@ -1,7 +1,7 @@
 # Python NSL 개선 구현 계획 v1.0
 
 작성일: 2026-12-14. 계획 ID: PYH-PLAN-01.
-상태: **PYH-S01~S05 COMPLETE / PYH-S06~S19 PROPOSED**.
+상태: **PYH-S01~S06 COMPLETE / PYH-S07~S19 PROPOSED**.
 S05는 승인된 PyNaCl 1.6.2·prime-order 검증과 로컬·Linux/Windows CI를 완료했다.
 기준 소스: `3100ccf58ff70658e3bc08f4670af2f9895ad8ae`.
 
@@ -269,7 +269,7 @@ Platform 배포 완료, Python 운영 경로 제거를 뜻하지 않는다.
 [기계 판독 기록](python_hardening_s01_baseline.json)에 있다.
 **PYH-S02**의 로컬·Linux/Windows CI 완료 기록은
 [예약 분기·API 이전 기록](python_hardening_s02_write_preparation.md)에 있다.
-S06~S19 동작 변경은 아직 수행하지 않았다. S04의 수정 전 관측과 사용자 승인
+S07~S19 동작 변경은 아직 수행하지 않았다. S04의 수정 전 관측과 사용자 승인
 결정은 [보호 경계 결정안](python_hardening_s04_boundary_proposal.md)에 있다.
 S02의 수정 전 재현과 승인된 공개 API 범위는
 [D02 결정안](python_hardening_s02_api_proposal.md)에 있다.
@@ -284,5 +284,7 @@ PYH-S05의 D04-A는 사용자 승인 후 구현했다. 수정 전 재현·선택
 [strict Ed25519 결정안](python_hardening_s05_strict_ed25519_proposal.md)에 있다.
 **PYH-S05도 완료**했으며 근거는 [strict Ed25519 기록](python_hardening_s05_strict_ed25519.md)과
 [기계 판독 기록](python_hardening_s05_verification.json)에 있다.
-**PYH-S06은 구현·검증 중**이며 [승인 재시도 기록](python_hardening_s06_approval_retry.md)에
-범위와 Oracle 차이를 남겼다. PYH-S07 이후는 아직 착수하지 않았다.
+**PYH-S06도 완료**했으며 로컬·Linux/Windows CI, 원본 81개 보존과 8개 명시적 차이의
+근거는 [승인 재시도 기록](python_hardening_s06_approval_retry.md)과
+[기계 판독 기록](python_hardening_s06_verification.json)에 있다.
+다음 Slice는 PYH-S07이며 아직 착수하지 않았다.
