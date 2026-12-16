@@ -1,8 +1,10 @@
 # PYH-S09 — 재귀 값 검증과 외부 IR 정수 나눗셈
 
 작성일: 2026-12-16. 검증 ID: TEST-PYH-09.
-상태: **LOCAL_VERIFIED — Linux/Windows CI 미검증**.
+상태: **COMPLETE — 로컬·Linux/Windows CI 검증 완료**.
 기준 parent: `800b45b5f3e9b560a778d674910ea20399a165c8`.
+검증된 구현: `8b0bdf620e90d2265d8728470e84f88d35e929f8`.
+최종 근거: [기계 판독 검증 기록](python_hardening_s09_verification.json).
 [개선 계획](python_hardening_implementation_plan_v1_0.md)의 P02·P03만 수행한다.
 PYH-S10 이후·배포·Platform 설치·운영 접속은 포함하지 않는다.
 
@@ -107,13 +109,32 @@ Money 통화 불일치 오류와 유한한 정상 산술을 포함한다. 깊은
 개별 pytest를 별도로 실행하지 않는다. 실패 실행도 최종 검증 기록에 남긴다.
 
 두 번째 실행은 5,646 passed / 0 failed이며 추가 시험은 947개다. 로컬 statement는
-99.30%, branch는 98.20%다. Linux/Windows CI·정확한 구현 SHA와 wheel 검증은
-후속 근거 기록으로 확정한다. 커버리지 기준 99%/98%, 분모·제외 정책·CI workflow·crypto 의존성은 유지한다.
+99.30%, branch는 98.20%다. 같은 구현 SHA로 Linux/Windows CI와 Windows wheel
+검증도 통과했다. 커버리지 기준 99%/98%, 분모·제외 정책·CI workflow·crypto 의존성은 유지한다.
+
+| 환경 | 통과 테스트 | Statement | Branch |
+| --- | ---: | ---: | ---: |
+| 로컬 CPython 3.12.3 | 5,646 | 99.30% | 98.20% |
+| Linux CPython 3.12.16 | 5,646 | 99.29% | 98.18% |
+| Windows CPython 3.12.10 | 5,646 | 99.31% | 98.23% |
+
+[Linux/Windows CI](https://github.com/nurigitdev/2608_nsl/actions/runs/49752241924)는 두 job 모두 success다.
+architecture CERTIFIED·performance PASSED·v0.2 CERTIFIED이며 v0.1은
+기존 2 PARTIAL·1 PLANNED를 남긴 CONDITIONAL이다. v0.1 범위를 임의 완료로 바꾸지 않는다.
+S05 native crypto qualification은 로컬과 두 CI에서 각 환경의 승인 wheel·native 파일
+hash와 일치함을 확인했다.
+
+Windows CI의 `nex_skill_language-0.2.1-py3-none-any.whl` SHA-256:
+`aca3b752b68e3887830c729266a92f396bdf67df611f36d727f7c80a15831844`.
+CI artifact ZIP의 advertised digest와 실제 다운로드 digest가 같고, 해제한 파일 전체도
+원본 ZIP과 대조했다. wheel의 65개 NSL 파일을 구현 Git blob 또는 정확한 LF→CRLF
+checkout projection으로 검증했다. 원시 bytes가 모두 Git과 같다는 주장은 하지 않는다.
+의존성 2개·버전 0.2.1을 유지하며 이 wheel은 CI 검증용이고 Platform에 설치하지 않는다.
 
 ## 6. 보존 범위
 
 동결 verifier `3100ccf58ff70658e3bc08f4670af2f9895ad8ae`의 별도 clean checkout에서
-parity lock의 16개 게이트를 확인한다. 이는 로컬 lock 검증이며 실시간 GitHub·기존
+parity lock의 16개 게이트가 PASS임을 확인했다. 이는 로컬 lock 검증이며 실시간 GitHub·기존
 Rust 아티팩트를 다시 검증했다는 주장은 아니다. 새 Rust coverage 측정은 없다.
 
 Oracle lock·Rust parity lock·Cargo.lock·원본 snapshot과 Platform admission은 유지한다.
