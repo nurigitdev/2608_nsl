@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
+from threading import Lock
 from typing import Any, Protocol
 
 from .audit import (
@@ -10,7 +11,7 @@ from .audit import (
     SnapshotStore,
     value_hash,
 )
-from .core import DataClassification, ToolCapability
+from .core import DataClassification, ToolCapability, value_conforms_to_type
 from .ir import SkillObject
 from .runtime_models import (
     ExecutionRequest,
@@ -172,36 +173,120 @@ class ReplayToolExecutor:
         self,
         calls: tuple[RecordedToolCall, ...],
         snapshots: SnapshotStore,
+        *,
+        catalog: ToolRegistry | None = None,
     ) -> None:
         self.calls = calls
         self.snapshots = snapshots
         self.index = 0
         self.call_count = 0
+        self._catalog = catalog
+        self._validator = ToolContractValidator()
+        self._failure: RuntimeError | None = None
+        # Only state transitions are locked; never call a host/store under this lock.
+        self._lock = Lock()
+
+    def _fail(self, path: str) -> None:
+        with self._lock:
+            if self._failure is None:
+                self._failure = RuntimeError(f"replay protocol failure at {path}")
+            failure = self._failure
+        raise failure from None
+
+    def _raise_if_failed(self) -> None:
+        with self._lock:
+            failure = self._failure
+        if failure is not None:
+            raise failure from None
 
     async def execute(self, request: ToolCallRequest) -> ToolResultEnvelope:
-        self.call_count += 1
-        if self.index >= len(self.calls):
-            raise RuntimeError("replay requested more tool calls than recorded")
-        expected = self.calls[self.index]
-        self.index += 1
-        if (
-            expected.tool_id != request.tool_id
-            or expected.tool_version != request.tool_version
-            or expected.argument_hash != _argument_hash(request)
-        ):
-            raise RuntimeError("replay tool call does not match recorded invocation")
-        result = self.snapshots.get(expected.result_ref, request.principal)
+        with self._lock:
+            self.call_count += 1
+            failure = self._failure
+            index = self.index
+            if failure is None:
+                if index >= len(self.calls):
+                    failure = RuntimeError(f"replay protocol failure at $.calls[{index}]")
+                    self._failure = failure
+                else:
+                    self.index += 1
+        if failure is not None:
+            raise failure from None
+        path = f"$.calls[{index}]"
+        expected = self.calls[index]
+        if not isinstance(request, ToolCallRequest):
+            self._fail(path + ".request")
+        if expected.tool_id != request.tool_id:
+            self._fail(path + ".tool_id")
+        if expected.tool_version != request.tool_version:
+            self._fail(path + ".tool_version")
+        try:
+            arguments_match = expected.argument_hash == _argument_hash(request)
+        except Exception:
+            self._fail(path + ".arguments")
+        if not arguments_match:
+            self._fail(path + ".arguments")
+        contract = None
+        if self._catalog is not None:
+            try:
+                contract = self._catalog.resolve(request.tool_id, request.tool_version)
+                if (
+                    not isinstance(contract, ToolContract)
+                    or contract.tool_id != request.tool_id
+                    or contract.version != request.tool_version
+                    or contract.capability is not ToolCapability.READ
+                ):
+                    self._fail(path + ".contract")
+                self._validator.validate_request(request, contract)
+            except Exception:
+                self._fail(path + ".contract")
+        self._raise_if_failed()
+        try:
+            result = self.snapshots.get(expected.result_ref, request.principal)
+        except KeyError:
+            self._fail(path + ".snapshot.reference.snapshot_id")
+        except Exception:
+            self._fail(path + ".snapshot")
+        self._raise_if_failed()
         if not isinstance(result, ToolResultEnvelope):
-            raise TypeError("invalid tool result snapshot")
-        return replace(
+            self._fail(path + ".result")
+        if result.tool_id != request.tool_id:
+            self._fail(path + ".result.tool_id")
+        if result.tool_version != request.tool_version:
+            self._fail(path + ".result.tool_version")
+        # Invocation and snapshot IDs are rebound to the current replay as before.
+        result = replace(
             result,
             invocation_id=request.invocation_id,
             snapshot_ref=expected.result_ref.snapshot_id,
         )
+        try:
+            self._validator.validate_result_structure(result, request)
+            if not value_conforms_to_type(result.value, result.type_info):
+                self._fail(path + ".result.value")
+        except Exception:
+            self._fail(path + ".result.value")
+        if contract is not None:
+            try:
+                self._validator.validate_result(result, contract)
+            except Exception:
+                self._fail(path + ".result.contract")
+        try:
+            self._validator.validate_result_hash(result)
+        except Exception:
+            self._fail(path + ".result.result_hash")
+        self._raise_if_failed()
+        return result
 
     def assert_consumed(self) -> None:
-        if self.index != len(self.calls):
-            raise RuntimeError("replay did not consume all recorded tool calls")
+        with self._lock:
+            failure = self._failure
+            consumed = self.index == len(self.calls)
+        if failure is not None:
+            raise failure from None
+        if not consumed:
+            # An early completion probe is recoverable, unlike a protocol failure.
+            raise RuntimeError("replay did not consume all recorded tool calls at $.calls")
 
 
 def create_replay_bundle(
@@ -286,7 +371,9 @@ async def replay_previous_execution(
     replay_inputs, replay_context = load_replay_inputs(
         bundle, snapshots, principal
     )
-    replay_tools = ReplayToolExecutor(bundle.tool_calls, snapshots)
+    replay_tools = ReplayToolExecutor(
+        bundle.tool_calls, snapshots, catalog=getattr(runtime, "tool_catalog", None)
+    )
     request = ExecutionRequest(
         execution_id=replay_execution_id,
         inputs=replay_inputs,
@@ -294,13 +381,17 @@ async def replay_previous_execution(
         principal=principal,
         data_policy=policy,
     )
-    result = await runtime.execute(
-        skill,
-        request,
-        replay_tools,
-        audit_sink,
-        snapshots,
-    )
+    try:
+        result = await runtime.execute(
+            skill,
+            request,
+            replay_tools,
+            audit_sink,
+            snapshots,
+        )
+    except Exception:
+        replay_tools._raise_if_failed()
+        raise
     replay_tools.assert_consumed()
     return ReplayExecution(result, replay_tools.call_count)
 

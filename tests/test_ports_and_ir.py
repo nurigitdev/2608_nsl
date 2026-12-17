@@ -118,7 +118,7 @@ def test_replay_call_count_mismatch_argument_mismatch_and_invalid_snapshot() -> 
     store = InMemorySnapshotStore()
     request = tool_request()
     empty_replay = ReplayToolExecutor((), store)
-    with pytest.raises(RuntimeError, match="more tool calls"):
+    with pytest.raises(RuntimeError, match=r"protocol failure at \$\.calls\[0\]$"):
         asyncio.run(empty_replay.execute(request))
 
     bad_ref = store.put(
@@ -134,14 +134,14 @@ def test_replay_call_count_mismatch_argument_mismatch_and_invalid_snapshot() -> 
         bad_ref,
     )
     mismatch = ReplayToolExecutor((call,), store)
-    with pytest.raises(RuntimeError, match="does not match"):
+    with pytest.raises(RuntimeError, match=r"\$\.calls\[0\]\.arguments$"):
         asyncio.run(mismatch.execute(request))
 
     from nsl.replay import _argument_hash
 
     valid_call = replace(call, argument_hash=_argument_hash(request))
     invalid_result = ReplayToolExecutor((valid_call,), store)
-    with pytest.raises(TypeError, match="invalid tool result snapshot"):
+    with pytest.raises(RuntimeError, match=r"\$\.calls\[0\]\.result$"):
         asyncio.run(invalid_result.execute(request))
 
 

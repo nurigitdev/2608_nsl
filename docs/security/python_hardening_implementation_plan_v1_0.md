@@ -1,7 +1,7 @@
 # Python NSL 개선 구현 계획 v1.0
 
 작성일: 2026-12-14. 계획 ID: PYH-PLAN-01.
-상태: **PYH-S01~S12 COMPLETE / PYH-S13~S19 PROPOSED**.
+상태: **PYH-S01~S12 COMPLETE / PYH-S13 LOCAL_VERIFIED·CI_PENDING / PYH-S14~S19 PROPOSED**.
 S05는 승인된 PyNaCl 1.6.2·prime-order 검증과 로컬·Linux/Windows CI를 완료했다.
 기준 소스: `3100ccf58ff70658e3bc08f4670af2f9895ad8ae`.
 
@@ -318,4 +318,6 @@ PYH-S05의 D04-A는 사용자 승인 후 구현했다. 수정 전 재현·선택
 6,320개 회귀·Linux/Windows CI의 근거는
 [WRITE Replay 기록](python_hardening_s12_write_replay.md)과
 [기계 판독 기록](python_hardening_s12_verification.json)에 있다.
-다음 Slice는 PYH-S13이며 아직 착수하지 않았다.
+PYH-S13은 READ Replay 최초 프로토콜 오류를 보존하고 후속 실행·완료·비교를 차단하도록
+구현했으며 로컬 전체 게이트를 통과했다. [READ Replay 기록](python_hardening_s13_read_replay.md)을
+따르며 Linux/Windows CI 전에는 COMPLETE로 판정하지 않는다. PYH-S14는 미착수다.
