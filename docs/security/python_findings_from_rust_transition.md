@@ -36,6 +36,10 @@ FOREACH/EMIT의 공통 재귀 값 검사와 Int/Int DIV의 Decimal 결과 선언
 P08은 [PYH-S10](python_hardening_s10_post_write_verification.md)에서 필수 원래 WRITE
 요청의 계약 hash·전체 결과 식별자·execution ID 대조와 0µs 시각 경계를 구현하고
 로컬·Linux/Windows CI를 완료했다. COMMITTED·정상 canonical/hash·journal을 유지한다.
+P09·R01은 [PYH-S11](python_hardening_s11_finalization.md)에서 COMMITTED의 검증 실패를
+RECONCILIATION_REQUIRED로 표시하고 요약 실패의 원래 CHECK·출력·계측을 보존하는
+기존 실패 Result 반환을 구현했다. 로컬·Linux/Windows CI를 완료했으며 unavailable
+validation의 생략과 정상 bytes/hash 보존을 따로 기록했다.
 초기 조사에서 미패치로 분류한 원본 관측과 후속 수정 상태를 구분한다.
 
 - Oracle 이후 초기 기준 `3100ccf`까지의 `nsl/` 소스 변경은 `nsl/runtime.py` 한 파일이다.
@@ -45,7 +49,7 @@ P08은 [PYH-S10](python_hardening_s10_post_write_verification.md)에서 필수 �
   [Python 회귀 시험](../../tests/test_read_contract_security.py)에 남아 있다.
 - 따라서 **초기 기준 소스에서는 P01만 수정**된 상태였다. P07의 후속 S02,
   P12의 후속 S03, P11의 후속 S04, P10의 후속 S05, P04의 후속 S06, P05의 후속 S07,
-  P06의 후속 S08, P02·P03의 후속 S09, P08의 후속 S10 수정은
+  P06의 후속 S08, P02·P03의 후속 S09, P08의 후속 S10, P09·R01의 후속 S11 수정은
   위 완료 기록을 따르며, 그 외 원본 관측을 바꾸는 추가 Python
   수정 완료는 주장하지 않는다. Rust에서 거부한다고
   Python까지 수정된 것으로 판정하지 않는다.
