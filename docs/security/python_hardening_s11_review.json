@@ -1,0 +1,683 @@
+{
+  "oracle": {
+    "baseline": {
+      "controlled": {
+        "oracle_equal_original": true,
+        "rows": 5,
+        "sha256": "ddefd34719b6759f099c7206f63f11489694663943d3272033bcd4f4a392d560"
+      },
+      "summary": {
+        "oracle_equal_original": true,
+        "prechange_equal_original": true,
+        "rows": 12,
+        "sha256": "9fe6474db07e51a2c24bc578f82a90ab20ee3519a61d74b66d255705076643c1"
+      }
+    },
+    "commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+    "current_full_controlled_generator_used": false,
+    "evidence_sha256": {
+      "baseline.json": "ef5f73c0f8c0155ae288acf05f43a419f056e9319100e94b8a64cd00c405bc2b",
+      "baseline.log": "10c7b16182cd02a7408189e6fe14d00ad37d5a3f40ee9deaaaedd33cd183c822",
+      "oracle-controlled.tsv": "ddefd34719b6759f099c7206f63f11489694663943d3272033bcd4f4a392d560",
+      "oracle-summary-probe.json": "64ce87a47423f2edd400e3cc090e2541dd7b873809d3d5b86d05a6124556d7c7",
+      "oracle-summary.tsv": "9fe6474db07e51a2c24bc578f82a90ab20ee3519a61d74b66d255705076643c1",
+      "oracle-terminal-probe.json": "1448b7f279c8bf0c30a0ea9de8a8d1bc15905fa43c81c3877bc9c08f7cb75604",
+      "prechange-summary-probe.json": "64ce87a47423f2edd400e3cc090e2541dd7b873809d3d5b86d05a6124556d7c7",
+      "prechange-summary.tsv": "9fe6474db07e51a2c24bc578f82a90ab20ee3519a61d74b66d255705076643c1",
+      "prechange-terminal-probe.json": "1448b7f279c8bf0c30a0ea9de8a8d1bc15905fa43c81c3877bc9c08f7cb75604"
+    },
+    "not_requested_component_input_is_not_original_contract_admission_proof": true,
+    "original_generators_and_tsv_preserved": true,
+    "reason": "original host uses pre-PYH-S02/S08/S10 interfaces; no implicit fallback",
+    "summary_trace": [
+      {
+        "entry": "read",
+        "exception": null,
+        "ir": "1-0",
+        "measurements": 1,
+        "provider_requests": 1,
+        "repetitions": 0,
+        "result_construction_attempts": [
+          {
+            "attempted_status": "COMPLETED",
+            "check_ids": [],
+            "output_count": 0,
+            "prior_error": null,
+            "resources": {
+              "emitted_rows": 0,
+              "loop_iterations": 0,
+              "max_collection_size_seen": 0,
+              "tool_calls": 1
+            }
+          }
+        ],
+        "result_kind": "ok"
+      },
+      {
+        "entry": "read",
+        "exception": null,
+        "ir": "1-0",
+        "measurements": 1,
+        "provider_requests": 1,
+        "repetitions": 1,
+        "result_construction_attempts": [
+          {
+            "attempted_status": "COMPLETED",
+            "check_ids": [
+              "rule"
+            ],
+            "output_count": 1,
+            "prior_error": null,
+            "resources": {
+              "emitted_rows": 1,
+              "loop_iterations": 1,
+              "max_collection_size_seen": 1,
+              "tool_calls": 1
+            }
+          }
+        ],
+        "result_kind": "ok"
+      },
+      {
+        "entry": "read",
+        "exception": null,
+        "ir": "1-0",
+        "measurements": 1,
+        "provider_requests": 1,
+        "repetitions": 2,
+        "result_construction_attempts": [
+          {
+            "attempted_status": "COMPLETED",
+            "check_ids": [
+              "rule",
+              "rule"
+            ],
+            "output_count": 2,
+            "prior_error": null,
+            "resources": {
+              "emitted_rows": 2,
+              "loop_iterations": 2,
+              "max_collection_size_seen": 2,
+              "tool_calls": 1
+            }
+          }
+        ],
+        "result_kind": "ok"
+      },
+      {
+        "entry": "read",
+        "exception": null,
+        "ir": "1-0",
+        "measurements": 1,
+        "provider_requests": 1,
+        "repetitions": 3,
+        "result_construction_attempts": [
+          {
+            "attempted_status": "COMPLETED",
+            "check_ids": [
+              "rule",
+              "rule",
+              "rule"
+            ],
+            "output_count": 3,
+            "prior_error": null,
+            "resources": {
+              "emitted_rows": 3,
+              "loop_iterations": 3,
+              "max_collection_size_seen": 3,
+              "tool_calls": 1
+            }
+          }
+        ],
+        "result_kind": "ok"
+      },
+      {
+        "entry": "read",
+        "exception": null,
+        "ir": "1-1",
+        "measurements": 1,
+        "provider_requests": 1,
+        "repetitions": 0,
+        "result_construction_attempts": [
+          {
+            "attempted_status": "COMPLETED",
+            "check_ids": [],
+            "output_count": 0,
+            "prior_error": null,
+            "resources": {
+              "emitted_rows": 0,
+              "loop_iterations": 0,
+              "max_collection_size_seen": 0,
+              "tool_calls": 1
+            }
+          }
+        ],
+        "result_kind": "ok"
+      },
+      {
+        "entry": "read",
+        "exception": null,
+        "ir": "1-1",
+        "measurements": 1,
+        "provider_requests": 1,
+        "repetitions": 1,
+        "result_construction_attempts": [
+          {
+            "attempted_status": "COMPLETED",
+            "check_ids": [
+              "rule"
+            ],
+            "output_count": 1,
+            "prior_error": null,
+            "resources": {
+              "emitted_rows": 1,
+              "loop_iterations": 1,
+              "max_collection_size_seen": 1,
+              "tool_calls": 1
+            }
+          }
+        ],
+        "result_kind": "ok"
+      },
+      {
+        "entry": "read",
+        "exception": [
+          "ValueError",
+          "check IDs must be unique non-empty strings"
+        ],
+        "ir": "1-1",
+        "measurements": 1,
+        "provider_requests": 1,
+        "repetitions": 2,
+        "result_construction_attempts": [
+          {
+            "attempted_status": "COMPLETED",
+            "check_ids": [
+              "rule",
+              "rule"
+            ],
+            "output_count": 2,
+            "prior_error": null,
+            "resources": {
+              "emitted_rows": 2,
+              "loop_iterations": 2,
+              "max_collection_size_seen": 2,
+              "tool_calls": 1
+            }
+          },
+          {
+            "attempted_status": "FAILED",
+            "check_ids": [
+              "rule",
+              "rule"
+            ],
+            "output_count": 2,
+            "prior_error": {
+              "code": "NSL-E8002",
+              "message": "An unexpected runtime error occurred."
+            },
+            "resources": {
+              "emitted_rows": 2,
+              "loop_iterations": 2,
+              "max_collection_size_seen": 2,
+              "tool_calls": 1
+            }
+          }
+        ],
+        "result_kind": "exception"
+      },
+      {
+        "entry": "read",
+        "exception": [
+          "ValueError",
+          "check IDs must be unique non-empty strings"
+        ],
+        "ir": "1-1",
+        "measurements": 1,
+        "provider_requests": 1,
+        "repetitions": 3,
+        "result_construction_attempts": [
+          {
+            "attempted_status": "COMPLETED",
+            "check_ids": [
+              "rule",
+              "rule",
+              "rule"
+            ],
+            "output_count": 3,
+            "prior_error": null,
+            "resources": {
+              "emitted_rows": 3,
+              "loop_iterations": 3,
+              "max_collection_size_seen": 3,
+              "tool_calls": 1
+            }
+          },
+          {
+            "attempted_status": "FAILED",
+            "check_ids": [
+              "rule",
+              "rule",
+              "rule"
+            ],
+            "output_count": 3,
+            "prior_error": {
+              "code": "NSL-E8002",
+              "message": "An unexpected runtime error occurred."
+            },
+            "resources": {
+              "emitted_rows": 3,
+              "loop_iterations": 3,
+              "max_collection_size_seen": 3,
+              "tool_calls": 1
+            }
+          }
+        ],
+        "result_kind": "exception"
+      },
+      {
+        "entry": "prefix",
+        "exception": null,
+        "ir": "1-1",
+        "measurements": 1,
+        "provider_requests": 1,
+        "repetitions": 0,
+        "result_construction_attempts": [
+          {
+            "attempted_status": "COMPLETED",
+            "check_ids": [],
+            "output_count": 0,
+            "prior_error": null,
+            "resources": {
+              "emitted_rows": 0,
+              "loop_iterations": 0,
+              "max_collection_size_seen": 0,
+              "tool_calls": 1
+            }
+          }
+        ],
+        "result_kind": "ok"
+      },
+      {
+        "entry": "prefix",
+        "exception": null,
+        "ir": "1-1",
+        "measurements": 1,
+        "provider_requests": 1,
+        "repetitions": 1,
+        "result_construction_attempts": [
+          {
+            "attempted_status": "COMPLETED",
+            "check_ids": [
+              "rule"
+            ],
+            "output_count": 1,
+            "prior_error": null,
+            "resources": {
+              "emitted_rows": 1,
+              "loop_iterations": 1,
+              "max_collection_size_seen": 1,
+              "tool_calls": 1
+            }
+          }
+        ],
+        "result_kind": "ok"
+      },
+      {
+        "entry": "prefix",
+        "exception": [
+          "ValueError",
+          "check IDs must be unique non-empty strings"
+        ],
+        "ir": "1-1",
+        "measurements": 1,
+        "provider_requests": 1,
+        "repetitions": 2,
+        "result_construction_attempts": [
+          {
+            "attempted_status": "COMPLETED",
+            "check_ids": [
+              "rule",
+              "rule"
+            ],
+            "output_count": 2,
+            "prior_error": null,
+            "resources": {
+              "emitted_rows": 2,
+              "loop_iterations": 2,
+              "max_collection_size_seen": 2,
+              "tool_calls": 1
+            }
+          },
+          {
+            "attempted_status": "FAILED",
+            "check_ids": [
+              "rule",
+              "rule"
+            ],
+            "output_count": 2,
+            "prior_error": {
+              "code": "NSL-E8002",
+              "message": "An unexpected runtime error occurred."
+            },
+            "resources": {
+              "emitted_rows": 2,
+              "loop_iterations": 2,
+              "max_collection_size_seen": 2,
+              "tool_calls": 1
+            }
+          }
+        ],
+        "result_kind": "exception"
+      },
+      {
+        "entry": "prefix",
+        "exception": [
+          "ValueError",
+          "check IDs must be unique non-empty strings"
+        ],
+        "ir": "1-1",
+        "measurements": 1,
+        "provider_requests": 1,
+        "repetitions": 3,
+        "result_construction_attempts": [
+          {
+            "attempted_status": "COMPLETED",
+            "check_ids": [
+              "rule",
+              "rule",
+              "rule"
+            ],
+            "output_count": 3,
+            "prior_error": null,
+            "resources": {
+              "emitted_rows": 3,
+              "loop_iterations": 3,
+              "max_collection_size_seen": 3,
+              "tool_calls": 1
+            }
+          },
+          {
+            "attempted_status": "FAILED",
+            "check_ids": [
+              "rule",
+              "rule",
+              "rule"
+            ],
+            "output_count": 3,
+            "prior_error": {
+              "code": "NSL-E8002",
+              "message": "An unexpected runtime error occurred."
+            },
+            "resources": {
+              "emitted_rows": 3,
+              "loop_iterations": 3,
+              "max_collection_size_seen": 3,
+              "tool_calls": 1
+            }
+          }
+        ],
+        "result_kind": "exception"
+      }
+    ],
+    "summary_trace_rows_equal_oracle": 12,
+    "terminal_component": [
+      {
+        "additional_tool_calls": 0,
+        "automatic_retry_allowed": false,
+        "case": "verified",
+        "checks": 4,
+        "commit_state": "COMMITTED",
+        "completeness": "COMPLETE",
+        "error": null,
+        "journal_unchanged": true,
+        "outputs": 1,
+        "status": "COMPLETED",
+        "verification_reason": null,
+        "verification_status": "VERIFIED",
+        "write_provider_calls": 0
+      },
+      {
+        "additional_tool_calls": 0,
+        "automatic_retry_allowed": false,
+        "case": "not-requested",
+        "checks": 4,
+        "commit_state": "COMMITTED",
+        "completeness": "COMPLETE",
+        "error": null,
+        "journal_unchanged": true,
+        "outputs": 1,
+        "status": "COMPLETED",
+        "verification_reason": null,
+        "verification_status": "NOT_REQUESTED",
+        "write_provider_calls": 0
+      },
+      {
+        "additional_tool_calls": 0,
+        "automatic_retry_allowed": false,
+        "case": "verification-failed",
+        "checks": 4,
+        "commit_state": "COMMITTED",
+        "completeness": "COMPLETE",
+        "error": null,
+        "journal_unchanged": true,
+        "outputs": 0,
+        "status": "COMPLETED",
+        "verification_reason": "UNCONFIRMED",
+        "verification_status": "FAILED",
+        "write_provider_calls": 0
+      },
+      {
+        "additional_tool_calls": 0,
+        "automatic_retry_allowed": false,
+        "case": "verification-unknown",
+        "checks": 4,
+        "commit_state": "COMMITTED",
+        "completeness": "COMPLETE",
+        "error": null,
+        "journal_unchanged": true,
+        "outputs": 0,
+        "status": "COMPLETED",
+        "verification_reason": "UNCONFIRMED",
+        "verification_status": "UNKNOWN",
+        "write_provider_calls": 0
+      },
+      {
+        "additional_tool_calls": 0,
+        "automatic_retry_allowed": false,
+        "case": "not-committed",
+        "checks": 4,
+        "commit_state": "NOT_COMMITTED",
+        "completeness": "PARTIAL",
+        "error": null,
+        "journal_unchanged": true,
+        "outputs": 0,
+        "status": "FAILED",
+        "verification_reason": null,
+        "verification_status": null,
+        "write_provider_calls": 0
+      },
+      {
+        "additional_tool_calls": 0,
+        "automatic_retry_allowed": false,
+        "case": "unknown-commit",
+        "checks": 4,
+        "commit_state": "UNKNOWN_COMMIT_STATE",
+        "completeness": "PARTIAL",
+        "error": null,
+        "journal_unchanged": true,
+        "outputs": 0,
+        "status": "RECONCILIATION_REQUIRED",
+        "verification_reason": null,
+        "verification_status": null,
+        "write_provider_calls": 0
+      }
+    ],
+    "terminal_component_rows_equal_oracle": 6
+  },
+  "production_nsl_file_sha256": {
+    "nsl/__init__.py": "4a4c6fbb7c3fe108618ef4cee5f6c4a311bc7e4e6a19797ccae527e630009911",
+    "nsl/__main__.py": "0f7d54f3fbb1f79a85eb8110f11793db99da6f3c61ee979de5abe9a1b5f3fdb3",
+    "nsl/_version.py": "ceae3c487c1a981ce72753d38637b0bd4b9fad8ae2e918fee0db0dc23c9dfe51",
+    "nsl/adapters/__init__.py": "a91737b0f01eaf00ec24b562195018a0bbf2a300ffed90a8cdcb65012ce4650c",
+    "nsl/adapters/ed25519.py": "47b5d959bd56e1a91b97959d8325331310aea81821f03e9c718bfc7e425c6308",
+    "nsl/adapters/filesystem.py": "dd4c949eac9ae303d1c5d30e5c15ba9e3e2a3878fa84070522a9b29602f3afdc",
+    "nsl/adapters/mcp.py": "ce37652156a4abf67c5655da1f145587e3a8cab6e5ce221325721647fe23e38c",
+    "nsl/api/__init__.py": "f25af047c389d8e5f5c1b15d8fc4223c4ab8354199873526d748f3ee875cffa9",
+    "nsl/approval.py": "4511fa30bb98a3d82068c884519238cbe771a3fd9d89719fc64b6495380c0520",
+    "nsl/audit.py": "a1787356c8313540b30e6b5ccfdf9283b7f0b6b582dda38bec568c8578a464d7",
+    "nsl/audit_persistence.py": "489f468decaf6ae1afc1e4f69e5ee709bf99dcf6d46404582c29c78f32158766",
+    "nsl/bounds.py": "b2d98bfc747a47d4a5161150a14fd2bfc2f47ce5a96c97200ab6149fc20f9e21",
+    "nsl/builtins.py": "bf2bd196ab8f842fad81ad7b0f5e9cbe5c7b5e7601c047438f370fc1b49b9ccc",
+    "nsl/checkpoints.py": "523942df893d1eb3260eee60c39741fd9960f5a9cb68827477f232384a5154bd",
+    "nsl/cli.py": "10afc1fe4a5d2e2e020d71ddbc327d9de899c11589fba90b50a339bb6f4fd395",
+    "nsl/cli_config.py": "f79e16d0ae2f96fcdc59a861829b40b90fc0277138bc4011c94993216ec970ed",
+    "nsl/cli_controlled.py": "b009dde4ddbb0b8ce4a56b1d2fbdfe690da1df53e3b03b5db52f704251b48078",
+    "nsl/cli_evidence.py": "f8da03b5fd40a3a1fe867bd017475143d7361f244264b8fc705ee42dac802489",
+    "nsl/cli_isolation.py": "866dcdc32107953fd1d884c55f1a888a776dcada0348788f225d32ceb5a2f099",
+    "nsl/cli_profile.py": "2c224dbc527e38c90bf3fcd4e3f81694f3512772f7f1afc71a88c484964f85f5",
+    "nsl/cli_replay.py": "41a08f1fc563b5829298f4dac43d96ea229a37d9899f18abe1194399437cb51c",
+    "nsl/cli_runtime.py": "8087c0d495cc73a9b1bd2ef0454f1c97190b3fa00909e9ba30a855544825812c",
+    "nsl/cli_scenarios.py": "2ec3219ca482086cea9eee1b91e613d83525d94b6f10dc0bf7d0051f855d9b58",
+    "nsl/cli_trust.py": "d351b388f34275c667e6b0c34d268426fad7fec0d2750178120a0f39a41b7aac",
+    "nsl/compiler.py": "d0cc414c651f36f1e99013528c0432fba0177c708534b576b242c9bc9028099e",
+    "nsl/core.py": "26dfb150b59577361f89658313582571af622f8a6b8fea74b5083794cfdb5ca3",
+    "nsl/data_protection.py": "dbce70de5d0b93a348ebfc78d44da2a365644eef6ab4c0ba2009908a96f73c21",
+    "nsl/diagnostics.py": "a33dbc2d5754abc06a33b6a5b469931f098ea3df066472963c2763f2a560c2a9",
+    "nsl/dispatch.py": "dced72b5f9a9b2904e396f697d5dedd670d7503f792357c9bae6c34c70b7fae4",
+    "nsl/idempotency.py": "a8715603025e0b1a8530390a0a837bddd1bb2d30761a05c2fcb817a771dd4f78",
+    "nsl/includes.py": "a3e02031fb0b0269cf8fe24fbffd470e72344d4a72bf815d8ed915e78351e9d4",
+    "nsl/integration.py": "39d5bad48ffd5747ab89a1f47ee3c41fe50a630a11aaf0f6aeec5d61cee51d4b",
+    "nsl/integrity.py": "878ded609f0d26701dc76072403f2d18bf8ca5ab67ec4852d2f99399c04963bc",
+    "nsl/ir.py": "7583b5361d73ef20b676866b267be5ec93ce48e3816dbfd7df5551eda5d479a2",
+    "nsl/ir_schema.py": "c735f8446cdbc32e2b0a5ae7e477d25eb12409d7844925ce34cda928147453fe",
+    "nsl/json_boundary.py": "f64543f6a6c08dcc3a65e6fdb54b1b75830d592d17fde8cab0cc0f6168868675",
+    "nsl/nsp.py": "044956aed2c8a02399bf73f9d158d77a2adbb44e103d885a261c7687185a8e03",
+    "nsl/nsp_signatures.py": "0e2c16fe78ac1a1986699efb0ec4f8fceab2ef8a301e22913f7da05677836dda",
+    "nsl/nsp_verification.py": "47ccb19bba116f9a4251c9e3135fa57551117afbf5488e403e5fe4a5efb959ad",
+    "nsl/outcome_records.py": "96f573f846eef54892b31bb79bc6c30902515de26f82245ebb748d29f9d38bb3",
+    "nsl/performance.py": "6401242ab28f1979ce244988925fea0f91b7cc26bf2bf756f35df342eec62a45",
+    "nsl/preflight.py": "7dd2bf9a75817adefa78c67bf1d7d64da87cf82c180e3701add5894b4698666a",
+    "nsl/process_isolation.py": "8f0d205b8fffebd1ecb017bcd3be057bf8845db1c74ad5ce88942e26d4fafeab",
+    "nsl/protected_snapshots.py": "d47676eacffaff9f8fda63a3646b502359dc33f1ba7b5b14f869db017d77b842",
+    "nsl/replay.py": "29ce18822a74cc293d955fab737baafda0b1e22b3997f22e69b0ad61c9f3fc0f",
+    "nsl/result_codec.py": "1d21cd713a0591e4e42acdf4f92649b8219df4317a09acd04057e1e8072a1177",
+    "nsl/runtime.py": "1653858d3920731831c0ae6ac867142a90b4503af391671ccb0da108d23a73a9",
+    "nsl/runtime_models.py": "650f6dee9bd4885c2a45b768d13ec2fb28479388f9d418f7c59a54cdad5eee04",
+    "nsl/security.py": "539da9e7665b7f7bcf69329e75e164fdabec86471d19a79d2cfa09fd132282ce",
+    "nsl/semantic_diagnostics.py": "6cbf6f1dbe86e2a5b5ad033897c92bf30dd2a098676ff2e98e3215e761c042be",
+    "nsl/source.py": "ce431a965b105b505281176124ed5d6a5ae6731423f81030dd1a29a76c6bb720",
+    "nsl/symbols.py": "d902cb52e54547f97b8ed2b3f58d88875629be34e353bb2870c831988446149b",
+    "nsl/syntax.py": "22158f34debfe024f2c0d84f6d4f60314ccc420e3ebaf46472e52f3ff7ea6400",
+    "nsl/tools.py": "032bec8b8bd75273147daa3edbeeabca7f3974f060b68770049264b522d0d8fe",
+    "nsl/trust.py": "af1225a929434925439b164358ac614e463ae5269caafb44fb1e5413b599b7ff",
+    "nsl/type_system.py": "213a27aa23cb3b1478b248783907727b69bfef893a0852ffd8f650fefa3e5408",
+    "nsl/validation.py": "483f152f89c0e5604bd0cae9c7aed585afc53555520dea04cdefbe118388b604",
+    "nsl/verification.py": "49dad596ff9c13a9f29c0dd48b54b519ed6b9ce3b4cfec83654be1a6402465e6",
+    "nsl/vertical_slice.py": "0a3539401c85c724fef3aad9d2e0dc817e88a7c07a46ace7dda40907cc063f2d",
+    "nsl/worker.py": "e2686474a7a6615f583fdcf5afc436df407b95f53b04d74c328cc0879f8c2501",
+    "nsl/write_audit.py": "73bda211f85d63f1b81df6b57ef1e0105d6d97cd29fc4cda05a27f4358fb445b",
+    "nsl/write_execution.py": "377b5a956579ed3ac7c9c57b3d03c7d9756264a8332d4307c4377434ea8946b9",
+    "nsl/write_intent.py": "a96c904182683bcaea8e4eae501393e9588fefacc6537ea9437a183ce2b3ee7a",
+    "nsl/write_replay.py": "29a228badb263ebc38a687723365b46bef92010bb958b10e446b63f9a748a4e6",
+    "nsl/write_replay_execution.py": "f0274526b18069a66d078a22e604f048bf904ef11e07005052d6c2e6b01b5f96"
+  },
+  "proposal": {
+    "alternative": "B: new RuntimeContractError subclass with explicit evidence and caller migration",
+    "p09_statuses": {
+      "committed_failed_or_unknown_verification": "RECONCILIATION_REQUIRED",
+      "committed_original_not_requested": "COMPLETED",
+      "committed_verified": "COMPLETED",
+      "not_committed": "FAILED",
+      "unknown_commit": "RECONCILIATION_REQUIRED"
+    },
+    "recommended": "A: existing failure ExecutionResult and RuntimeErrorInfo; unavailable validation omitted",
+    "summary_choice_a": {
+      "already_committed_controlled_finalization": "RECONCILIATION_REQUIRED with COMMITTED, approval and verification evidence",
+      "already_failed_candidate": "preserve original status, error and detail",
+      "automatic_write_retry_count": 0,
+      "avoid_second_summary_attempt": true,
+      "deduplicate_check_ids": false,
+      "fabricated_success_summary": false,
+      "false_completed_audit_event": false,
+      "new_nsl_diagnostic_codes": false,
+      "new_public_exception_or_model": false,
+      "normal_result_wire_changes": false,
+      "ordinary_or_prefix_success_candidate": "FAILED / NSL-E8001 / RUNTIME",
+      "original_checks_outputs_resources_and_measurements_preserved": true,
+      "validation": null,
+      "wire_validation_field": "omitted according to existing optional-field encoding"
+    },
+    "summary_choice_b": "typed terminal failure with original evidence; trusted explicit access only; safe str/repr; public caller mappings reviewed before implementation",
+    "user_decision_received": false
+  },
+  "python": "3.12.3 (main, Sep 23 2026, 12:10:39) [GCC 9.4.0]",
+  "recorded_on": "2026-12-17",
+  "review_input_sha256": {
+    "nsl/api/__init__.py": "f25af047c389d8e5f5c1b15d8fc4223c4ab8354199873526d748f3ee875cffa9",
+    "nsl/cli.py": "10afc1fe4a5d2e2e020d71ddbc327d9de899c11589fba90b50a339bb6f4fd395",
+    "nsl/integration.py": "39d5bad48ffd5747ab89a1f47ee3c41fe50a630a11aaf0f6aeec5d61cee51d4b",
+    "nsl/result_codec.py": "1d21cd713a0591e4e42acdf4f92649b8219df4317a09acd04057e1e8072a1177",
+    "nsl/runtime.py": "1653858d3920731831c0ae6ac867142a90b4503af391671ccb0da108d23a73a9",
+    "nsl/runtime_models.py": "650f6dee9bd4885c2a45b768d13ec2fb28479388f9d418f7c59a54cdad5eee04",
+    "nsl/verification.py": "49dad596ff9c13a9f29c0dd48b54b519ed6b9ce3b4cfec83654be1a6402465e6",
+    "nsl/worker.py": "e2686474a7a6615f583fdcf5afc436df407b95f53b04d74c328cc0879f8c2501",
+    "nsl/write_execution.py": "377b5a956579ed3ac7c9c57b3d03c7d9756264a8332d4307c4377434ea8946b9",
+    "requirements/nsl_v0_1_traceability.json": "e051f6aaee2ac59fea23eaffb87a1f3a70828393a9d529173a84496a113c2b52",
+    "requirements/nsl_v0_2_traceability.json": "459b1655ebe4d3617992491d88749d77d81a2cacae2ad6491720f5072b88052e",
+    "rust-transition/baseline/python-oracle-lock.json": "0fa65de90dd3fb1742e51754615cd14bfab371128e92338d985191648d1d37ce",
+    "rust-transition/baseline/rust-parity-lock.json": "0b75d92fce9abbc420eaaaf560e729fc314713708bf6d890c33a523b4fb16074",
+    "rust/Cargo.lock": "851c8d351ab34bd3327f706c6e461bb1689bc0e91a004cab7ba2b66023010837",
+    "rust/crates/nsl-runtime/src/engine/failure.rs": "0e994086041ee4d902875a8dfbab2cbe7231214c4d691d70bb05bf5593347577",
+    "rust/crates/nsl-runtime/tests/fixtures/controlled-runtime-oracle.tsv": "ddefd34719b6759f099c7206f63f11489694663943d3272033bcd4f4a392d560",
+    "rust/crates/nsl-runtime/tests/fixtures/generate_controlled_runtime.py": "d4826356694be66e8ea1aa06832378183bf7abdc0bd2fad82d94c591e54f2337",
+    "rust/crates/nsl-runtime/tests/fixtures/generate_runtime_gate.py": "5af981fc1c4e09660ab7dcac7064d8a710a0bfd5931fe08bdb6617cc5a12bd9c",
+    "rust/crates/nsl-runtime/tests/fixtures/runtime-summary-oracle.tsv": "9fe6474db07e51a2c24bc578f82a90ab20ee3519a61d74b66d255705076643c1",
+    "tests/test_architecture.py": "f37add44a6d46cf9c44103b4eb4a18567dcb90d422eb9cd3186d6a9b605d0fb5",
+    "tests/test_v0_2_controlled_runtime.py": "b9bf03909ba69b23744a5d02cb1ceabdbaafab071b41ea1a190a48d55d9eefde",
+    "tests/test_v0_2_prewrite_eligibility.py": "f978d686b480b2a6f27d331ca14612194cb49055116ab9a4f66a29496a55805b"
+  },
+  "schema_version": "1.0",
+  "scope": {
+    "ci_dispatched": false,
+    "ci_workflow_changed": false,
+    "commit_or_push_performed": false,
+    "dependency_changed": false,
+    "existing_tests_changed": false,
+    "full_quality_run": false,
+    "new_coverage_measurement": false,
+    "new_native_rust_coverage_collection": false,
+    "next_slice_started": false,
+    "nsl_version_changed": false,
+    "operating_access": false,
+    "operating_configuration_changed": false,
+    "operating_hold_decision": {
+      "path": "dist/r14-s02-platform/docs/slices/r15_development_isolated_acceptance_and_operating_hold.json",
+      "sha256": "9107cb1461a2cef370e64f078e01df526f86db187cc06fd8d00100b2af42af61"
+    },
+    "operating_status": {
+      "r15_s02": "INCOMPLETE",
+      "r15_s03": "OPERATING_ACCEPTANCE_DEFERRED",
+      "r15_s04": "NOT_READY"
+    },
+    "platform_installed": false,
+    "production_source_changed": false,
+    "protected_references_resolved": false,
+    "runtime_wire_or_hash_format_changed": false,
+    "slice_complete": false
+  },
+  "slice": "PYH-S11",
+  "source_commit": "6e5f412a1466ee4fe009e9a1f9a1170b23f904d6",
+  "status": "ERROR_CONTRACT_DECISION_REQUIRED",
+  "structure": {
+    "existing_result_validation_field_optional": true,
+    "existing_runtime_error_code": "NSL-E8001",
+    "p09_terminal_status_policy_already_defined_in_plan": true,
+    "prior_evidence_on_value_error": false,
+    "prior_failure_path": "generic unexpected handler calls _failed and re-enters _result",
+    "prior_result_builder": "RuntimeEngine._result",
+    "summary_admission": "ValidationSummary.from_checks enforces unique IDs; rule to remain unchanged",
+    "user_choice_pending_for_summary_failure_return_contract": true
+  },
+  "verification_id": "TEST-PYH-11"
+}

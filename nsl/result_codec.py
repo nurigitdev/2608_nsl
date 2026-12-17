@@ -102,6 +102,13 @@ def execution_result_to_data(result: ExecutionResult) -> dict[str, Any]:
             result.suspension.to_data() if result.suspension is not None else None
         ),
     }
+    if (
+        result.validation is None
+        and result.error is not None
+        and result.error.detail_code == "VALIDATION_SUMMARY_UNAVAILABLE"
+    ):
+        # This failed computation is unavailable, rather than an empty summary.
+        extensions.pop("validation")
     if any(value is not None for value in extensions.values()):
         data["schema_version"] = RESULT_V02_SCHEMA_VERSION
         data.update(extensions)
@@ -159,6 +166,7 @@ def semantic_result_view(result: ExecutionResult) -> dict[str, Any]:
                     "verification",
                     "suspension",
                 )
+                if name in serialized
             }
         )
     return data

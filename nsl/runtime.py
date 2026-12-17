@@ -465,6 +465,7 @@ class RuntimeEngine:
         if commit.outcome.identity.node_id != expression.node_id:
             raise RuntimeContractError("WRITE outcome node binding mismatch")
 
+        final_status = commit.execution_status
         if isinstance(commit.outcome, WriteCommitted):
             if not isinstance(verification, VerificationResult):
                 raise TypeError("committed WRITE requires VerificationResult")
@@ -474,6 +475,8 @@ class RuntimeEngine:
                 VerificationStatus.NOT_REQUESTED,
                 VerificationStatus.VERIFIED,
             }
+            if not should_emit:
+                final_status = ExecutionStatus.RECONCILIATION_REQUIRED
             if should_emit:
                 value = commit.outcome.result.value
                 if value.type_info != expression.type_info:
@@ -500,7 +503,29 @@ class RuntimeEngine:
                 "non-committed WRITE cannot contain verification evidence"
             )
 
-        base = self._result(context, commit.execution_status)
+        base = self._result(context, final_status)
+        if base.error is not None:
+            if isinstance(commit.outcome, WriteCommitted):
+                base = replace(
+                    base,
+                    status=ExecutionStatus.RECONCILIATION_REQUIRED,
+                    completeness=context.result_completeness(
+                        ExecutionStatus.RECONCILIATION_REQUIRED
+                    ),
+                )
+            audit = AuditRecorder(
+                audit_sink,
+                context.request.data_policy,
+                execution_id=context.identity.execution_id,
+                skill_id=context.skill.skill_id,
+                skill_version=context.skill.skill_version,
+                semantic_hash=context.skill.semantic_hash,
+                runtime_version=RUNTIME_VERSION,
+                principal=context.request.principal,
+            )
+            self._emit_failed_result(
+                context, _ExecutionServices(audit, snapshot_store), base
+            )
         return replace(
             base,
             pre_write_eligibility=PreWriteEligibility.ALLOWED,
@@ -643,6 +668,11 @@ class RuntimeEngine:
             )
             ctx.resource_guard.check_deadline()
             result = self._result(ctx, ExecutionStatus.COMPLETED)
+            if result.error is not None:
+                self._emit_failed_result(
+                    ctx, services, result, skill_decision.decision_id
+                )
+                return result, ctx
             audit.emit(
                 "EXECUTION_COMPLETED",
                 {
@@ -1576,7 +1606,18 @@ class RuntimeEngine:
     ) -> ExecutionResult:
         validation = None
         if (ctx.skill.ir_version, ctx.skill.language_version) == ("1.1", "0.2"):
-            validation = ValidationSummary.from_checks(tuple(ctx.checks))
+            try:
+                validation = ValidationSummary.from_checks(tuple(ctx.checks))
+            except (TypeError, ValueError):
+                if error is None:
+                    if status is ExecutionStatus.COMPLETED:
+                        status = ExecutionStatus.FAILED
+                    error = RuntimeErrorInfo(
+                        str(DiagnosticCode.RUNTIME_EVALUATION),
+                        "RUNTIME",
+                        "Runtime validation summary could not be constructed.",
+                        detail_code="VALIDATION_SUMMARY_UNAVAILABLE",
+                    )
         return ExecutionResult(
             execution_id=ctx.request.execution_id,
             skill_id=ctx.skill.skill_id,
@@ -1608,30 +1649,7 @@ class RuntimeEngine:
         message = redact_text(message, sensitive_values)
         if detail_code is not None:
             detail_code = redact_text(detail_code, sensitive_values)
-        resolved_node_id = node_id if node_id is not None else ctx.current_node_id
-        services.emit(
-            "EXECUTION_FAILED",
-            {
-                "execution_id": ctx.request.execution_id,
-                "status": status.value,
-                "completeness": ctx.result_completeness(status).value,
-                "error_code": normalized_code,
-                "category": category,
-                "message": message,
-                "detail_code": detail_code,
-                "node_id": resolved_node_id,
-                "location": {
-                    "phase": category,
-                    "node_id": resolved_node_id,
-                },
-                "cause": {
-                    "error_code": normalized_code,
-                    "detail_code": detail_code,
-                },
-                "authorization_decision_ref": authorization_decision_ref,
-            },
-        )
-        return self._result(
+        result = self._result(
             ctx,
             status,
             RuntimeErrorInfo(
@@ -1641,6 +1659,45 @@ class RuntimeEngine:
                 node_id=node_id,
                 detail_code=detail_code,
             ),
+        )
+        self._emit_failed_result(
+            ctx, services, result, authorization_decision_ref
+        )
+        return result
+
+    def _emit_failed_result(
+        self,
+        ctx: ExecutionContext,
+        services: _ExecutionServices,
+        result: ExecutionResult,
+        authorization_decision_ref: str | None = None,
+    ) -> None:
+        error = result.error
+        assert error is not None
+        resolved_node_id = (
+            error.node_id if error.node_id is not None else ctx.current_node_id
+        )
+        services.emit(
+            "EXECUTION_FAILED",
+            {
+                "execution_id": ctx.request.execution_id,
+                "status": result.status.value,
+                "completeness": result.completeness.value,
+                "error_code": error.code,
+                "category": error.category,
+                "message": error.message,
+                "detail_code": error.detail_code,
+                "node_id": resolved_node_id,
+                "location": {
+                    "phase": error.category,
+                    "node_id": resolved_node_id,
+                },
+                "cause": {
+                    "error_code": error.code,
+                    "detail_code": error.detail_code,
+                },
+                "authorization_decision_ref": authorization_decision_ref,
+            },
         )
 
     def _sensitive_values(self, ctx: ExecutionContext) -> tuple[str, ...]:

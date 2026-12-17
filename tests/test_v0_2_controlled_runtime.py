@@ -426,8 +426,8 @@ def test_verified_commit_is_the_only_path_that_emits_voucher_number() -> None:
 @pytest.mark.parametrize(
     ("verification_status", "commit_unknown", "expected_status"),
     (
-        (VerificationStatus.FAILED, None, ExecutionStatus.COMPLETED),
-        (VerificationStatus.UNKNOWN, None, ExecutionStatus.COMPLETED),
+        (VerificationStatus.FAILED, None, ExecutionStatus.RECONCILIATION_REQUIRED),
+        (VerificationStatus.UNKNOWN, None, ExecutionStatus.RECONCILIATION_REQUIRED),
         (None, False, ExecutionStatus.FAILED),
         (None, True, ExecutionStatus.RECONCILIATION_REQUIRED),
     ),
