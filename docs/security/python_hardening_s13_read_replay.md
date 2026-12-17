@@ -1,8 +1,10 @@
 # PYH-S13 — READ Replay 최초 프로토콜 오류 보존
 
 작성일: 2026-12-17. 검증 ID: TEST-PYH-13.
-상태: **LOCAL_VERIFIED — Linux/Windows CI 미검증**.
+상태: **COMPLETE — 로컬·Linux/Windows CI 검증 완료**.
 기준 parent: `52e7b6b1d93ad96d553d9c6658b003ac248ed187`.
+검증된 구현: `25ab146721e98efdb6bb1b0ceb2730fa2a61b38e`.
+최종 근거: [기계 판독 검증 기록](python_hardening_s13_verification.json).
 [개선 계획](python_hardening_implementation_plan_v1_0.md)의 P14만 수행한다.
 PYH-S14 이후·운영 전환·Platform 설치는 포함하지 않는다.
 
@@ -79,11 +81,27 @@ Snapshot 콜백 재진입·동시 완료, 오류를 삼키거나 덮는 custom R
 ## 4. 품질·동결·운영 보류
 
 첫 전체 실행은 6,447 passed / 1 failed였다. 기존 ports 시험의 세 legacy 오류 기대값을
-이번 프로토콜 오류 경계로 갱신하고 새 시험의 regex 경고도 수정해 전체 게이트를 다시 실행한다.
+이번 프로토콜 오류 경계로 갱신하고 새 시험의 regex 경고도 수정해 전체 게이트를 다시 실행했다.
 두 번째 전체 실행은 6,448 passed / 0 failed, Python statement 99.29%·branch 98.19%다.
 architecture CERTIFIED·performance PASSED·v0.2 CERTIFIED이며 v0.1은 기존 2 PARTIAL·
 1 PLANNED를 남긴 CONDITIONAL이다. 분모·제외·99%/98% 기준을 유지한다.
-Linux/Windows CI는 같은 구현 SHA에서 검증한다.
+Linux/Windows CI도 같은 구현 SHA에서 통과했다.
+
+
+| 환경 | 통과 테스트 | Statement | Branch |
+| --- | ---: | ---: | ---: |
+| 로컬 CPython 3.12.3 | 6,448 | 99.29% | 98.19% |
+| Linux CPython 3.12.16 | 6,448 | 99.28% | 98.16% |
+| Windows CPython 3.12.10 | 6,448 | 99.30% | 98.22% |
+
+[Linux/Windows CI](https://github.com/nurigitdev/2608_nsl/actions/runs/50038263294)의 두 job 모두 success다.
+각 환경의 S05 native crypto qualification도 승인 wheel·native 파일 hash와 일치했다.
+Windows CI의 `nex_skill_language-0.2.1-py3-none-any.whl` SHA-256:
+`f048081338065eb3e908141c6a4b9b27694a8f6e871001d524617990a0eb0095`.
+artifact ZIP의 advertised digest와 다운로드 SHA-256이 같고 해제한 파일 전체도
+원본 ZIP과 대조했다. wheel의 65개 NSL 파일을 구현 Git blob 또는 정확한 LF→CRLF
+checkout projection으로 확인했다. 원시 bytes가 전부 Git과 같다는 주장은 하지 않는다.
+이 wheel은 CI 검증용이며 Platform 설치·기존 admission 갱신은 하지 않는다.
 
 고정 parity verifier `3100ccf58ff70658e3bc08f4670af2f9895ad8ae`의 별도 checkout에서
 16개 게이트 PASS를 확인했다. 이 검사는 local frozen 자료 기준이며 live GitHub·원본

@@ -44,6 +44,10 @@ P13은 [PYH-S12](python_hardening_s12_write_replay.md)에서 WRITE Replay의 req
 verification 전체 식별자·업무 참조를 저장 전·로딩·세션 생성 시 검증하도록 수정하고
 로컬·Linux/Windows CI를 완료했다. 원래 9개 허용/저장 사례는 snapshot put 0회로 거부하며
 기존 정상·거부 102개와 live WRITE 0회를 보존했다.
+P14는 [PYH-S13](python_hardening_s13_read_replay.md)에서 READ Replay 최초 프로토콜
+오류를 보존하고 후속 실행·소비 완료·비교 보고서 생성을 차단하도록 수정했다.
+로컬·Linux/Windows CI를 완료했으며 원본 4개 false match는 오류로 전파한다.
+정상 업무 실패 비교와 live WRITE 0회, 원본 코퍼스·Oracle·parity lock을 유지했다.
 초기 조사에서 미패치로 분류한 원본 관측과 후속 수정 상태를 구분한다.
 
 - Oracle 이후 초기 기준 `3100ccf`까지의 `nsl/` 소스 변경은 `nsl/runtime.py` 한 파일이다.
@@ -54,7 +58,7 @@ verification 전체 식별자·업무 참조를 저장 전·로딩·세션 생�
 - 따라서 **초기 기준 소스에서는 P01만 수정**된 상태였다. P07의 후속 S02,
   P12의 후속 S03, P11의 후속 S04, P10의 후속 S05, P04의 후속 S06, P05의 후속 S07,
   P06의 후속 S08, P02·P03의 후속 S09, P08의 후속 S10, P09·R01의 후속 S11,
-  P13의 후속 S12 수정은
+  P13의 후속 S12, P14의 후속 S13 수정은
   위 완료 기록을 따르며, 그 외 원본 관측을 바꾸는 추가 Python
   수정 완료는 주장하지 않는다. Rust에서 거부한다고
   Python까지 수정된 것으로 판정하지 않는다.
