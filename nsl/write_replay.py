@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import StrEnum
 from hashlib import sha256
 from typing import Any
@@ -353,6 +353,9 @@ class RehydratedWriteReplayEvidence:
     write_request: WriteAttemptRecord | None
     commit_outcome: WriteOutcomeRecord | None
     verification_outcome: VerificationResult | None
+    _source_identity: WriteReplayIdentity | None = field(
+        default=None, kw_only=True, repr=False, compare=False
+    )
 
 
 class WriteReplayEvidenceComposer:
@@ -465,6 +468,9 @@ class WriteReplayEvidenceComposer:
             raise WriteReplayError(
                 "commit outcome does not bind the recorded WRITE request"
             )
+        _validate_shared_identity(
+            commit_outcome.identity, write_request, "$.commit_outcome.identity"
+        )
         values: list[tuple[WriteReplayEvidenceKind, object]] = [
             (WriteReplayEvidenceKind.APPROVAL, approval),
             (WriteReplayEvidenceKind.WRITE_REQUEST, write_request),
@@ -480,6 +486,15 @@ class WriteReplayEvidenceComposer:
                 verification_outcome,
                 identity,
             )
+            _validate_shared_identity(
+                verification_outcome.identity,
+                commit_outcome.identity,
+                "$.verification_outcome.identity",
+            )
+            if verification_outcome.business_reference != commit_outcome.business_reference:
+                raise WriteReplayError(
+                    "WRITE Replay binding mismatch at $.verification_outcome.business_reference"
+                )
             values.append(
                 (
                     WriteReplayEvidenceKind.VERIFICATION_OUTCOME,
@@ -506,13 +521,7 @@ class WriteReplayEvidenceLoader:
         bundle: ProtectedWriteReplayBundle,
         principal: ExecutionPrincipal,
     ) -> RehydratedWriteReplayEvidence:
-        if not isinstance(bundle, ProtectedWriteReplayBundle):
-            raise TypeError("bundle must be a ProtectedWriteReplayBundle")
-        if not isinstance(principal, ExecutionPrincipal):
-            raise TypeError("principal must be an ExecutionPrincipal")
-        principal.validate(require_verified=True)
-        if principal.tenant_id != bundle.source_identity.tenant_id:
-            raise PermissionError("cross-tenant WRITE Replay is forbidden")
+        self._validate_access(bundle, principal)
         loaded: dict[WriteReplayEvidenceKind, object] = {}
         for record in bundle.records:
             value = self._snapshots.get(record.snapshot_ref, principal)
@@ -537,7 +546,23 @@ class WriteReplayEvidenceLoader:
             write_request=write_request,
             commit_outcome=commit_outcome,
             verification_outcome=verification,
+            _source_identity=bundle.source_identity,
         )
+
+    @staticmethod
+    def _validate_access(
+        bundle: ProtectedWriteReplayBundle,
+        principal: ExecutionPrincipal,
+    ) -> None:
+        if not isinstance(bundle, ProtectedWriteReplayBundle):
+            raise TypeError("bundle must be a ProtectedWriteReplayBundle")
+        if not isinstance(principal, ExecutionPrincipal):
+            raise TypeError("principal must be an ExecutionPrincipal")
+        principal.validate(require_verified=True)
+        if principal.tenant_id != bundle.source_identity.tenant_id:
+            raise PermissionError("cross-tenant WRITE Replay is forbidden")
+        if "nsl:replay:read" not in principal.scopes:
+            raise PermissionError("nsl:replay:read scope is required")
 
 
 def _validate_domain_value(
@@ -590,6 +615,8 @@ def _outcome_bindings(
     value: WriteOutcomeIdentity,
     identity: WriteReplayIdentity,
 ) -> tuple[bool, ...]:
+    if not isinstance(value, WriteOutcomeIdentity):
+        raise TypeError("outcome identity must be a WriteOutcomeIdentity")
     return (
         value.tenant_id == identity.tenant_id,
         value.business_operation_id == identity.business_operation_id,
@@ -598,4 +625,53 @@ def _outcome_bindings(
         value.idempotency_key == identity.idempotency_key,
         value.payload_hash == identity.payload_hash,
         value.write_intent_hash == identity.write_intent_hash,
+    )
+
+
+def _validate_shared_identity(
+    value: WriteOutcomeIdentity,
+    expected: WriteAttemptRecord | WriteOutcomeIdentity,
+    path: str,
+) -> None:
+    for field in (
+        "tenant_id", "business_operation_id", "invocation_id", "node_id", "tool_id",
+        "idempotency_key", "payload_hash", "approval_request_id", "write_intent_hash",
+    ):
+        if getattr(value, field) != getattr(expected, field):
+            raise WriteReplayError(f"WRITE Replay identity mismatch at {path}.{field}")
+
+
+def _validate_rehydrated_evidence(
+    evidence: RehydratedWriteReplayEvidence,
+    identity: WriteReplayIdentity | None = None,
+) -> None:
+    """Recheck all links; open() also supplies the original bundle anchor."""
+    if not isinstance(evidence, RehydratedWriteReplayEvidence):
+        raise TypeError("evidence must be RehydratedWriteReplayEvidence")
+    approval = evidence.approval
+    if not isinstance(approval, ApprovalEvidence):
+        raise TypeError("approval snapshot must contain ApprovalEvidence")
+    request = evidence.write_request
+    if evidence._source_identity is not None:
+        if not isinstance(evidence._source_identity, WriteReplayIdentity):
+            raise TypeError("source identity must be a WriteReplayIdentity")
+        if identity is not None and identity != evidence._source_identity:
+            raise WriteReplayError("WRITE Replay identity mismatch at $.source_identity")
+        identity = evidence._source_identity
+    if identity is None:
+        if request is None:
+            if approval.decision is not ApprovalDecision.REJECTED:
+                raise WriteReplayError("approved Replay requires a request at $.write_request")
+            if evidence.commit_outcome is not None or evidence.verification_outcome is not None:
+                raise WriteReplayError("rejected approval cannot contain WRITE outcomes")
+            return
+        if not isinstance(request, WriteAttemptRecord):
+            raise TypeError("WRITE request snapshot must contain WriteAttemptRecord")
+        identity = WriteReplayIdentity(
+            approval.tenant_id, approval.execution_id, approval.business_operation_id,
+            approval.skill_semantic_hash, request.node_id, approval.approval_request_id,
+            approval.payload_hash, approval.write_intent_hash, request.idempotency_key,
+        )
+    WriteReplayEvidenceComposer._validate_lifecycle(
+        identity, approval, request, evidence.commit_outcome, evidence.verification_outcome
     )

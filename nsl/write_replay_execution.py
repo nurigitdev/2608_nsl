@@ -17,6 +17,9 @@ from .write_replay import (
     ProtectedWriteReplayBundle,
     RehydratedWriteReplayEvidence,
     WriteReplayEvidenceLoader,
+    WriteReplayError,
+    WriteReplayIdentity,
+    _validate_rehydrated_evidence,
 )
 
 
@@ -25,6 +28,16 @@ MAX_REPLAY_WRITE_CALLS = 64
 
 class ReplaySideEffectError(RuntimeError):
     """Replay failed closed before any Live WRITE capability was available."""
+
+
+def _validate_ready_evidence(
+    evidence: RehydratedWriteReplayEvidence,
+    identity: WriteReplayIdentity | None = None,
+) -> None:
+    try:
+        _validate_rehydrated_evidence(evidence, identity)
+    except WriteReplayError as error:
+        raise ReplaySideEffectError(str(error)) from error
 
 
 class ReplayWriteSource(StrEnum):
@@ -36,6 +49,8 @@ def _outcome_matches_request(
     outcome: WriteOutcomeIdentity,
     request: WriteAttemptRecord,
 ) -> bool:
+    if not isinstance(outcome, WriteOutcomeIdentity):
+        raise TypeError("outcome identity must be a WriteOutcomeIdentity")
     return (
         outcome.tenant_id == request.tenant_id
         and outcome.business_operation_id == request.business_operation_id
@@ -176,8 +191,10 @@ class RecordedWriteReplayExecutor(_StrictRecordedWriteExecutor):
         if not isinstance(evidence, RehydratedWriteReplayEvidence):
             raise TypeError("evidence must be RehydratedWriteReplayEvidence")
         if evidence.write_request is None and evidence.commit_outcome is None:
+            _validate_ready_evidence(evidence)
             exchanges: tuple[RecordedWriteExchange, ...] = ()
         elif evidence.write_request is not None and evidence.commit_outcome is not None:
+            _validate_ready_evidence(evidence)
             exchanges = (
                 RecordedWriteExchange(
                     evidence.write_request,
@@ -204,6 +221,7 @@ class ReplayControlEvidenceProvider:
     def __init__(self, evidence: RehydratedWriteReplayEvidence) -> None:
         if not isinstance(evidence, RehydratedWriteReplayEvidence):
             raise TypeError("evidence must be RehydratedWriteReplayEvidence")
+        _validate_ready_evidence(evidence)
         self._approval = evidence.approval
         self._verification = evidence.verification_outcome
 
@@ -234,7 +252,11 @@ class ReplayWriteSession:
     ) -> ReplayWriteSession:
         if not isinstance(loader, WriteReplayEvidenceLoader):
             raise TypeError("loader must be a WriteReplayEvidenceLoader")
-        return cls(loader.load(bundle, principal))
+        WriteReplayEvidenceLoader._validate_access(bundle, principal)
+        evidence = loader.load(bundle, principal)
+        WriteReplayEvidenceLoader._validate_access(bundle, principal)
+        _validate_ready_evidence(evidence, bundle.source_identity)
+        return cls(evidence)
 
     def approval(self) -> ApprovalEvidence:
         return self._controls.approval()
