@@ -1,8 +1,10 @@
 # PYH-S14 — 전체 process deadline과 정리 소유권
 
 작성일: 2026-12-18. 검증 ID: TEST-PYH-14.
-상태: **LOCAL_VERIFIED — Linux/Windows CI 미검증**.
+상태: **COMPLETE — 로컬·Linux/Windows CI 검증 완료**.
 기준 parent: `3a72d21ac9575e38f68a63f90a55299756a67991`.
+검증된 최종 구현: `169c605e27abe4bd934536a6e2ab59968a3acb99`.
+최종 근거: [기계 판독 검증 기록](python_hardening_s14_verification.json).
 [개선 계획](python_hardening_implementation_plan_v1_0.md)의 P15만 수행한다.
 PYH-S15 이후·운영 전환·Platform 설치는 포함하지 않는다.
 
@@ -109,8 +111,29 @@ Python statement 99.30%·branch 98.19%다. Linux/Windows CI는 같은 구현 SHA
 가정한 것이 원인이었다. 실제 해당 단계에 도달한 뒤 명시적 정리 연속 실행의 관측에서
 오류 보존을 확인하도록 고쳤으며 생산 예산이나 실제 자식 수거 조건은 완화하지 않았다.
 여섯 번째 전체 실행은 6,583 passed / 실패 0건, statement 99.30%·branch 98.17%다.
-같은 수정 SHA의 Linux/Windows CI를 다시 확인한다.
+같은 수정 SHA의 Linux/Windows CI도 모두 통과했다.
 측정 범위·분모 제외·99% statement·98% branch 기준은 유지한다.
+
+
+| 환경 | 통과 테스트 | Statement | Branch |
+| --- | ---: | ---: | ---: |
+| 로컬 CPython 3.12.3 | 6,583 | 99.30% | 98.17% |
+| Linux CPython 3.12.16 | 6,583 | 99.30% | 98.17% |
+| Windows CPython 3.12.10 | 6,583 | 99.31% | 98.22% |
+
+[최종 Linux/Windows CI](https://github.com/nurigitdev/2608_nsl/actions/runs/50269684427)의 두 job 모두 success다.
+최종 source는 첫 실패 CI의 e2c1f00과 구분한다. 두 CI의 SHA·실패·수정 이유·원본 로그
+hash를 함께 보존하고 실패 수치를 성공으로 덮지 않는다. architecture CERTIFIED·
+performance PASSED·v0.2 CERTIFIED이며 v0.1은 기존 2 PARTIAL·1 PLANNED를 남긴
+CONDITIONAL이다. S05 native crypto qualification도 각 환경의 승인 wheel·native 파일 hash와
+일치했다.
+
+Windows CI의 `nex_skill_language-0.2.1-py3-none-any.whl` SHA-256:
+`cd4a135260ffe79537947481d9a2bf80ebe80c0e74e110861037d46792cc94d0`.
+artifact ZIP의 advertised digest와 실제 다운로드 SHA-256, 해제한 파일 전체를 대조했다.
+wheel의 65개 NSL 파일도 구현 Git blob 또는 정확한 LF→CRLF checkout projection으로
+대조했다. 원시 bytes 전체가 Git과 같다는 주장은 하지 않는다. 이 wheel은 CI 검증용이며
+유지보수 release·Platform 설치·기존 admission 갱신은 하지 않는다.
 
 고정 verifier 3100ccf58ff70658e3bc08f4670af2f9895ad8ae의 별도 checkout에서 16개
 frozen 게이트 PASS를 확인했다. local frozen 자료 검증이며 원래 release artifact나
