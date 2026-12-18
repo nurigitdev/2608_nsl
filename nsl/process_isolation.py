@@ -317,7 +317,7 @@ class _ProcessSession:
             if self._abort.is_set():
                 return
             try:
-                frame = self._receiver.recv_bytes(self._limit + 1)
+                frame = self._receive()
                 if type(frame) is bytes and len(frame) <= self._limit + 1:
                     self._frame = frame
             except Exception:
@@ -340,6 +340,29 @@ class _ProcessSession:
                 self._abort.wait(min(0.005, remaining))
         finally:
             self._done.set()
+
+    def _receive(self):
+        # In particular on Windows, do not enter a pending overlapped read before
+        # data is ready: killing a bootstrapping child need not wake that read.
+        while not self._abort.is_set():
+            remaining = max(0, self._deadline - monotonic_ns()) / 1_000_000_000
+            if remaining == 0:
+                return None
+            if self._receiver.poll(min(0.01, remaining)):
+                if self._abort.is_set():
+                    return None
+                return self._receiver.recv_bytes(self._limit + 1)
+            with self._process_lock:
+                self._process.join(0)
+                code = self._process.exitcode
+            if code is not None:
+                with self._state:
+                    self._exit_code, self._reaped = code, True
+                # Drain a last frame that raced the first readiness probe and exit.
+                if self._receiver.poll(0):
+                    return self._receiver.recv_bytes(self._limit + 1)
+                return None
+        return None
 
     def _close(self, name) -> None:
         endpoint = getattr(self, "_" + name)

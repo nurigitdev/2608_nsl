@@ -121,6 +121,12 @@ class Endpoint:
     def __init__(self, frame=b'\x00abc'):
         self.frame=frame;self.error=None;self.close_error=False;self.closed=False
         self.gate=None;self.entered=Event();self.reads=0
+        self.ready=True;self.poll_error=None;self.polls=0
+    def poll(self, timeout):
+        self.polls+=1
+        if self.poll_error is not None:raise self.poll_error
+        if not self.ready:time.sleep(min(timeout,0.003))
+        return self.ready
     def recv_bytes(self, limit):
         assert limit==4
         self.reads+=1;self.entered.set()
@@ -208,6 +214,8 @@ def test_pending_start_partial_frame_and_exit_have_bounded_caller_and_owned_clea
         assert result.status is m.IsolatedProcessStatus.TIMED_OUT and result.payload is None
         assert not result.cleanup.resources_released and result.cleanup_handle is not None
         assert result.cleanup_handle in m.pending_process_cleanups()
+        assert not result.cleanup_handle.finish(timeout_ms=1).resources_released
+        assert result.cleanup_handle in m.pending_process_cleanups()
         assert deepcopy(result).cleanup_handle is result.cleanup_handle
         assert repr(result.cleanup_handle)=='<ProcessCleanupHandle>'
         with pytest.raises(ValueError): result.cleanup_handle.finish(timeout_ms=0)
@@ -235,8 +243,14 @@ def test_cleanup_errors_are_sticky_safe_and_resources_can_be_finished_explicitly
     result=None
     try:
         result=m.ProcessIsolatedRuntime(echo,timeout_ms=20,cleanup_timeout_ms=20,max_payload_bytes=3).execute(b'abc')
-        assert code in result.cleanup.errors
-        assert 'SECRET' not in repr(result.cleanup)
+        observed=result.cleanup
+        if code not in observed.errors:
+            # A bounded partial observation may precede the injected operation.
+            # Explicit continuation must still retain its eventual fixed error.
+            assert result.cleanup_handle is not None
+            observed=result.cleanup_handle.finish(timeout_ms=2_000)
+        assert code in observed.errors
+        assert 'SECRET' not in repr(observed)
     finally:
         process.errors.clear();process.alive=False;process.exitcode=0
         sender.close_error=receiver.close_error=False
@@ -450,3 +464,56 @@ def test_cli_command_keeps_normal_result_and_exposes_only_safe_cleanup_evidence(
     assert error['error']['code']=='CLI_INTERNAL_ERROR'
     assert error['error']['details']['isolation']['cleanup']['errors']==['RECEIVER_CLOSE']
     assert 'SECRET' not in str(error)
+
+
+def test_waiting_for_readiness_cancels_without_entering_blocking_receive(monkeypatch):
+    process,receiver,sender=ports(monkeypatch)
+    process.alive=True;process.exitcode=None;receiver.ready=False
+    result=m.ProcessIsolatedRuntime(echo,timeout_ms=50,cleanup_timeout_ms=100,max_payload_bytes=3).execute(b'abc')
+    assert result.status is m.IsolatedProcessStatus.TIMED_OUT and result.payload is None
+    assert result.cleanup.resources_released and result.cleanup.child_reaped
+    assert result.cleanup_handle is None and receiver.reads==0 and receiver.polls>0
+    assert process.starts==process.terminates==1
+
+
+@pytest.mark.parametrize('exit_code',[0,23])
+def test_no_ready_frame_after_confirmed_exit_preserves_protocol_or_crash(monkeypatch,exit_code):
+    process,receiver,sender=ports(monkeypatch)
+    process.exitcode=exit_code;receiver.ready=False
+    result=m.ProcessIsolatedRuntime(echo,max_payload_bytes=3).execute(b'abc')
+    assert result.status is (m.IsolatedProcessStatus.CRASHED if exit_code else m.IsolatedProcessStatus.PROTOCOL_ERROR)
+    assert result.cleanup.child_reaped and result.cleanup.resources_released and receiver.reads==0
+
+
+def test_final_buffered_frame_is_drained_after_exit_readiness_race(monkeypatch):
+    process,receiver,sender=ports(monkeypatch)
+    calls=[]
+    def poll(timeout):
+        calls.append(timeout)
+        return len(calls)>1
+    receiver.poll=poll
+    result=m.ProcessIsolatedRuntime(echo,max_payload_bytes=3).execute(b'abc')
+    assert result.status is m.IsolatedProcessStatus.COMPLETED and result.payload==b'abc'
+    assert calls[-1]==0 and receiver.reads==1
+
+
+def test_readiness_backend_failure_is_safe_and_still_reaps_child(monkeypatch):
+    process,receiver,sender=ports(monkeypatch);receiver.poll_error=OSError('SECRET poll')
+    result=m.ProcessIsolatedRuntime(echo,max_payload_bytes=3).execute(b'abc')
+    assert result.status is m.IsolatedProcessStatus.PROTOCOL_ERROR
+    assert result.cleanup.resources_released and result.cleanup.child_reaped
+    assert 'SECRET' not in repr(result)
+
+
+@pytest.mark.parametrize('boundary',['already-cancelled','ready-then-cancelled','exact-deadline'])
+def test_receive_never_consumes_after_cancel_or_exact_deadline(monkeypatch,boundary):
+    session=m._ProcessSession(echo,b'abc',3,100)
+    receiver=Endpoint();session._receiver=receiver
+    monkeypatch.setattr(m,'monotonic_ns',lambda:100 if boundary=='exact-deadline' else 0)
+    if boundary=='already-cancelled':session._abort.set()
+    if boundary=='ready-then-cancelled':
+        def ready(timeout):
+            session._abort.set()
+            return True
+        receiver.poll=ready
+    assert session._receive() is None and receiver.reads==0

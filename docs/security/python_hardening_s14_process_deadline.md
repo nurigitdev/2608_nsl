@@ -27,7 +27,10 @@ context/pipe 준비·spawn의 입력 직렬화와 전달·완전한 frame 수신
 정확히 deadline인 경계와 늦은 projection은 TIMED_OUT이며 늦은 payload를 공개하지 않는다.
 frame을 먼저 받았어도 자식 종료가 늦으면 COMPLETED가 될 수 없다.
 
-막힐 수 있는 start와 부분 프레임 read는 daemon exchange thread가 소유한다. 실행 대기는
+막힐 수 있는 start와 부분 프레임 read는 daemon exchange thread가 소유한다.
+수신 준비는 공개 Connection.poll()로 짧게 기다리며 취소를 확인한다. 아직 데이터가 없는
+Windows 파이프에서 무기한 recv_bytes를 먼저 시작하지 않는다. 자식 종료와 마지막 frame이
+경쟁하면 종료 확인 후 한 번 더 readiness를 확인해 남은 frame을 읽는다. 실행 대기는
 남은 deadline만 기다린다. child entry도 target 진입 전에 deadline을 확인한다. 지연된
 시작이 뒤늦게 끝나도 만료 후 target을 의도적으로 실행하지 않는다. 신뢰된 Python callable을
 기존 multiprocessing spawn으로 호출하는 경계이며, untrusted Python 실행 sandbox는 아니다.
@@ -95,6 +98,18 @@ frame, terminate/kill/reap/close/thread 오류, 미완료 소유권·명시적 �
 최종 검토에서 시작 실패의 CLI 매핑을 넓힌 부분을 기존 ProcessIsolationError /
 CLI_INTERNAL_ERROR로 되돌렸다. 세 번째 전체 실행도 6,575 passed / 실패 0건이며
 Python statement 99.30%·branch 98.19%다. Linux/Windows CI는 같은 구현 SHA로 검증한다.
+첫 구현 e2c1f00의 Linux CI는 통과했지만 Windows의 50ms timeout 시험은 자식 수거 뒤
+수신 작업이 끝나지 않아 5초 정리 예산을 소진했다(6,574 passed / 1 failed). TIMED_OUT과
+미완료 handle은 보존됐고 해제 완료를 허위로 보고하지 않았다. 이 실패는 보존한다.
+
+새 OS 전용 취소 API나 예산 확대 없이 공개 poll 기반의 readiness/취소 경계와 종료 직후
+마지막 frame 처리 경계를 보강했다. 기존 실제 수거 assertion은 유지하며 새 시험 5개를
+추가했다. 네 번째 전체 실행은 6,580개 통과였다. 수신 직후 취소 등 추가 경계 후 다섯 번째 실행은
+6,582 passed / 1 failed였다. 모의 kill 오류 시험이 20ms 부분 관측에 이미 오류가 있다고
+가정한 것이 원인이었다. 실제 해당 단계에 도달한 뒤 명시적 정리 연속 실행의 관측에서
+오류 보존을 확인하도록 고쳤으며 생산 예산이나 실제 자식 수거 조건은 완화하지 않았다.
+여섯 번째 전체 실행은 6,583 passed / 실패 0건, statement 99.30%·branch 98.17%다.
+같은 수정 SHA의 Linux/Windows CI를 다시 확인한다.
 측정 범위·분모 제외·99% statement·98% branch 기준은 유지한다.
 
 고정 verifier 3100ccf58ff70658e3bc08f4670af2f9895ad8ae의 별도 checkout에서 16개
