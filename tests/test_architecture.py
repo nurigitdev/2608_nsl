@@ -110,6 +110,8 @@ REVIEWED_MODULE_IMPORTS = {
     "write_execution.py": {"threading"},
     # PYH-S13: synchronize only replay cursor/failure; no callbacks under the lock.
     "replay.py": {"threading"},
+    # PYH-S14: only the outer process supervisor owns bounded-wait helper threads.
+    "process_isolation.py": {"threading"},
     # PYH-S05: only the reviewed Ed25519 adapter may import the native verifier.
     "adapters/ed25519.py": {"nacl.bindings", "nacl.signing"},
 }

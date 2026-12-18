@@ -721,8 +721,9 @@ def test_clx_010_isolated_wire_rejects_malformed_requests_and_responses(
             None,
         )
 
-        def __init__(self, _target, *, timeout_ms):
+        def __init__(self, _target, *, timeout_ms, cleanup_timeout_ms):
             assert timeout_ms == 100
+            assert cleanup_timeout_ms == 5_000
 
         def execute(self, _payload):
             return self.result
@@ -813,6 +814,8 @@ def test_clx_010_isolated_wire_rejects_malformed_requests_and_responses(
         payload=None,
         exit_code=0,
         error_code=None,
+        cleanup=None,
+        cleanup_handle=None,
     )
     with pytest.raises(CLIIsolationError) as captured:
         run_isolated_cli(payload, timeout_ms=100)

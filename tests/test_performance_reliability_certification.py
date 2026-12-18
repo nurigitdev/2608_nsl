@@ -771,8 +771,11 @@ class FakeProcess:
         self.alive = False
         self.exitcode = 1
 
-    def join(self) -> None:
+    def join(self, timeout=None) -> None:
         self.joined = True
+
+    def close(self) -> None:
+        pass
 
 
 class FakeProcessContext:
@@ -787,7 +790,8 @@ class FakeProcessContext:
 
     def Process(self, *, target, args):
         assert target is _isolated_entry
-        assert len(args) == 4
+        assert len(args) == 5
+        assert type(args[4]) is int
         return self.process
 
 

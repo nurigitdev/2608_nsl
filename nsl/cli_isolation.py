@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import base64
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Mapping
 
 from .audit import AuditEvent
@@ -19,6 +19,8 @@ from .ir_schema import NsoSchemaError, load_nso_json
 from .process_isolation import (
     MAX_ISOLATED_PAYLOAD_BYTES,
     IsolatedProcessStatus,
+    ProcessCleanup,
+    ProcessCleanupHandle,
     ProcessIsolatedRuntime,
 )
 from .security import ExecutionPrincipal
@@ -30,8 +32,10 @@ ISOLATED_CLI_SCHEMA_VERSION = "1.0"
 
 
 class CLIIsolationError(RuntimeError):
-    def __init__(self, code: str, message: str) -> None:
+    def __init__(self, code: str, message: str, *, cleanup=None, cleanup_handle=None) -> None:
         self.code = code
+        self.cleanup = cleanup
+        self.cleanup_handle = cleanup_handle
         super().__init__(message)
 
 
@@ -42,6 +46,8 @@ class IsolatedCLIExecution:
     timing: dict[str, int] | None
     process_status: IsolatedProcessStatus
     exit_code: int | None
+    cleanup: ProcessCleanup | None = field(default=None, kw_only=True, compare=False)
+    cleanup_handle: ProcessCleanupHandle | None = field(default=None, kw_only=True, compare=False, repr=False)
 
 
 def encode_isolated_cli_request(
@@ -143,15 +149,19 @@ def run_isolated_cli(
     payload: bytes,
     *,
     timeout_ms: int,
+    cleanup_timeout_ms: int = 5_000,
 ) -> IsolatedCLIExecution:
     process_result = ProcessIsolatedRuntime(
         execute_isolated_cli_request,
         timeout_ms=timeout_ms,
+        cleanup_timeout_ms=cleanup_timeout_ms,
     ).execute(payload)
     if process_result.status is not IsolatedProcessStatus.COMPLETED:
         raise CLIIsolationError(
             process_result.error_code or "ISOLATED_RUNTIME_FAILED",
             _isolation_message(process_result.status),
+            cleanup=process_result.cleanup,
+            cleanup_handle=process_result.cleanup_handle,
         )
     try:
         response = _load_canonical_document(
@@ -175,7 +185,8 @@ def run_isolated_cli(
         timing = _validate_timing_document(item["timing"])
     except (CLIIsolationError, TypeError, ValueError) as error:
         raise CLIIsolationError(
-            "ISOLATED_RUNTIME_PROTOCOL_ERROR", "isolated Runtime response is invalid"
+            "ISOLATED_RUNTIME_PROTOCOL_ERROR", "isolated Runtime response is invalid",
+            cleanup=process_result.cleanup, cleanup_handle=process_result.cleanup_handle,
         ) from error
     return IsolatedCLIExecution(
         result=result,
@@ -183,6 +194,8 @@ def run_isolated_cli(
         timing=timing,
         process_status=process_result.status,
         exit_code=process_result.exit_code,
+        cleanup=process_result.cleanup,
+        cleanup_handle=process_result.cleanup_handle,
     )
 
 

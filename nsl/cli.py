@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
-from dataclasses import fields, is_dataclass
+from dataclasses import asdict, fields, is_dataclass
 from enum import IntEnum, StrEnum
 import json
 from io import StringIO
@@ -53,6 +53,7 @@ from .core import BusinessOperationId, ExecutionStatus, encode_value
 from .diagnostics import CompileError
 from .ir import ApprovalStatement, NsoCodec, skill_to_data
 from .performance import SystemBenchmarkClock
+from .process_isolation import ProcessIsolationError
 from .nsp_verification import NspVerificationError
 from .runtime import RuntimeContractError, RuntimeEngine
 from .runtime_models import LimitExceeded
@@ -79,8 +80,11 @@ class CLIUsageError(ValueError):
 
 
 class CLIExecutionError(RuntimeError):
-    def __init__(self, message: str, details: Mapping[str, Any] | None = None) -> None:
+    def __init__(self, message: str, details: Mapping[str, Any] | None = None,
+                 *, cleanup=None, cleanup_handle=None) -> None:
         self.details = details
+        self.cleanup = cleanup
+        self.cleanup_handle = cleanup_handle
         super().__init__(message)
 
 
@@ -243,6 +247,11 @@ def main(
             details=error.details,
         )
         return int(CLIExitCode.EXECUTION_ERROR)
+    except ProcessIsolationError as error:
+        # Preserve the existing start-failure CLI code, retaining only safe cleanup evidence.
+        details = None if error.cleanup is None else {"isolation": {"cleanup": asdict(error.cleanup)}}
+        _write_error(error_output, "CLI_INTERNAL_ERROR", "internal command failure", details=details)
+        return int(CLIExitCode.INTERNAL_ERROR)
     except Exception:
         _write_error(
             error_output,
@@ -425,8 +434,12 @@ def _handle_run(arguments: argparse.Namespace) -> dict[str, Any]:
                 timeout_ms=configuration.timeout_ms,
             )
         except CLIIsolationError as error:
+            evidence = {"code": error.code}
+            if error.cleanup is not None:
+                evidence["cleanup"] = asdict(error.cleanup)
             raise CLIExecutionError(
-                str(error), {"isolation": {"code": error.code}}
+                str(error), {"isolation": evidence},
+                cleanup=error.cleanup, cleanup_handle=error.cleanup_handle,
             ) from error
         result = isolated.result
         audit_events = isolated.audit_events
@@ -435,6 +448,8 @@ def _handle_run(arguments: argparse.Namespace) -> dict[str, Any]:
             "status": isolated.process_status.value,
             "exit_code": isolated.exit_code,
         }
+        if isolated.cleanup is not None and not isolated.cleanup.is_complete:
+            isolation_evidence["cleanup"] = asdict(isolated.cleanup)
     else:
         session = asyncio.run(
             execute_skill(
