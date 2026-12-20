@@ -1,7 +1,7 @@
 # Python NSL 개선 구현 계획 v1.0
 
 작성일: 2026-12-14. 계획 ID: PYH-PLAN-01.
-상태: **PYH-S01~S14 COMPLETE / PYH-S15 LOCAL_VERIFIED·CI_PENDING / PYH-S16~S19 PROPOSED**.
+상태: **PYH-S01~S15 COMPLETE / PYH-S16~S19 PROPOSED**.
 S05는 승인된 PyNaCl 1.6.2·prime-order 검증과 로컬·Linux/Windows CI를 완료했다.
 기준 소스: `3100ccf58ff70658e3bc08f4670af2f9895ad8ae`.
 
@@ -329,7 +329,9 @@ PYH-S05의 D04-A는 사용자 승인 후 구현했다. 수정 전 재현·선택
 6,583개 회귀·Linux/Windows CI의 근거는
 [process 기록](python_hardening_s14_process_deadline.md)과
 [기계 판독 기록](python_hardening_s14_verification.json)에 있다.
-PYH-S15는 승인된 A안으로 기존 Python 오류·progress 계약을 유지하면서 Skill·Result·
-progress identity를 검증하도록 구현하고 로컬 전체 게이트를 통과했다.
-[Worker 기록](python_hardening_s15_worker_bindings.md)을 따르며 Linux/Windows CI 전에는
-COMPLETE로 판정하지 않는다. PYH-S16은 미착수다.
+**PYH-S15도 승인된 A안으로 완료**했다. 기존 Python coded 오류·Skill 거부 FAILED
+이벤트를 유지하면서 실행 전 Skill, terminal 전 Result, 저장 전 progress identity를
+검증한다. 원본 69개 중 53개 byte 일치·16개 명시적 차이와 6,736개 회귀·
+Linux/Windows CI의 근거는 [Worker 기록](python_hardening_s15_worker_bindings.md)과
+[기계 판독 기록](python_hardening_s15_verification.json)에 있다.
+다음 Slice는 PYH-S16이며 아직 착수하지 않았다.

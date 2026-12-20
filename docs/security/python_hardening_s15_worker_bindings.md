@@ -1,8 +1,10 @@
 # PYH-S15 — Worker·Result·progress identity 바인딩
 
 작성일: 2026-12-20. 검증 ID: TEST-PYH-15.
-상태: **LOCAL_VERIFIED — Linux/Windows CI 미검증**.
+상태: **COMPLETE — 로컬·Linux/Windows CI 검증 완료**.
 기준 parent: `b40ce69842b269455458c9dd27bfe96079105ff4`.
+검증된 구현: `003cc52367ee04a2e01259eca85a4de43fd40b6a`.
+최종 근거: [기계 판독 검증 기록](python_hardening_s15_verification.json).
 [개선 계획](python_hardening_implementation_plan_v1_0.md)의 P16만 수행한다.
 PYH-S16 이후·운영 전환·Platform 설치는 포함하지 않는다.
 
@@ -97,7 +99,26 @@ continuation·별도 execution·terminal/sequence 우선순위와 0/1/999,999/1,
 권위 있는 전체 `.venv/bin/python tools/run_quality.py`가 첫 실행에 통과했다.
 6,736개 테스트 / 실패 0, statement 99.30%·branch 98.18%다. Worker와 integration 모듈은
 statement/branch 모두 100%다. 기존 측정 범위·분모 제외·99%/98% 기준은 유지한다.
-Linux/Windows CI와 wheel은 같은 구현 SHA에서 확인한 뒤 완료로 판정한다.
+Linux/Windows CI와 Windows wheel도 같은 구현 SHA에서 검증을 통과했다.
+
+
+| 환경 | 통과 테스트 | Statement | Branch |
+| --- | ---: | ---: | ---: |
+| 로컬 CPython 3.12.3 | 6,736 | 99.30% | 98.18% |
+| Linux CPython 3.12.16 | 6,736 | 99.30% | 98.18% |
+| Windows CPython 3.12.10 | 6,736 | 99.32% | 98.23% |
+
+[Linux/Windows CI](https://github.com/nurigitdev/2608_nsl/actions/runs/50577060122)의 두 job 모두 success다.
+architecture CERTIFIED·performance PASSED·v0.2 CERTIFIED이며 v0.1은 기존
+2 PARTIAL·1 PLANNED를 남긴 CONDITIONAL이다. S05 native crypto qualification도
+각 환경의 승인 wheel·native 파일 hash와 일치했다.
+
+Windows CI의 `nex_skill_language-0.2.1-py3-none-any.whl` SHA-256:
+`ea2584b097404fdcb41ee806d75de15dbfbe7b3582dc102b35a3c291e2826dfa`.
+artifact ZIP의 advertised digest와 다운로드 SHA-256, 해제한 파일 전체를 대조했다.
+wheel의 65개 NSL 파일도 구현 Git blob 또는 정확한 LF→CRLF checkout projection으로
+대조했다. 원시 bytes 전체가 Git과 같다는 주장은 하지 않는다. 이 wheel은 CI 검증용이며
+유지보수 release·Platform 설치·기존 admission 갱신은 하지 않는다.
 
 고정 verifier 3100ccf58ff70658e3bc08f4670af2f9895ad8ae의 별도 checkout에서
 16개 frozen 게이트 PASS를 확인했다. local frozen 자료 검증이며 원래 release artifact나
