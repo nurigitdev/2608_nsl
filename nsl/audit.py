@@ -4,6 +4,7 @@ from copy import deepcopy
 from dataclasses import asdict, dataclass, is_dataclass
 from datetime import UTC, datetime, timedelta
 from hashlib import sha256
+from threading import Lock
 from typing import Any, Callable, Protocol
 
 from .core import (
@@ -418,6 +419,7 @@ class InMemorySnapshotStore:
         self._items: dict[str, _StoredSnapshot] = {}
         self._counter = 0
         self._now_provider = now_provider or (lambda: datetime.now(UTC))
+        self._commit_lock = Lock()
 
     def put(
         self,
@@ -437,11 +439,10 @@ class InMemorySnapshotStore:
             or retention_days <= 0
         ):
             raise ValueError("snapshot retention_days must be positive")
-        self._counter += 1
-        snapshot_id = f"snapshot-{self._counter:06d}"
         digest = value_hash(value if hash_material is None else hash_material)
         expires_at = self._now() + timedelta(days=retention_days)
-        self._items[snapshot_id] = _StoredSnapshot(
+        expires_at_text = expires_at.isoformat()
+        item = _StoredSnapshot(
             tenant_id=tenant_id,
             classification=classification,
             value=deepcopy(value),
@@ -450,13 +451,14 @@ class InMemorySnapshotStore:
             retention_days=retention_days,
             expires_at=expires_at,
         )
-        return SnapshotRef(
-            snapshot_id,
-            tenant_id,
-            classification,
-            digest,
-            expires_at.isoformat(),
-        )
+        # Supplied clock/copy/hash callbacks run before the state commit lock.
+        with self._commit_lock:
+            next_counter = self._counter + 1
+            snapshot_id = f"snapshot-{next_counter:06d}"
+            reference = SnapshotRef(snapshot_id, tenant_id, classification, digest, expires_at_text)
+            self._items[snapshot_id] = item
+            self._counter = next_counter
+        return reference
 
     def get(self, reference: SnapshotRef, principal: ExecutionPrincipal) -> Any:
         principal.validate(require_verified=True)
@@ -513,6 +515,6 @@ class InMemorySnapshotStore:
 
     def _now(self) -> datetime:
         now = self._now_provider()
-        if not isinstance(now, datetime) or now.tzinfo is None:
+        if not isinstance(now, datetime) or now.tzinfo is None or now.utcoffset() is None:
             raise ValueError("snapshot clock must return a timezone-aware datetime")
         return now

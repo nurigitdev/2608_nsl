@@ -112,6 +112,9 @@ REVIEWED_MODULE_IMPORTS = {
     "replay.py": {"threading"},
     # PYH-S14: only the outer process supervisor owns bounded-wait helper threads.
     "process_isolation.py": {"threading"},
+    # PYH-S16: serialize only Snapshot ID/record commits, never host preparation callbacks.
+    "audit.py": {"threading"},
+    "protected_snapshots.py": {"threading"},
     # PYH-S05: only the reviewed Ed25519 adapter may import the native verifier.
     "adapters/ed25519.py": {"nacl.bindings", "nacl.signing"},
 }

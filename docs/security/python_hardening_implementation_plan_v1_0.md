@@ -1,7 +1,7 @@
 # Python NSL 개선 구현 계획 v1.0
 
 작성일: 2026-12-14. 계획 ID: PYH-PLAN-01.
-상태: **PYH-S01~S15 COMPLETE / PYH-S16~S19 PROPOSED**.
+상태: **PYH-S01~S15 COMPLETE / PYH-S16 LOCAL_VERIFIED·CI_PENDING / PYH-S17~S19 PROPOSED**.
 S05는 승인된 PyNaCl 1.6.2·prime-order 검증과 로컬·Linux/Windows CI를 완료했다.
 기준 소스: `3100ccf58ff70658e3bc08f4670af2f9895ad8ae`.
 
@@ -334,4 +334,6 @@ PYH-S05의 D04-A는 사용자 승인 후 구현했다. 수정 전 재현·선택
 검증한다. 원본 69개 중 53개 byte 일치·16개 명시적 차이와 6,736개 회귀·
 Linux/Windows CI의 근거는 [Worker 기록](python_hardening_s15_worker_bindings.md)과
 [기계 판독 기록](python_hardening_s15_verification.json)에 있다.
-다음 Slice는 PYH-S16이며 아직 착수하지 않았다.
+PYH-S16은 Snapshot 준비/commit 분리와 실제 offset clock 검증을 구현하고
+로컬 전체 게이트를 통과했다. [Snapshot 기록](python_hardening_s16_snapshot_atomicity.md)을
+따르며 Linux/Windows CI 전에는 COMPLETE로 판정하지 않는다. PYH-S17은 미착수다.

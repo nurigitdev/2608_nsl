@@ -3,6 +3,7 @@ from __future__ import annotations
 from copy import deepcopy
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
+from threading import Lock
 from typing import Any, Callable, Protocol
 
 from .audit import SnapshotRef, value_hash
@@ -82,6 +83,7 @@ class ProtectedSnapshotStore:
         self._items: dict[str, _ProtectedStoredSnapshot] = {}
         self._counter = 0
         self._now_provider = now_provider or (lambda: datetime.now(UTC))
+        self._commit_lock = Lock()
 
     def put(
         self,
@@ -102,6 +104,10 @@ class ProtectedSnapshotStore:
         ):
             raise ValueError("snapshot retention_days must be positive")
 
+        reference_hash = value_hash(value if hash_material is None else hash_material)
+        integrity_hash = value_hash(value)
+        expires_at = self._now() + timedelta(days=retention_days)
+        expires_at_text = expires_at.isoformat()
         protected_blob = None
         plaintext = None
         if classification in PROTECTED_CLASSIFICATIONS:
@@ -120,29 +126,24 @@ class ProtectedSnapshotStore:
         else:
             plaintext = deepcopy(value)
 
-        self._counter += 1
-        snapshot_id = f"protected-snapshot-{self._counter:06d}"
-        expires_at = self._now() + timedelta(days=retention_days)
-        reference_hash = value_hash(
-            value if hash_material is None else hash_material
-        )
-        self._items[snapshot_id] = _ProtectedStoredSnapshot(
+        item = _ProtectedStoredSnapshot(
             tenant_id=tenant_id,
             classification=classification,
             reference_hash=reference_hash,
-            integrity_hash=value_hash(value),
+            integrity_hash=integrity_hash,
             retention_days=retention_days,
             expires_at=expires_at,
             plaintext=plaintext,
             protected_blob=protected_blob,
         )
-        return SnapshotRef(
-            snapshot_id,
-            tenant_id,
-            classification,
-            reference_hash,
-            expires_at.isoformat(),
-        )
+        # Protection may have host-side effects; only local state is committed here.
+        with self._commit_lock:
+            next_counter = self._counter + 1
+            snapshot_id = f"protected-snapshot-{next_counter:06d}"
+            reference = SnapshotRef(snapshot_id, tenant_id, classification, reference_hash, expires_at_text)
+            self._items[snapshot_id] = item
+            self._counter = next_counter
+        return reference
 
     def get(self, reference: SnapshotRef, principal: ExecutionPrincipal) -> Any:
         principal.validate(require_verified=True)
@@ -217,6 +218,6 @@ class ProtectedSnapshotStore:
 
     def _now(self) -> datetime:
         now = self._now_provider()
-        if not isinstance(now, datetime) or now.tzinfo is None:
+        if not isinstance(now, datetime) or now.tzinfo is None or now.utcoffset() is None:
             raise ValueError("snapshot clock must return a timezone-aware datetime")
         return now
