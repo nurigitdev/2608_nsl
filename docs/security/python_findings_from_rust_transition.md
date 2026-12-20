@@ -58,6 +58,11 @@ coded 오류·이벤트 계약을 유지하며 실행 전 Skill·terminal 전 Re
 identity를 검증하도록 수정하고 로컬·Linux/Windows CI를 완료했다. 원본 69개 중
 53개 byte 일치·16개 명시적 차이를 기록했고 provider/Runtime 재시도·live WRITE 0회와
 Oracle·parity lock·운영 보류를 유지했다.
+R02·R03은 [PYH-S16](python_hardening_s16_snapshot_atomicity.md)에서 Snapshot 준비 후
+local ID/record commit과 실제 offset clock 검증을 구현하고 로컬·Linux/Windows CI를
+완료했다. 원본 156개 중 147개 byte 일치·9개 명시적 차이와 보호 port 실패를 검증했다.
+이 local 상태 보장을 외부 seal rollback이나 운영 DB 내구성으로 확대하지 않는다.
+Oracle·parity lock·운영 보류를 유지했다.
 초기 조사에서 미패치로 분류한 원본 관측과 후속 수정 상태를 구분한다.
 
 - Oracle 이후 초기 기준 `3100ccf`까지의 `nsl/` 소스 변경은 `nsl/runtime.py` 한 파일이다.
@@ -68,7 +73,8 @@ Oracle·parity lock·운영 보류를 유지했다.
 - 따라서 **초기 기준 소스에서는 P01만 수정**된 상태였다. P07의 후속 S02,
   P12의 후속 S03, P11의 후속 S04, P10의 후속 S05, P04의 후속 S06, P05의 후속 S07,
   P06의 후속 S08, P02·P03의 후속 S09, P08의 후속 S10, P09·R01의 후속 S11,
-  P13의 후속 S12, P14의 후속 S13, P15의 후속 S14, P16의 후속 S15 수정은
+  P13의 후속 S12, P14의 후속 S13, P15의 후속 S14, P16의 후속 S15,
+  R02·R03의 후속 S16 수정은
   위 완료 기록을 따르며, 그 외 원본 관측을 바꾸는 추가 Python
   수정 완료는 주장하지 않는다. Rust에서 거부한다고
   Python까지 수정된 것으로 판정하지 않는다.

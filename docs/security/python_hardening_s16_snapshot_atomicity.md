@@ -1,8 +1,10 @@
 # PYH-S16 — Snapshot 저장 실패 원자성과 aware clock
 
 작성일: 2026-12-21. 검증 ID: TEST-PYH-16.
-상태: **LOCAL_VERIFIED — Linux/Windows CI 미검증**.
+상태: **COMPLETE — 로컬·Linux/Windows CI 검증 완료**.
 기준 parent: `63c4aad6e377c0f7d00295bd7cea4360939c4663`.
+검증된 구현: `463ef1d51af163d78212f79f1d9166f5943b5d9b`.
+최종 근거: [기계 판독 검증 기록](python_hardening_s16_verification.json).
 [개선 계획](python_hardening_implementation_plan_v1_0.md)의 R02·R03만 수행한다.
 PYH-S17 이후·운영 전환·Platform 설치는 포함하지 않는다.
 
@@ -102,7 +104,27 @@ reference/integrity 분리·detached 복사·reentrant/동시 준비를 포함�
 첫 전체 실행은 7,116 passed / 3 failed였다. 새 delete-before-clock 시험의 principal에
 필요한 nsl:snapshot:delete를 누락한 fixture 오류였다. 삭제 권한을 명시한 두 번째 전체
 실행은 7,119 passed / 실패 0건이며 statement 99.31%·branch 98.20%다. 생산 권한 검사나 기준을 완화하지 않는다. 기존 99% statement·98% branch와
-분모·제외 정책을 유지하고 Linux/Windows CI는 같은 구현 SHA에서 확인한다.
+분모·제외 정책을 유지했으며 Linux/Windows CI도 같은 구현 SHA에서 통과했다.
+
+
+| 환경 | 통과 테스트 | Statement | Branch |
+| --- | ---: | ---: | ---: |
+| 로컬 CPython 3.12.3 | 7,119 | 99.31% | 98.20% |
+| Linux CPython 3.12.16 | 7,119 | 99.30% | 98.18% |
+| Windows CPython 3.12.10 | 7,119 | 99.32% | 98.23% |
+
+[Linux/Windows CI](https://github.com/nurigitdev/2608_nsl/actions/runs/50694957433)의 두 job 모두 success다.
+Audit와 protected snapshot 모듈은 로컬 statement/branch 100%다. architecture CERTIFIED·
+performance PASSED·v0.2 CERTIFIED이며 v0.1은 기존 2 PARTIAL·1 PLANNED를 남긴
+CONDITIONAL이다. S05 native crypto qualification도 각 환경의 승인 wheel·native 파일
+hash와 일치했다.
+
+Windows CI의 `nex_skill_language-0.2.1-py3-none-any.whl` SHA-256:
+`3fee1bce09a773f3d1f0c705907786b4a8034add3d5a1efda5aff609eee98ec6`.
+artifact ZIP의 advertised digest와 실제 다운로드 SHA-256, 해제한 파일 전체를 대조했다.
+wheel의 65개 NSL 파일도 구현 Git blob 또는 정확한 LF→CRLF checkout projection으로
+대조했다. 원시 bytes 전체가 Git과 같다는 주장은 하지 않는다. 이 wheel은 CI 검증용이며
+유지보수 release·Platform 설치·기존 admission 갱신은 하지 않는다.
 
 고정 verifier 3100ccf58ff70658e3bc08f4670af2f9895ad8ae의 별도 checkout에서 16개
 frozen 게이트 PASS를 확인했다. local frozen 자료 검증이며 원래 release artifact나 live

@@ -1,0 +1,1547 @@
+{
+  "behavior": {
+    "all_read_delete_purge_thread_safety_contract_added": false,
+    "clock_policy": "require datetime, tzinfo and utcoffset() not None on put/get/purge; existing ValueError message; callback exceptions preserved",
+    "commit_order": [
+      "commit lock",
+      "next counter and existing ID format",
+      "SnapshotRef creation",
+      "record insertion",
+      "counter update"
+    ],
+    "concurrent_preparations_unique_ids_and_six_digit_carry_verified": true,
+    "current_principal_scope_tenant_reference_and_independent_integrity_rules_preserved": true,
+    "delete_reads_clock": false,
+    "existing_positive_integer_retention_and_python_civil_overflow_preserved": true,
+    "expiry_boundary": "read succeeds at -1us; at 0/+1us removes and expires; later lookup is NotFound",
+    "external_protector_acceptance_or_later_local_failure_rolled_back": false,
+    "failed_preparation_preserves_counter_and_records": true,
+    "failed_reference_or_basic_dict_insertion_does_not_consume_counter": true,
+    "limits": "local per-put state guarantee over normal Python storage primitives; excludes side effects inside injected callbacks, process/asynchronous termination and distributed durability; development store and synthetic Vault are not production secure-store evidence",
+    "memory_preparation": [
+      "reference hash",
+      "aware current clock",
+      "expiry arithmetic",
+      "expiry ISO text",
+      "detached value copy",
+      "independent integrity hash",
+      "stored record"
+    ],
+    "protected_non_deepcopyable_hashable_value_supported_by_existing_port_remains_supported": true,
+    "protected_preparation": [
+      "reference and independent integrity hashes",
+      "aware current clock",
+      "expiry arithmetic and ISO text",
+      "existing plaintext deepcopy or seal and blob validation",
+      "stored record"
+    ],
+    "protection_auto_retry": 0,
+    "pure_preflight_failure_calls_seal": 0,
+    "reentrant_clock_not_held_under_commit_lock": true,
+    "reference_hash_material_none_vs_false_distinction_preserved": true,
+    "retry_uses_next_successful_id": true,
+    "utc_fixed_fractional_offsets_and_iso_spelling_preserved": true,
+    "utc_normalization_named_zone_policy_or_new_retention_cap_added": false
+  },
+  "ci": {
+    "artifact": {
+      "advertised_digest": "sha256:c024f545932399a74898d3c6b91f1e9be5623c29bf49dd3c2770bce232442ec0",
+      "digest_verified": true,
+      "download_sha256": "c024f545932399a74898d3c6b91f1e9be5623c29bf49dd3c2770bce232442ec0",
+      "extracted_files_match_downloaded_zip": true,
+      "files_sha256": {
+        "nsl-v0.2-release-evidence-463ef1d51af163d78212f79f1d9166f5943b5d9b/dist/nex_skill_language-0.2.1-py3-none-any.whl": "3fee1bce09a773f3d1f0c705907786b4a8034add3d5a1efda5aff609eee98ec6",
+        "nsl-v0.2-release-evidence-463ef1d51af163d78212f79f1d9166f5943b5d9b/dist/nex_skill_language-0.2.1-py3-none-any.whl.sha256": "73512264084ecea1adcf070a3ad8c387107af73ea8bd1f04660ed300fe45cf9e",
+        "nsl-v0.2-release-evidence-463ef1d51af163d78212f79f1d9166f5943b5d9b/test/architecture_certification.json": "56233e5dc04e74636dc44a57df67444d7affdef3d3dbff55599c96df87255553",
+        "nsl-v0.2-release-evidence-463ef1d51af163d78212f79f1d9166f5943b5d9b/test/ci-freeze-evidence.txt": "4aafc39044ee5dd0dfff110133768bd8715f6c340b01d9320241ae4eb183577d",
+        "nsl-v0.2-release-evidence-463ef1d51af163d78212f79f1d9166f5943b5d9b/test/coverage.json": "42d4a7522b9367f925cbcd3cb9f23541e5859cc6156efe40170a19cbe9e3174a",
+        "nsl-v0.2-release-evidence-463ef1d51af163d78212f79f1d9166f5943b5d9b/test/coverage.xml": "64893ae5974730e3681af5ad93c440ad34669abff4deeb4eb3edcba234516474",
+        "nsl-v0.2-release-evidence-463ef1d51af163d78212f79f1d9166f5943b5d9b/test/crypto_backend_qualification.json": "bca0ed938956b9670d114c014b8e4a71a92aee8dec92bf2eebd16f19ade9bb88",
+        "nsl-v0.2-release-evidence-463ef1d51af163d78212f79f1d9166f5943b5d9b/test/performance_acceptance.json": "095169b46baf6c2daede7a5e50beeda31734963749fdfff2f263415731d7be83",
+        "nsl-v0.2-release-evidence-463ef1d51af163d78212f79f1d9166f5943b5d9b/test/srs_certification.json": "f3a4b442d7d230c48acceb43fa2f81c052def734b7cd28858101071d2cb9aedd",
+        "nsl-v0.2-release-evidence-463ef1d51af163d78212f79f1d9166f5943b5d9b/test/v0_2_certification.json": "f585448b942344b84d01e37a7618722c229fe0517b3441d0f6d921ad9bad8a42"
+      },
+      "id": 17393517827,
+      "name": "nsl-v0.2-release-evidence-463ef1d51af163d78212f79f1d9166f5943b5d9b",
+      "native_qualification_matches_job_log": true
+    },
+    "conclusion": "success",
+    "head_sha": "463ef1d51af163d78212f79f1d9166f5943b5d9b",
+    "identity_sha256": "2ca01c1466d94f4027dbede80254d6431e09db16ae809abcdc46f7e5dbb94113",
+    "jobs": [
+      {
+        "branch_percent": "98.18",
+        "conclusion": "success",
+        "id": 156430557733,
+        "log_sha256": "343c9dd3416bb3b2c5faaf05e8a7626cc812a089c58ce9e344aac37be045dd3f",
+        "name": "Quality Gate (Python 3.12 / Linux)",
+        "passed": 7119,
+        "python": "3.12.16",
+        "statement_percent": "99.30",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job"
+          },
+          {
+            "conclusion": "success",
+            "name": "Checkout repository"
+          },
+          {
+            "conclusion": "success",
+            "name": "Set up Python 3.12"
+          },
+          {
+            "conclusion": "success",
+            "name": "Create project virtual environment"
+          },
+          {
+            "conclusion": "success",
+            "name": "Install development dependencies"
+          },
+          {
+            "conclusion": "success",
+            "name": "Verify NeX Platform cryptography baseline"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run authoritative NSL quality gate"
+          },
+          {
+            "conclusion": "success",
+            "name": "Record strict Ed25519 backend evidence"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Set up Python 3.12"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Checkout repository"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job"
+          }
+        ]
+      },
+      {
+        "branch_percent": "98.23",
+        "conclusion": "success",
+        "id": 156430557575,
+        "log_sha256": "b717edaf81cefdc318d52405e97981d704c910ef50b4d510eb9ad09e11d47bc7",
+        "name": "Quality Gate (Python 3.12 / Windows)",
+        "passed": 7119,
+        "python": "3.12.10",
+        "statement_percent": "99.32",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job"
+          },
+          {
+            "conclusion": "success",
+            "name": "Checkout repository"
+          },
+          {
+            "conclusion": "success",
+            "name": "Set up Python 3.12"
+          },
+          {
+            "conclusion": "success",
+            "name": "Create project virtual environment"
+          },
+          {
+            "conclusion": "success",
+            "name": "Install development dependencies"
+          },
+          {
+            "conclusion": "success",
+            "name": "Verify NeX Platform cryptography baseline"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run authoritative NSL quality gate"
+          },
+          {
+            "conclusion": "success",
+            "name": "Record strict Ed25519 backend evidence"
+          },
+          {
+            "conclusion": "success",
+            "name": "Build and verify NSL v0.2 wheel"
+          },
+          {
+            "conclusion": "success",
+            "name": "Record CI verification evidence"
+          },
+          {
+            "conclusion": "success",
+            "name": "Publish verification summary"
+          },
+          {
+            "conclusion": "success",
+            "name": "Upload quality-gate evidence"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Set up Python 3.12"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Checkout repository"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job"
+          }
+        ]
+      }
+    ],
+    "repository": "nurigitdev/2608_nsl",
+    "run_attempt": 1,
+    "run_id": 50694957433,
+    "url": "https://github.com/nurigitdev/2608_nsl/actions/runs/50694957433",
+    "wheel": {
+      "installed_in_platform": false,
+      "name": "nex_skill_language-0.2.1-py3-none-any.whl",
+      "role": "CI qualification only; not a maintenance release",
+      "runtime_dependencies": [
+        "cryptography<47.0.0,>=46.0.7",
+        "PyNaCl==1.6.2"
+      ],
+      "sha256": "3fee1bce09a773f3d1f0c705907786b4a8034add3d5a1efda5aff609eee98ec6",
+      "source_verification": {
+        "files": {
+          "nsl/__init__.py": {
+            "git_blob_sha256": "4a4c6fbb7c3fe108618ef4cee5f6c4a311bc7e4e6a19797ccae527e630009911",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "c14528845c61a653b3f868d44ae7dd55536a0633551c7cc2bd2145d92311efcf",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/__main__.py": {
+            "git_blob_sha256": "0f7d54f3fbb1f79a85eb8110f11793db99da6f3c61ee979de5abe9a1b5f3fdb3",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "956ac6e88ebe1ba1437c9173a2616e17bbbf9f9675b9960957a1e0fb67a7fb2c",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/_version.py": {
+            "git_blob_sha256": "ceae3c487c1a981ce72753d38637b0bd4b9fad8ae2e918fee0db0dc23c9dfe51",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "564517ed1beaa9ce7ee8f9e40996fe8e9450694dad701d9cf6fb5403a6659394",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/adapters/__init__.py": {
+            "git_blob_sha256": "a91737b0f01eaf00ec24b562195018a0bbf2a300ffed90a8cdcb65012ce4650c",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "3b30233404efb3d38155d0448d1a1fdaa830d75914dafafe8b7adb31dfc31f62",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/adapters/ed25519.py": {
+            "git_blob_sha256": "47b5d959bd56e1a91b97959d8325331310aea81821f03e9c718bfc7e425c6308",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "68aaa5d1c6b1427bd371b2e12587495fcad923a2580c06fab505706e7079ee88",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/adapters/filesystem.py": {
+            "git_blob_sha256": "dd4c949eac9ae303d1c5d30e5c15ba9e3e2a3878fa84070522a9b29602f3afdc",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "14f48ca5a6c9bae06d45f7addd53389bc37c9c20ea299bb7c333fc945a9ba294",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/adapters/mcp.py": {
+            "git_blob_sha256": "ce37652156a4abf67c5655da1f145587e3a8cab6e5ce221325721647fe23e38c",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "27d9fc0b4a73eae4c4b3f059a413427b89be4d822471b55a4e04037651a7e007",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/api/__init__.py": {
+            "git_blob_sha256": "f25af047c389d8e5f5c1b15d8fc4223c4ab8354199873526d748f3ee875cffa9",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "aa96f37457177773bd4e417d911133d06192408b7eab21f8c02eba71a6314efe",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/approval.py": {
+            "git_blob_sha256": "4511fa30bb98a3d82068c884519238cbe771a3fd9d89719fc64b6495380c0520",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "784f606bd8f76960c61d58b75bc1c721b9856319662a4c94ee9c2924642e3dce",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/audit.py": {
+            "git_blob_sha256": "15ff14d88e3df86576a263bd317485afb3def0b75ee1dd719c2f2cf558cd167a",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "ccfe2d514fe602b74a19a63335bec98c3a8a469927bd5eee71821e8bfbc2fcd3",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/audit_persistence.py": {
+            "git_blob_sha256": "489f468decaf6ae1afc1e4f69e5ee709bf99dcf6d46404582c29c78f32158766",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "0b3617a6f2e9922798a9eb77518f1efe96709e4d2e1008b145a4ac4e9577d362",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/bounds.py": {
+            "git_blob_sha256": "b2d98bfc747a47d4a5161150a14fd2bfc2f47ce5a96c97200ab6149fc20f9e21",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "73e8fea6d9950116e113e633a7b554444640863c1ab83407a405098b40b4ffe6",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/builtins.py": {
+            "git_blob_sha256": "bf2bd196ab8f842fad81ad7b0f5e9cbe5c7b5e7601c047438f370fc1b49b9ccc",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "cf0b01112817287bb41c63b2677c8df0f447c2712f8cb6a06b28b57a1e24dc65",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/checkpoints.py": {
+            "git_blob_sha256": "523942df893d1eb3260eee60c39741fd9960f5a9cb68827477f232384a5154bd",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "5b4975267cd4e26af4be7c4aa5c56cbc3645392973a52c19187f9806f62143ee",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/cli.py": {
+            "git_blob_sha256": "f459bdaaec6fd306d80892ee3f1084a4d14b29f3af8b9b80439a9b4bd75ed24d",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "cac3a8754ed788329d32c8e91c13e4ea92ac518821d80fa648281455dbda44cb",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/cli_config.py": {
+            "git_blob_sha256": "f79e16d0ae2f96fcdc59a861829b40b90fc0277138bc4011c94993216ec970ed",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "309d0f2766cdc3db4995fce19ffc46779abc294f7a2ead86bb62e59b59bc8c80",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/cli_controlled.py": {
+            "git_blob_sha256": "b009dde4ddbb0b8ce4a56b1d2fbdfe690da1df53e3b03b5db52f704251b48078",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "b95db94a3b57ec778c64a84f749981651a22452b59a3f31515305a39f65868fc",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/cli_evidence.py": {
+            "git_blob_sha256": "f8da03b5fd40a3a1fe867bd017475143d7361f244264b8fc705ee42dac802489",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "9af8e74713a58270aee2bf43c97e9743a43e240c01e157002f35c3dc690e9ba8",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/cli_isolation.py": {
+            "git_blob_sha256": "bdb723c50e58ffe101c38e889ed56aff6aa78ed8729c58d60313349978ba91e0",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "47997d56d9fcc81368317e4e172746b594333480bdd65d28cfbe30ff4cdbfaad",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/cli_profile.py": {
+            "git_blob_sha256": "2c224dbc527e38c90bf3fcd4e3f81694f3512772f7f1afc71a88c484964f85f5",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "4af55168dbdb9322ddbf598a63548a72497d2879c120fa8e4cc9981cdc5ff5ed",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/cli_replay.py": {
+            "git_blob_sha256": "41a08f1fc563b5829298f4dac43d96ea229a37d9899f18abe1194399437cb51c",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "37aff48acb4b6f7ea6fba800cddf4147dcb82ab8ffb46c11447b94b1ed0856cd",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/cli_runtime.py": {
+            "git_blob_sha256": "8087c0d495cc73a9b1bd2ef0454f1c97190b3fa00909e9ba30a855544825812c",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "65826565743165ec1a1c30afb7673541c43ebd2fc5ddc3d17bb964c9d0f6ff09",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/cli_scenarios.py": {
+            "git_blob_sha256": "2ec3219ca482086cea9eee1b91e613d83525d94b6f10dc0bf7d0051f855d9b58",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "2a4ddc010e013b46b52d2e234fcae329abdc18e2d7a9f89ab5455d590029c478",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/cli_trust.py": {
+            "git_blob_sha256": "d351b388f34275c667e6b0c34d268426fad7fec0d2750178120a0f39a41b7aac",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "6f1df84204835f0cd5649ed79ca06d5d83b2962f9b83027fc27ee4d1027ff0eb",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/compiler.py": {
+            "git_blob_sha256": "d0cc414c651f36f1e99013528c0432fba0177c708534b576b242c9bc9028099e",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "051c9c6def45d339c79fc37d9d00d5592e46c731e5c17a05dfc667f79f0c7a67",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/core.py": {
+            "git_blob_sha256": "26dfb150b59577361f89658313582571af622f8a6b8fea74b5083794cfdb5ca3",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "4af347d0e5c40c1b6afe0c7a60f8d8b54bddfd7f5aa637f40477a900405a383a",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/data_protection.py": {
+            "git_blob_sha256": "dbce70de5d0b93a348ebfc78d44da2a365644eef6ab4c0ba2009908a96f73c21",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "4cdddd63fd032fe28107118a38bac6d71fdb284f850f71a89cda8446d0b98178",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/diagnostics.py": {
+            "git_blob_sha256": "a33dbc2d5754abc06a33b6a5b469931f098ea3df066472963c2763f2a560c2a9",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "2771dc71f858e40080ed41e455a879fe0be9ce2053d296dce853b66adf00681c",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/dispatch.py": {
+            "git_blob_sha256": "dced72b5f9a9b2904e396f697d5dedd670d7503f792357c9bae6c34c70b7fae4",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "0e17f4c13f2544d5cd8e44167bb13f9f10e104c5217c45e796801148676d239f",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/idempotency.py": {
+            "git_blob_sha256": "a8715603025e0b1a8530390a0a837bddd1bb2d30761a05c2fcb817a771dd4f78",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "33de0142024c3ef15850b59dc84df8abfce3a49d9ac259356fd4f49c501aa742",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/includes.py": {
+            "git_blob_sha256": "a3e02031fb0b0269cf8fe24fbffd470e72344d4a72bf815d8ed915e78351e9d4",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "ef915c8a681925ea490977c567013217ddb8a552c91d9d70b9f8672cfacff34a",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/integration.py": {
+            "git_blob_sha256": "6ad46e136883fef935bb50b0fb964cad2546f70e1d82dcde3f18c6fb8153ccff",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "9065e2a923883dfee961e4cd9ce7c0105ff3f11d124f16c34dbb266b40359682",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/integrity.py": {
+            "git_blob_sha256": "878ded609f0d26701dc76072403f2d18bf8ca5ab67ec4852d2f99399c04963bc",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "46a3071556e611a5d2a35b22e65d54fd7b9791fc4343a1b885a29ceefe82d293",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/ir.py": {
+            "git_blob_sha256": "7583b5361d73ef20b676866b267be5ec93ce48e3816dbfd7df5551eda5d479a2",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "40e630fc7defc5e9184efb7eb52153f4d351f9df120d05d64d188f61910894d5",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/ir_schema.py": {
+            "git_blob_sha256": "c735f8446cdbc32e2b0a5ae7e477d25eb12409d7844925ce34cda928147453fe",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "693cd53c28a050c212b746fc3c3681629917e29b4cf2f35fb375506a06651c20",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/json_boundary.py": {
+            "git_blob_sha256": "f64543f6a6c08dcc3a65e6fdb54b1b75830d592d17fde8cab0cc0f6168868675",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "ca4054c1e00b62f6b0e18c25ea8ada0a1c61f21a61b38251037de8b125fed4c6",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/nsp.py": {
+            "git_blob_sha256": "044956aed2c8a02399bf73f9d158d77a2adbb44e103d885a261c7687185a8e03",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "c2f89dffa992735cbf1ab841f375a6f6378e72ef529fc306f90dc86ed0c72769",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/nsp_signatures.py": {
+            "git_blob_sha256": "0e2c16fe78ac1a1986699efb0ec4f8fceab2ef8a301e22913f7da05677836dda",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "425a529f87a1001141895af344927563c5b2c0847fc34ffef5fadf002e8ca893",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/nsp_verification.py": {
+            "git_blob_sha256": "47ccb19bba116f9a4251c9e3135fa57551117afbf5488e403e5fe4a5efb959ad",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "628d1d05bf6aff484303d9b0d184a5c8e9770be2289c8c9edd7e47f671b7b068",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/outcome_records.py": {
+            "git_blob_sha256": "96f573f846eef54892b31bb79bc6c30902515de26f82245ebb748d29f9d38bb3",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "9159ff9f74fec2003ca2c4a6dab2a65b3958abec5dfe14e0b8299d5f2bfbcdac",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/performance.py": {
+            "git_blob_sha256": "6401242ab28f1979ce244988925fea0f91b7cc26bf2bf756f35df342eec62a45",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "279ca26cadde13476d972ea236fb4f6213cd45729aa6f21cab0694a930c0bc82",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/preflight.py": {
+            "git_blob_sha256": "7dd2bf9a75817adefa78c67bf1d7d64da87cf82c180e3701add5894b4698666a",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "f7e4bb68dd200cd2fade9cc403d83ac695c5615e92ba71143b76207aaf6cd5ba",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/process_isolation.py": {
+            "git_blob_sha256": "f17ca6beaafe9ef59d99ab8352f0d5805feda26d52c9748c7af537c9ddae0b37",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "e7cfbb9e8deed55361d04dce160ddaf3992bf1a4f96db3c0eaaf9a788beeab6c",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/protected_snapshots.py": {
+            "git_blob_sha256": "33666f06844e8a0404e071f1c71f834c0b23caec85271c884ba57593c348e737",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "5a0bd41f6302b428ccd05dc394108e9be8125d544cb8630b911a559740376e15",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/replay.py": {
+            "git_blob_sha256": "70df822082e0af54c2e4de6bb2f5556dab374e6ace6130ab969aaf2ec88a8b95",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "1f2f6a6c19cd2da9772ec8fa8e646912ab60538becc00d2c874df15a4bf34f9f",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/result_codec.py": {
+            "git_blob_sha256": "a09d65ebe12645c292d5af80c58025acd5a0ad40ece08ee123f260742cf9f5af",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "800b83b6ff189c742cb9a532563b068e339c461f5344582c132067a1a5f68855",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/runtime.py": {
+            "git_blob_sha256": "001bd702483300b26f47e3ef0234d743af11bc2bae1b6bc60c4e8fca46c858fe",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "5013968d814fd81fbc0bc830b0a4156a2591d4971d8a34e8f04dc889b7498672",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/runtime_models.py": {
+            "git_blob_sha256": "650f6dee9bd4885c2a45b768d13ec2fb28479388f9d418f7c59a54cdad5eee04",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "d18ab5ea6174995ac8beb9ea5d61a8af01ad719a44315387d279ff15f6b66e75",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/security.py": {
+            "git_blob_sha256": "539da9e7665b7f7bcf69329e75e164fdabec86471d19a79d2cfa09fd132282ce",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "f35c9c62cd0b7a803c5a911b8ee192c45095268cd4d98ba897b97986b1ecc939",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/semantic_diagnostics.py": {
+            "git_blob_sha256": "6cbf6f1dbe86e2a5b5ad033897c92bf30dd2a098676ff2e98e3215e761c042be",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "837ffb634ab87ee80fe942a2509f0d802a34392fdc79d324feb973e5b7a9d001",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/source.py": {
+            "git_blob_sha256": "ce431a965b105b505281176124ed5d6a5ae6731423f81030dd1a29a76c6bb720",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "be936352746e8d29c6b2d1fe9647b47b8524db1f0005616545ef25af0e505fac",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/symbols.py": {
+            "git_blob_sha256": "d902cb52e54547f97b8ed2b3f58d88875629be34e353bb2870c831988446149b",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "102913575a90bdf24a60b23c7b6a196418491a0d9e075e7021ea34caace65dbc",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/syntax.py": {
+            "git_blob_sha256": "22158f34debfe024f2c0d84f6d4f60314ccc420e3ebaf46472e52f3ff7ea6400",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "0acc1271c2e538b5afee5b32e3b7c0c6d94d41d5c8c8f67094e74e84bca57915",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/tools.py": {
+            "git_blob_sha256": "032bec8b8bd75273147daa3edbeeabca7f3974f060b68770049264b522d0d8fe",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "cca1f3641c1fd755c780467be672ebee20170c70bd34e7a6513df64f89e5d1d9",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/trust.py": {
+            "git_blob_sha256": "af1225a929434925439b164358ac614e463ae5269caafb44fb1e5413b599b7ff",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "c283f16dde81ff02ff7b41148888bb07f1b330aee090961858173f9700d356d3",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/type_system.py": {
+            "git_blob_sha256": "213a27aa23cb3b1478b248783907727b69bfef893a0852ffd8f650fefa3e5408",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "4328b0a1a4fdc199d0157f6df2214e9be626643fda1816cb86b308f0a5f30da1",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/validation.py": {
+            "git_blob_sha256": "483f152f89c0e5604bd0cae9c7aed585afc53555520dea04cdefbe118388b604",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "7d4c2eef1b3d425def4b579a36e2dde9c1d8ece9c835131e2d0faed159e00498",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/verification.py": {
+            "git_blob_sha256": "49dad596ff9c13a9f29c0dd48b54b519ed6b9ce3b4cfec83654be1a6402465e6",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "50a9222416e9d86463a2589a6fbcd18e09c13e436f47a5b274547ed5c60c2f73",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/vertical_slice.py": {
+            "git_blob_sha256": "0a3539401c85c724fef3aad9d2e0dc817e88a7c07a46ace7dda40907cc063f2d",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "2b8612f4cfb95902fdde6ed9e067f64305e5c75e2e7ac9bee909396860e096fe",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/worker.py": {
+            "git_blob_sha256": "b5ac2514af716ff2b2e6779e2361eb9d615d036e76ab461d0973be83a9f3ada5",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "92b4c50a820f8718e42082654abc7c734ce8e5bb7964e22cb69b3f40d0c61011",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/write_audit.py": {
+            "git_blob_sha256": "73bda211f85d63f1b81df6b57ef1e0105d6d97cd29fc4cda05a27f4358fb445b",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "40e75b6dcf8216ee98b24b2fedd3cfc25894ebcb84a78a93d659c0fa4aa5e234",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/write_execution.py": {
+            "git_blob_sha256": "377b5a956579ed3ac7c9c57b3d03c7d9756264a8332d4307c4377434ea8946b9",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "69b27488a3323ec4662b545477ac0a3d870c5200a775e4a578dd2d704a3bd151",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/write_intent.py": {
+            "git_blob_sha256": "a96c904182683bcaea8e4eae501393e9588fefacc6537ea9437a183ce2b3ee7a",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "e8fa2d9905c9b2e0dd148a98a408f3bf1925a574bd55ec1ebeae2e697c4c2c51",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/write_replay.py": {
+            "git_blob_sha256": "d4226275963262edb398f41b93503c0ebe232247a0a9ec02377e12f875719a87",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "447fc82fcf4a2281db3a06db977774eaad3ab2caaac2f9a9c101b771f3d3c2c1",
+            "windows_crlf_checkout_projection_equal": true
+          },
+          "nsl/write_replay_execution.py": {
+            "git_blob_sha256": "fca0724c08daa1f6f9133bc63ec34f73b09e929a0efbcda6b9e8277b4c9c064c",
+            "raw_git_bytes_equal": false,
+            "wheel_bytes_sha256": "60cae012dcfbe3c4e160f2b2a234e78d75ce0599f807c499d0c90403d01d8d3d",
+            "windows_crlf_checkout_projection_equal": true
+          }
+        },
+        "raw_bytes_identity_with_git_claimed": false,
+        "rule": "exact Git blob or exact LF-to-CRLF Windows checkout projection; artifact unchanged"
+      }
+    },
+    "workflow": ".github/workflows/nsl-quality.yml"
+  },
+  "frozen_verification": {
+    "checkout_commit": "3100ccf58ff70658e3bc08f4670af2f9895ad8ae",
+    "log_sha256": "78f39a5a7b1be26ed4559140716e32fbca9c615c8323923ad940f162198c1124",
+    "new_native_coverage_collection": false,
+    "result": {
+      "artifacts_verified": false,
+      "candidate": "FROZEN",
+      "coverage": {
+        "artifact_id": 16344556265,
+        "artifact_zip_sha256": "e0698c2ce3ea19075efbf855abb9a5e6d6f3dfd5fcdf05f2fc5288b485ed4895",
+        "branch_percent": 98.03,
+        "counts": [
+          22532,
+          22759,
+          3084,
+          3146
+        ],
+        "llvm_warnings": 0,
+        "method": "LLVM executable-line proxy on Linux; exact portable inputs checked on both stable hosts",
+        "producer_inputs_match": true,
+        "sha256": "8ef834cb81844f2f53d12b4f6a9441d2917f3d44400c296dd36cb2125e557c1e",
+        "statement_percent": 99.0,
+        "status": "PASS"
+      },
+      "gates": 16,
+      "live_github": false,
+      "oracle": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+      "production_primary": false,
+      "rust_source": "8352c9eefd89d28ca242198fc2d14316a342b5fd",
+      "slice": "R13-S06",
+      "status": "PASS"
+    }
+  },
+  "local_quality": {
+    "accepted_invocation": 2,
+    "attempts": [
+      {
+        "coverage_sha256": "fd3aeeede77790e58ae00f261ecb5aef11026e7eb09526087f6a9e7752df6aed",
+        "exit_code": 1,
+        "failed": 3,
+        "invocation": 1,
+        "passed": 7116,
+        "reason": "new delete-before-clock fixture lacked existing required nsl:snapshot:delete scope; explicitly granted it in that test only, with no production authorization relaxation"
+      },
+      {
+        "exit_code": 0,
+        "failed": 0,
+        "invocation": 2,
+        "passed": 7119
+      }
+    ],
+    "branch_percent": "98.20",
+    "branches": 3954,
+    "changed_modules": {
+      "nsl/audit.py": {
+        "branch_percent": "100.00",
+        "counts": {
+          "covered_branches": 60,
+          "covered_lines": 210,
+          "excluded_lines": 24,
+          "missing_branches": 0,
+          "missing_lines": 0,
+          "num_branches": 60,
+          "num_partial_branches": 0,
+          "num_statements": 210,
+          "percent_branches_covered": 100.0,
+          "percent_branches_covered_display": "100.00",
+          "percent_covered": 100.0,
+          "percent_covered_display": "100.00",
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100.00"
+        },
+        "statement_percent": "100.00"
+      },
+      "nsl/protected_snapshots.py": {
+        "branch_percent": "100.00",
+        "counts": {
+          "covered_branches": 40,
+          "covered_lines": 124,
+          "excluded_lines": 19,
+          "missing_branches": 0,
+          "missing_lines": 0,
+          "num_branches": 40,
+          "num_partial_branches": 0,
+          "num_statements": 124,
+          "percent_branches_covered": 100.0,
+          "percent_branches_covered_display": "100.00",
+          "percent_covered": 100.0,
+          "percent_covered_display": "100.00",
+          "percent_statements_covered": 100.0,
+          "percent_statements_covered_display": "100.00"
+        },
+        "statement_percent": "100.00"
+      }
+    },
+    "command": "COVERAGE_FILE=\"$PWD/test/.coverage\" .venv/bin/python tools/run_quality.py",
+    "coverage_configuration_thresholds_and_exclusion_policy_changed": false,
+    "covered_branches": 3883,
+    "covered_statements": 11619,
+    "failures": 0,
+    "gate_status": {
+      "architecture_certification.json": "CERTIFIED",
+      "performance_acceptance.json": "PASSED",
+      "srs_certification.json": "CONDITIONAL",
+      "v0_2_certification.json": "CERTIFIED"
+    },
+    "invocations": 2,
+    "logs_sha256": {
+      "quality-1.log": "3d86377e6aea382608b4c5353cae0fd6e67f83657a5a16ac1e06c2b097e2d355",
+      "quality-2.log": "4ee1a40214f3e592fb8d0fea20237d091552e4270042cbf199a7f930fca42727"
+    },
+    "new_boundary_cases": 383,
+    "passed": 7119,
+    "reports_sha256": {
+      "architecture_certification.json": "b9f9550e7d075ee2a4a24c0c40ec3d83c1ad1383f9117fac0d3488876121ec3a",
+      "coverage.json": "2f4a0d3cdde77fbb1196b2d0eada1de3cdd62e4baf1a535c10086fc9b161f3aa",
+      "coverage.xml": "dc1730ce4c0ec64d790a8c3760425135fc11540c511bc9ba9fecbf6adb9a4b16",
+      "crypto_backend_qualification.json": "0b5ad18b5d5aba82498379332b2ebbf4c4302b58d4aa7968e106131a48a2ac42",
+      "performance_acceptance.json": "b2b0843b3a869f4d9d27118e8441553252af3261ad57b3dbb883d20301467d60",
+      "srs_certification.json": "9bc3cb6f32bb1a75c106ac279e6911e5b53ba808ff766e62f29dfce88a0514a3",
+      "v0_2_certification.json": "aa3e1e8956284bb3fea9a37b3ca575a9f668184c358c9b68235ab07c9b27da75"
+    },
+    "statement_percent": "99.31",
+    "statements": 11700
+  },
+  "oracle": {
+    "approved_differences": {
+      "snapshot-clock-awareness": 1,
+      "snapshot-put-atomicity": 8
+    },
+    "commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+    "differences": [
+      {
+        "current": [
+          [
+            "error",
+            "Clock",
+            "ValueError"
+          ],
+          [
+            "ok",
+            {
+              "classification": "INTERNAL",
+              "expires_at": "2026-12-03T03:04:05.000006+00:00",
+              "snapshot_id": "snapshot-000001",
+              "tenant_id": "tenant-a",
+              "value_hash": "sha256:9d709bba0358da8fdf5600bb3692fa32d0aa2a19a08152cf4307e0b4240e71ac"
+            }
+          ]
+        ],
+        "name": "approved-naive",
+        "original": [
+          [
+            "error",
+            "Clock",
+            "ValueError"
+          ],
+          [
+            "ok",
+            {
+              "classification": "INTERNAL",
+              "expires_at": "2026-12-03T03:04:05.000006+00:00",
+              "snapshot_id": "snapshot-000002",
+              "tenant_id": "tenant-a",
+              "value_hash": "sha256:9d709bba0358da8fdf5600bb3692fa32d0aa2a19a08152cf4307e0b4240e71ac"
+            }
+          ]
+        ],
+        "policy": "snapshot-put-atomicity"
+      },
+      {
+        "current": [
+          [
+            "error",
+            "Clock",
+            "ValueError"
+          ],
+          [
+            "ok",
+            {
+              "classification": "INTERNAL",
+              "expires_at": "2026-12-03T03:04:05.000006+00:00",
+              "snapshot_id": "snapshot-000001",
+              "tenant_id": "tenant-a",
+              "value_hash": "sha256:9d709bba0358da8fdf5600bb3692fa32d0aa2a19a08152cf4307e0b4240e71ac"
+            }
+          ]
+        ],
+        "name": "approved-offsetless-tzinfo",
+        "original": [
+          [
+            "ok",
+            {
+              "classification": "INTERNAL",
+              "expires_at": "2026-12-03T03:04:05",
+              "snapshot_id": "snapshot-000001",
+              "tenant_id": "tenant-a",
+              "value_hash": "sha256:9d709bba0358da8fdf5600bb3692fa32d0aa2a19a08152cf4307e0b4240e71ac"
+            }
+          ],
+          [
+            "ok",
+            {
+              "classification": "INTERNAL",
+              "expires_at": "2026-12-03T03:04:05.000006+00:00",
+              "snapshot_id": "snapshot-000002",
+              "tenant_id": "tenant-a",
+              "value_hash": "sha256:9d709bba0358da8fdf5600bb3692fa32d0aa2a19a08152cf4307e0b4240e71ac"
+            }
+          ]
+        ],
+        "policy": "snapshot-clock-awareness"
+      },
+      {
+        "current": [
+          [
+            "error",
+            "ExpiryOverflow",
+            "OverflowError"
+          ],
+          [
+            "ok",
+            {
+              "classification": "INTERNAL",
+              "expires_at": "2026-12-03T03:04:05.000006+00:00",
+              "snapshot_id": "snapshot-000001",
+              "tenant_id": "tenant-a",
+              "value_hash": "sha256:9d709bba0358da8fdf5600bb3692fa32d0aa2a19a08152cf4307e0b4240e71ac"
+            }
+          ]
+        ],
+        "name": "approved-expiry-overflow",
+        "original": [
+          [
+            "error",
+            "ExpiryOverflow",
+            "OverflowError"
+          ],
+          [
+            "ok",
+            {
+              "classification": "INTERNAL",
+              "expires_at": "2026-12-03T03:04:05.000006+00:00",
+              "snapshot_id": "snapshot-000002",
+              "tenant_id": "tenant-a",
+              "value_hash": "sha256:9d709bba0358da8fdf5600bb3692fa32d0aa2a19a08152cf4307e0b4240e71ac"
+            }
+          ]
+        ],
+        "policy": "snapshot-put-atomicity"
+      },
+      {
+        "current": [
+          [
+            "error",
+            "ExpiryOverflow",
+            "OverflowError"
+          ],
+          [
+            "ok",
+            {
+              "classification": "INTERNAL",
+              "expires_at": "2026-12-03T03:04:05.000006+00:00",
+              "snapshot_id": "snapshot-000001",
+              "tenant_id": "tenant-a",
+              "value_hash": "sha256:9d709bba0358da8fdf5600bb3692fa32d0aa2a19a08152cf4307e0b4240e71ac"
+            }
+          ]
+        ],
+        "name": "approved-days-overflow",
+        "original": [
+          [
+            "error",
+            "ExpiryOverflow",
+            "OverflowError"
+          ],
+          [
+            "ok",
+            {
+              "classification": "INTERNAL",
+              "expires_at": "2026-12-03T03:04:05.000006+00:00",
+              "snapshot_id": "snapshot-000002",
+              "tenant_id": "tenant-a",
+              "value_hash": "sha256:9d709bba0358da8fdf5600bb3692fa32d0aa2a19a08152cf4307e0b4240e71ac"
+            }
+          ]
+        ],
+        "policy": "snapshot-put-atomicity"
+      },
+      {
+        "current": [
+          [
+            "ok",
+            {
+              "classification": "INTERNAL",
+              "expires_at": "2026-12-03T03:04:05.000006+00:00",
+              "snapshot_id": "snapshot-000001",
+              "tenant_id": "tenant-a",
+              "value_hash": "sha256:9d709bba0358da8fdf5600bb3692fa32d0aa2a19a08152cf4307e0b4240e71ac"
+            }
+          ],
+          [
+            "error",
+            "ExpiryOverflow",
+            "OverflowError"
+          ],
+          [
+            "ok",
+            {
+              "classification": "INTERNAL",
+              "expires_at": "2026-12-03T03:04:05.000006+00:00",
+              "snapshot_id": "snapshot-000002",
+              "tenant_id": "tenant-a",
+              "value_hash": "sha256:9d709bba0358da8fdf5600bb3692fa32d0aa2a19a08152cf4307e0b4240e71ac"
+            }
+          ],
+          [
+            "ok",
+            {
+              "value": 7
+            }
+          ]
+        ],
+        "name": "approved-existing-days-overflow",
+        "original": [
+          [
+            "ok",
+            {
+              "classification": "INTERNAL",
+              "expires_at": "2026-12-03T03:04:05.000006+00:00",
+              "snapshot_id": "snapshot-000001",
+              "tenant_id": "tenant-a",
+              "value_hash": "sha256:9d709bba0358da8fdf5600bb3692fa32d0aa2a19a08152cf4307e0b4240e71ac"
+            }
+          ],
+          [
+            "error",
+            "ExpiryOverflow",
+            "OverflowError"
+          ],
+          [
+            "ok",
+            {
+              "classification": "INTERNAL",
+              "expires_at": "2026-12-03T03:04:05.000006+00:00",
+              "snapshot_id": "snapshot-000003",
+              "tenant_id": "tenant-a",
+              "value_hash": "sha256:9d709bba0358da8fdf5600bb3692fa32d0aa2a19a08152cf4307e0b4240e71ac"
+            }
+          ],
+          [
+            "ok",
+            {
+              "value": 7
+            }
+          ]
+        ],
+        "policy": "snapshot-put-atomicity"
+      },
+      {
+        "current": [
+          [
+            "error",
+            "Hash",
+            "ValueError"
+          ],
+          [
+            "ok",
+            {
+              "classification": "INTERNAL",
+              "expires_at": "2026-12-03T03:04:05.000006+00:00",
+              "snapshot_id": "snapshot-000001",
+              "tenant_id": "tenant-a",
+              "value_hash": "sha256:9d709bba0358da8fdf5600bb3692fa32d0aa2a19a08152cf4307e0b4240e71ac"
+            }
+          ]
+        ],
+        "name": "approved-hash-integer-4301",
+        "original": [
+          [
+            "error",
+            "Hash",
+            "ValueError"
+          ],
+          [
+            "ok",
+            {
+              "classification": "INTERNAL",
+              "expires_at": "2026-12-03T03:04:05.000006+00:00",
+              "snapshot_id": "snapshot-000002",
+              "tenant_id": "tenant-a",
+              "value_hash": "sha256:9d709bba0358da8fdf5600bb3692fa32d0aa2a19a08152cf4307e0b4240e71ac"
+            }
+          ]
+        ],
+        "policy": "snapshot-put-atomicity"
+      },
+      {
+        "current": [
+          [
+            "ok",
+            {
+              "classification": "INTERNAL",
+              "expires_at": "2026-12-03T03:04:05.000006+00:00",
+              "snapshot_id": "snapshot-000001",
+              "tenant_id": "tenant-a",
+              "value_hash": "sha256:9d709bba0358da8fdf5600bb3692fa32d0aa2a19a08152cf4307e0b4240e71ac"
+            }
+          ],
+          [
+            "error",
+            "Hash",
+            "ValueError"
+          ],
+          [
+            "ok",
+            {
+              "classification": "INTERNAL",
+              "expires_at": "2026-12-03T03:04:05.000006+00:00",
+              "snapshot_id": "snapshot-000002",
+              "tenant_id": "tenant-a",
+              "value_hash": "sha256:9d709bba0358da8fdf5600bb3692fa32d0aa2a19a08152cf4307e0b4240e71ac"
+            }
+          ],
+          [
+            "ok",
+            {
+              "value": 7
+            }
+          ]
+        ],
+        "name": "approved-existing-hash-integer-4301",
+        "original": [
+          [
+            "ok",
+            {
+              "classification": "INTERNAL",
+              "expires_at": "2026-12-03T03:04:05.000006+00:00",
+              "snapshot_id": "snapshot-000001",
+              "tenant_id": "tenant-a",
+              "value_hash": "sha256:9d709bba0358da8fdf5600bb3692fa32d0aa2a19a08152cf4307e0b4240e71ac"
+            }
+          ],
+          [
+            "error",
+            "Hash",
+            "ValueError"
+          ],
+          [
+            "ok",
+            {
+              "classification": "INTERNAL",
+              "expires_at": "2026-12-03T03:04:05.000006+00:00",
+              "snapshot_id": "snapshot-000003",
+              "tenant_id": "tenant-a",
+              "value_hash": "sha256:9d709bba0358da8fdf5600bb3692fa32d0aa2a19a08152cf4307e0b4240e71ac"
+            }
+          ],
+          [
+            "ok",
+            {
+              "value": 7
+            }
+          ]
+        ],
+        "policy": "snapshot-put-atomicity"
+      },
+      {
+        "current": [
+          [
+            "error",
+            "Hash",
+            "ValueError"
+          ],
+          [
+            "ok",
+            {
+              "classification": "INTERNAL",
+              "expires_at": "2026-12-03T03:04:05.000006+00:00",
+              "snapshot_id": "snapshot-000001",
+              "tenant_id": "tenant-a",
+              "value_hash": "sha256:9d709bba0358da8fdf5600bb3692fa32d0aa2a19a08152cf4307e0b4240e71ac"
+            }
+          ]
+        ],
+        "name": "approved-hash-material-integer-4301",
+        "original": [
+          [
+            "error",
+            "Hash",
+            "ValueError"
+          ],
+          [
+            "ok",
+            {
+              "classification": "INTERNAL",
+              "expires_at": "2026-12-03T03:04:05.000006+00:00",
+              "snapshot_id": "snapshot-000002",
+              "tenant_id": "tenant-a",
+              "value_hash": "sha256:9d709bba0358da8fdf5600bb3692fa32d0aa2a19a08152cf4307e0b4240e71ac"
+            }
+          ]
+        ],
+        "policy": "snapshot-put-atomicity"
+      },
+      {
+        "current": [
+          [
+            "ok",
+            {
+              "classification": "INTERNAL",
+              "expires_at": "2026-12-03T03:04:05.000006+00:00",
+              "snapshot_id": "snapshot-000001",
+              "tenant_id": "tenant-a",
+              "value_hash": "sha256:9d709bba0358da8fdf5600bb3692fa32d0aa2a19a08152cf4307e0b4240e71ac"
+            }
+          ],
+          [
+            "error",
+            "Hash",
+            "ValueError"
+          ],
+          [
+            "ok",
+            {
+              "classification": "INTERNAL",
+              "expires_at": "2026-12-03T03:04:05.000006+00:00",
+              "snapshot_id": "snapshot-000002",
+              "tenant_id": "tenant-a",
+              "value_hash": "sha256:9d709bba0358da8fdf5600bb3692fa32d0aa2a19a08152cf4307e0b4240e71ac"
+            }
+          ],
+          [
+            "ok",
+            {
+              "value": 7
+            }
+          ]
+        ],
+        "name": "approved-existing-hash-material-integer-4301",
+        "original": [
+          [
+            "ok",
+            {
+              "classification": "INTERNAL",
+              "expires_at": "2026-12-03T03:04:05.000006+00:00",
+              "snapshot_id": "snapshot-000001",
+              "tenant_id": "tenant-a",
+              "value_hash": "sha256:9d709bba0358da8fdf5600bb3692fa32d0aa2a19a08152cf4307e0b4240e71ac"
+            }
+          ],
+          [
+            "error",
+            "Hash",
+            "ValueError"
+          ],
+          [
+            "ok",
+            {
+              "classification": "INTERNAL",
+              "expires_at": "2026-12-03T03:04:05.000006+00:00",
+              "snapshot_id": "snapshot-000003",
+              "tenant_id": "tenant-a",
+              "value_hash": "sha256:9d709bba0358da8fdf5600bb3692fa32d0aa2a19a08152cf4307e0b4240e71ac"
+            }
+          ],
+          [
+            "ok",
+            {
+              "value": 7
+            }
+          ]
+        ],
+        "policy": "snapshot-put-atomicity"
+      }
+    ],
+    "evidence_sha256": {
+      "current-after.log": "ba605036baba33b661fc3e63deab2444c74c8bc92cb4bdc9597f2787f18c0e13",
+      "current-after.tsv": "370d4d51ccb4f60822de17783e6d49097666b06c9a5cc966827ebd0c17029690",
+      "current-before.log": "ba605036baba33b661fc3e63deab2444c74c8bc92cb4bdc9597f2787f18c0e13",
+      "current-before.tsv": "cf28f4f42ccddc3274aecfda222aaa64d12c1cdf1ba817082c11139741b4d6c7",
+      "oracle-a.log": "ba605036baba33b661fc3e63deab2444c74c8bc92cb4bdc9597f2787f18c0e13",
+      "oracle-a.tsv": "cf28f4f42ccddc3274aecfda222aaa64d12c1cdf1ba817082c11139741b4d6c7",
+      "oracle-b.log": "ba605036baba33b661fc3e63deab2444c74c8bc92cb4bdc9597f2787f18c0e13",
+      "oracle-b.tsv": "cf28f4f42ccddc3274aecfda222aaa64d12c1cdf1ba817082c11139741b4d6c7"
+    },
+    "independent_archives": 2,
+    "original_and_both_archives_and_prechange_equal_bytes": true,
+    "original_generator_fixture_or_manifest_rewritten": false,
+    "original_sha256": "cf28f4f42ccddc3274aecfda222aaa64d12c1cdf1ba817082c11139741b4d6c7",
+    "postchange_byte_identical_rows": 147,
+    "postchange_sha256": "370d4d51ccb4f60822de17783e6d49097666b06c9a5cc966827ebd0c17029690",
+    "protected_adapter": "separate typed/fault/normal verification; its existing ID prefix and protection error semantics are not falsely equated to the in-memory corpus",
+    "rows": 156,
+    "same_original_generator_ran_before_and_after_without_edits": true
+  },
+  "preserved_s05_native_qualification": {
+    "approved_review_sha256": "0a02eeea7365474f81a855cb60b5c47b016bc0ea66ccf2ab865e057691e397af",
+    "ci": {
+      "linux": {
+        "producer_input_projection": {
+          "policy_fixture": "GIT_BLOB",
+          "review_manifest": "GIT_BLOB"
+        },
+        "result": {
+          "all_approved_payload_files_equal": true,
+          "identity_rejected": true,
+          "mixed_order_cve_regression_rejected": true,
+          "native_capability_available": true,
+          "native_files_sha256": {
+            "nacl/_sodium.abi3.so": "554206748472a39920ad95a26b6c217ce65439fd58d755a0f05457b3cbfbb57f"
+          },
+          "normal_point_accepted": true,
+          "platform": "linux",
+          "policy_fixture_sha256": "b46b555189fba2de1b23672a14baadad27b041b52c6fdce98c76a13d02d32e29",
+          "producer": "tests/test_python_hardening_s05.py::test_pyh_05_loaded_backend_payload_matches_an_approved_wheel_and_native_regressions",
+          "python": "3.12.16",
+          "review_manifest_sha256": "0a02eeea7365474f81a855cb60b5c47b016bc0ea66ccf2ab865e057691e397af",
+          "schema_version": "1.0",
+          "slice": "PYH-S05",
+          "status": "PASS",
+          "versions": {
+            "PyNaCl": "1.6.2",
+            "cffi": "2.1.1",
+            "cryptography": "46.0.7",
+            "pycparser": "3.12"
+          },
+          "wheel": "pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl",
+          "wheel_sha256": "c8a231e36ec2cab018c4ad4358c386e36eede0319a0c41fed24f840b1dac59f6"
+        }
+      },
+      "windows": {
+        "producer_input_projection": {
+          "policy_fixture": "GIT_BLOB",
+          "review_manifest": "GIT_BLOB"
+        },
+        "result": {
+          "all_approved_payload_files_equal": true,
+          "identity_rejected": true,
+          "mixed_order_cve_regression_rejected": true,
+          "native_capability_available": true,
+          "native_files_sha256": {
+            "nacl/_sodium.pyd": "57822e7aed944269943bcb855fc14560a5b6ae38869de4e3d00c380a5119ecc7"
+          },
+          "normal_point_accepted": true,
+          "platform": "win32",
+          "policy_fixture_sha256": "b46b555189fba2de1b23672a14baadad27b041b52c6fdce98c76a13d02d32e29",
+          "producer": "tests/test_python_hardening_s05.py::test_pyh_05_loaded_backend_payload_matches_an_approved_wheel_and_native_regressions",
+          "python": "3.12.10",
+          "review_manifest_sha256": "0a02eeea7365474f81a855cb60b5c47b016bc0ea66ccf2ab865e057691e397af",
+          "schema_version": "1.0",
+          "slice": "PYH-S05",
+          "status": "PASS",
+          "versions": {
+            "PyNaCl": "1.6.2",
+            "cffi": "2.1.1",
+            "cryptography": "46.0.7",
+            "pycparser": "3.12"
+          },
+          "wheel": "pynacl-1.6.2-cp38-abi3-win_amd64.whl",
+          "wheel_sha256": "62985f233210dee6548c223301b6c25440852e13d59a8b81490203c3227c5ba0"
+        }
+      }
+    },
+    "local": {
+      "all_approved_payload_files_equal": true,
+      "identity_rejected": true,
+      "mixed_order_cve_regression_rejected": true,
+      "native_capability_available": true,
+      "native_files_sha256": {
+        "nacl/_sodium.abi3.so": "72b437ff6563a80c4db21ac7a8a458f0ae383550919c0f935fe7ec3e9d27420b"
+      },
+      "normal_point_accepted": true,
+      "platform": "linux",
+      "policy_fixture_sha256": "b46b555189fba2de1b23672a14baadad27b041b52c6fdce98c76a13d02d32e29",
+      "producer": "tests/test_python_hardening_s05.py::test_pyh_05_loaded_backend_payload_matches_an_approved_wheel_and_native_regressions",
+      "python": "3.12.3",
+      "review_manifest_sha256": "0a02eeea7365474f81a855cb60b5c47b016bc0ea66ccf2ab865e057691e397af",
+      "schema_version": "1.0",
+      "slice": "PYH-S05",
+      "status": "PASS",
+      "versions": {
+        "PyNaCl": "1.6.2",
+        "cffi": "2.1.1",
+        "cryptography": "46.0.7",
+        "pycparser": "3.12"
+      },
+      "wheel": "pynacl-1.6.2-cp38-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+      "wheel_sha256": "8a66d6fb6ae7661c58995f9c6435bda2b1e68b54b598a6a10247bfcdadac996c"
+    }
+  },
+  "recorded_on": "2026-12-21",
+  "schema_version": "1.0",
+  "scope": {
+    "ci_workflow_changed": false,
+    "dependency_changed": false,
+    "new_native_rust_coverage_collection": false,
+    "next_slice_started": false,
+    "nsl_version_changed": false,
+    "operating_access": false,
+    "operating_configuration_changed": false,
+    "operating_hold_decision": {
+      "path": "dist/r14-s02-platform/docs/slices/r15_development_isolated_acceptance_and_operating_hold.json",
+      "sha256": "9107cb1461a2cef370e64f078e01df526f86db187cc06fd8d00100b2af42af61"
+    },
+    "operating_status": {
+      "r15_s02": "INCOMPLETE",
+      "r15_s03": "OPERATING_ACCEPTANCE_DEFERRED",
+      "r15_s04": "NOT_READY"
+    },
+    "platform_installed": false,
+    "protected_references_resolved": false,
+    "runtime_wire_or_hash_format_changed": false
+  },
+  "slice": "PYH-S16",
+  "source": {
+    "branch": "codex/python-nsl-hardening",
+    "changed_files_at_qualification": [
+      "docs/security/python_hardening_implementation_plan_v1_0.md",
+      "docs/security/python_hardening_s16_snapshot_atomicity.md",
+      "nsl/audit.py",
+      "nsl/protected_snapshots.py",
+      "requirements/nsl_v0_1_traceability.json",
+      "tests/test_architecture.py",
+      "tests/test_python_hardening_s16.py"
+    ],
+    "get_delete_purge_reference_validation_and_public_arguments_ast_preserved": true,
+    "nsl_file_sha256": {
+      "nsl/__init__.py": "4a4c6fbb7c3fe108618ef4cee5f6c4a311bc7e4e6a19797ccae527e630009911",
+      "nsl/__main__.py": "0f7d54f3fbb1f79a85eb8110f11793db99da6f3c61ee979de5abe9a1b5f3fdb3",
+      "nsl/_version.py": "ceae3c487c1a981ce72753d38637b0bd4b9fad8ae2e918fee0db0dc23c9dfe51",
+      "nsl/adapters/__init__.py": "a91737b0f01eaf00ec24b562195018a0bbf2a300ffed90a8cdcb65012ce4650c",
+      "nsl/adapters/ed25519.py": "47b5d959bd56e1a91b97959d8325331310aea81821f03e9c718bfc7e425c6308",
+      "nsl/adapters/filesystem.py": "dd4c949eac9ae303d1c5d30e5c15ba9e3e2a3878fa84070522a9b29602f3afdc",
+      "nsl/adapters/mcp.py": "ce37652156a4abf67c5655da1f145587e3a8cab6e5ce221325721647fe23e38c",
+      "nsl/api/__init__.py": "f25af047c389d8e5f5c1b15d8fc4223c4ab8354199873526d748f3ee875cffa9",
+      "nsl/approval.py": "4511fa30bb98a3d82068c884519238cbe771a3fd9d89719fc64b6495380c0520",
+      "nsl/audit.py": "15ff14d88e3df86576a263bd317485afb3def0b75ee1dd719c2f2cf558cd167a",
+      "nsl/audit_persistence.py": "489f468decaf6ae1afc1e4f69e5ee709bf99dcf6d46404582c29c78f32158766",
+      "nsl/bounds.py": "b2d98bfc747a47d4a5161150a14fd2bfc2f47ce5a96c97200ab6149fc20f9e21",
+      "nsl/builtins.py": "bf2bd196ab8f842fad81ad7b0f5e9cbe5c7b5e7601c047438f370fc1b49b9ccc",
+      "nsl/checkpoints.py": "523942df893d1eb3260eee60c39741fd9960f5a9cb68827477f232384a5154bd",
+      "nsl/cli.py": "f459bdaaec6fd306d80892ee3f1084a4d14b29f3af8b9b80439a9b4bd75ed24d",
+      "nsl/cli_config.py": "f79e16d0ae2f96fcdc59a861829b40b90fc0277138bc4011c94993216ec970ed",
+      "nsl/cli_controlled.py": "b009dde4ddbb0b8ce4a56b1d2fbdfe690da1df53e3b03b5db52f704251b48078",
+      "nsl/cli_evidence.py": "f8da03b5fd40a3a1fe867bd017475143d7361f244264b8fc705ee42dac802489",
+      "nsl/cli_isolation.py": "bdb723c50e58ffe101c38e889ed56aff6aa78ed8729c58d60313349978ba91e0",
+      "nsl/cli_profile.py": "2c224dbc527e38c90bf3fcd4e3f81694f3512772f7f1afc71a88c484964f85f5",
+      "nsl/cli_replay.py": "41a08f1fc563b5829298f4dac43d96ea229a37d9899f18abe1194399437cb51c",
+      "nsl/cli_runtime.py": "8087c0d495cc73a9b1bd2ef0454f1c97190b3fa00909e9ba30a855544825812c",
+      "nsl/cli_scenarios.py": "2ec3219ca482086cea9eee1b91e613d83525d94b6f10dc0bf7d0051f855d9b58",
+      "nsl/cli_trust.py": "d351b388f34275c667e6b0c34d268426fad7fec0d2750178120a0f39a41b7aac",
+      "nsl/compiler.py": "d0cc414c651f36f1e99013528c0432fba0177c708534b576b242c9bc9028099e",
+      "nsl/core.py": "26dfb150b59577361f89658313582571af622f8a6b8fea74b5083794cfdb5ca3",
+      "nsl/data_protection.py": "dbce70de5d0b93a348ebfc78d44da2a365644eef6ab4c0ba2009908a96f73c21",
+      "nsl/diagnostics.py": "a33dbc2d5754abc06a33b6a5b469931f098ea3df066472963c2763f2a560c2a9",
+      "nsl/dispatch.py": "dced72b5f9a9b2904e396f697d5dedd670d7503f792357c9bae6c34c70b7fae4",
+      "nsl/idempotency.py": "a8715603025e0b1a8530390a0a837bddd1bb2d30761a05c2fcb817a771dd4f78",
+      "nsl/includes.py": "a3e02031fb0b0269cf8fe24fbffd470e72344d4a72bf815d8ed915e78351e9d4",
+      "nsl/integration.py": "6ad46e136883fef935bb50b0fb964cad2546f70e1d82dcde3f18c6fb8153ccff",
+      "nsl/integrity.py": "878ded609f0d26701dc76072403f2d18bf8ca5ab67ec4852d2f99399c04963bc",
+      "nsl/ir.py": "7583b5361d73ef20b676866b267be5ec93ce48e3816dbfd7df5551eda5d479a2",
+      "nsl/ir_schema.py": "c735f8446cdbc32e2b0a5ae7e477d25eb12409d7844925ce34cda928147453fe",
+      "nsl/json_boundary.py": "f64543f6a6c08dcc3a65e6fdb54b1b75830d592d17fde8cab0cc0f6168868675",
+      "nsl/nsp.py": "044956aed2c8a02399bf73f9d158d77a2adbb44e103d885a261c7687185a8e03",
+      "nsl/nsp_signatures.py": "0e2c16fe78ac1a1986699efb0ec4f8fceab2ef8a301e22913f7da05677836dda",
+      "nsl/nsp_verification.py": "47ccb19bba116f9a4251c9e3135fa57551117afbf5488e403e5fe4a5efb959ad",
+      "nsl/outcome_records.py": "96f573f846eef54892b31bb79bc6c30902515de26f82245ebb748d29f9d38bb3",
+      "nsl/performance.py": "6401242ab28f1979ce244988925fea0f91b7cc26bf2bf756f35df342eec62a45",
+      "nsl/preflight.py": "7dd2bf9a75817adefa78c67bf1d7d64da87cf82c180e3701add5894b4698666a",
+      "nsl/process_isolation.py": "f17ca6beaafe9ef59d99ab8352f0d5805feda26d52c9748c7af537c9ddae0b37",
+      "nsl/protected_snapshots.py": "33666f06844e8a0404e071f1c71f834c0b23caec85271c884ba57593c348e737",
+      "nsl/replay.py": "70df822082e0af54c2e4de6bb2f5556dab374e6ace6130ab969aaf2ec88a8b95",
+      "nsl/result_codec.py": "a09d65ebe12645c292d5af80c58025acd5a0ad40ece08ee123f260742cf9f5af",
+      "nsl/runtime.py": "001bd702483300b26f47e3ef0234d743af11bc2bae1b6bc60c4e8fca46c858fe",
+      "nsl/runtime_models.py": "650f6dee9bd4885c2a45b768d13ec2fb28479388f9d418f7c59a54cdad5eee04",
+      "nsl/security.py": "539da9e7665b7f7bcf69329e75e164fdabec86471d19a79d2cfa09fd132282ce",
+      "nsl/semantic_diagnostics.py": "6cbf6f1dbe86e2a5b5ad033897c92bf30dd2a098676ff2e98e3215e761c042be",
+      "nsl/source.py": "ce431a965b105b505281176124ed5d6a5ae6731423f81030dd1a29a76c6bb720",
+      "nsl/symbols.py": "d902cb52e54547f97b8ed2b3f58d88875629be34e353bb2870c831988446149b",
+      "nsl/syntax.py": "22158f34debfe024f2c0d84f6d4f60314ccc420e3ebaf46472e52f3ff7ea6400",
+      "nsl/tools.py": "032bec8b8bd75273147daa3edbeeabca7f3974f060b68770049264b522d0d8fe",
+      "nsl/trust.py": "af1225a929434925439b164358ac614e463ae5269caafb44fb1e5413b599b7ff",
+      "nsl/type_system.py": "213a27aa23cb3b1478b248783907727b69bfef893a0852ffd8f650fefa3e5408",
+      "nsl/validation.py": "483f152f89c0e5604bd0cae9c7aed585afc53555520dea04cdefbe118388b604",
+      "nsl/verification.py": "49dad596ff9c13a9f29c0dd48b54b519ed6b9ce3b4cfec83654be1a6402465e6",
+      "nsl/vertical_slice.py": "0a3539401c85c724fef3aad9d2e0dc817e88a7c07a46ace7dda40907cc063f2d",
+      "nsl/worker.py": "b5ac2514af716ff2b2e6779e2361eb9d615d036e76ab461d0973be83a9f3ada5",
+      "nsl/write_audit.py": "73bda211f85d63f1b81df6b57ef1e0105d6d97cd29fc4cda05a27f4358fb445b",
+      "nsl/write_execution.py": "377b5a956579ed3ac7c9c57b3d03c7d9756264a8332d4307c4377434ea8946b9",
+      "nsl/write_intent.py": "a96c904182683bcaea8e4eae501393e9588fefacc6537ea9437a183ce2b3ee7a",
+      "nsl/write_replay.py": "d4226275963262edb398f41b93503c0ebe232247a0a9ec02377e12f875719a87",
+      "nsl/write_replay_execution.py": "fca0724c08daa1f6f9133bc63ec34f73b09e929a0efbcda6b9e8277b4c9c064c"
+    },
+    "parent": "63c4aad6e377c0f7d00295bd7cea4360939c4663",
+    "qualified_code_commit": "463ef1d51af163d78212f79f1d9166f5943b5d9b",
+    "unchanged_public_reference_protocol_error_and_record_models_ast": {
+      "nsl/audit.py": [
+        "SnapshotRef",
+        "SnapshotStore",
+        "_StoredSnapshot"
+      ],
+      "nsl/protected_snapshots.py": [
+        "SnapshotProtectionError",
+        "ProtectedSnapshotBlob",
+        "SnapshotProtectionPort",
+        "_ProtectedStoredSnapshot"
+      ]
+    },
+    "verification_input_sha256": {
+      ".github/workflows/nsl-quality.yml": "05cdc3e0274955242c0475a55c52d86813f9efdbdc0aaf3904a157d8ff0acbde",
+      "docs/security/python_hardening_s05_dependency_review.json": "0a02eeea7365474f81a855cb60b5c47b016bc0ea66ccf2ab865e057691e397af",
+      "nsl/audit_persistence.py": "489f468decaf6ae1afc1e4f69e5ee709bf99dcf6d46404582c29c78f32158766",
+      "nsl/core.py": "26dfb150b59577361f89658313582571af622f8a6b8fea74b5083794cfdb5ca3",
+      "nsl/integration.py": "6ad46e136883fef935bb50b0fb964cad2546f70e1d82dcde3f18c6fb8153ccff",
+      "nsl/result_codec.py": "a09d65ebe12645c292d5af80c58025acd5a0ad40ece08ee123f260742cf9f5af",
+      "nsl/runtime.py": "001bd702483300b26f47e3ef0234d743af11bc2bae1b6bc60c4e8fca46c858fe",
+      "nsl/runtime_models.py": "650f6dee9bd4885c2a45b768d13ec2fb28479388f9d418f7c59a54cdad5eee04",
+      "nsl/worker.py": "b5ac2514af716ff2b2e6779e2361eb9d615d036e76ab461d0973be83a9f3ada5",
+      "pyproject.toml": "846f6884f93160b1b486a8333c279cf46b845f2adb617915de0b80cb0eda76bd",
+      "requirements-dev.txt": "8c9a0dda35e6acc565467e0416c1304112ff8c954eb4f03d574f981efe4c7380",
+      "requirements/nsl_v0_1_traceability.json": "5c0e1114bbf5eda9904cc183f11e41fe3431376ba1e3248dd56e2c63fd11d198",
+      "requirements/nsl_v0_2_traceability.json": "cebac6275b5769153b113a9646bb918cf7e07d90b98d44d25c1d39e476686262",
+      "rust-transition/baseline/python-oracle-lock.json": "0fa65de90dd3fb1742e51754615cd14bfab371128e92338d985191648d1d37ce",
+      "rust-transition/baseline/rust-parity-lock.json": "0b75d92fce9abbc420eaaaf560e729fc314713708bf6d890c33a523b4fb16074",
+      "rust/Cargo.lock": "851c8d351ab34bd3327f706c6e461bb1689bc0e91a004cab7ba2b66023010837",
+      "rust/crates/nsl-audit/SNAPSHOT_CONTRACT.md": "6b29bb4680e3b17faf123bd84b84bc21097e30d301d9324fa98b2a36c3b59701",
+      "rust/crates/nsl-audit/tests/fixtures/generate_snapshot.py": "2e61e1cecabf93acce4f6e50cd7a1d10a3a18e9f1c525688d8d6537a3ac57adc",
+      "rust/crates/nsl-audit/tests/fixtures/snapshot-manifest.json": "049fcdc46363d482f18d1d5fe888d0f1ddb3577d8486816d4b0d5afb4052dc09",
+      "rust/crates/nsl-audit/tests/fixtures/snapshot-oracle.tsv": "cf28f4f42ccddc3274aecfda222aaa64d12c1cdf1ba817082c11139741b4d6c7",
+      "tests/fixtures/python_hardening_s05_ed25519.json": "b46b555189fba2de1b23672a14baadad27b041b52c6fdce98c76a13d02d32e29",
+      "tests/test_architecture.py": "06e1b5fcc9fc734d4f790e338624bd10cfb2b527baec15ceb9a59f6db6308054",
+      "tests/test_protected_snapshot_and_replay.py": "99c0121b004e4888964b4512eb6574dca89221c4d9a631eccac628d83a3fb97d",
+      "tests/test_python_hardening_s16.py": "58bacc3111d3b2e56544277209280f4ed93c1a17b02adc9e8c91aec9d51f5ef6",
+      "tools/quality_policy.py": "73df43aa61fe2d275b19f42f3985d25946aa23b495d7b93cd156a6144ff5f2d7",
+      "tools/run_quality.py": "ecfc0ed19ed1f28d1a19a13693239b78a9ddcb817fdb39deb386e41403265cd9"
+    }
+  },
+  "status": "COMPLETE",
+  "structural_review": {
+    "architecture_allowlist_changed": {
+      "audit.py": [
+        "threading"
+      ],
+      "protected_snapshots.py": [
+        "threading"
+      ]
+    },
+    "independent_behavior_preserving_refactor": false,
+    "lock_scope": "only next-ID/reference/record/counter commit; supplied preparation callbacks execute outside lock; no production background threads",
+    "new_external_dependencies": [],
+    "new_public_error_class_code_or_mandatory_argument": false,
+    "owners": [
+      "audit.InMemorySnapshotStore: development plaintext Snapshot state",
+      "protected_snapshots.ProtectedSnapshotStore: local records plus existing protection port"
+    ],
+    "runtime_core_or_audit_persistence_changed": false
+  },
+  "traceability": {
+    "requirements/nsl_v0_1_traceability.json": {
+      "original_status_and_slice_preserved": true,
+      "requirements_sha256": "1aa65b838f6f3a54b3e76f0b73e3e0efa1fac0558ea1d2c05c03542433bbac77",
+      "rows": {
+        "NSL-AUD-007": {
+          "evidence": [
+            "tests/test_persistent_audit.py::test_aud_007_tool_result_snapshot_reference_is_persisted",
+            "tests/test_protected_snapshot_and_replay.py::test_protected_snapshot_replay_is_encrypted_isolated_and_deterministic",
+            "tests/test_nex_ae_integration.py::test_aud_007_certified_worker_requires_and_records_snapshot_references",
+            "tests/test_python_hardening_s03.py::test_pyh_03_original_eight_invalid_responses_never_reach_storage",
+            "tests/test_python_hardening_s03.py::test_pyh_03_valid_sensitive_result_uses_protected_port_and_replays_without_provider",
+            "tests/test_python_hardening_s16.py::test_failed_preparation_and_commit_insertion_preserve_counter_records_and_next_retry_id",
+            "tests/test_python_hardening_s16.py::test_protection_failure_preserves_local_state_but_never_claims_external_seal_rollback"
+          ],
+          "status": "IMPLEMENTED",
+          "target_slice": "0030",
+          "verification": [
+            "TEST-AUD-007",
+            "TEST-PYH-03",
+            "TEST-PYH-16"
+          ]
+        },
+        "NSL-RPL-003": {
+          "evidence": [
+            "tests/test_vertical_slice.py::test_vertical_slice_live_and_replay_are_equal",
+            "tests/test_python_hardening_s13.py::test_invocation_and_current_contract_fail_before_snapshot_read",
+            "tests/test_python_hardening_s16.py::test_fixed_oracle_keeps_147_rows_and_only_nine_clock_or_counter_differences",
+            "tests/test_python_hardening_s16.py::test_normal_hash_material_integrity_and_metadata_binding_are_unchanged"
+          ],
+          "status": "IMPLEMENTED",
+          "target_slice": "0001",
+          "verification": [
+            "TEST-RPL-003",
+            "TEST-PYH-13",
+            "TEST-PYH-16"
+          ]
+        },
+        "NSL-SEC-019": {
+          "evidence": [
+            "tests/test_vertical_slice.py::test_replay_snapshot_is_tenant_isolated",
+            "tests/test_protected_snapshot_and_replay.py::test_protected_snapshot_replay_is_encrypted_isolated_and_deterministic",
+            "tests/test_python_hardening_s16.py::test_authentication_scope_tenant_and_delete_before_clock_behavior_remain"
+          ],
+          "status": "IMPLEMENTED",
+          "target_slice": "0001",
+          "verification": [
+            "TEST-SEC-019",
+            "TEST-PYH-16"
+          ]
+        },
+        "NSL-SEC-020": {
+          "evidence": [
+            "tests/test_protected_snapshot_and_replay.py::test_sec_020_snapshot_retention_enforces_exact_expiration_boundary",
+            "tests/test_protected_snapshot_and_replay.py::test_sec_020_snapshot_delete_requires_scope_tenant_and_valid_reference",
+            "tests/test_protected_snapshot_and_replay.py::test_sec_020_audit_execution_delete_and_retention_purge",
+            "tests/test_python_hardening_s16.py::test_clock_requires_datetime_and_real_offset_before_mutation_for_all_clock_operations",
+            "tests/test_python_hardening_s16.py::test_fixed_and_fractional_offset_ttl_boundary_and_equivalent_utc_clock",
+            "tests/test_python_hardening_s16.py::test_purge_exact_ttl_boundary_only_removes_due_records"
+          ],
+          "status": "IMPLEMENTED",
+          "target_slice": "0024",
+          "verification": [
+            "TEST-SEC-020",
+            "TEST-PYH-16"
+          ]
+        }
+      }
+    },
+    "requirements/nsl_v0_2_traceability.json": {
+      "original_status_and_slice_preserved": true,
+      "requirements_sha256": "47ef551d51cddddf23a0b9b5745a5630403d333043db0350268245b9a361256b",
+      "rows": {}
+    }
+  },
+  "verification_id": "TEST-PYH-16"
+}
