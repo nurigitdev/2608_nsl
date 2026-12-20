@@ -4,15 +4,18 @@ from enum import StrEnum
 
 from .audit import AuditSink, SnapshotStore
 from .integration import (
+    IntegrationContractError,
     NullProgressSink,
     ProgressEvent,
     ProgressSink,
     ProgressState,
+    ResolvedSkill,
     RuntimeResultEnvelope,
     SkillExecutionJob,
     SkillResolutionError,
     SkillResolver,
 )
+from .ir import SkillObject
 from .runtime import RuntimeEngine
 from .tools import ToolExecutionPort
 
@@ -125,7 +128,16 @@ class SkillExecutionWorker:
                 WorkerBoundaryCode.SKILL_RESOLUTION_FAILED,
                 "Worker could not resolve a verified Skill",
             ) from error
-        if resolved.skill.semantic_hash != job.expected_semantic_hash:
+        if not isinstance(resolved, ResolvedSkill) or not isinstance(resolved.skill, SkillObject):
+            await self._publish(job, sequence + 1, ProgressState.FAILED,
+                                error_code=WorkerBoundaryCode.SKILL_RESOLUTION_FAILED.value)
+            raise WorkerBoundaryError(WorkerBoundaryCode.SKILL_RESOLUTION_FAILED,
+                                      "Worker received an invalid resolved Skill at $.resolved")
+        for name, expected in (("skill_id", job.skill_id),
+                               ("skill_version", job.skill_version),
+                               ("semantic_hash", job.expected_semantic_hash)):
+            if getattr(resolved.skill, name) == expected:
+                continue
             await self._publish(
                 job,
                 sequence + 1,
@@ -134,7 +146,7 @@ class SkillExecutionWorker:
             )
             raise WorkerBoundaryError(
                 WorkerBoundaryCode.SEMANTIC_IDENTITY_MISMATCH,
-                "resolved Skill semantic identity differs from the job",
+                f"resolved Skill identity differs from the job at $.resolved.{name}",
             )
         sequence += 1
         await self._publish(job, sequence, ProgressState.SKILL_RESOLVED)
@@ -147,6 +159,22 @@ class SkillExecutionWorker:
             self.audit_sink,
             self.snapshot_store,
         )
+        try:
+            envelope = RuntimeResultEnvelope(result)
+        except Exception:
+            raise IntegrationContractError("Worker received an invalid Result at $.result") from None
+        for name, expected in (("execution_id", job.execution_id),
+                               ("skill_id", job.skill_id),
+                               ("skill_version", job.skill_version),
+                               ("semantic_hash", job.expected_semantic_hash)):
+            if getattr(result, name) != expected:
+                raise WorkerBoundaryError(WorkerBoundaryCode.SEMANTIC_IDENTITY_MISMATCH,
+                                          f"Result identity differs from the job at $.result.{name}")
+        try:
+            # Admit the existing complete wire projection before terminal publication.
+            envelope.to_bytes()
+        except Exception:
+            raise IntegrationContractError("Worker received an invalid Result at $.result") from None
         sequence += 1
         state = (
             ProgressState.COMPLETED
@@ -164,7 +192,7 @@ class SkillExecutionWorker:
                 else (result.error.code if result.error is not None else "RUNTIME_FAILED")
             ),
         )
-        return RuntimeResultEnvelope(result)
+        return envelope
 
     async def _publish(
         self,

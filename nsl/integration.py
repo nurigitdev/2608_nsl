@@ -180,6 +180,9 @@ class InMemoryProgressSink:
                 raise IntegrationContractError(
                     "progress sequence must increase by exactly one"
                 )
+            for name in ("skill_id", "skill_version"):
+                if getattr(event, name) != getattr(previous, name):
+                    raise IntegrationContractError(f"progress identity differs at $.progress.{name}")
         elif event.sequence != 1:
             raise IntegrationContractError("first progress sequence must be one")
         self.events.append(event)

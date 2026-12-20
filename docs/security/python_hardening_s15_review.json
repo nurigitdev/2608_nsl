@@ -1,0 +1,626 @@
+{
+  "baseline": {
+    "case_counts": {
+      "sink": 11,
+      "worker": 58
+    },
+    "current_before_equal_rows": 67,
+    "current_before_sha256": "45c053f3d63afd0d7ccd0aec8b736b68664fcef1c240bc3591101708b5439efa",
+    "identity_probe": {
+      "progress_identity_drift": [
+        {
+          "accepted": true,
+          "events": [
+            {
+              "error_code": null,
+              "execution_id": "exec-a",
+              "format": "NEX-NSL-EXECUTION-PROGRESS",
+              "runtime_status": null,
+              "schema_version": "1.0",
+              "sequence": 1,
+              "skill_id": "ACTUAL",
+              "skill_version": "1.0.0",
+              "state": "STARTED"
+            },
+            {
+              "error_code": null,
+              "execution_id": "exec-a",
+              "format": "NEX-NSL-EXECUTION-PROGRESS",
+              "runtime_status": null,
+              "schema_version": "1.0",
+              "sequence": 2,
+              "skill_id": "FOREIGN",
+              "skill_version": "1.0.0",
+              "state": "RUNNING"
+            }
+          ],
+          "field": "skill_id"
+        },
+        {
+          "accepted": true,
+          "events": [
+            {
+              "error_code": null,
+              "execution_id": "exec-a",
+              "format": "NEX-NSL-EXECUTION-PROGRESS",
+              "runtime_status": null,
+              "schema_version": "1.0",
+              "sequence": 1,
+              "skill_id": "ACTUAL",
+              "skill_version": "1.0.0",
+              "state": "STARTED"
+            },
+            {
+              "error_code": null,
+              "execution_id": "exec-a",
+              "format": "NEX-NSL-EXECUTION-PROGRESS",
+              "runtime_status": null,
+              "schema_version": "1.0",
+              "sequence": 2,
+              "skill_id": "ACTUAL",
+              "skill_version": "9.0.0",
+              "state": "RUNNING"
+            }
+          ],
+          "field": "skill_version"
+        }
+      ],
+      "workers": [
+        {
+          "job": {
+            "semantic_hash": "sha256:b08d92aadd0f96867180350e92a085a7a58eca2f81dcc6a666b56ff625135f78",
+            "skill_id": "ACTUAL",
+            "skill_version": "1.0.0"
+          },
+          "language": "0.1",
+          "live_write_calls": 0,
+          "mock_read_calls": 1,
+          "mode": "normal",
+          "progress": [
+            {
+              "error_code": null,
+              "execution_id": "exec-a",
+              "format": "NEX-NSL-EXECUTION-PROGRESS",
+              "runtime_status": null,
+              "schema_version": "1.0",
+              "sequence": 1,
+              "skill_id": "ACTUAL",
+              "skill_version": "1.0.0",
+              "state": "STARTED"
+            },
+            {
+              "error_code": null,
+              "execution_id": "exec-a",
+              "format": "NEX-NSL-EXECUTION-PROGRESS",
+              "runtime_status": null,
+              "schema_version": "1.0",
+              "sequence": 2,
+              "skill_id": "ACTUAL",
+              "skill_version": "1.0.0",
+              "state": "SKILL_RESOLVED"
+            },
+            {
+              "error_code": null,
+              "execution_id": "exec-a",
+              "format": "NEX-NSL-EXECUTION-PROGRESS",
+              "runtime_status": null,
+              "schema_version": "1.0",
+              "sequence": 3,
+              "skill_id": "ACTUAL",
+              "skill_version": "1.0.0",
+              "state": "RUNNING"
+            },
+            {
+              "error_code": null,
+              "execution_id": "exec-a",
+              "format": "NEX-NSL-EXECUTION-PROGRESS",
+              "runtime_status": "COMPLETED",
+              "schema_version": "1.0",
+              "sequence": 4,
+              "skill_id": "ACTUAL",
+              "skill_version": "1.0.0",
+              "state": "COMPLETED"
+            }
+          ],
+          "result": {
+            "semantic_hash": "sha256:b08d92aadd0f96867180350e92a085a7a58eca2f81dcc6a666b56ff625135f78",
+            "skill_id": "ACTUAL",
+            "skill_version": "1.0.0",
+            "status": "COMPLETED"
+          }
+        },
+        {
+          "job": {
+            "semantic_hash": "sha256:b08d92aadd0f96867180350e92a085a7a58eca2f81dcc6a666b56ff625135f78",
+            "skill_id": "WANTED",
+            "skill_version": "1.0.0"
+          },
+          "language": "0.1",
+          "live_write_calls": 0,
+          "mock_read_calls": 1,
+          "mode": "wrong-id",
+          "progress": [
+            {
+              "error_code": null,
+              "execution_id": "exec-a",
+              "format": "NEX-NSL-EXECUTION-PROGRESS",
+              "runtime_status": null,
+              "schema_version": "1.0",
+              "sequence": 1,
+              "skill_id": "WANTED",
+              "skill_version": "1.0.0",
+              "state": "STARTED"
+            },
+            {
+              "error_code": null,
+              "execution_id": "exec-a",
+              "format": "NEX-NSL-EXECUTION-PROGRESS",
+              "runtime_status": null,
+              "schema_version": "1.0",
+              "sequence": 2,
+              "skill_id": "WANTED",
+              "skill_version": "1.0.0",
+              "state": "SKILL_RESOLVED"
+            },
+            {
+              "error_code": null,
+              "execution_id": "exec-a",
+              "format": "NEX-NSL-EXECUTION-PROGRESS",
+              "runtime_status": null,
+              "schema_version": "1.0",
+              "sequence": 3,
+              "skill_id": "WANTED",
+              "skill_version": "1.0.0",
+              "state": "RUNNING"
+            },
+            {
+              "error_code": null,
+              "execution_id": "exec-a",
+              "format": "NEX-NSL-EXECUTION-PROGRESS",
+              "runtime_status": "COMPLETED",
+              "schema_version": "1.0",
+              "sequence": 4,
+              "skill_id": "WANTED",
+              "skill_version": "1.0.0",
+              "state": "COMPLETED"
+            }
+          ],
+          "result": {
+            "semantic_hash": "sha256:b08d92aadd0f96867180350e92a085a7a58eca2f81dcc6a666b56ff625135f78",
+            "skill_id": "ACTUAL",
+            "skill_version": "1.0.0",
+            "status": "COMPLETED"
+          }
+        },
+        {
+          "job": {
+            "semantic_hash": "sha256:b08d92aadd0f96867180350e92a085a7a58eca2f81dcc6a666b56ff625135f78",
+            "skill_id": "ACTUAL",
+            "skill_version": "9.0.0"
+          },
+          "language": "0.1",
+          "live_write_calls": 0,
+          "mock_read_calls": 1,
+          "mode": "wrong-version",
+          "progress": [
+            {
+              "error_code": null,
+              "execution_id": "exec-a",
+              "format": "NEX-NSL-EXECUTION-PROGRESS",
+              "runtime_status": null,
+              "schema_version": "1.0",
+              "sequence": 1,
+              "skill_id": "ACTUAL",
+              "skill_version": "9.0.0",
+              "state": "STARTED"
+            },
+            {
+              "error_code": null,
+              "execution_id": "exec-a",
+              "format": "NEX-NSL-EXECUTION-PROGRESS",
+              "runtime_status": null,
+              "schema_version": "1.0",
+              "sequence": 2,
+              "skill_id": "ACTUAL",
+              "skill_version": "9.0.0",
+              "state": "SKILL_RESOLVED"
+            },
+            {
+              "error_code": null,
+              "execution_id": "exec-a",
+              "format": "NEX-NSL-EXECUTION-PROGRESS",
+              "runtime_status": null,
+              "schema_version": "1.0",
+              "sequence": 3,
+              "skill_id": "ACTUAL",
+              "skill_version": "9.0.0",
+              "state": "RUNNING"
+            },
+            {
+              "error_code": null,
+              "execution_id": "exec-a",
+              "format": "NEX-NSL-EXECUTION-PROGRESS",
+              "runtime_status": "COMPLETED",
+              "schema_version": "1.0",
+              "sequence": 4,
+              "skill_id": "ACTUAL",
+              "skill_version": "9.0.0",
+              "state": "COMPLETED"
+            }
+          ],
+          "result": {
+            "semantic_hash": "sha256:b08d92aadd0f96867180350e92a085a7a58eca2f81dcc6a666b56ff625135f78",
+            "skill_id": "ACTUAL",
+            "skill_version": "1.0.0",
+            "status": "COMPLETED"
+          }
+        },
+        {
+          "job": {
+            "semantic_hash": "sha256:a96077e45e59f8f694e44d3f9c3c7fe8ee79041a43af0d0c0b65992a92a2957d",
+            "skill_id": "ACTUAL",
+            "skill_version": "1.0.0"
+          },
+          "language": "0.2",
+          "live_write_calls": 0,
+          "mock_read_calls": 1,
+          "mode": "normal",
+          "progress": [
+            {
+              "error_code": null,
+              "execution_id": "exec-a",
+              "format": "NEX-NSL-EXECUTION-PROGRESS",
+              "runtime_status": null,
+              "schema_version": "1.0",
+              "sequence": 1,
+              "skill_id": "ACTUAL",
+              "skill_version": "1.0.0",
+              "state": "STARTED"
+            },
+            {
+              "error_code": null,
+              "execution_id": "exec-a",
+              "format": "NEX-NSL-EXECUTION-PROGRESS",
+              "runtime_status": null,
+              "schema_version": "1.0",
+              "sequence": 2,
+              "skill_id": "ACTUAL",
+              "skill_version": "1.0.0",
+              "state": "SKILL_RESOLVED"
+            },
+            {
+              "error_code": null,
+              "execution_id": "exec-a",
+              "format": "NEX-NSL-EXECUTION-PROGRESS",
+              "runtime_status": null,
+              "schema_version": "1.0",
+              "sequence": 3,
+              "skill_id": "ACTUAL",
+              "skill_version": "1.0.0",
+              "state": "RUNNING"
+            },
+            {
+              "error_code": null,
+              "execution_id": "exec-a",
+              "format": "NEX-NSL-EXECUTION-PROGRESS",
+              "runtime_status": "COMPLETED",
+              "schema_version": "1.0",
+              "sequence": 4,
+              "skill_id": "ACTUAL",
+              "skill_version": "1.0.0",
+              "state": "COMPLETED"
+            }
+          ],
+          "result": {
+            "semantic_hash": "sha256:a96077e45e59f8f694e44d3f9c3c7fe8ee79041a43af0d0c0b65992a92a2957d",
+            "skill_id": "ACTUAL",
+            "skill_version": "1.0.0",
+            "status": "COMPLETED"
+          }
+        },
+        {
+          "job": {
+            "semantic_hash": "sha256:a96077e45e59f8f694e44d3f9c3c7fe8ee79041a43af0d0c0b65992a92a2957d",
+            "skill_id": "WANTED",
+            "skill_version": "1.0.0"
+          },
+          "language": "0.2",
+          "live_write_calls": 0,
+          "mock_read_calls": 1,
+          "mode": "wrong-id",
+          "progress": [
+            {
+              "error_code": null,
+              "execution_id": "exec-a",
+              "format": "NEX-NSL-EXECUTION-PROGRESS",
+              "runtime_status": null,
+              "schema_version": "1.0",
+              "sequence": 1,
+              "skill_id": "WANTED",
+              "skill_version": "1.0.0",
+              "state": "STARTED"
+            },
+            {
+              "error_code": null,
+              "execution_id": "exec-a",
+              "format": "NEX-NSL-EXECUTION-PROGRESS",
+              "runtime_status": null,
+              "schema_version": "1.0",
+              "sequence": 2,
+              "skill_id": "WANTED",
+              "skill_version": "1.0.0",
+              "state": "SKILL_RESOLVED"
+            },
+            {
+              "error_code": null,
+              "execution_id": "exec-a",
+              "format": "NEX-NSL-EXECUTION-PROGRESS",
+              "runtime_status": null,
+              "schema_version": "1.0",
+              "sequence": 3,
+              "skill_id": "WANTED",
+              "skill_version": "1.0.0",
+              "state": "RUNNING"
+            },
+            {
+              "error_code": null,
+              "execution_id": "exec-a",
+              "format": "NEX-NSL-EXECUTION-PROGRESS",
+              "runtime_status": "COMPLETED",
+              "schema_version": "1.0",
+              "sequence": 4,
+              "skill_id": "WANTED",
+              "skill_version": "1.0.0",
+              "state": "COMPLETED"
+            }
+          ],
+          "result": {
+            "semantic_hash": "sha256:a96077e45e59f8f694e44d3f9c3c7fe8ee79041a43af0d0c0b65992a92a2957d",
+            "skill_id": "ACTUAL",
+            "skill_version": "1.0.0",
+            "status": "COMPLETED"
+          }
+        },
+        {
+          "job": {
+            "semantic_hash": "sha256:a96077e45e59f8f694e44d3f9c3c7fe8ee79041a43af0d0c0b65992a92a2957d",
+            "skill_id": "ACTUAL",
+            "skill_version": "9.0.0"
+          },
+          "language": "0.2",
+          "live_write_calls": 0,
+          "mock_read_calls": 1,
+          "mode": "wrong-version",
+          "progress": [
+            {
+              "error_code": null,
+              "execution_id": "exec-a",
+              "format": "NEX-NSL-EXECUTION-PROGRESS",
+              "runtime_status": null,
+              "schema_version": "1.0",
+              "sequence": 1,
+              "skill_id": "ACTUAL",
+              "skill_version": "9.0.0",
+              "state": "STARTED"
+            },
+            {
+              "error_code": null,
+              "execution_id": "exec-a",
+              "format": "NEX-NSL-EXECUTION-PROGRESS",
+              "runtime_status": null,
+              "schema_version": "1.0",
+              "sequence": 2,
+              "skill_id": "ACTUAL",
+              "skill_version": "9.0.0",
+              "state": "SKILL_RESOLVED"
+            },
+            {
+              "error_code": null,
+              "execution_id": "exec-a",
+              "format": "NEX-NSL-EXECUTION-PROGRESS",
+              "runtime_status": null,
+              "schema_version": "1.0",
+              "sequence": 3,
+              "skill_id": "ACTUAL",
+              "skill_version": "9.0.0",
+              "state": "RUNNING"
+            },
+            {
+              "error_code": null,
+              "execution_id": "exec-a",
+              "format": "NEX-NSL-EXECUTION-PROGRESS",
+              "runtime_status": "COMPLETED",
+              "schema_version": "1.0",
+              "sequence": 4,
+              "skill_id": "ACTUAL",
+              "skill_version": "9.0.0",
+              "state": "COMPLETED"
+            }
+          ],
+          "result": {
+            "semantic_hash": "sha256:a96077e45e59f8f694e44d3f9c3c7fe8ee79041a43af0d0c0b65992a92a2957d",
+            "skill_id": "ACTUAL",
+            "skill_version": "1.0.0",
+            "status": "COMPLETED"
+          }
+        }
+      ]
+    },
+    "identity_probe_original_bytes_preserved": true,
+    "independent_oracle_archives": 2,
+    "oracle_archive_bytes_equal_original": true,
+    "oracle_commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+    "preexisting_s04_differences": [
+      {
+        "changed_fields": [
+          "expected_error",
+          "expected_result_hex"
+        ],
+        "current_error": "IntegrationContractError",
+        "current_progress": [
+          "STARTED",
+          "SKILL_RESOLVED",
+          "RUNNING",
+          "COMPLETED"
+        ],
+        "name": "0.1-secret-result",
+        "original_error": null
+      },
+      {
+        "changed_fields": [
+          "expected_error",
+          "expected_result_hex"
+        ],
+        "current_error": "IntegrationContractError",
+        "current_progress": [
+          "STARTED",
+          "SKILL_RESOLVED",
+          "RUNNING",
+          "COMPLETED"
+        ],
+        "name": "0.2-secret-result",
+        "original_error": null
+      }
+    ],
+    "progress_identity_drifts_accepted": 2,
+    "result_credential_cases_already_rejected_by_s04_but_terminal_published": 2,
+    "result_identity_drift_cases_returned": 8,
+    "rows": 69,
+    "scope": "synthetic verified development package and mock READ; no live provider",
+    "sha256": "0bb7edc8cb82b0d10019aa8d4d5dc3ccc4a62278c0574cb4586fe2000de3f470",
+    "wrong_selector_cases_executed": 4
+  },
+  "evidence_sha256": {
+    "current-before.jsonl": "45c053f3d63afd0d7ccd0aec8b736b68664fcef1c240bc3591101708b5439efa",
+    "identity-current-before.json": "9bc9ff5eb8b1e3b0c3ad25fcf8d0b069752ca60cb58f0d789bf041388fb65eb0",
+    "identity-oracle-a.json": "9bc9ff5eb8b1e3b0c3ad25fcf8d0b069752ca60cb58f0d789bf041388fb65eb0",
+    "identity-oracle-b.json": "9bc9ff5eb8b1e3b0c3ad25fcf8d0b069752ca60cb58f0d789bf041388fb65eb0",
+    "oracle-a.jsonl": "0bb7edc8cb82b0d10019aa8d4d5dc3ccc4a62278c0574cb4586fe2000de3f470",
+    "oracle-b.jsonl": "0bb7edc8cb82b0d10019aa8d4d5dc3ccc4a62278c0574cb4586fe2000de3f470"
+  },
+  "proposed_decision": {
+    "automatic_runtime_or_write_retry": 0,
+    "commit_inference_from_progress_delivery_failure": false,
+    "id": "D01/PYH-S15-A",
+    "new_mandatory_public_argument": false,
+    "new_public_error_class": false,
+    "new_tenant_context_stream_key_limit_or_fsm": false,
+    "new_worker_or_nsl_code": false,
+    "normal_result_progress_bytes_and_wire_1_0_preserved": true,
+    "progress_delivery": "existing WorkerBoundaryError(PROGRESS_DELIVERY_FAILED), generic safe Worker message; original sink failure remains its Python cause; no new codeless Worker contract",
+    "resolved_identity": {
+      "error": "WorkerBoundaryError(SEMANTIC_IDENTITY_MISMATCH)",
+      "fields": [
+        "skill_id",
+        "skill_version",
+        "semantic_hash"
+      ],
+      "path_prefix": "$.resolved",
+      "preserve_original_hash_mismatch_progress": true,
+      "progress_prefix": [
+        "STARTED",
+        "FAILED"
+      ],
+      "provider_calls": 0,
+      "runtime_calls": 0
+    },
+    "result_admission": {
+      "error": "existing IntegrationContractError with safe $.result path",
+      "new_depth_node_or_document_limit_policy": false,
+      "stage": "before terminal publish and envelope return",
+      "use_existing_credential_and_document_limit_rules": true
+    },
+    "result_identity": {
+      "error": "WorkerBoundaryError(SEMANTIC_IDENTITY_MISMATCH)",
+      "fields": [
+        "execution_id",
+        "skill_id",
+        "skill_version",
+        "semantic_hash"
+      ],
+      "path_prefix": "$.result",
+      "progress_prefix": [
+        "STARTED",
+        "SKILL_RESOLVED",
+        "RUNNING"
+      ],
+      "returned_result": false,
+      "terminal_publish_calls": 0
+    },
+    "sink_identity": {
+      "error": "existing IntegrationContractError with static $.progress path",
+      "fields": [
+        "skill_id",
+        "skill_version"
+      ],
+      "history_tail_sequence_and_existing_serialized_bytes_preserved_on_rejection": true,
+      "terminal_and_sequence_error_precedence_preserved": true
+    }
+  },
+  "quality": {
+    "previous_qualification_reference": "docs/security/python_hardening_s14_verification.json",
+    "reason": "public error mapping and Skill rejection event contract require confirmation before implementation",
+    "s15_ci_dispatched": false,
+    "s15_coverage_collected": false,
+    "s15_quality_invoked": false
+  },
+  "recorded_on": "2026-12-20",
+  "schema_version": "1.0",
+  "scope": {
+    "next_slice_started": false,
+    "operating_access": false,
+    "operating_configuration_changed": false,
+    "operating_hold_decision": {
+      "path": "dist/r14-s02-platform/docs/slices/r15_development_isolated_acceptance_and_operating_hold.json",
+      "sha256": "9107cb1461a2cef370e64f078e01df526f86db187cc06fd8d00100b2af42af61"
+    },
+    "operating_status": {
+      "r15_s02": "INCOMPLETE",
+      "r15_s03": "OPERATING_ACCEPTANCE_DEFERRED",
+      "r15_s04": "NOT_READY"
+    },
+    "oracle_parity_and_cargo_lock_unchanged": true,
+    "platform_installed": false,
+    "protected_references_resolved": false
+  },
+  "slice": "PYH-S15",
+  "source": {
+    "parent": "b40ce69842b269455458c9dd27bfe96079105ff4",
+    "production_source_changed": false,
+    "verification_input_sha256": {
+      "nsl/integration.py": "39d5bad48ffd5747ab89a1f47ee3c41fe50a630a11aaf0f6aeec5d61cee51d4b",
+      "nsl/result_codec.py": "a09d65ebe12645c292d5af80c58025acd5a0ad40ece08ee123f260742cf9f5af",
+      "nsl/runtime.py": "001bd702483300b26f47e3ef0234d743af11bc2bae1b6bc60c4e8fca46c858fe",
+      "nsl/runtime_models.py": "650f6dee9bd4885c2a45b768d13ec2fb28479388f9d418f7c59a54cdad5eee04",
+      "nsl/worker.py": "e2686474a7a6615f583fdcf5afc436df407b95f53b04d74c328cc0879f8c2501",
+      "requirements/nsl_v0_1_traceability.json": "c4edc21ff39216af0335ccc4edd220f2ab639a3b7b903ad8fc35fb51d4b31383",
+      "requirements/nsl_v0_2_traceability.json": "cebac6275b5769153b113a9646bb918cf7e07d90b98d44d25c1d39e476686262",
+      "rust-transition/baseline/python-oracle-lock.json": "0fa65de90dd3fb1742e51754615cd14bfab371128e92338d985191648d1d37ce",
+      "rust-transition/baseline/rust-parity-lock.json": "0b75d92fce9abbc420eaaaf560e729fc314713708bf6d890c33a523b4fb16074",
+      "rust/Cargo.lock": "851c8d351ab34bd3327f706c6e461bb1689bc0e91a004cab7ba2b66023010837",
+      "rust/crates/nsl-cli/WORKER.md": "03c59ee9e3562bc8784c2652ec0a6e7be1df1b51cd6178fe94918532ac89a1e6",
+      "rust/crates/nsl-cli/tests/fixtures/worker/generate_worker.py": "99e5fc3c498e6d806543be4df5e2884fea3ae816601707c6cfc450aa89ee74cf",
+      "rust/crates/nsl-cli/tests/fixtures/worker/identity-observation.json": "9bc9ff5eb8b1e3b0c3ad25fcf8d0b069752ca60cb58f0d789bf041388fb65eb0",
+      "rust/crates/nsl-cli/tests/fixtures/worker/manifest.json": "98f0053b153b9dd28817e9165a30a9490a3320bccd028ae3abdd2ed07bc3718c",
+      "rust/crates/nsl-cli/tests/fixtures/worker/oracle.jsonl": "0bb7edc8cb82b0d10019aa8d4d5dc3ccc4a62278c0574cb4586fe2000de3f470",
+      "rust/crates/nsl-cli/tests/fixtures/worker/probe_identity.py": "446bded25f373e357ba510205c18d2d9d0b318e349e7d20a2f62ad14873a9126",
+      "tests/test_architecture.py": "7347d217010d43e4bf3531abf6f4f92986a233971c6d4df1760cdb2bb0021ada",
+      "tests/test_nex_ae_integration.py": "8ca53f674e5726133044cd43d105132798ab7a14c706615b2c7bbf0e844a21ce"
+    }
+  },
+  "status": "AWAITING_ERROR_CONTRACT_DECISION",
+  "structural_review": {
+    "current_sink_byte_accounting": "no separate byte counter; compare accepted serialized history before/after rejected publication; no new budget proposed",
+    "existing_dependency_direction": "Worker -> integration/runtime/tools/audit; integration -> runtime_models/IR/Core; no reverse dependency required",
+    "existing_public_error_contracts": [
+      "WorkerBoundaryError with WorkerBoundaryCode",
+      "IntegrationContractError(ValueError)",
+      "Worker progress errors wrap PROGRESS_DELIVERY_FAILED"
+    ],
+    "independent_behavior_preserving_refactor_required": false,
+    "result_admission": "existing RuntimeResultEnvelope.to_bytes applies existing Result credential screening and 8MiB cap; currently caller invokes it after terminal progress",
+    "sink_owner": "integration.InMemoryProgressSink owns events and execution_id tails, checks sequence/terminal before append",
+    "worker_owner": "resolver -> Runtime -> terminal progress -> result envelope; currently only resolved semantic hash checked"
+  },
+  "verification_id": "TEST-PYH-15-REVIEW"
+}
