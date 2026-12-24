@@ -1,0 +1,930 @@
+{
+  "decision": {
+    "alternative_B": {
+      "additional_contract_exception_needed": "Python SRS coded source errors and CompileError-only callers",
+      "cli": "CLI_VALIDATION_ERROR/4",
+      "exception": "new ValueError subtype with span/phase/kind; no NSL numeric code"
+    },
+    "proposed_A": {
+      "cli": "existing CompileError handling; validation exit 4 with phase code",
+      "exception": "NumericConversionError(CompileError)",
+      "fields": [
+        "original SourceSpan",
+        "INTEGER/DECIMAL/DURATION kind",
+        "existing Diagnostic"
+      ],
+      "malformed_decimal_trap_disabled": "reject NaN conversion result using same typed parser error; do not mutate global Decimal context",
+      "precedence": "keep fatal duration above collected recovery diagnostics; keep header and earlier grammar precedence",
+      "proposed_codes": {
+        "LEX_INVALID_NUMERIC_LITERAL": "NSL-E1010",
+        "PAR_INVALID_NUMERIC_LITERAL": "NSL-E1112"
+      },
+      "proposed_codes_registered": false,
+      "scope_limits": "no new global digit/source/depth cap, ASCII-only restriction, normal Decimal precision/rounding change, or existing error value redefinition"
+    },
+    "reason": "new Python numeric exception/full span, phase codes and CLI classification need confirmation; no numeric conversion diagnostic code exists",
+    "recommended": "A",
+    "required_by": [
+      "PYH-PLAN-01 section 5 D01",
+      "PYH-S01 error/API review",
+      "user important-decision stop instruction"
+    ]
+  },
+  "environment": {
+    "int_max_str_digits": 4300,
+    "python": "3.12.3",
+    "recursion_limit": 1000,
+    "unicode": "15.0.0"
+  },
+  "oracle": {
+    "commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+    "corpora": {
+      "lexer": {
+        "both_independent_oracles_and_current_equal_original_bytes": true,
+        "cases": 58,
+        "fixture": "rust/crates/nsl-source/tests/fixtures/lexer-oracle.tsv",
+        "generator": "rust/crates/nsl-source/tests/fixtures/generate_lexer.py",
+        "generator_sha256": "48612e90ad11219c68c60d7e2bd769705ce0047e5a4fae5c7e9d2acca03fcf89",
+        "observed_files_sha256": {
+          "lexer-current-before.tsv": "425b60657bc7e91720be5d1381a145d01b03b44c719abc3abfd70f1cedbbb9f7",
+          "lexer-oracle-a.tsv": "425b60657bc7e91720be5d1381a145d01b03b44c719abc3abfd70f1cedbbb9f7",
+          "lexer-oracle-b.tsv": "425b60657bc7e91720be5d1381a145d01b03b44c719abc3abfd70f1cedbbb9f7"
+        },
+        "original_sha256": "425b60657bc7e91720be5d1381a145d01b03b44c719abc3abfd70f1cedbbb9f7"
+      },
+      "parser": {
+        "both_independent_oracles_and_current_equal_original_bytes": true,
+        "cases": 122,
+        "fixture": "rust/crates/nsl-source/tests/fixtures/parser-oracle.tsv",
+        "generator": "rust/crates/nsl-source/tests/fixtures/generate_parser.py",
+        "generator_sha256": "ab15a0fb66091d91928f5370cfad6de1091d6d169641b7e95fa61d6d773fd445",
+        "observed_files_sha256": {
+          "parser-current-before.tsv": "187cb3e0a43419a24f3d4c1903956059f2cd9e5f0f07e432230d1d97bd9a32e1",
+          "parser-oracle-a.tsv": "187cb3e0a43419a24f3d4c1903956059f2cd9e5f0f07e432230d1d97bd9a32e1",
+          "parser-oracle-b.tsv": "187cb3e0a43419a24f3d4c1903956059f2cd9e5f0f07e432230d1d97bd9a32e1"
+        },
+        "original_sha256": "187cb3e0a43419a24f3d4c1903956059f2cd9e5f0f07e432230d1d97bd9a32e1"
+      }
+    },
+    "independent_archives": [
+      {
+        "archive_sha256": "70b178002e452d76d05b3a4bf853acb14098c6e3f46122dd3575c518abbb4d6f",
+        "directory": "oracle-a"
+      },
+      {
+        "archive_sha256": "70b178002e452d76d05b3a4bf853acb14098c6e3f46122dd3575c518abbb4d6f",
+        "directory": "oracle-b"
+      }
+    ],
+    "maintenance_changes_implemented": false,
+    "original_generator_or_fixture_modified": false
+  },
+  "recorded_on": "2026-12-23",
+  "requirements_review": [
+    "NSL-SRC-004",
+    "NSL-LEX-003",
+    "NSL-LEX-009",
+    "NSL-PAR-001",
+    "NSL-ERR-001",
+    "NSL-ERR-002",
+    "NSL-ERR-004"
+  ],
+  "schema_version": "1.0",
+  "scope": {
+    "ci_workflow_changed": false,
+    "dependency_changed": false,
+    "new_dependencies_or_limits": false,
+    "new_diagnostic_codes_registered": false,
+    "new_native_rust_coverage_collection": false,
+    "next_slice_started": false,
+    "nsl_version_changed": false,
+    "operating_access": false,
+    "operating_configuration_changed": false,
+    "operating_hold_decision": {
+      "path": "dist/r14-s02-platform/docs/slices/r15_development_isolated_acceptance_and_operating_hold.json",
+      "sha256": "9107cb1461a2cef370e64f078e01df526f86db187cc06fd8d00100b2af42af61"
+    },
+    "operating_status": {
+      "r15_s02": "INCOMPLETE",
+      "r15_s03": "OPERATING_ACCEPTANCE_DEFERRED",
+      "r15_s04": "NOT_READY"
+    },
+    "platform_installed": false,
+    "production_source_or_existing_tests_modified": false,
+    "protected_references_resolved": false,
+    "runtime_wire_or_hash_format_changed": false,
+    "traceability_modified": false
+  },
+  "slice": "PYH-S17",
+  "source": {
+    "branch": "codex/python-nsl-hardening",
+    "nsl_file_sha256": {
+      "nsl/__init__.py": "4a4c6fbb7c3fe108618ef4cee5f6c4a311bc7e4e6a19797ccae527e630009911",
+      "nsl/__main__.py": "0f7d54f3fbb1f79a85eb8110f11793db99da6f3c61ee979de5abe9a1b5f3fdb3",
+      "nsl/_version.py": "ceae3c487c1a981ce72753d38637b0bd4b9fad8ae2e918fee0db0dc23c9dfe51",
+      "nsl/adapters/__init__.py": "a91737b0f01eaf00ec24b562195018a0bbf2a300ffed90a8cdcb65012ce4650c",
+      "nsl/adapters/ed25519.py": "47b5d959bd56e1a91b97959d8325331310aea81821f03e9c718bfc7e425c6308",
+      "nsl/adapters/filesystem.py": "dd4c949eac9ae303d1c5d30e5c15ba9e3e2a3878fa84070522a9b29602f3afdc",
+      "nsl/adapters/mcp.py": "ce37652156a4abf67c5655da1f145587e3a8cab6e5ce221325721647fe23e38c",
+      "nsl/api/__init__.py": "f25af047c389d8e5f5c1b15d8fc4223c4ab8354199873526d748f3ee875cffa9",
+      "nsl/approval.py": "4511fa30bb98a3d82068c884519238cbe771a3fd9d89719fc64b6495380c0520",
+      "nsl/audit.py": "15ff14d88e3df86576a263bd317485afb3def0b75ee1dd719c2f2cf558cd167a",
+      "nsl/audit_persistence.py": "489f468decaf6ae1afc1e4f69e5ee709bf99dcf6d46404582c29c78f32158766",
+      "nsl/bounds.py": "b2d98bfc747a47d4a5161150a14fd2bfc2f47ce5a96c97200ab6149fc20f9e21",
+      "nsl/builtins.py": "bf2bd196ab8f842fad81ad7b0f5e9cbe5c7b5e7601c047438f370fc1b49b9ccc",
+      "nsl/checkpoints.py": "523942df893d1eb3260eee60c39741fd9960f5a9cb68827477f232384a5154bd",
+      "nsl/cli.py": "f459bdaaec6fd306d80892ee3f1084a4d14b29f3af8b9b80439a9b4bd75ed24d",
+      "nsl/cli_config.py": "f79e16d0ae2f96fcdc59a861829b40b90fc0277138bc4011c94993216ec970ed",
+      "nsl/cli_controlled.py": "b009dde4ddbb0b8ce4a56b1d2fbdfe690da1df53e3b03b5db52f704251b48078",
+      "nsl/cli_evidence.py": "f8da03b5fd40a3a1fe867bd017475143d7361f244264b8fc705ee42dac802489",
+      "nsl/cli_isolation.py": "bdb723c50e58ffe101c38e889ed56aff6aa78ed8729c58d60313349978ba91e0",
+      "nsl/cli_profile.py": "2c224dbc527e38c90bf3fcd4e3f81694f3512772f7f1afc71a88c484964f85f5",
+      "nsl/cli_replay.py": "41a08f1fc563b5829298f4dac43d96ea229a37d9899f18abe1194399437cb51c",
+      "nsl/cli_runtime.py": "8087c0d495cc73a9b1bd2ef0454f1c97190b3fa00909e9ba30a855544825812c",
+      "nsl/cli_scenarios.py": "2ec3219ca482086cea9eee1b91e613d83525d94b6f10dc0bf7d0051f855d9b58",
+      "nsl/cli_trust.py": "d351b388f34275c667e6b0c34d268426fad7fec0d2750178120a0f39a41b7aac",
+      "nsl/compiler.py": "d0cc414c651f36f1e99013528c0432fba0177c708534b576b242c9bc9028099e",
+      "nsl/core.py": "26dfb150b59577361f89658313582571af622f8a6b8fea74b5083794cfdb5ca3",
+      "nsl/data_protection.py": "dbce70de5d0b93a348ebfc78d44da2a365644eef6ab4c0ba2009908a96f73c21",
+      "nsl/diagnostics.py": "a33dbc2d5754abc06a33b6a5b469931f098ea3df066472963c2763f2a560c2a9",
+      "nsl/dispatch.py": "dced72b5f9a9b2904e396f697d5dedd670d7503f792357c9bae6c34c70b7fae4",
+      "nsl/idempotency.py": "a8715603025e0b1a8530390a0a837bddd1bb2d30761a05c2fcb817a771dd4f78",
+      "nsl/includes.py": "a3e02031fb0b0269cf8fe24fbffd470e72344d4a72bf815d8ed915e78351e9d4",
+      "nsl/integration.py": "6ad46e136883fef935bb50b0fb964cad2546f70e1d82dcde3f18c6fb8153ccff",
+      "nsl/integrity.py": "878ded609f0d26701dc76072403f2d18bf8ca5ab67ec4852d2f99399c04963bc",
+      "nsl/ir.py": "7583b5361d73ef20b676866b267be5ec93ce48e3816dbfd7df5551eda5d479a2",
+      "nsl/ir_schema.py": "c735f8446cdbc32e2b0a5ae7e477d25eb12409d7844925ce34cda928147453fe",
+      "nsl/json_boundary.py": "f64543f6a6c08dcc3a65e6fdb54b1b75830d592d17fde8cab0cc0f6168868675",
+      "nsl/nsp.py": "044956aed2c8a02399bf73f9d158d77a2adbb44e103d885a261c7687185a8e03",
+      "nsl/nsp_signatures.py": "0e2c16fe78ac1a1986699efb0ec4f8fceab2ef8a301e22913f7da05677836dda",
+      "nsl/nsp_verification.py": "47ccb19bba116f9a4251c9e3135fa57551117afbf5488e403e5fe4a5efb959ad",
+      "nsl/outcome_records.py": "96f573f846eef54892b31bb79bc6c30902515de26f82245ebb748d29f9d38bb3",
+      "nsl/performance.py": "6401242ab28f1979ce244988925fea0f91b7cc26bf2bf756f35df342eec62a45",
+      "nsl/preflight.py": "7dd2bf9a75817adefa78c67bf1d7d64da87cf82c180e3701add5894b4698666a",
+      "nsl/process_isolation.py": "f17ca6beaafe9ef59d99ab8352f0d5805feda26d52c9748c7af537c9ddae0b37",
+      "nsl/protected_snapshots.py": "33666f06844e8a0404e071f1c71f834c0b23caec85271c884ba57593c348e737",
+      "nsl/replay.py": "70df822082e0af54c2e4de6bb2f5556dab374e6ace6130ab969aaf2ec88a8b95",
+      "nsl/result_codec.py": "a09d65ebe12645c292d5af80c58025acd5a0ad40ece08ee123f260742cf9f5af",
+      "nsl/runtime.py": "001bd702483300b26f47e3ef0234d743af11bc2bae1b6bc60c4e8fca46c858fe",
+      "nsl/runtime_models.py": "650f6dee9bd4885c2a45b768d13ec2fb28479388f9d418f7c59a54cdad5eee04",
+      "nsl/security.py": "539da9e7665b7f7bcf69329e75e164fdabec86471d19a79d2cfa09fd132282ce",
+      "nsl/semantic_diagnostics.py": "6cbf6f1dbe86e2a5b5ad033897c92bf30dd2a098676ff2e98e3215e761c042be",
+      "nsl/source.py": "ce431a965b105b505281176124ed5d6a5ae6731423f81030dd1a29a76c6bb720",
+      "nsl/symbols.py": "d902cb52e54547f97b8ed2b3f58d88875629be34e353bb2870c831988446149b",
+      "nsl/syntax.py": "22158f34debfe024f2c0d84f6d4f60314ccc420e3ebaf46472e52f3ff7ea6400",
+      "nsl/tools.py": "032bec8b8bd75273147daa3edbeeabca7f3974f060b68770049264b522d0d8fe",
+      "nsl/trust.py": "af1225a929434925439b164358ac614e463ae5269caafb44fb1e5413b599b7ff",
+      "nsl/type_system.py": "213a27aa23cb3b1478b248783907727b69bfef893a0852ffd8f650fefa3e5408",
+      "nsl/validation.py": "483f152f89c0e5604bd0cae9c7aed585afc53555520dea04cdefbe118388b604",
+      "nsl/verification.py": "49dad596ff9c13a9f29c0dd48b54b519ed6b9ce3b4cfec83654be1a6402465e6",
+      "nsl/vertical_slice.py": "0a3539401c85c724fef3aad9d2e0dc817e88a7c07a46ace7dda40907cc063f2d",
+      "nsl/worker.py": "b5ac2514af716ff2b2e6779e2361eb9d615d036e76ab461d0973be83a9f3ada5",
+      "nsl/write_audit.py": "73bda211f85d63f1b81df6b57ef1e0105d6d97cd29fc4cda05a27f4358fb445b",
+      "nsl/write_execution.py": "377b5a956579ed3ac7c9c57b3d03c7d9756264a8332d4307c4377434ea8946b9",
+      "nsl/write_intent.py": "a96c904182683bcaea8e4eae501393e9588fefacc6537ea9437a183ce2b3ee7a",
+      "nsl/write_replay.py": "d4226275963262edb398f41b93503c0ebe232247a0a9ec02377e12f875719a87",
+      "nsl/write_replay_execution.py": "fca0724c08daa1f6f9133bc63ec34f73b09e929a0efbcda6b9e8277b4c9c064c"
+    },
+    "nsl_files_equal_s16": true,
+    "reviewed_commit": "702f3521971e71327e909f51f8f43e40bc03778c",
+    "syntax_and_diagnostics_equal_original_oracle": true,
+    "verification_input_sha256": {
+      ".github/workflows/nsl-quality.yml": "05cdc3e0274955242c0475a55c52d86813f9efdbdc0aaf3904a157d8ff0acbde",
+      "AGENTS.md": "f2aa11453c69ad238d73a48c7cec2ae5b22999b3cfde8235fac4ea45cbfca673",
+      "nsl/__init__.py": "4a4c6fbb7c3fe108618ef4cee5f6c4a311bc7e4e6a19797ccae527e630009911",
+      "nsl/api/__init__.py": "f25af047c389d8e5f5c1b15d8fc4223c4ab8354199873526d748f3ee875cffa9",
+      "nsl/cli.py": "f459bdaaec6fd306d80892ee3f1084a4d14b29f3af8b9b80439a9b4bd75ed24d",
+      "nsl/compiler.py": "d0cc414c651f36f1e99013528c0432fba0177c708534b576b242c9bc9028099e",
+      "nsl/includes.py": "a3e02031fb0b0269cf8fe24fbffd470e72344d4a72bf815d8ed915e78351e9d4",
+      "nsl/source.py": "ce431a965b105b505281176124ed5d6a5ae6731423f81030dd1a29a76c6bb720",
+      "pyproject.toml": "846f6884f93160b1b486a8333c279cf46b845f2adb617915de0b80cb0eda76bd",
+      "requirements-dev.txt": "8c9a0dda35e6acc565467e0416c1304112ff8c954eb4f03d574f981efe4c7380",
+      "requirements/nsl_v0_1_traceability.json": "5c0e1114bbf5eda9904cc183f11e41fe3431376ba1e3248dd56e2c63fd11d198",
+      "requirements/nsl_v0_2_traceability.json": "cebac6275b5769153b113a9646bb918cf7e07d90b98d44d25c1d39e476686262",
+      "rust-transition/baseline/python-oracle-lock.json": "0fa65de90dd3fb1742e51754615cd14bfab371128e92338d985191648d1d37ce",
+      "rust-transition/baseline/rust-parity-lock.json": "0b75d92fce9abbc420eaaaf560e729fc314713708bf6d890c33a523b4fb16074",
+      "rust/Cargo.lock": "851c8d351ab34bd3327f706c6e461bb1689bc0e91a004cab7ba2b66023010837",
+      "rust/crates/nsl-source/README.md": "9d8cf4094c15920779c62f2d02dfe4c5472de7389c80e5a66cd3108a207c4b9f",
+      "rust/crates/nsl-source/tests/fixtures/generate_lexer.py": "48612e90ad11219c68c60d7e2bd769705ce0047e5a4fae5c7e9d2acca03fcf89",
+      "rust/crates/nsl-source/tests/fixtures/generate_parser.py": "ab15a0fb66091d91928f5370cfad6de1091d6d169641b7e95fa61d6d773fd445",
+      "rust/crates/nsl-source/tests/fixtures/lexer-oracle.tsv": "425b60657bc7e91720be5d1381a145d01b03b44c719abc3abfd70f1cedbbb9f7",
+      "rust/crates/nsl-source/tests/fixtures/parser-oracle.tsv": "187cb3e0a43419a24f3d4c1903956059f2cd9e5f0f07e432230d1d97bd9a32e1",
+      "tests/test_diagnostics.py": "5309aad03c54a8ef5348f4bb16d5b9247db8c2cc2091d360465b744aade77511",
+      "tools/quality_policy.py": "73df43aa61fe2d275b19f42f3985d25946aa23b495d7b93cd156a6144ff5f2d7",
+      "tools/run_quality.py": "ecfc0ed19ed1f28d1a19a13693239b78a9ddcb817fdb39deb386e41403265cd9"
+    }
+  },
+  "status": "ERROR_CONTRACT_DECISION_REQUIRED",
+  "structural_review": {
+    "behavior_preserving_refactor_needed": false,
+    "cli": "CompileError maps its code to validation exit 4; ValueError maps CLI_VALIDATION_ERROR/4; InvalidOperation maps CLI_INTERNAL_ERROR/70",
+    "compiler_and_include": "propagate syntax errors; no conversion-specific mapping",
+    "conversion_sites": [
+      "Lexer duration int",
+      "Parser limits int",
+      "Parser foreach max int",
+      "Parser integer literal int",
+      "Parser Decimal literal Decimal"
+    ],
+    "existing_exception_projection": "ValueError and decimal.InvalidOperation escape; existing CompileError has diagnostic location but no full span field",
+    "mutable_state": "Lexer scan-local buffers/positions; Parser instance index and language version",
+    "normal_source_io_dependency_direction_change_needed": false,
+    "owner": "syntax.Lexer and syntax.Parser"
+  },
+  "synthetic_review": {
+    "both_independent_oracles_and_current_equal_bytes": true,
+    "cases": 56,
+    "observation_files_sha256": {
+      "current-probe.json": "7d0f03bce38d41c96f042334dd88ca59fa8d838bad501daff9ba50c3717548df",
+      "oracle-a-probe.json": "7d0f03bce38d41c96f042334dd88ca59fa8d838bad501daff9ba50c3717548df",
+      "oracle-b-probe.json": "7d0f03bce38d41c96f042334dd88ca59fa8d838bad501daff9ba50c3717548df"
+    },
+    "observations": [
+      {
+        "code": null,
+        "entry": "scan",
+        "exception": "ValueError",
+        "has_span": false,
+        "length": 2,
+        "message": "invalid literal for int() with base 10: '²'",
+        "name": "superscript",
+        "phase": null,
+        "source_id": "source:f81f5e66f3c5bc35ad27600769c6df0b018e0f50b4848b58fa89a339c1321192",
+        "status": "error",
+        "version": "0.1"
+      },
+      {
+        "code": null,
+        "entry": "scan",
+        "exception": "ValueError",
+        "has_span": false,
+        "length": 5,
+        "message": "invalid literal for int() with base 10: '②'",
+        "name": "recover_then_fatal",
+        "phase": null,
+        "source_id": "source:f686b2035cf9cd0b0ae14816efe7ddea63840d98fe4f48562b2828abac71f342",
+        "status": "error",
+        "version": "0.1"
+      },
+      {
+        "diagnostics": [],
+        "duration_digits": [],
+        "entry": "scan",
+        "length": 3,
+        "name": "bad_decimal_lexeme",
+        "source_id": "source:85c766b1dba3f9cf72ccf4bb7c99a1b3b74d07cb5c465dee4808f8dcde3f4090",
+        "status": "ok",
+        "token_kinds": [
+          "DECIMAL",
+          "EOF"
+        ],
+        "version": "0.1"
+      },
+      {
+        "diagnostics": [],
+        "duration_digits": [
+          5
+        ],
+        "entry": "scan",
+        "length": 3,
+        "name": "unicode_decimal_duration",
+        "source_id": "source:685e02d69f69e8c633e393077c73f0b2d40357afd8834f38afb90b1ba5606d69",
+        "status": "ok",
+        "token_kinds": [
+          "DURATION",
+          "EOF"
+        ],
+        "version": "0.1"
+      },
+      {
+        "diagnostics": [
+          "NSL-E1003"
+        ],
+        "duration_digits": [],
+        "entry": "scan",
+        "length": 1,
+        "name": "unicode_non_digit",
+        "source_id": "source:b495c3613cdf21dbdc2a75eff69463793ea628e6dadca37e203ed674ef9a39d8",
+        "status": "ok",
+        "token_kinds": [
+          "EOF"
+        ],
+        "version": "0.1"
+      },
+      {
+        "diagnostics": [],
+        "duration_digits": [
+          4299
+        ],
+        "entry": "scan",
+        "length": 4301,
+        "name": "duration_4299",
+        "source_id": "source:6a19fa8467d3973245df3e79a5141cf108cc714acc53c5c79ba334439c8c608a",
+        "status": "ok",
+        "token_kinds": [
+          "DURATION",
+          "EOF"
+        ],
+        "version": "0.1"
+      },
+      {
+        "diagnostics": [],
+        "duration_digits": [
+          4300
+        ],
+        "entry": "scan",
+        "length": 4302,
+        "name": "duration_4300",
+        "source_id": "source:82d8dc4f12d7e22cba265f259be6ea3e4beed1bb8f59bd811fd4440b533d19e2",
+        "status": "ok",
+        "token_kinds": [
+          "DURATION",
+          "EOF"
+        ],
+        "version": "0.1"
+      },
+      {
+        "code": null,
+        "entry": "scan",
+        "exception": "ValueError",
+        "has_span": false,
+        "length": 4303,
+        "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit",
+        "name": "duration_4301",
+        "phase": null,
+        "source_id": "source:9075180e9af12bbb5b4fbdee12b8395d86e5a43da18ac92e21553403a8d9571a",
+        "status": "error",
+        "version": "0.1"
+      },
+      {
+        "diagnostics": [],
+        "duration_digits": [
+          4305
+        ],
+        "entry": "scan",
+        "length": 4301,
+        "name": "duration_result_4305",
+        "source_id": "source:ca88c6598f0000fe45d8b9799a8429754d4a0a6b889447400d35b352228701b5",
+        "status": "ok",
+        "token_kinds": [
+          "DURATION",
+          "EOF"
+        ],
+        "version": "0.1"
+      },
+      {
+        "code": null,
+        "entry": "parse",
+        "exception": "ValueError",
+        "has_span": false,
+        "length": 163,
+        "message": "invalid literal for int() with base 10: '²'",
+        "name": "bad_integer",
+        "phase": null,
+        "source_id": "source:3349b74d35b61b96d267249027fa22350f0a16e2e324f6dc66b82d831f754d4d",
+        "status": "error",
+        "version": "0.1"
+      },
+      {
+        "code": null,
+        "entry": "parse",
+        "exception": "InvalidOperation",
+        "has_span": false,
+        "length": 165,
+        "message": "[<class 'decimal.ConversionSyntax'>]",
+        "name": "bad_decimal",
+        "phase": null,
+        "source_id": "source:4417d202ff5e49c553ba359387acf011cb912481d11e15100bbd87fc445d9589",
+        "status": "error",
+        "version": "0.1"
+      },
+      {
+        "entry": "parse",
+        "length": 164,
+        "name": "unicode_integer",
+        "source_id": "source:74689ad0e9808373e9c647959893f7f8320c8abf049de87ffa9c119dc4ba986c",
+        "status": "ok",
+        "version": "0.1"
+      },
+      {
+        "entry": "parse",
+        "length": 4461,
+        "name": "integer_4299",
+        "source_id": "source:81d83be0c42bac564233f0af4ebf40e0b702bb29e606bf2da83e851cca69e71e",
+        "status": "ok",
+        "version": "0.1"
+      },
+      {
+        "entry": "parse",
+        "length": 4462,
+        "name": "integer_4300",
+        "source_id": "source:1497b92afa6534b7aa2cfdd5a5eca5c7b121631602d2cbbc1372dbc4e017cf60",
+        "status": "ok",
+        "version": "0.1"
+      },
+      {
+        "code": null,
+        "entry": "parse",
+        "exception": "ValueError",
+        "has_span": false,
+        "length": 4463,
+        "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit",
+        "name": "integer_4301",
+        "phase": null,
+        "source_id": "source:1bc3b2863a3bb6cb6b9e9a8b82ba541e2febf57fa3b6e8568ff5553b5723acff",
+        "status": "error",
+        "version": "0.1"
+      },
+      {
+        "code": null,
+        "entry": "parse",
+        "exception": "ValueError",
+        "has_span": false,
+        "length": 4463,
+        "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit",
+        "name": "leading_zeros_4301",
+        "phase": null,
+        "source_id": "source:7fc517ebd13b25b865676095164e8fdfd6889e8d513b05b58ef18036a78e912f",
+        "status": "error",
+        "version": "0.1"
+      },
+      {
+        "entry": "parse",
+        "length": 4465,
+        "name": "decimal_4301",
+        "source_id": "source:4aa597ae3f7c5698ecda79e12cb325f21e49bd9d703acaa48771f057b8c47227",
+        "status": "ok",
+        "version": "0.1"
+      },
+      {
+        "code": null,
+        "entry": "parse",
+        "exception": "ValueError",
+        "has_span": false,
+        "length": 178,
+        "message": "invalid literal for int() with base 10: '²'",
+        "name": "bad_foreach",
+        "phase": null,
+        "source_id": "source:138ddf6614ca5a54bb5025e593fed7474964f7c4c2bc7cb2c41b7eb9514b9419",
+        "status": "error",
+        "version": "0.1"
+      },
+      {
+        "code": null,
+        "entry": "parse",
+        "exception": "ValueError",
+        "has_span": false,
+        "length": 173,
+        "message": "invalid literal for int() with base 10: '²'",
+        "name": "bad_limit",
+        "phase": null,
+        "source_id": "source:27cfc9c044308ebc554f42af130a265895952332424569814b0ace4adc62908b",
+        "status": "error",
+        "version": "0.1"
+      },
+      {
+        "code": "NSL-E1102",
+        "entry": "parse",
+        "exception": "CompileError",
+        "has_span": false,
+        "length": 157,
+        "message": "[NSL-E1102] expected IDENTIFIER, got '=' at 3:5 in review/numeric.ns\nlet = ²;",
+        "name": "parser_before_numeric",
+        "phase": "PARSER",
+        "source_id": "source:8daaa28a262e45aafc8234825ac8dd7a0aacba42ecb07e366b12ef241d2d36ac",
+        "status": "error",
+        "version": "0.1"
+      },
+      {
+        "code": "NSL-E1003",
+        "entry": "parse",
+        "exception": "CompileError",
+        "has_span": false,
+        "length": 165,
+        "message": "[NSL-E1003] unexpected character '@' at 3:1 in review/numeric.ns\n@ let value = ²;",
+        "name": "lexer_before_parser",
+        "phase": "LEXER",
+        "source_id": "source:73d061e56f727bb01c32306f664f3a67d7a3570fdf117e809e9ba00a0a47049a",
+        "status": "error",
+        "version": "0.1"
+      },
+      {
+        "code": "NSL-E1006",
+        "entry": "parse",
+        "exception": "CompileError",
+        "has_span": false,
+        "length": 22,
+        "message": "[NSL-E1006] unsupported NSL version: 0.3 at 1:14 in review/numeric.ns\nlanguage NSL \"0.3\"; ²s",
+        "name": "header_before_duration",
+        "phase": "LEXER",
+        "source_id": "source:3bd26c7f4e68872745832bb894f7520e56fb0fa0ee4f37daa5dbcd831dea640b",
+        "status": "error",
+        "version": "0.1"
+      },
+      {
+        "code": null,
+        "entry": "parse",
+        "exception": "ValueError",
+        "has_span": false,
+        "length": 24,
+        "message": "invalid literal for int() with base 10: '²'",
+        "name": "include_bad_limit",
+        "phase": null,
+        "source_id": "source:212d685cc573ba8e9a0e278e1f847d05dc2fd838d5984c187f3e4a622396f8e2",
+        "status": "error",
+        "version": "0.1"
+      },
+      {
+        "entry": "parse",
+        "length": 165,
+        "literal": "NaN",
+        "literal_is_finite": false,
+        "name": "decimal_trap_disabled",
+        "source_id": "source:4417d202ff5e49c553ba359387acf011cb912481d11e15100bbd87fc445d9589",
+        "status": "ok",
+        "version": "0.1"
+      },
+      {
+        "entry": "cli-parse",
+        "error_code": "CLI_VALIDATION_ERROR",
+        "exit_code": 4,
+        "has_stdout": false,
+        "name": "cli_bad_duration",
+        "version": "0.1"
+      },
+      {
+        "entry": "cli-parse",
+        "error_code": "CLI_VALIDATION_ERROR",
+        "exit_code": 4,
+        "has_stdout": false,
+        "name": "cli_bad_integer",
+        "version": "0.1"
+      },
+      {
+        "entry": "cli-parse",
+        "error_code": "CLI_INTERNAL_ERROR",
+        "exit_code": 70,
+        "has_stdout": false,
+        "name": "cli_bad_decimal",
+        "version": "0.1"
+      },
+      {
+        "entry": "cli-parse",
+        "error_code": null,
+        "exit_code": 0,
+        "has_stdout": true,
+        "name": "cli_valid_integer",
+        "version": "0.1"
+      },
+      {
+        "code": null,
+        "entry": "scan",
+        "exception": "ValueError",
+        "has_span": false,
+        "length": 2,
+        "message": "invalid literal for int() with base 10: '²'",
+        "name": "superscript",
+        "phase": null,
+        "source_id": "source:f81f5e66f3c5bc35ad27600769c6df0b018e0f50b4848b58fa89a339c1321192",
+        "status": "error",
+        "version": "0.2"
+      },
+      {
+        "code": null,
+        "entry": "scan",
+        "exception": "ValueError",
+        "has_span": false,
+        "length": 5,
+        "message": "invalid literal for int() with base 10: '②'",
+        "name": "recover_then_fatal",
+        "phase": null,
+        "source_id": "source:f686b2035cf9cd0b0ae14816efe7ddea63840d98fe4f48562b2828abac71f342",
+        "status": "error",
+        "version": "0.2"
+      },
+      {
+        "diagnostics": [],
+        "duration_digits": [],
+        "entry": "scan",
+        "length": 3,
+        "name": "bad_decimal_lexeme",
+        "source_id": "source:85c766b1dba3f9cf72ccf4bb7c99a1b3b74d07cb5c465dee4808f8dcde3f4090",
+        "status": "ok",
+        "token_kinds": [
+          "DECIMAL",
+          "EOF"
+        ],
+        "version": "0.2"
+      },
+      {
+        "diagnostics": [],
+        "duration_digits": [
+          5
+        ],
+        "entry": "scan",
+        "length": 3,
+        "name": "unicode_decimal_duration",
+        "source_id": "source:685e02d69f69e8c633e393077c73f0b2d40357afd8834f38afb90b1ba5606d69",
+        "status": "ok",
+        "token_kinds": [
+          "DURATION",
+          "EOF"
+        ],
+        "version": "0.2"
+      },
+      {
+        "diagnostics": [
+          "NSL-E1003"
+        ],
+        "duration_digits": [],
+        "entry": "scan",
+        "length": 1,
+        "name": "unicode_non_digit",
+        "source_id": "source:b495c3613cdf21dbdc2a75eff69463793ea628e6dadca37e203ed674ef9a39d8",
+        "status": "ok",
+        "token_kinds": [
+          "EOF"
+        ],
+        "version": "0.2"
+      },
+      {
+        "diagnostics": [],
+        "duration_digits": [
+          4299
+        ],
+        "entry": "scan",
+        "length": 4301,
+        "name": "duration_4299",
+        "source_id": "source:6a19fa8467d3973245df3e79a5141cf108cc714acc53c5c79ba334439c8c608a",
+        "status": "ok",
+        "token_kinds": [
+          "DURATION",
+          "EOF"
+        ],
+        "version": "0.2"
+      },
+      {
+        "diagnostics": [],
+        "duration_digits": [
+          4300
+        ],
+        "entry": "scan",
+        "length": 4302,
+        "name": "duration_4300",
+        "source_id": "source:82d8dc4f12d7e22cba265f259be6ea3e4beed1bb8f59bd811fd4440b533d19e2",
+        "status": "ok",
+        "token_kinds": [
+          "DURATION",
+          "EOF"
+        ],
+        "version": "0.2"
+      },
+      {
+        "code": null,
+        "entry": "scan",
+        "exception": "ValueError",
+        "has_span": false,
+        "length": 4303,
+        "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit",
+        "name": "duration_4301",
+        "phase": null,
+        "source_id": "source:9075180e9af12bbb5b4fbdee12b8395d86e5a43da18ac92e21553403a8d9571a",
+        "status": "error",
+        "version": "0.2"
+      },
+      {
+        "diagnostics": [],
+        "duration_digits": [
+          4305
+        ],
+        "entry": "scan",
+        "length": 4301,
+        "name": "duration_result_4305",
+        "source_id": "source:ca88c6598f0000fe45d8b9799a8429754d4a0a6b889447400d35b352228701b5",
+        "status": "ok",
+        "token_kinds": [
+          "DURATION",
+          "EOF"
+        ],
+        "version": "0.2"
+      },
+      {
+        "code": null,
+        "entry": "parse",
+        "exception": "ValueError",
+        "has_span": false,
+        "length": 163,
+        "message": "invalid literal for int() with base 10: '²'",
+        "name": "bad_integer",
+        "phase": null,
+        "source_id": "source:7dd2c5e973b2721745bc93ce8bf13771cedbcded98bd615b52dbe2ec804c8710",
+        "status": "error",
+        "version": "0.2"
+      },
+      {
+        "code": null,
+        "entry": "parse",
+        "exception": "InvalidOperation",
+        "has_span": false,
+        "length": 165,
+        "message": "[<class 'decimal.ConversionSyntax'>]",
+        "name": "bad_decimal",
+        "phase": null,
+        "source_id": "source:d79b6c020d8941d8ebe1f23b033aaaff54e0a6c7dd09b57670856475fb5cb091",
+        "status": "error",
+        "version": "0.2"
+      },
+      {
+        "entry": "parse",
+        "length": 164,
+        "name": "unicode_integer",
+        "source_id": "source:7675f40a96b365fbdadf3ffce12dee9886b5acbc02cc2585bac66fc15dbae25f",
+        "status": "ok",
+        "version": "0.2"
+      },
+      {
+        "entry": "parse",
+        "length": 4461,
+        "name": "integer_4299",
+        "source_id": "source:5ac0b4cdeec2db928cba09a8015f672c56a3571258870b3cf4459b6764d68706",
+        "status": "ok",
+        "version": "0.2"
+      },
+      {
+        "entry": "parse",
+        "length": 4462,
+        "name": "integer_4300",
+        "source_id": "source:f559b13040b5b9bc499ee0a9d3fc426baefc19dbacbea9f82e26e04e7539d262",
+        "status": "ok",
+        "version": "0.2"
+      },
+      {
+        "code": null,
+        "entry": "parse",
+        "exception": "ValueError",
+        "has_span": false,
+        "length": 4463,
+        "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit",
+        "name": "integer_4301",
+        "phase": null,
+        "source_id": "source:0e0a52a4d7576b78c2cd76cf6f6f21c62ea4cc2e9e10293a04b027d3e0a0706c",
+        "status": "error",
+        "version": "0.2"
+      },
+      {
+        "code": null,
+        "entry": "parse",
+        "exception": "ValueError",
+        "has_span": false,
+        "length": 4463,
+        "message": "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit",
+        "name": "leading_zeros_4301",
+        "phase": null,
+        "source_id": "source:9904deb04e600298ab5b2fb8fa22849c71f61d06134e8a4fcd92f8b9b58fc2df",
+        "status": "error",
+        "version": "0.2"
+      },
+      {
+        "entry": "parse",
+        "length": 4465,
+        "name": "decimal_4301",
+        "source_id": "source:a611ba3a72ee928e8688854df8d66a367eb2981f4ff15492efc37e1ffff710d8",
+        "status": "ok",
+        "version": "0.2"
+      },
+      {
+        "code": null,
+        "entry": "parse",
+        "exception": "ValueError",
+        "has_span": false,
+        "length": 178,
+        "message": "invalid literal for int() with base 10: '²'",
+        "name": "bad_foreach",
+        "phase": null,
+        "source_id": "source:05117aa69e56c3c7492d4d7dceda459eb4427b8deefb23bda9bab6bb7eaa34ac",
+        "status": "error",
+        "version": "0.2"
+      },
+      {
+        "code": null,
+        "entry": "parse",
+        "exception": "ValueError",
+        "has_span": false,
+        "length": 173,
+        "message": "invalid literal for int() with base 10: '²'",
+        "name": "bad_limit",
+        "phase": null,
+        "source_id": "source:a017bb7f801ddab50b28b8383e97100d2f05ef0ca152456c3d51a7fe7562e14d",
+        "status": "error",
+        "version": "0.2"
+      },
+      {
+        "code": "NSL-E1102",
+        "entry": "parse",
+        "exception": "CompileError",
+        "has_span": false,
+        "length": 157,
+        "message": "[NSL-E1102] expected IDENTIFIER, got '=' at 3:5 in review/numeric.ns\nlet = ²;",
+        "name": "parser_before_numeric",
+        "phase": "PARSER",
+        "source_id": "source:77840dc20a391167bdba264deacdf741944f9113a6ce555fd76f879bda815757",
+        "status": "error",
+        "version": "0.2"
+      },
+      {
+        "code": "NSL-E1003",
+        "entry": "parse",
+        "exception": "CompileError",
+        "has_span": false,
+        "length": 165,
+        "message": "[NSL-E1003] unexpected character '@' at 3:1 in review/numeric.ns\n@ let value = ²;",
+        "name": "lexer_before_parser",
+        "phase": "LEXER",
+        "source_id": "source:43cfba17db3acff54a714fae7c1e66a00447d126ef0063e3fa9ac03f1c83a6ac",
+        "status": "error",
+        "version": "0.2"
+      },
+      {
+        "code": "NSL-E1006",
+        "entry": "parse",
+        "exception": "CompileError",
+        "has_span": false,
+        "length": 22,
+        "message": "[NSL-E1006] unsupported NSL version: 0.3 at 1:14 in review/numeric.ns\nlanguage NSL \"0.3\"; ²s",
+        "name": "header_before_duration",
+        "phase": "LEXER",
+        "source_id": "source:3bd26c7f4e68872745832bb894f7520e56fb0fa0ee4f37daa5dbcd831dea640b",
+        "status": "error",
+        "version": "0.2"
+      },
+      {
+        "code": null,
+        "entry": "parse",
+        "exception": "ValueError",
+        "has_span": false,
+        "length": 24,
+        "message": "invalid literal for int() with base 10: '²'",
+        "name": "include_bad_limit",
+        "phase": null,
+        "source_id": "source:212d685cc573ba8e9a0e278e1f847d05dc2fd838d5984c187f3e4a622396f8e2",
+        "status": "error",
+        "version": "0.2"
+      },
+      {
+        "entry": "parse",
+        "length": 165,
+        "literal": "NaN",
+        "literal_is_finite": false,
+        "name": "decimal_trap_disabled",
+        "source_id": "source:d79b6c020d8941d8ebe1f23b033aaaff54e0a6c7dd09b57670856475fb5cb091",
+        "status": "ok",
+        "version": "0.2"
+      },
+      {
+        "entry": "cli-parse",
+        "error_code": "CLI_VALIDATION_ERROR",
+        "exit_code": 4,
+        "has_stdout": false,
+        "name": "cli_bad_duration",
+        "version": "0.2"
+      },
+      {
+        "entry": "cli-parse",
+        "error_code": "CLI_VALIDATION_ERROR",
+        "exit_code": 4,
+        "has_stdout": false,
+        "name": "cli_bad_integer",
+        "version": "0.2"
+      },
+      {
+        "entry": "cli-parse",
+        "error_code": "CLI_INTERNAL_ERROR",
+        "exit_code": 70,
+        "has_stdout": false,
+        "name": "cli_bad_decimal",
+        "version": "0.2"
+      },
+      {
+        "entry": "cli-parse",
+        "error_code": null,
+        "exit_code": 0,
+        "has_stdout": true,
+        "name": "cli_valid_integer",
+        "version": "0.2"
+      }
+    ],
+    "probe_harness_correction": "used AstSkill.body instead of nonexistent statements to inspect trap-disabled literal; this was a review-script error, not a production failure",
+    "real_operating_observations": false,
+    "script_path": "reports/pyh-s17/numeric-review-probe.py",
+    "script_sha256": "451f69ac8fc017b683297f751e34eca1b35ba575eff2f5cb49ccb7a19d9cc9ca"
+  },
+  "verification": {
+    "commit_or_push": false,
+    "implementation_complete": false,
+    "linux_windows_ci_started": false,
+    "new_python_coverage_measured": false,
+    "new_quality_gate_run": false,
+    "previous_slice_metrics_reused_as_current": false
+  },
+  "verification_id": "TEST-PYH-17"
+}

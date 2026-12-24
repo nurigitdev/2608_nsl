@@ -53,7 +53,7 @@ from .runtime import (
     RuntimeEngine,
 )
 from .source import SourceFile, SourceId, SourcePosition, SourceSpan
-from .syntax import ParseMode
+from .syntax import NumericConversionError, ParseMode
 from .trust import (
     PackageTrustError,
     PackageTrustEvidence,
@@ -86,6 +86,7 @@ __all__ = [
     "IncludeResolver",
     "MemoryIncludeResolver",
     "NslCompiler",
+    "NumericConversionError",
     "NspBuildError",
     "NspBuilder",
     "NspManifest",

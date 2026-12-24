@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from enum import StrEnum
 from typing import Any, TypeAlias
 
@@ -89,6 +89,47 @@ class TokenKind(StrEnum):
     GT = "GT"
     GE = "GE"
     EOF = "EOF"
+
+
+class NumericConversionError(CompileError):
+    """A source numeric conversion failure with its complete original span."""
+
+    def __init__(
+        self, diagnostic: Diagnostic, span: SourceSpan, literal_kind: TokenKind
+    ) -> None:
+        self.span = span
+        self.literal_kind = literal_kind
+        super().__init__(diagnostic)
+
+
+def _numeric_error(
+    source: SourceFile | None,
+    span: SourceSpan,
+    literal_kind: TokenKind,
+    phase: DiagnosticPhase,
+) -> NumericConversionError:
+    code = (
+        DiagnosticCode.LEX_INVALID_NUMERIC_LITERAL
+        if phase is DiagnosticPhase.LEXER
+        else DiagnosticCode.PAR_INVALID_NUMERIC_LITERAL
+    )
+    snippet = None
+    if source is not None:
+        lines = source.text.splitlines()
+        if span.start.line <= len(lines):
+            snippet = lines[span.start.line - 1]
+    return NumericConversionError(
+        Diagnostic(
+            code,
+            phase,
+            f"cannot convert {literal_kind.value.lower()} literal",
+            SourceLocation(span.start.line, span.start.column),
+            snippet,
+            source.logical_path if source is not None else None,
+        ),
+        span,
+        literal_kind,
+    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -538,9 +579,20 @@ class Lexer:
                             column += len(unit)
                             lexeme = text[start:index]
                             break
+                span = SourceSpan(
+                    source_file.source_id,
+                    SourcePosition(start, line, start_column),
+                    SourcePosition(index, line, column),
+                )
                 if duration_unit is not None:
                     multipliers = {"ms": 1, "s": 1_000, "m": 60_000}
-                    value = int(text[start : index - len(duration_unit)])
+                    try:
+                        value = int(text[start : index - len(duration_unit)])
+                    except ValueError as error:
+                        raise _numeric_error(
+                            source_file, span, TokenKind.DURATION,
+                            DiagnosticPhase.LEXER,
+                        ) from error
                     value *= multipliers[duration_unit]
                     kind = TokenKind.DURATION
                 else:
@@ -551,11 +603,7 @@ class Lexer:
                         kind,
                         value,
                         lexeme,
-                        SourceSpan(
-                            source_file.source_id,
-                            SourcePosition(start, line, start_column),
-                            SourcePosition(index, line, column),
-                        ),
+                        span,
                     )
                 )
                 continue
@@ -864,6 +912,25 @@ class Parser:
             self.source.logical_path if self.source is not None else None,
         )
 
+    def _integer(self, token: Token) -> int:
+        try:
+            return int(token.value)
+        except ValueError as error:
+            raise _numeric_error(
+                self.source, token.span, token.kind, DiagnosticPhase.PARSER
+            ) from error
+
+    def _decimal(self, token: Token) -> Decimal:
+        try:
+            value = Decimal(token.value)
+            if not value.is_finite():
+                raise InvalidOperation
+        except InvalidOperation as error:
+            raise _numeric_error(
+                self.source, token.span, token.kind, DiagnosticPhase.PARSER
+            ) from error
+        return value
+
     @property
     def current(self) -> Token:
         return self.tokens[self.index]
@@ -1107,7 +1174,7 @@ class Parser:
             value_kind = (
                 TokenKind.DURATION if name == "duration" else TokenKind.INTEGER
             )
-            values[name] = int(self._expect_kind(value_kind).value)
+            values[name] = self._integer(self._expect_kind(value_kind))
             self._expect(";")
         end_token = self._expect("}")
         required = {"tool_calls", "loop_iterations", "emitted_rows", "collection_size"}
@@ -1194,7 +1261,7 @@ class Parser:
             collection = self._expression()
             self._expect("max")
             max_token = self._expect_kind(TokenKind.INTEGER)
-            max_iterations = int(max_token.value)
+            max_iterations = self._integer(max_token)
             if max_iterations <= 0:
                 raise self._error(
                     DiagnosticCode.PAR_NON_POSITIVE_FOREACH_LIMIT,
@@ -1274,9 +1341,9 @@ class Parser:
             self._advance()
             if "." in token.value:
                 return AstLiteral(
-                    Decimal(token.value), primitive("Decimal"), span=token.span
+                    self._decimal(token), primitive("Decimal"), span=token.span
                 )
-            return AstLiteral(int(token.value), INT, span=token.span)
+            return AstLiteral(self._integer(token), INT, span=token.span)
         if token.kind is TokenKind.STRING:
             self._advance()
             return AstLiteral(token.value, STRING, span=token.span)
