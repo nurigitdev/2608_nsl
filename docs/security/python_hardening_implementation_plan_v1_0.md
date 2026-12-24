@@ -1,7 +1,7 @@
 # Python NSL 개선 구현 계획 v1.0
 
 작성일: 2026-12-14. 계획 ID: PYH-PLAN-01.
-상태: **PYH-S01~S18 COMPLETE / PYH-S19 IMPLEMENTED_VERIFICATION_PENDING**.
+상태: **PYH-S01~S19 COMPLETE — 개발·격리 후보 검증 / 운영 보류 유지**.
 S05는 승인된 PyNaCl 1.6.2·prime-order 검증과 로컬·Linux/Windows CI를 완료했다.
 기준 소스: `3100ccf58ff70658e3bc08f4670af2f9895ad8ae`.
 
@@ -29,7 +29,7 @@ Slice 근거를 통해 실제 검증·구현 범위를 구분한다.
 | Rust Core / bundle source | `8352c9eefd89d28ca242198fc2d14316a342b5fd` |
 | Rust parity lock SHA-256 | `0b75d92fce9abbc420eaaaf560e729fc314713708bf6d890c33a523b4fb16074` |
 | P01 기존 Python 보안 패치 | `c24a97546617f37fba2a4f27276b229fe5538db0`; 현행 소스 반영, 배포 적용 여부는 별도 |
-| Python 배포 버전 | 현재 `0.2.1`; 새 유지보수 버전은 릴리스 전에 결정 |
+| Python 배포 버전 | 기존 승인 배포 `0.2.1` 보존; 개발·CI 후보 `0.3.0rc1` 검증 완료 |
 | Rust 전환 운영 상태 | R15-S02·S03 운영 acceptance 미완료, R15-S04 NOT_READY |
 
 P01은 [기존 패치](read_contract_metadata_patch.md)와 회귀 시험을 재사용한다.
@@ -151,7 +151,8 @@ commit 판정 근거가 아니며 자동 WRITE 재시도와 Python/Rust 중복 l
 
 ## 5. 구현 전에 확정할 계약 결정
 
-문서에 권장 방향을 제시하되 아직 Python 공개 API 변경을 확정하지 않는다.
+아래 표는 초기 구현 전 결정 기준이다. 실제 D01/D02/D04 승인·이전은 각 완료 Slice 기록을,
+D05의 0.3.0rc1 후보 선택·검증은 S19 기록을 따른다. D03의 미채택 backlog는 유지한다.
 기존 Rust에 대한 승인만으로 아래 Python 변경이 자동 승인된 것으로 보지 않는다.
 영향 있는 Slice에서 실제 Python API·호출자를 확인해 구체적으로 확정한다.
 
@@ -351,9 +352,11 @@ SourceSpan을 보존하고 Lexer/Parser phase code·CLI 검증 오류를 연결�
 82개 byte 일치·1개 명시적 오류 매핑 변경, UTC 최소/최대·실제 만료 경계,
 7,800개 회귀·Linux/Windows CI의 근거는 [trust 시각 기록](python_hardening_s18_trust_expiry.md)과
 [기계 판독 기록](python_hardening_s18_verification.json)에 있다.
-PYH-S19는 S01~S18의 완료 보고서·source/input hash·기록된 CI 근거를 점검했다.
-D05의 배포 후보 버전·wheel 계약을 확정하기 전 패키징을 보류한다.
-[버전·wheel 결정안](python_hardening_s19_release_proposal.md),
-[호환성·이전 초안](python_hardening_s19_compatibility_notes.md),
-[선행 근거 점검](python_hardening_s19_prerequisite_review.json)을 따른다.
-S19는 미완료이며 새 후보 quality/coverage/CI·version 변경·wheel build/install은 아직 수행하지 않았다.
+**PYH-S19도 완료**했다. 사용자 승인 D05의 배포 후보 0.3.0rc1로 source-bound wheel·SHA-256과
+별도 개발/CI venv 설치를 검증했다. S01~S18 보고서 18개·source hash 1,170개·검증 입력 417개의
+이력을 보존하고 새 후보 7,823개 회귀·Python coverage·Linux/Windows CI를 완료했다.
+[후보 종합 검증](python_hardening_s19_candidate.md)·[기계 판독 기록](python_hardening_s19_verification.json)과
+[호환성·이전 기록](python_hardening_s19_compatibility_notes.md)을 따른다.
+[버전 결정안](python_hardening_s19_release_proposal.md)·[선행 점검](python_hardening_s19_prerequisite_review.json)은
+이전 관측으로 보존한다. 이 완료는 개발·격리 후보 검증이며 stable release/publish·Platform
+설치/admission·R15 운영 acceptance 완료가 아니다. Oracle·parity lock·운영 보류는 유지한다.

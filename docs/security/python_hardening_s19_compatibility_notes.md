@@ -1,8 +1,10 @@
-# PYH-S19 — 유지보수 후보 호환성·호출자 이전 초안
+# PYH-S19 — 유지보수 후보 호환성·호출자 이전 기록
 
 작성일: 2026-12-24. 검증 ID: TEST-PYH-19.
-상태: **DRAFT — 배포 후보 0.3.0rc1 승인, 종합 검증 전**.
-검토 source: `f1dde142d8752f7ac46269b83cf1387620523fdb`.
+상태: **CANDIDATE_QUALIFIED — 0.3.0rc1 개발·격리·CI 검증 완료**.
+검토 기준 source: `f1dde142d8752f7ac46269b83cf1387620523fdb`.
+검증된 후보 source: `bb2900fac9e1088395f0106f075609b0928e8efc`.
+최종 결과: [후보 종합 검증](python_hardening_s19_candidate.md).
 [D05 결정안](python_hardening_s19_release_proposal.md)과
 [선행 근거 점검](python_hardening_s19_prerequisite_review.json)을 함께 따른다.
 이 문서는 release/publish·Platform admission·운영 전환 승인이 아니다.
@@ -20,7 +22,8 @@
 
 ## 2. 완료된 개선과 호출자 영향
 
-아래 상태는 S01~S18의 기존 완료 기록에 대한 목록이다. S19 후보의 새 검증 결과는 아니다.
+아래 표는 S01~S18의 개선·호출자 이전 목록이다. S19 후보의 새 quality/설치/CI 결과는
+위 종합 검증 기록을 따른다. 과거 Slice 근거와 새 후보 검증을 구분한다.
 
 | Slice / 발견 ID | 유지보수 동작 | 주요 호출자 영향 |
 | --- | --- | --- |

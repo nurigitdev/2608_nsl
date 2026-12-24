@@ -1,8 +1,10 @@
 # PYH-S19 — Python 0.3.0rc1 유지보수 후보 종합 검증
 
 작성일: 2026-12-24. 검증 ID: TEST-PYH-19.
-상태: **LOCAL_QUALITY_VERIFIED — wheel 설치·Linux/Windows CI 검증 전**.
+상태: **COMPLETE — 개발·격리 후보 및 Linux/Windows CI 검증 완료**.
 기준 parent: `f1dde142d8752f7ac46269b83cf1387620523fdb`.
+검증된 후보 source: `bb2900fac9e1088395f0106f075609b0928e8efc`.
+최종 근거: [기계 판독 검증 기록](python_hardening_s19_verification.json).
 사용자는 [D05 결정안](python_hardening_s19_release_proposal.md)의 배포 후보 0.3.0rc1을
 승인했다. [선행 점검](python_hardening_s19_prerequisite_review.json)은 버전 선택 전 기록으로
 보존하며, 실제 후보의 새 검증 결과와 구분한다.
@@ -64,9 +66,44 @@ native/Rust 소스·dependency를 바꾸거나 새 Rust coverage를 측정하지
 
 R15-S02 INCOMPLETE·R15-S03 OPERATING_ACCEPTANCE_DEFERRED·R15-S04 NOT_READY를 유지한다.
 운영 접속·보호된 설정 참조 해석·설정 변경·Platform 설치/admission 갱신·배포 tag·GitHub
-Release·registry publish는 수행하지 않는다. quality·wheel SHA-256/설치·CI 수치는 검증 후 기록한다.
+Release·registry publish는 수행하지 않았다. 후보의 개발·격리 검증 완료와 운영 acceptance를 구분한다.
 
 로컬 CPython 3.12.3의 첫 권위 있는 전체 quality에서 7,823개 테스트가 모두 통과했다.
 Statement 11,658/11,737 = 99.33%, branch 3,892/3,962 = 98.23%다.
 기존 threshold·분모·제외 정책을 유지한다. 별도 원래 checkout의 frozen verifier도
-16개 PASS이며 이는 local frozen 자료 검증이다. 후보 wheel 설치와 CI는 아직 미검증이다.
+16개 PASS이며 이는 local frozen 자료 검증이다.
+
+## 4. 최종 품질·wheel·설치 결과
+
+[Linux/Windows CI](https://github.com/nurigitdev/2608_nsl/actions/runs/51561715441)의 두 job도 같은 source SHA에서 success다.
+세 환경 모두 7,823개 회귀가 통과했고 새 packaging 경계 시험은 23개다. Architecture
+CERTIFIED·performance PASSED·v0.2 CERTIFIED이며 v0.1은 기존 CONDITIONAL이다.
+
+| 환경 | Python statement | Python branch | wheel 설치 |
+| --- | ---: | ---: | --- |
+| 로컬 CPython 3.12.3 | 99.33% | 98.23% | PASS |
+| Linux CPython 3.12.16 | 99.32% | 98.21% | PASS |
+| Windows CPython 3.12.10 | 99.34% | 98.26% | PASS |
+
+로컬 후보 wheel:
+`dist/python-hardening/0.3.0rc1/bb2900fac9e1088395f0106f075609b0928e8efc/nex_skill_language-0.3.0rc1-py3-none-any.whl`.
+
+| 산출 환경 | SHA-256 |
+| --- | --- |
+| 로컬 | `f8af5ee8cab7ae4809a754875336d7f5ae98ccec5ecde6485e55807732b31be4` |
+| Linux CI | `c8782e849239871c9d21888ca872926011347e2003abad7aaf30cf7b9a238201` |
+| Windows CI | `7b826baeb0823dec945a93e771a67c31ab9534495ddbdb70cc785554afb08d72` |
+
+로컬/Linux/Windows 각각의 설치는 별도 새 venv와 offline wheelhouse에서 수행했다.
+실제 nsl/nsl.api import 경로·metadata/API version·entry point·pip check와 모든 비-metadata
+runtime payload를 대조했다. repo checkout이나 system site packages를 설치 대신 사용하지 않았다.
+두 CI artifact ZIP의 advertised digest·실제 다운로드 digest·전체 해제 파일도 일치한다.
+
+로컬과 Linux CI의 wheel은 모든 추출 내용이 동일하고, 68개 항목의 ZIP external_attr
+권한 metadata가 다르다. Windows의 65개 NSL 파일과 METADATA는 정확한 LF→CRLF
+projection이며 RECORD는 그 raw 파일에 대해 검증했다. ZIP creator OS/권한도 다르다.
+원본 wheel을 재작성하지 않고 환경별 정확한 SHA를 기록하며 하나의 cross-host binary
+digest나 byte reproducibility를 주장하지 않는다.
+
+이 후보는 배포 version·공개 Python 호출자 이전·승인된 강화 거부를 포함한다. 안정판
+release/publish, 운영 노출 해결, Platform 교체나 Rust 운영 전환 완료를 뜻하지 않는다.

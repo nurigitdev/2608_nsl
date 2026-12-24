@@ -72,6 +72,10 @@ R05는 [PYH-S18](python_hardening_s18_trust_expiry.md)에서 기존 TrustPreflig
 expiry 산술 overflow를 안전하게 거부하고 로컬·Linux/Windows CI를 완료했다.
 원본 83개 중 82개 byte 일치·1개 명시적 오류 매핑 차이를 기록했다. 미래·identity/binding
 우선순위와 half-open 만료·정상 결과/해시·Oracle·parity lock·운영 보류를 유지했다.
+위 개선은 [PYH-S19](python_hardening_s19_candidate.md)에서 배포 후보 0.3.0rc1로
+종합 검증했다. 18개 과거 완료 보고서와 별도로 7,823개 회귀·Linux/Windows CI·후보 wheel
+SHA-256·격리 venv 설치를 확인했다. 공개 API 이전과 미채택 정책 backlog·운영 보류를
+명시하며, 이 후보 검증을 기존 Oracle 수정이나 실제 운영 배포 완료로 표현하지 않는다.
 초기 조사에서 미패치로 분류한 원본 관측과 후속 수정 상태를 구분한다.
 
 - Oracle 이후 초기 기준 `3100ccf`까지의 `nsl/` 소스 변경은 `nsl/runtime.py` 한 파일이다.
