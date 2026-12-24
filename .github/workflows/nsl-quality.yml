@@ -62,7 +62,12 @@ jobs:
       - name: Build and verify NSL v0.2 wheel
         id: wheel
         shell: pwsh
-        run: .\.venv\Scripts\python.exe tools\wheel_release.py
+        run: .\.venv\Scripts\python.exe tools\wheel_release.py --output-dir "dist/python-hardening/0.3.0rc1/${{ github.sha }}"
+
+      - name: Verify isolated candidate installation
+        id: install
+        shell: pwsh
+        run: .\.venv\Scripts\python.exe tools\verify_candidate_install.py --wheel "dist/python-hardening/0.3.0rc1/${{ github.sha }}/nex_skill_language-0.3.0rc1-py3-none-any.whl" --source-sha "${{ github.sha }}" --work-dir test/candidate-install-env
 
       - name: Record CI verification evidence
         if: always()
@@ -79,6 +84,7 @@ jobs:
             "runner_os=${{ runner.os }}"
             "quality_outcome=${{ steps.quality.outcome }}"
             "wheel_outcome=${{ steps.wheel.outcome }}"
+            "install_outcome=${{ steps.install.outcome }}"
             "python=$(& .\.venv\Scripts\python.exe --version 2>&1)"
             "cryptography=$(& .\.venv\Scripts\python.exe -c 'import cryptography; print(cryptography.__version__)' 2>&1)"
             "verified_at_utc=$((Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'))"
@@ -117,8 +123,9 @@ jobs:
             test/srs_certification.json
             test/v0_2_certification.json
             test/ci-freeze-evidence.txt
-            dist/nex_skill_language-0.2.1-py3-none-any.whl
-            dist/nex_skill_language-0.2.1-py3-none-any.whl.sha256
+            test/candidate-install.json
+            dist/python-hardening/0.3.0rc1/${{ github.sha }}/nex_skill_language-0.3.0rc1-py3-none-any.whl
+            dist/python-hardening/0.3.0rc1/${{ github.sha }}/nex_skill_language-0.3.0rc1-py3-none-any.whl.sha256
           if-no-files-found: warn
           retention-days: 90
 
@@ -154,7 +161,42 @@ jobs:
         run: ./.venv/bin/python -c "import cryptography; print(cryptography.__version__); assert cryptography.__version__ == '46.0.7'"
 
       - name: Run authoritative NSL quality gate
+        id: quality
         run: ./.venv/bin/python tools/run_quality.py
 
       - name: Record strict Ed25519 backend evidence
         run: ./.venv/bin/python -c "import json; from pathlib import Path; r=json.loads(Path('test/crypto_backend_qualification.json').read_text()); assert r['status']=='PASS'; print('PYH_S05_BACKEND_EVIDENCE='+json.dumps(r, sort_keys=True))"
+
+
+      - name: Build and verify NSL v0.2 wheel
+        id: wheel
+        run: ./.venv/bin/python tools/wheel_release.py --output-dir "dist/python-hardening/0.3.0rc1/${{ github.sha }}"
+
+      - name: Verify isolated candidate installation
+        id: install
+        run: ./.venv/bin/python tools/verify_candidate_install.py --wheel "dist/python-hardening/0.3.0rc1/${{ github.sha }}/nex_skill_language-0.3.0rc1-py3-none-any.whl" --source-sha "${{ github.sha }}" --work-dir test/candidate-install-env
+
+      - name: Record CI verification evidence
+        if: always()
+        run: |
+          ./.venv/bin/python -c "import json,os; from pathlib import Path; Path('test').mkdir(exist_ok=True); Path('test/candidate-ci-identity.json').write_text(json.dumps({'source_sha':os.environ['GITHUB_SHA'],'run_id':os.environ['GITHUB_RUN_ID'],'run_attempt':os.environ['GITHUB_RUN_ATTEMPT'],'quality':'${{ steps.quality.outcome }}','wheel':'${{ steps.wheel.outcome }}','install':'${{ steps.install.outcome }}'}, sort_keys=True))"
+
+      - name: Upload quality-gate evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nsl-v0.2-linux-release-evidence-${{ github.sha }}
+          path: |
+            test/coverage.json
+            test/coverage.xml
+            test/crypto_backend_qualification.json
+            test/architecture_certification.json
+            test/performance_acceptance.json
+            test/srs_certification.json
+            test/v0_2_certification.json
+            test/candidate-ci-identity.json
+            test/candidate-install.json
+            dist/python-hardening/0.3.0rc1/${{ github.sha }}/nex_skill_language-0.3.0rc1-py3-none-any.whl
+            dist/python-hardening/0.3.0rc1/${{ github.sha }}/nex_skill_language-0.3.0rc1-py3-none-any.whl.sha256
+          if-no-files-found: warn
+          retention-days: 90

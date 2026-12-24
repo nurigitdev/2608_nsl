@@ -25,6 +25,7 @@ controlled WRITE, Commit, Verification, Audit, Replay 실행 경계를 제공한
 
 - Python 3.12+
 - `cryptography>=46.0.7,<47.0.0` (NeX Platform 호환 기준, wheel 설치 시 자동 설치)
+- `PyNaCl==1.6.2` (승인된 strict 검증 backend)
 
 ## Install
 
@@ -32,17 +33,23 @@ NeX-Platform은 승인된 내부 Artifact Repository의 NSL wheel을 정확한 �
 설치하고 framework-neutral API인 `nsl.api`를 통해 연동한다.
 
 ```powershell
-python -m pip install nex_skill_language-0.2.0-py3-none-any.whl
 python -c "import nsl.api; print(nsl.api.__version__)"
 ```
 
-Release wheel 생성과 무결성 검증은 다음 명령으로 수행한다.
+개발·CI 전용 Python 배포 후보는 **0.3.0rc1**이다. NSL 언어 0.1/0.2와 IR 1.0/1.1은
+유지하며, 기존 host의 Python API 이전 사항은 [호환성 기록](docs/security/python_hardening_s19_compatibility_notes.md)을 따른다.
+이 후보는 기존 Platform 승인 wheel을 대체하지 않는다.
+
+후보 wheel 생성과 무결성 검증은 다음 명령으로 수행한다.
 
 ```powershell
-.\.venv\Scripts\python.exe tools\wheel_release.py
+$candidateSource = git rev-parse HEAD
+.\.venv\Scripts\python.exe tools\wheel_release.py --output-dir "dist/python-hardening/0.3.0rc1/$candidateSource"
 ```
 
-검증된 wheel과 동일 이름의 `.sha256` 파일이 `dist`에 생성된다.
+검증된 wheel과 동일 이름의 `.sha256` 파일이 선택한 후보 전용 경로에 생성된다.
+별도 venv 설치·실제 import 위치 검증은 개발/CI 전용 `tools/verify_candidate_install.py`로
+수행한다. 기존 승인 artifact·운영 환경 설치는 별도 절차다.
 
 ## Source Checkout Demo
 

@@ -77,7 +77,7 @@ def _wheel(
 
 
 def test_distribution_version_is_shared_by_root_and_nex_api() -> None:
-    assert __version__ == "0.2.1"
+    assert __version__ == "0.3.0rc1"
     assert api_version == __version__
 
 
@@ -105,7 +105,10 @@ def test_ci_uses_v020_identity_and_publishes_verified_wheel_evidence() -> None:
     assert "cryptography.__version__ == '46.0.7'" in workflow
     assert "runs-on: ubuntu-latest" in workflow
     assert "./.venv/bin/python tools/run_quality.py" in workflow
-    assert f"dist/nex_skill_language-{RELEASE_VERSION}-py3-none-any.whl" in workflow
+    assert f"dist/python-hardening/{RELEASE_VERSION}/" in workflow
+    assert 'tools/verify_candidate_install.py' in workflow
+    assert 'tools\\verify_candidate_install.py' in workflow
+    assert 'test/candidate-install.json' in workflow
     assert "nsl-v0.1-quality" not in workflow
 
 
