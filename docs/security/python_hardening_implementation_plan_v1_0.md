@@ -1,7 +1,7 @@
 # Python NSL 개선 구현 계획 v1.0
 
 작성일: 2026-12-14. 계획 ID: PYH-PLAN-01.
-상태: **PYH-S01~S17 COMPLETE / PYH-S18~S19 PROPOSED**.
+상태: **PYH-S01~S17 COMPLETE / PYH-S18 LOCAL_VERIFIED·CI_PENDING / PYH-S19 PROPOSED**.
 S05는 승인된 PyNaCl 1.6.2·prime-order 검증과 로컬·Linux/Windows CI를 완료했다.
 기준 소스: `3100ccf58ff70658e3bc08f4670af2f9895ad8ae`.
 
@@ -345,4 +345,7 @@ SourceSpan을 보존하고 Lexer/Parser phase code·CLI 검증 오류를 연결�
 7,554개 회귀·Linux/Windows CI의 근거는 [숫자 변환 기록](python_hardening_s17_numeric_conversion.md)과
 [기계 판독 기록](python_hardening_s17_verification.json)에 있다.
 [오류 계약 결정안](python_hardening_s17_error_proposal.md)·[수정 전 검토](python_hardening_s17_review.json)는
-원래 관측으로 보존한다. 다음 Slice인 PYH-S18은 아직 착수하지 않았다.
+원래 관측으로 보존한다.
+PYH-S18은 기존 TrustPreflightError를 재사용하는 expiry overflow 거부를 구현했으며
+[trust 시각 기록](python_hardening_s18_trust_expiry.md)의 전체 품질·CI 완료 전에는 완료로 판정하지 않는다.
+PYH-S19는 미착수다.

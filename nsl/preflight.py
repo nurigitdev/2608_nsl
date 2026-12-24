@@ -354,14 +354,22 @@ class RuntimePreflightValidator:
                 "TRUST_EVIDENCE_FROM_FUTURE",
                 "trust evidence verification time is in the future",
             )
-        if profile.max_trust_age_seconds is not None and checked_at >= (
-            trust.verified_at
-            + timedelta(seconds=profile.max_trust_age_seconds)
-        ):
-            RuntimePreflightValidator._blocked(
-                "TRUST_EVIDENCE_STALE",
-                "trust evidence is no longer current",
-            )
+        if profile.max_trust_age_seconds is not None:
+            try:
+                expires_at = trust.verified_at + timedelta(
+                    seconds=profile.max_trust_age_seconds
+                )
+            except OverflowError as error:
+                raise TrustPreflightError(
+                    "TRUST_EVIDENCE_EXPIRY_OVERFLOW",
+                    "trust evidence expiry is outside the supported UTC range "
+                    "at $.trust.verified_at",
+                ) from error
+            if checked_at >= expires_at:
+                RuntimePreflightValidator._blocked(
+                    "TRUST_EVIDENCE_STALE",
+                    "trust evidence is no longer current",
+                )
 
     @staticmethod
     def _blocked(reason_code: str, message: str) -> None:

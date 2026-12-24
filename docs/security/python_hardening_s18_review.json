@@ -1,0 +1,180 @@
+{
+  "implementation_choice": {
+    "authority": "user requested planned PYH-S18; D01 preference for existing Python typed/safe boundary",
+    "cause": "original OverflowError kept as internal cause, not concatenated into public message",
+    "new_public_exception_nsldiagnostic_constructor_argument_or_wire_field": false,
+    "no_separate_new_policy": "reject only arithmetic OverflowError; no saturation, age subtraction fallback or changed trust interval",
+    "public_message": "trust evidence expiry is outside the supported UTC range at $.trust.verified_at",
+    "python_vs_rust": "Python existing coded component error; frozen Rust codeless ExpiryOverflow unchanged",
+    "reason_code": "TRUST_EVIDENCE_EXPIRY_OVERFLOW",
+    "reuse_existing_exception": true
+  },
+  "oracle": {
+    "all_two_archives_and_before_bytes_equal_original": true,
+    "archives": [
+      {
+        "archive_sha256": "3dea558225fc229dd5b2bb96962e1f37e25b0da323618f8e2a3fed671a84ef7f",
+        "directory": "oracle-a"
+      },
+      {
+        "archive_sha256": "3dea558225fc229dd5b2bb96962e1f37e25b0da323618f8e2a3fed671a84ef7f",
+        "directory": "oracle-b"
+      }
+    ],
+    "cases": 83,
+    "commit": "28a949ec96581cbdc52c8133527b23bb5b72ee0a",
+    "observed_files_sha256": {
+      "current-before.tsv": "b86fbd12784465a6e1cb02b6fc52742cb2cde6ad222b6e649e078d6c53968af7",
+      "oracle-a.tsv": "b86fbd12784465a6e1cb02b6fc52742cb2cde6ad222b6e649e078d6c53968af7",
+      "oracle-b.tsv": "b86fbd12784465a6e1cb02b6fc52742cb2cde6ad222b6e649e078d6c53968af7"
+    },
+    "original_expiry_overflow": [
+      "error",
+      "validate",
+      "OverflowError"
+    ],
+    "original_sha256": "b86fbd12784465a6e1cb02b6fc52742cb2cde6ad222b6e649e078d6c53968af7"
+  },
+  "quality_or_ci_results_in_this_prechange_record": false,
+  "recorded_on": "2026-12-24",
+  "requirements_review": [
+    "NSL-SIG-001",
+    "NSL-SIG-005",
+    "NSL-ERR-004"
+  ],
+  "reviewed_source": "40e1947d7cf833a2e38738ff8e9b74a2f6f1927b",
+  "schema_version": "1.0",
+  "scope": {
+    "ci_workflow_changed": false,
+    "dependency_changed": false,
+    "new_native_rust_coverage_collection": false,
+    "next_slice_started": false,
+    "nsl_version_changed": false,
+    "operating_access": false,
+    "operating_configuration_changed": false,
+    "operating_hold_decision": {
+      "path": "dist/r14-s02-platform/docs/slices/r15_development_isolated_acceptance_and_operating_hold.json",
+      "sha256": "9107cb1461a2cef370e64f078e01df526f86db187cc06fd8d00100b2af42af61"
+    },
+    "operating_status": {
+      "r15_s02": "INCOMPLETE",
+      "r15_s03": "OPERATING_ACCEPTANCE_DEFERRED",
+      "r15_s04": "NOT_READY"
+    },
+    "platform_installed": false,
+    "protected_references_resolved": false,
+    "runtime_wire_or_hash_format_changed": false
+  },
+  "slice": "PYH-S18",
+  "source": {
+    "parent_nsl_file_sha256": {
+      "nsl/__init__.py": "46f9f5b2c860b35e3cbddac21d9d03e704b630732ad58eda5d672cdb7f089873",
+      "nsl/__main__.py": "0f7d54f3fbb1f79a85eb8110f11793db99da6f3c61ee979de5abe9a1b5f3fdb3",
+      "nsl/_version.py": "ceae3c487c1a981ce72753d38637b0bd4b9fad8ae2e918fee0db0dc23c9dfe51",
+      "nsl/adapters/__init__.py": "a91737b0f01eaf00ec24b562195018a0bbf2a300ffed90a8cdcb65012ce4650c",
+      "nsl/adapters/ed25519.py": "47b5d959bd56e1a91b97959d8325331310aea81821f03e9c718bfc7e425c6308",
+      "nsl/adapters/filesystem.py": "dd4c949eac9ae303d1c5d30e5c15ba9e3e2a3878fa84070522a9b29602f3afdc",
+      "nsl/adapters/mcp.py": "ce37652156a4abf67c5655da1f145587e3a8cab6e5ce221325721647fe23e38c",
+      "nsl/api/__init__.py": "f25af047c389d8e5f5c1b15d8fc4223c4ab8354199873526d748f3ee875cffa9",
+      "nsl/approval.py": "4511fa30bb98a3d82068c884519238cbe771a3fd9d89719fc64b6495380c0520",
+      "nsl/audit.py": "15ff14d88e3df86576a263bd317485afb3def0b75ee1dd719c2f2cf558cd167a",
+      "nsl/audit_persistence.py": "489f468decaf6ae1afc1e4f69e5ee709bf99dcf6d46404582c29c78f32158766",
+      "nsl/bounds.py": "b2d98bfc747a47d4a5161150a14fd2bfc2f47ce5a96c97200ab6149fc20f9e21",
+      "nsl/builtins.py": "bf2bd196ab8f842fad81ad7b0f5e9cbe5c7b5e7601c047438f370fc1b49b9ccc",
+      "nsl/checkpoints.py": "523942df893d1eb3260eee60c39741fd9960f5a9cb68827477f232384a5154bd",
+      "nsl/cli.py": "f459bdaaec6fd306d80892ee3f1084a4d14b29f3af8b9b80439a9b4bd75ed24d",
+      "nsl/cli_config.py": "f79e16d0ae2f96fcdc59a861829b40b90fc0277138bc4011c94993216ec970ed",
+      "nsl/cli_controlled.py": "b009dde4ddbb0b8ce4a56b1d2fbdfe690da1df53e3b03b5db52f704251b48078",
+      "nsl/cli_evidence.py": "f8da03b5fd40a3a1fe867bd017475143d7361f244264b8fc705ee42dac802489",
+      "nsl/cli_isolation.py": "bdb723c50e58ffe101c38e889ed56aff6aa78ed8729c58d60313349978ba91e0",
+      "nsl/cli_profile.py": "2c224dbc527e38c90bf3fcd4e3f81694f3512772f7f1afc71a88c484964f85f5",
+      "nsl/cli_replay.py": "41a08f1fc563b5829298f4dac43d96ea229a37d9899f18abe1194399437cb51c",
+      "nsl/cli_runtime.py": "8087c0d495cc73a9b1bd2ef0454f1c97190b3fa00909e9ba30a855544825812c",
+      "nsl/cli_scenarios.py": "2ec3219ca482086cea9eee1b91e613d83525d94b6f10dc0bf7d0051f855d9b58",
+      "nsl/cli_trust.py": "d351b388f34275c667e6b0c34d268426fad7fec0d2750178120a0f39a41b7aac",
+      "nsl/compiler.py": "d0cc414c651f36f1e99013528c0432fba0177c708534b576b242c9bc9028099e",
+      "nsl/core.py": "26dfb150b59577361f89658313582571af622f8a6b8fea74b5083794cfdb5ca3",
+      "nsl/data_protection.py": "dbce70de5d0b93a348ebfc78d44da2a365644eef6ab4c0ba2009908a96f73c21",
+      "nsl/diagnostics.py": "afd2841e7e1adf0fe8064f2f58ff74a04bb96eaf094c1368464bf75df401cc8f",
+      "nsl/dispatch.py": "dced72b5f9a9b2904e396f697d5dedd670d7503f792357c9bae6c34c70b7fae4",
+      "nsl/idempotency.py": "a8715603025e0b1a8530390a0a837bddd1bb2d30761a05c2fcb817a771dd4f78",
+      "nsl/includes.py": "a3e02031fb0b0269cf8fe24fbffd470e72344d4a72bf815d8ed915e78351e9d4",
+      "nsl/integration.py": "6ad46e136883fef935bb50b0fb964cad2546f70e1d82dcde3f18c6fb8153ccff",
+      "nsl/integrity.py": "878ded609f0d26701dc76072403f2d18bf8ca5ab67ec4852d2f99399c04963bc",
+      "nsl/ir.py": "7583b5361d73ef20b676866b267be5ec93ce48e3816dbfd7df5551eda5d479a2",
+      "nsl/ir_schema.py": "c735f8446cdbc32e2b0a5ae7e477d25eb12409d7844925ce34cda928147453fe",
+      "nsl/json_boundary.py": "f64543f6a6c08dcc3a65e6fdb54b1b75830d592d17fde8cab0cc0f6168868675",
+      "nsl/nsp.py": "044956aed2c8a02399bf73f9d158d77a2adbb44e103d885a261c7687185a8e03",
+      "nsl/nsp_signatures.py": "0e2c16fe78ac1a1986699efb0ec4f8fceab2ef8a301e22913f7da05677836dda",
+      "nsl/nsp_verification.py": "47ccb19bba116f9a4251c9e3135fa57551117afbf5488e403e5fe4a5efb959ad",
+      "nsl/outcome_records.py": "96f573f846eef54892b31bb79bc6c30902515de26f82245ebb748d29f9d38bb3",
+      "nsl/performance.py": "6401242ab28f1979ce244988925fea0f91b7cc26bf2bf756f35df342eec62a45",
+      "nsl/preflight.py": "7dd2bf9a75817adefa78c67bf1d7d64da87cf82c180e3701add5894b4698666a",
+      "nsl/process_isolation.py": "f17ca6beaafe9ef59d99ab8352f0d5805feda26d52c9748c7af537c9ddae0b37",
+      "nsl/protected_snapshots.py": "33666f06844e8a0404e071f1c71f834c0b23caec85271c884ba57593c348e737",
+      "nsl/replay.py": "70df822082e0af54c2e4de6bb2f5556dab374e6ace6130ab969aaf2ec88a8b95",
+      "nsl/result_codec.py": "a09d65ebe12645c292d5af80c58025acd5a0ad40ece08ee123f260742cf9f5af",
+      "nsl/runtime.py": "001bd702483300b26f47e3ef0234d743af11bc2bae1b6bc60c4e8fca46c858fe",
+      "nsl/runtime_models.py": "650f6dee9bd4885c2a45b768d13ec2fb28479388f9d418f7c59a54cdad5eee04",
+      "nsl/security.py": "539da9e7665b7f7bcf69329e75e164fdabec86471d19a79d2cfa09fd132282ce",
+      "nsl/semantic_diagnostics.py": "6cbf6f1dbe86e2a5b5ad033897c92bf30dd2a098676ff2e98e3215e761c042be",
+      "nsl/source.py": "ce431a965b105b505281176124ed5d6a5ae6731423f81030dd1a29a76c6bb720",
+      "nsl/symbols.py": "d902cb52e54547f97b8ed2b3f58d88875629be34e353bb2870c831988446149b",
+      "nsl/syntax.py": "99bc97aa59ef1198ea9b94761dd5fca9980189ce4e4ef5653bc6a04412de6fcb",
+      "nsl/tools.py": "032bec8b8bd75273147daa3edbeeabca7f3974f060b68770049264b522d0d8fe",
+      "nsl/trust.py": "af1225a929434925439b164358ac614e463ae5269caafb44fb1e5413b599b7ff",
+      "nsl/type_system.py": "213a27aa23cb3b1478b248783907727b69bfef893a0852ffd8f650fefa3e5408",
+      "nsl/validation.py": "483f152f89c0e5604bd0cae9c7aed585afc53555520dea04cdefbe118388b604",
+      "nsl/verification.py": "49dad596ff9c13a9f29c0dd48b54b519ed6b9ce3b4cfec83654be1a6402465e6",
+      "nsl/vertical_slice.py": "0a3539401c85c724fef3aad9d2e0dc817e88a7c07a46ace7dda40907cc063f2d",
+      "nsl/worker.py": "b5ac2514af716ff2b2e6779e2361eb9d615d036e76ab461d0973be83a9f3ada5",
+      "nsl/write_audit.py": "73bda211f85d63f1b81df6b57ef1e0105d6d97cd29fc4cda05a27f4358fb445b",
+      "nsl/write_execution.py": "377b5a956579ed3ac7c9c57b3d03c7d9756264a8332d4307c4377434ea8946b9",
+      "nsl/write_intent.py": "a96c904182683bcaea8e4eae501393e9588fefacc6537ea9437a183ce2b3ee7a",
+      "nsl/write_replay.py": "d4226275963262edb398f41b93503c0ebe232247a0a9ec02377e12f875719a87",
+      "nsl/write_replay_execution.py": "fca0724c08daa1f6f9133bc63ec34f73b09e929a0efbcda6b9e8277b4c9c064c"
+    },
+    "preflight_equal_original_oracle": true,
+    "verification_input_before_sha256": {
+      ".github/workflows/nsl-quality.yml": "05cdc3e0274955242c0475a55c52d86813f9efdbdc0aaf3904a157d8ff0acbde",
+      "nsl/__init__.py": "46f9f5b2c860b35e3cbddac21d9d03e704b630732ad58eda5d672cdb7f089873",
+      "nsl/api/__init__.py": "f25af047c389d8e5f5c1b15d8fc4223c4ab8354199873526d748f3ee875cffa9",
+      "nsl/cli.py": "f459bdaaec6fd306d80892ee3f1084a4d14b29f3af8b9b80439a9b4bd75ed24d",
+      "nsl/preflight.py": "7dd2bf9a75817adefa78c67bf1d7d64da87cf82c180e3701add5894b4698666a",
+      "nsl/runtime.py": "001bd702483300b26f47e3ef0234d743af11bc2bae1b6bc60c4e8fca46c858fe",
+      "nsl/trust.py": "af1225a929434925439b164358ac614e463ae5269caafb44fb1e5413b599b7ff",
+      "nsl/write_execution.py": "377b5a956579ed3ac7c9c57b3d03c7d9756264a8332d4307c4377434ea8946b9",
+      "pyproject.toml": "846f6884f93160b1b486a8333c279cf46b845f2adb617915de0b80cb0eda76bd",
+      "requirements-dev.txt": "8c9a0dda35e6acc565467e0416c1304112ff8c954eb4f03d574f981efe4c7380",
+      "rust-transition/baseline/python-oracle-lock.json": "0fa65de90dd3fb1742e51754615cd14bfab371128e92338d985191648d1d37ce",
+      "rust-transition/baseline/rust-parity-lock.json": "0b75d92fce9abbc420eaaaf560e729fc314713708bf6d890c33a523b4fb16074",
+      "rust/Cargo.lock": "851c8d351ab34bd3327f706c6e461bb1689bc0e91a004cab7ba2b66023010837",
+      "rust/crates/nsl-trust/tests/fixtures/generate_preflight.py": "8be4aa85403ac1dcae6cfed8584ef1e44ba799be0465fdd38dd46fe71a80997a",
+      "rust/crates/nsl-trust/tests/fixtures/preflight-manifest.json": "f35c60a0b10157e0f55e9c5d96da3c3fce0276b3516b6e393486dcf2e92c91a1",
+      "rust/crates/nsl-trust/tests/fixtures/preflight-oracle.tsv": "b86fbd12784465a6e1cb02b6fc52742cb2cde6ad222b6e649e078d6c53968af7",
+      "tests/test_architecture.py": "06e1b5fcc9fc734d4f790e338624bd10cfb2b527baec15ceb9a59f6db6308054",
+      "tests/test_v0_2_production_write_trust.py": "9963b9146de54d28575c58fb93721c6a21a582022cd74410dc05c74a4146530d",
+      "tools/quality_policy.py": "73df43aa61fe2d275b19f42f3985d25946aa23b495d7b93cd156a6144ff5f2d7",
+      "tools/run_quality.py": "ecfc0ed19ed1f28d1a19a13693239b78a9ddcb817fdb39deb386e41403265cd9"
+    }
+  },
+  "status": "PRECHANGE_OBSERVATIONS_PRESERVED_IMPLEMENTATION_IN_PROGRESS",
+  "structural_review": {
+    "callers": "TrustedWriteExecutionCoordinator propagates existing component errors before delegate storage/provider; CLI generic exception classification unchanged",
+    "dependency_direction": "unchanged preflight -> Core/IR/security/trust; no new Runtime/infrastructure dependency",
+    "existing_error": "TrustPreflightError(RuntimeError) with existing reason_code string and message constructor",
+    "owner": "RuntimePreflightValidator._validate_trust_identity",
+    "refactor_needed": false,
+    "state": "stateless validator; frozen artifact/profile/evidence models",
+    "validation_order": [
+      "canonical artifact",
+      "trust status",
+      "package identity/bindings",
+      "artifact/semantic bindings",
+      "policy/publisher/signing-key bindings",
+      "future verification time",
+      "expiry arithmetic and stale comparison"
+    ]
+  },
+  "verification_id": "TEST-PYH-18"
+}
