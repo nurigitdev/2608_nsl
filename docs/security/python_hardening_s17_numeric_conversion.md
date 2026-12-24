@@ -1,8 +1,10 @@
 # PYH-S17 — SourceSpan을 보존하는 숫자 변환 오류
 
 작성일: 2026-12-24. 검증 ID: TEST-PYH-17.
-상태: **LOCAL_VERIFIED — Linux/Windows CI 미검증**.
+상태: **COMPLETE — 로컬·Linux/Windows CI 검증 완료**.
 기준 parent: `702f3521971e71327e909f51f8f43e40bc03778c`.
+검증된 구현: `85ca628b0d533da3fd79bc9d2c9c84441fe18c0c`.
+최종 근거: [기계 판독 검증 기록](python_hardening_s17_verification.json).
 [계획](python_hardening_implementation_plan_v1_0.md)의 R04만 수행한다.
 공개 오류 계약은 [A안](python_hardening_s17_error_proposal.md)을 사용자가 승인했다.
 수정 전 [관측·해시](python_hardening_s17_review.json)는 원래 상태로 보존한다.
@@ -99,4 +101,22 @@ PYH-S18은 착수하지 않았다.
 performance PASSED·v0.2 CERTIFIED이며 v0.1은 기존 2 PARTIAL·1 PLANNED를 남긴 CONDITIONAL이다.
 고정 verifier 3100ccf의 별도 checkout에서 frozen 게이트 16개 PASS를 확인했다. 이 검증은
 local frozen 자료에 한정하며 live GitHub/원래 artifact 재다운로드 검증은 아니다.
-Linux/Windows CI는 같은 구현 SHA에서 완료한 뒤 별도 기록한다.
+[Linux/Windows CI](https://github.com/nurigitdev/2608_nsl/actions/runs/51487144188)의 두 job도
+같은 구현 SHA에서 success다. 각 환경에서 7,554개 테스트가 모두 통과했다.
+
+| 환경 | Python statement | Python branch |
+| --- | ---: | ---: |
+| 로컬 CPython 3.12.3 | 99.33% | 98.23% |
+| Linux CPython 3.12.16 | 99.32% | 98.21% |
+| Windows CPython 3.12.10 | 99.34% | 98.26% |
+
+새 NumericConversionError·오류 생성 helper·Parser 숫자 변환 helper의 계측 statement와
+branch는 로컬에서 모두 실행됐다. 기존 세부 미실행 분기를 제외하거나 전체 측정 범위를
+줄이지 않았다. S05 native backend qualification도 세 환경에서 승인된 digest와 일치했다.
+
+Windows CI wheel `nex_skill_language-0.2.1-py3-none-any.whl` SHA-256:
+`f951fdb4967b2cff8c57e87d4e350007ce8853d363032a7e6fc2133fdd6b3ebf`.
+CI artifact ZIP의 advertised digest와 실제 다운로드 digest·해제 파일 전체를 대조했다.
+wheel의 65개 NSL 파일도 구현 Git blob 또는 정확한 LF→CRLF checkout projection으로
+확인했다. Windows wheel raw bytes 전부가 Git blob과 같다고 표현하지 않는다.
+이 wheel은 CI 검증용이며 새 유지보수 release·Platform 설치·admission 갱신은 아니다.

@@ -63,6 +63,11 @@ local ID/record commit과 실제 offset clock 검증을 구현하고 로컬·Lin
 완료했다. 원본 156개 중 147개 byte 일치·9개 명시적 차이와 보호 port 실패를 검증했다.
 이 local 상태 보장을 외부 seal rollback이나 운영 DB 내구성으로 확대하지 않는다.
 Oracle·parity lock·운영 보류를 유지했다.
+R04는 [PYH-S17](python_hardening_s17_numeric_conversion.md)에서 사용자 승인 A안의
+숫자 변환 CompileError 하위 타입·전체 SourceSpan·Lexer/Parser phase code를 구현하고
+로컬·Linux/Windows CI를 완료했다. 원본 180개 중 154개 byte 일치·26개 명시적 오류
+매핑 차이와 trap off의 malformed Decimal 거부를 기록했다. 정상 수치·한도·원래 진단
+우선순위와 Oracle·parity lock·운영 보류를 유지했다.
 초기 조사에서 미패치로 분류한 원본 관측과 후속 수정 상태를 구분한다.
 
 - Oracle 이후 초기 기준 `3100ccf`까지의 `nsl/` 소스 변경은 `nsl/runtime.py` 한 파일이다.
@@ -74,7 +79,7 @@ Oracle·parity lock·운영 보류를 유지했다.
   P12의 후속 S03, P11의 후속 S04, P10의 후속 S05, P04의 후속 S06, P05의 후속 S07,
   P06의 후속 S08, P02·P03의 후속 S09, P08의 후속 S10, P09·R01의 후속 S11,
   P13의 후속 S12, P14의 후속 S13, P15의 후속 S14, P16의 후속 S15,
-  R02·R03의 후속 S16 수정은
+  R02·R03의 후속 S16, R04의 후속 S17 수정은
   위 완료 기록을 따르며, 그 외 원본 관측을 바꾸는 추가 Python
   수정 완료는 주장하지 않는다. Rust에서 거부한다고
   Python까지 수정된 것으로 판정하지 않는다.
